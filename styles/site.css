@@ -76,3 +76,9 @@
  .home-signature img{width:58%;max-height:130px}
  .home-category-links a{font-size:clamp(18px,4.6vw,25px);border-bottom-width:6px}
 }
+
+/* Spotify artist embed on Listen pages */
+.spotify-artist-embed{max-width:100%;margin:36px 0 52px;padding:28px;background:#111;border:1px solid #333;border-radius:14px}
+.spotify-artist-embed h2{margin:8px 0 20px;font-size:clamp(24px,3vw,36px)}
+.spotify-artist-embed iframe{display:block;width:100%;max-width:100%;border:0;border-radius:12px}
+@media(max-width:600px){.spotify-artist-embed{margin:24px 0 36px;padding:16px}.spotify-artist-embed iframe{height:352px}}
