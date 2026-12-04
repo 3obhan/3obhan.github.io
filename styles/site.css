@@ -28,3 +28,51 @@
 .language-picker .work-card:hover{background:var(--white);color:var(--black)}
 .language-picker .work-card:hover p{color:#333}
 .language-picker .work-card:hover .work-arrow{color:var(--red)}
+
+/* Homepage layout based on the supplied red / black / white reference. */
+.home-page{background:#050505;color:#050505}
+.home-header{min-height:clamp(104px,20.8vw,220px);padding:clamp(22px,5vw,70px) clamp(22px,10.2vw,110px);background:#ed0010;color:#050505;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid #050505}
+.home-header .brand{font-family:Impact,'Arial Narrow',sans-serif;font-stretch:condensed;font-size:clamp(24px,4.1vw,58px);font-weight:900;letter-spacing:-.045em;color:#050505}
+.home-header .site-nav{gap:clamp(12px,2.5vw,30px);flex-wrap:nowrap}
+.home-header .site-nav a{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(14px,2.4vw,30px);font-weight:900;letter-spacing:-.025em;color:#050505}
+.home-header .site-nav a:first-child{color:#fff}
+.home-header .site-nav a:hover{color:#fff}
+.home-header .lang-button{background:#050505;color:#fff;border:0;padding:clamp(8px,1.4vw,15px) clamp(12px,1.7vw,19px);font-size:clamp(14px,2.4vw,28px)!important}
+.home-header .lang-button:hover{background:#fff;color:#050505}
+.home-portrait{width:100%;height:clamp(360px,56vw,760px);overflow:hidden;border-bottom:4px solid #ed0010;background:#111}
+.home-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:grayscale(1)}
+.home-about-title{background:#ed0010;color:#fff;border-top:2px solid #050505;padding:20px 0}
+.home-content-width{max-width:var(--max);margin:auto;padding:0 clamp(22px,10.2vw,110px);font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(23px,3vw,38px);font-weight:900}
+.home-bio{background:#fff;color:#050505;padding:24px clamp(22px,10.2vw,110px);text-align:center}
+.home-bio p{max-width:1120px;margin:0 auto;font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(20px,3.2vw,38px);font-weight:900;line-height:1.2;text-transform:uppercase}
+.home-red-spacer{height:clamp(50px,7.5vw,100px);background:#ed0010}
+.home-category-list{display:grid;grid-template-columns:1fr 1fr;background:#ed0010;padding:0;min-height:clamp(190px,25vw,285px);border-bottom:0}
+.home-signature{display:flex;align-items:center;justify-content:center;padding:20px;border-right:1px solid #ed0010}
+.home-signature img{width:min(28%,180px);max-height:190px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1)}
+.home-category-links{display:flex;flex-direction:column;gap:0}
+.home-category-links a{background:#050505;color:#fff;min-height:25%;flex:1;display:flex;align-items:center;justify-content:center;border-bottom:8px solid #ed0010;font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(23px,3.2vw,38px);font-weight:900;line-height:1;text-align:center}
+.home-category-links a:last-child{border-bottom:0}
+.home-category-links a:hover{background:#fff;color:#050505}
+.home-footer{background:#050505;color:#fff;border-top:0;padding-top:clamp(45px,7vw,85px)}
+.home-footer .footer-name{color:#ed0010;font-family:Impact,'Arial Narrow',sans-serif;letter-spacing:-.025em}
+.home-footer .footer-links a{font-size:clamp(10px,1.1vw,13px)}
+.home-footer .copyright{border-color:#444}
+.fa .home-header .brand{letter-spacing:0}
+.fa .home-category-list{direction:ltr}
+.fa .home-bio p{direction:rtl}
+@media(max-width:650px){
+ .home-header{padding:18px 5%;min-height:auto;gap:15px;flex-direction:row;align-items:center}
+ .home-header .brand{font-size:clamp(20px,5vw,30px)}
+ .home-header .site-nav{gap:clamp(6px,1.6vw,11px);justify-content:flex-end;flex-wrap:nowrap}
+ .home-header .site-nav a{font-size:clamp(10px,2.5vw,14px)}
+ .home-header .lang-button{padding:7px 9px;font-size:12px!important}
+ .home-portrait{height:clamp(330px,110vw,520px)}
+ .home-about-title{padding:13px 0}
+ .home-content-width{padding:0 6%;font-size:23px}
+ .home-bio{padding:19px 6%}
+ .home-bio p{font-size:clamp(18px,4.7vw,25px)}
+ .home-category-list{min-height:190px}
+ .home-signature{padding:10px}
+ .home-signature img{width:58%;max-height:130px}
+ .home-category-links a{font-size:clamp(18px,4.6vw,25px);border-bottom-width:6px}
+}
