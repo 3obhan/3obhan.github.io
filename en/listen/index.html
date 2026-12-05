@@ -1,36 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ed0010"><meta name="description" content="Listen — part of Sobhan Ganji's artistic archive."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://3obhan.github.io/en/listen/"><link rel="alternate" hreflang="en" href="https://3obhan.github.io/en/listen/"><link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/listen/"><link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/listen/"><link rel="stylesheet" href="../../styles/site.css"><title>LISTEN — Sobhan Ganji</title></head>
 <body class="archive-page  section-listen"><header class="site-header home-header archive-header"><a class="brand" href="/">SOBHAN GANJI</a><nav class="site-nav" aria-label="Main navigation"><a href="/en/listen/" class="active">LISTEN</a><a href="/en/watch/">WATCH</a><a href="/en/read/">READ</a><a href="/en/do/">DO</a><a class="lang-button language-switch" href="/fa/listen/" aria-label="فارسی">FA</a></nav></header>
-<main class="archive-main"><section class="archive-portrait"><img src="../../assets/Sobhan_Ganji_pic.jpg" alt="Portrait of Sobhan Ganji" fetchpriority="high"></section><div class="archive-red-gap"></div><div class="archive-title"><h1>LISTEN</h1></div><section class="archive-content" aria-label="Custom Spotify playlist player"><script>
-(function(){
-  var ctrl=null,pos=0,dur=0,paused=true,dragging=false,dragSec=0;
-  var knob=document.getElementById("sgKnob"),tcV=document.getElementById("sgTc"),focusB=document.getElementById("sgFocus"),playB=document.getElementById("sgPlay"),pauseB=document.getElementById("sgPause"),ticks=document.getElementById("sgTicks");
-  function pad(n,w){var t=String(n);while(t.length<w)t="0"+t;return t;}
-  function fmtTC(sec){sec=Math.max(0,sec);var total=Math.floor(sec),ms=Math.floor((sec-total)*1000);return pad(Math.floor(total/3600),2)+":"+pad(Math.floor(total%3600/60),2)+":"+pad(total%60,2)+":"+pad(ms,3);}
-  function paint(){var p=dur>0?pos/dur:0;knob.style.transform="translate(-50%,-50%) rotate("+(-135+270*p)+"deg)";tcV.textContent=fmtTC(pos);knob.setAttribute("aria-valuemin","0");knob.setAttribute("aria-valuemax",String(Math.floor(dur)));knob.setAttribute("aria-valuenow",String(Math.floor(pos)));}
-  function paintDrag(){var p=dur>0?dragSec/dur:0;knob.style.transform="translate(-50%,-50%) rotate("+(-135+270*p)+"deg)";tcV.textContent=fmtTC(dragSec);knob.setAttribute("aria-valuenow",String(Math.floor(dragSec)));}
-  function setState(){playB.className="sgdev-pbtn sgdev-play"+(paused?"":" on");pauseB.className="sgdev-pbtn sgdev-pause"+(paused?" on":"");}
-  for(var i=0;i<9;i++){var t=document.createElement("span");t.className="sgdev-tick";var a=-120+i*30;t.style.transform="rotate("+a+"deg) translateY(-69px)";ticks.appendChild(t);}
-  window.onSpotifyIframeApiReady=function(api){
-    api.createController(document.getElementById("sgEmbed"),{uri:"spotify:playlist:4LoPf9oU1TwEENQDh59Ail",width:"100%",height:352},function(c){
-      ctrl=c;playB.disabled=false;pauseB.disabled=false;focusB.disabled=false;
-      c.addListener("playback_update",function(e){pos=e.data.position/1000;dur=e.data.duration/1000;paused=e.data.isPaused;if(!dragging)paint();setState();});
-      setState();paint();
-    });
-  };
-  playB.addEventListener("click",function(){if(ctrl)ctrl.resume();});
-  pauseB.addEventListener("click",function(){if(ctrl)ctrl.pause();});
-  focusB.addEventListener("click",function(){if(!ctrl)return;if(ctrl.togglePlayPause)ctrl.togglePlayPause();else if(paused)ctrl.resume();else ctrl.pause();});
-  function angleFromEvent(e){var r=knob.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;var deg=Math.atan2(e.clientX-cx,-(e.clientY-cy))*180/Math.PI;if(deg>135)deg=135;if(deg<-135)deg=-135;return deg;}
-  knob.addEventListener("pointerdown",function(e){if(!ctrl||dur<=0)return;dragging=true;try{knob.setPointerCapture(e.pointerId);}catch(err){}dragSec=(angleFromEvent(e)+135)/270*dur;paintDrag();e.preventDefault();});
-  knob.addEventListener("pointermove",function(e){if(!dragging)return;dragSec=(angleFromEvent(e)+135)/270*dur;paintDrag();});
-  function endDrag(){if(!dragging)return;dragging=false;if(ctrl)ctrl.seek(dragSec);}
-  knob.addEventListener("pointerup",endDrag);knob.addEventListener("pointercancel",endDrag);
-  knob.addEventListener("keydown",function(e){if(!ctrl||dur<=0)return;var d=0;if(e.key==="ArrowUp"||e.key==="ArrowRight")d=5;else if(e.key==="ArrowDown"||e.key==="ArrowLeft")d=-5;else if(e.key==="Home"){ctrl.seek(0);e.preventDefault();return;}else if(e.key==="End"){ctrl.seek(dur);e.preventDefault();return;}else return;var t=pos+d;if(t<0)t=0;if(t>dur)t=dur;ctrl.seek(t);e.preventDefault();});
-  paint();
-  var apiScript=document.createElement("script");apiScript.src="https://open.spotify.com/embed/iframe-api/v1";apiScript.async=true;document.head.appendChild(apiScript);
-})();
-</script>
+<main class="archive-main"><section class="archive-portrait"><img src="../../assets/Sobhan_Ganji_pic.jpg" alt="Portrait of Sobhan Ganji" fetchpriority="high"></section><div class="archive-red-gap"></div><div class="archive-title"><h1>LISTEN</h1></div><section class="archive-content" aria-label="Custom Spotify playlist player">
 <style>
 .sgdev{max-width:680px;margin:24px auto;background:linear-gradient(168deg,#f4f4f1,#e8e8e5 52%,#d9d9d6);border:1px solid #c9c9c5;border-radius:30px;box-shadow:0 30px 60px rgba(27,25,21,.20),inset 0 1px 0 #fff,inset 0 -3px 8px rgba(27,25,21,.07);padding:20px 20px 26px;font-family:Tahoma,Arial,sans-serif;color:#1b1915}
 .sgdev-screen{position:relative;background:#0b0b0d;border-radius:26px;padding:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 3px 14px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.55)}
@@ -64,7 +35,36 @@
     <div class="sgdev-btns"><button class="sgdev-pbtn sgdev-play" id="sgPlay" type="button" disabled>PLAY</button><button class="sgdev-pbtn sgdev-pause" id="sgPause" type="button" disabled>PAUSE</button></div>
     <div class="sgdev-grille"></div>
   </div>
-</div></section><section class="archive-signature"><img src="../../assets/signature.png" alt="Sobhan Ganji"></section><nav class="archive-bottom-nav" aria-label="Site sections"><a href="/en/do/">DO</a><a href="/en/listen/" class="current">LISTEN</a><a href="/en/read/">READ</a><a href="/en/watch/">WATCH</a></nav></main><footer class="site-footer home-footer archive-footer">
+</div><script>
+(function(){
+  var ctrl=null,pos=0,dur=0,paused=true,dragging=false,dragSec=0;
+  var knob=document.getElementById("sgKnob"),tcV=document.getElementById("sgTc"),focusB=document.getElementById("sgFocus"),playB=document.getElementById("sgPlay"),pauseB=document.getElementById("sgPause"),ticks=document.getElementById("sgTicks");
+  function pad(n,w){var t=String(n);while(t.length<w)t="0"+t;return t;}
+  function fmtTC(sec){sec=Math.max(0,sec);var total=Math.floor(sec),ms=Math.floor((sec-total)*1000);return pad(Math.floor(total/3600),2)+":"+pad(Math.floor(total%3600/60),2)+":"+pad(total%60,2)+":"+pad(ms,3);}
+  function paint(){var p=dur>0?pos/dur:0;knob.style.transform="translate(-50%,-50%) rotate("+(-135+270*p)+"deg)";tcV.textContent=fmtTC(pos);knob.setAttribute("aria-valuemin","0");knob.setAttribute("aria-valuemax",String(Math.floor(dur)));knob.setAttribute("aria-valuenow",String(Math.floor(pos)));}
+  function paintDrag(){var p=dur>0?dragSec/dur:0;knob.style.transform="translate(-50%,-50%) rotate("+(-135+270*p)+"deg)";tcV.textContent=fmtTC(dragSec);knob.setAttribute("aria-valuenow",String(Math.floor(dragSec)));}
+  function setState(){playB.className="sgdev-pbtn sgdev-play"+(paused?"":" on");pauseB.className="sgdev-pbtn sgdev-pause"+(paused?" on":"");}
+  for(var i=0;i<9;i++){var t=document.createElement("span");t.className="sgdev-tick";var a=-120+i*30;t.style.transform="rotate("+a+"deg) translateY(-69px)";ticks.appendChild(t);}
+  window.onSpotifyIframeApiReady=function(api){
+    api.createController(document.getElementById("sgEmbed"),{uri:"spotify:playlist:4LoPf9oU1TwEENQDh59Ail",width:"100%",height:352},function(c){
+      ctrl=c;playB.disabled=false;pauseB.disabled=false;focusB.disabled=false;
+      c.addListener("playback_update",function(e){pos=e.data.position/1000;dur=e.data.duration/1000;paused=e.data.isPaused;if(!dragging)paint();setState();});
+      setState();paint();
+    });
+  };
+  playB.addEventListener("click",function(){if(ctrl)ctrl.resume();});
+  pauseB.addEventListener("click",function(){if(ctrl)ctrl.pause();});
+  focusB.addEventListener("click",function(){if(!ctrl)return;if(ctrl.togglePlayPause)ctrl.togglePlayPause();else if(paused)ctrl.resume();else ctrl.pause();});
+  function angleFromEvent(e){var r=knob.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;var deg=Math.atan2(e.clientX-cx,-(e.clientY-cy))*180/Math.PI;if(deg>135)deg=135;if(deg<-135)deg=-135;return deg;}
+  knob.addEventListener("pointerdown",function(e){if(!ctrl||dur<=0)return;dragging=true;try{knob.setPointerCapture(e.pointerId);}catch(err){}dragSec=(angleFromEvent(e)+135)/270*dur;paintDrag();e.preventDefault();});
+  knob.addEventListener("pointermove",function(e){if(!dragging)return;dragSec=(angleFromEvent(e)+135)/270*dur;paintDrag();});
+  function endDrag(){if(!dragging)return;dragging=false;if(ctrl)ctrl.seek(dragSec);}
+  knob.addEventListener("pointerup",endDrag);knob.addEventListener("pointercancel",endDrag);
+  knob.addEventListener("keydown",function(e){if(!ctrl||dur<=0)return;var d=0;if(e.key==="ArrowUp"||e.key==="ArrowRight")d=5;else if(e.key==="ArrowDown"||e.key==="ArrowLeft")d=-5;else if(e.key==="Home"){ctrl.seek(0);e.preventDefault();return;}else if(e.key==="End"){ctrl.seek(dur);e.preventDefault();return;}else return;var t=pos+d;if(t<0)t=0;if(t>dur)t=dur;ctrl.seek(t);e.preventDefault();});
+  paint();
+  var apiScript=document.createElement("script");apiScript.src="https://open.spotify.com/embed/iframe-api/v1";apiScript.async=true;document.head.appendChild(apiScript);
+})();
+</script></section><section class="archive-signature"><img src="../../assets/signature.png" alt="Sobhan Ganji"></section><nav class="archive-bottom-nav" aria-label="Site sections"><a href="/en/do/">DO</a><a href="/en/listen/" class="current">LISTEN</a><a href="/en/read/">READ</a><a href="/en/watch/">WATCH</a></nav></main><footer class="site-footer home-footer archive-footer">
 <div class="footer-top"><div><div class="eyebrow">GET IN TOUCH</div><div class="footer-name">SOBHAN GANJI</div></div><div class="footer-links"><a href="mailto:Sobhan.Ganji@Yahoo.com">EMAIL ↗</a><a href="https://instagram.com/3obhan/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="https://github.com/3obhan" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="https://youtube.com/@SobhanGanji" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a><a href="https://open.spotify.com/artist/326jmF8ho8Znjrk8ryoYny" target="_blank" rel="noopener noreferrer">SPOTIFY ↗</a><a href="https://music.apple.com/us/artist/sobhan-ganji/1611798955" target="_blank" rel="noopener noreferrer">APPLE MUSIC ↗</a><a href="https://www.amazon.com/author/sobhanganji" target="_blank" rel="noopener noreferrer">AMAZON ↗</a><a href="https://www.imdb.com/name/nm13623573/" target="_blank" rel="noopener noreferrer">IMDb ↗</a><a href="https://www.shazam.com/artist/-/1611798955" target="_blank" rel="noopener noreferrer">SHAZAM ↗</a></div></div>
 <div class="copyright"><span>© 2026 SOBHAN GANJI</span><span>SOUND ARCHIVE</span></div>
 </footer><script src="../../scripts/site.js" defer></script></body></html>
