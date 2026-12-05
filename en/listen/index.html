@@ -16,8 +16,8 @@
 .sgdev-knob{position:absolute;left:50%;top:50%;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#f1f1ee 55%,#dededa 100%);box-shadow:0 14px 26px rgba(27,25,21,.25),inset 0 2px 3px #fff,inset 0 -5px 9px rgba(27,25,21,.12);cursor:grab;touch-action:none;outline:none}
 .sgdev-knob:active{cursor:grabbing}
 .sgdev-marker{position:absolute;left:50%;top:9px;width:5px;height:22px;margin-left:-2.5px;border-radius:3px;background:#e63312}
-.sgdev-focus{display:flex;align-items:center;justify-content:center;gap:9px;width:160px;height:46px;background:linear-gradient(180deg,#17171a,#0c0c0e);color:#fff;border:0;border-radius:10px;font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.28em;text-indent:.28em;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
-.sgdev-focus svg{flex:none}.sgdev-focus:active{transform:translateY(1px)}.sgdev-focus:disabled{opacity:.45;cursor:default}
+
+.sgdev-focus svg{flex:none}
 .sgdev-btns{display:flex;flex-direction:column;gap:14px;width:140px;flex:none;padding-top:2px}
 .sgdev-pbtn{height:66px;border:0;border-radius:16px;font-size:15px;font-weight:600;letter-spacing:.14em;cursor:pointer;font-family:inherit;color:#fff}
 .sgdev-pbtn:active{transform:translateY(2px)}.sgdev-pbtn:disabled{opacity:.4;cursor:default}
@@ -26,19 +26,43 @@
 .sgdev-pbtn.on.sgdev-play{box-shadow:0 4px 10px rgba(200,30,8,.3),inset 0 0 0 2px rgba(255,255,255,.85),inset 0 -3px 0 rgba(0,0,0,.18)}
 .sgdev-pbtn.on.sgdev-pause{box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.4)}
 .sgdev-grille{width:152px;height:152px;flex:none;border-radius:50%;border:2px solid #c6c6c3;background-color:#dbdbd8;background-image:radial-gradient(circle,#4c4a45 1.1px,transparent 1.45px);background-size:6px 6px;background-position:center;box-shadow:inset 0 3px 10px rgba(27,25,21,.18)}
-@media(max-width:560px){.sgdev{padding:14px 12px 18px}.sgdev-deck{flex-wrap:wrap;justify-content:center}.sgdev-grille{width:118px;height:118px}.sgdev-tc{font-size:13px;right:18px;bottom:14px}.sgdev-btns{width:128px}.sgdev-pbtn{height:58px}.sgdev-knobcol{width:140px}.sgdev-focus{width:140px}}
+@media(max-width:560px){.sgdev{padding:14px 12px 18px}.sgdev-deck{flex-wrap:wrap;justify-content:center}.sgdev-grille{width:118px;height:118px}.sgdev-tc{font-size:13px;right:18px;bottom:14px}.sgdev-btns{width:128px}.sgdev-pbtn{height:58px}.sgdev-knobcol{width:140px}}
+
+/* More tactile, hardware-inspired finish for the SG portable player */
+.sgdev{position:relative;isolation:isolate;max-width:680px;margin:30px auto;background:linear-gradient(112deg,#b9b9b5 0%,#f8f8f5 12%,#d0d0cc 25%,#f4f4f1 43%,#bdbdb9 61%,#f1f1ed 78%,#b8b8b4 100%);border:1px solid #a6a6a1;border-radius:25px;box-shadow:0 32px 58px #0007,0 5px 9px #0005,inset 0 2px 2px #fff,inset 0 -5px 12px #7778;padding:22px 22px 25px}
+.sgdev:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff8c;border-radius:19px;pointer-events:none}
+.sgdev-screen{background:linear-gradient(145deg,#030304,#202024 45%,#080809);border:2px solid #777;border-radius:17px;padding:9px;box-shadow:inset 0 2px 8px #000,0 2px 1px #fff9,0 5px 9px #0008}
+.sgdev-screen:after{border-radius:15px;background:linear-gradient(115deg,#ffffff17,transparent 24%,transparent 76%,#ffffff0c)}
+.sgdev-screen .sgdev-embed{border-radius:10px}
+.sgdev-screen iframe{height:352px}
+.sgdev-tc{right:20px;bottom:16px;background:#08090bd9;border:1px solid #7778;border-radius:4px;padding:4px 7px;font-size:12px;letter-spacing:.08em}
+.sgdev-deck{margin-top:23px;align-items:center;gap:20px;padding:0 5px}
+.sgdev-knobcol{width:150px;gap:0}
+.sgdev-knobstage{width:150px;height:150px;border-radius:50%;background:repeating-conic-gradient(from -3deg,#777 0deg 1deg,transparent 1deg 5deg);box-shadow:inset 0 1px 2px #fff,inset 0 -2px 4px #555}
+.sgdev-knobstage:before{content:"";position:absolute;inset:8px;border-radius:50%;background:linear-gradient(145deg,#f8f8f5,#a6a6a2);box-shadow:0 2px 5px #0007,inset 0 1px 2px #fff}
+.sgdev-tick{width:3px;height:7px;margin:-3px 0 0 -1.5px;border-radius:1px;background:#555;z-index:1}
+.sgdev-knob{width:112px;height:112px;border:1px solid #a5a5a1;background:radial-gradient(circle at 35% 25%,#fff 0%,#f0f0ed 22%,#c9c9c5 58%,#eeeeeb 72%,#aaa 100%);box-shadow:0 7px 13px #0006,inset 0 2px 3px #fff,inset 0 -4px 7px #7778;z-index:2}
+.sgdev-marker{top:8px;width:4px;height:18px;background:linear-gradient(90deg,#9e1708,#fa583b);box-shadow:0 1px 2px #0008}
+.sgdev-btns{width:128px;gap:12px}
+.sgdev-pbtn{height:57px;border-radius:9px;border:1px solid #777;font-size:13px;letter-spacing:.18em;text-shadow:0 1px 2px #0008;box-shadow:0 4px 6px #0005,inset 0 1px 1px #ffffff80,inset 0 -3px 3px #0005}
+.sgdev-play{background:linear-gradient(180deg,#f94b32 0%,#df2a14 48%,#a91808 100%)}
+.sgdev-pause{background:linear-gradient(180deg,#77777b 0%,#4c4c50 48%,#29292d 100%)}
+.sgdev-pbtn.on{filter:brightness(1.16);transform:translateY(1px);box-shadow:inset 0 2px 5px #0008,0 1px 2px #fff5}
+.sgdev-grille{width:146px;height:146px;border:5px solid #b5b5b0;background-color:#bdbdb8;background-image:radial-gradient(circle,#343431 1.15px,transparent 1.65px),linear-gradient(145deg,#eee,#aaa);background-size:6px 6px,100% 100%;background-blend-mode:multiply;box-shadow:0 5px 10px #0005,inset 0 2px 5px #5558,inset 0 -1px 2px #fff}
+@media(max-width:560px){.sgdev{padding:15px 12px 18px;border-radius:19px}.sgdev-deck{flex-wrap:wrap;justify-content:space-around;gap:15px}.sgdev-grille{width:105px;height:105px}.sgdev-tc{font-size:11px;right:14px;bottom:12px}.sgdev-btns{width:112px}.sgdev-pbtn{height:52px}.sgdev-knobcol{width:130px}.sgdev-knobstage{transform:scale(.88);margin:-9px}.sgdev-grille{border-width:4px}}
+
 </style>
 <div class="sgdev">
   <div class="sgdev-screen"><div class="sgdev-embed" id="sgEmbed"></div><div class="sgdev-tc" id="sgTc">00:00:00:000</div></div>
   <div class="sgdev-deck">
-    <div class="sgdev-knobcol"><div class="sgdev-knobstage"><div id="sgTicks"></div><div class="sgdev-knob" id="sgKnob" tabindex="0" role="slider" aria-label="Seek"><span class="sgdev-marker"></span></div></div><button class="sgdev-focus" id="sgFocus" type="button" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="#fff" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>FOCUS</button></div>
+    <div class="sgdev-knobcol"><div class="sgdev-knobstage"><div id="sgTicks"></div><div class="sgdev-knob" id="sgKnob" tabindex="0" role="slider" aria-label="Seek"><span class="sgdev-marker"></span></div></div></div>
     <div class="sgdev-btns"><button class="sgdev-pbtn sgdev-play" id="sgPlay" type="button" disabled>PLAY</button><button class="sgdev-pbtn sgdev-pause" id="sgPause" type="button" disabled>PAUSE</button></div>
     <div class="sgdev-grille"></div>
   </div>
 </div><script>
 (function(){
   var ctrl=null,pos=0,dur=0,paused=true,dragging=false,dragSec=0;
-  var knob=document.getElementById("sgKnob"),tcV=document.getElementById("sgTc"),focusB=document.getElementById("sgFocus"),playB=document.getElementById("sgPlay"),pauseB=document.getElementById("sgPause"),ticks=document.getElementById("sgTicks");
+  var knob=document.getElementById("sgKnob"),tcV=document.getElementById("sgTc"),playB=document.getElementById("sgPlay"),pauseB=document.getElementById("sgPause"),ticks=document.getElementById("sgTicks");
   function pad(n,w){var t=String(n);while(t.length<w)t="0"+t;return t;}
   function fmtTC(sec){sec=Math.max(0,sec);var total=Math.floor(sec),ms=Math.floor((sec-total)*1000);return pad(Math.floor(total/3600),2)+":"+pad(Math.floor(total%3600/60),2)+":"+pad(total%60,2)+":"+pad(ms,3);}
   function paint(){var p=dur>0?pos/dur:0;knob.style.transform="translate(-50%,-50%) rotate("+(-135+270*p)+"deg)";tcV.textContent=fmtTC(pos);knob.setAttribute("aria-valuemin","0");knob.setAttribute("aria-valuemax",String(Math.floor(dur)));knob.setAttribute("aria-valuenow",String(Math.floor(pos)));}
@@ -47,14 +71,13 @@
   for(var i=0;i<9;i++){var t=document.createElement("span");t.className="sgdev-tick";var a=-120+i*30;t.style.transform="rotate("+a+"deg) translateY(-69px)";ticks.appendChild(t);}
   window.onSpotifyIframeApiReady=function(api){
     api.createController(document.getElementById("sgEmbed"),{uri:"spotify:playlist:4LoPf9oU1TwEENQDh59Ail",width:"100%",height:352},function(c){
-      ctrl=c;playB.disabled=false;pauseB.disabled=false;focusB.disabled=false;
+      ctrl=c;playB.disabled=false;pauseB.disabled=false;
       c.addListener("playback_update",function(e){pos=e.data.position/1000;dur=e.data.duration/1000;paused=e.data.isPaused;if(!dragging)paint();setState();});
       setState();paint();
     });
   };
   playB.addEventListener("click",function(){if(ctrl)ctrl.resume();});
   pauseB.addEventListener("click",function(){if(ctrl)ctrl.pause();});
-  focusB.addEventListener("click",function(){if(!ctrl)return;if(ctrl.togglePlayPause)ctrl.togglePlayPause();else if(paused)ctrl.resume();else ctrl.pause();});
   function angleFromEvent(e){var r=knob.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;var deg=Math.atan2(e.clientX-cx,-(e.clientY-cy))*180/Math.PI;if(deg>135)deg=135;if(deg<-135)deg=-135;return deg;}
   knob.addEventListener("pointerdown",function(e){if(!ctrl||dur<=0)return;dragging=true;try{knob.setPointerCapture(e.pointerId);}catch(err){}dragSec=(angleFromEvent(e)+135)/270*dur;paintDrag();e.preventDefault();});
   knob.addEventListener("pointermove",function(e){if(!dragging)return;dragSec=(angleFromEvent(e)+135)/270*dur;paintDrag();});
