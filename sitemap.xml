@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://3obhan.github.io/</loc></url>
-  <url><loc>https://3obhan.github.io/fa/</loc></url>
-  <url><loc>https://3obhan.github.io/en/read/</loc></url>
-  <url><loc>https://3obhan.github.io/en/listen/</loc></url>
-  <url><loc>https://3obhan.github.io/en/watch/</loc></url>
-  <url><loc>https://3obhan.github.io/en/do/</loc></url>
-  <url><loc>https://3obhan.github.io/fa/read/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://3obhan.github.io/Hardo/</loc></url>
+  <url><loc>https://3obhan.github.io/en/do/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/do"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/do/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/do/"/></url>
+  <url><loc>https://3obhan.github.io/en/</loc></url>
+  <url><loc>https://3obhan.github.io/en/listen/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/listen"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/listen/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/listen/"/></url>
+  <url><loc>https://3obhan.github.io/en/read/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/read"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/read/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/read/"/></url>
+  <url><loc>https://3obhan.github.io/en/watch/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/watch"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/watch/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/watch/"/></url>
+  <url><loc>https://3obhan.github.io/fa/do/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/en/do/"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/do/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/do/"/></url>
+  <url><loc>https://3obhan.github.io/fa/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/"/></url>
+  <url><loc>https://3obhan.github.io/fa/listen/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/en/listen/"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/listen/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/listen/"/></url>
+  <url><loc>https://3obhan.github.io/fa/read/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/en/read/"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/read/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/read/"/></url>
   <url><loc>https://3obhan.github.io/fa/read/poetry/</loc></url>
-  <url><loc>https://3obhan.github.io/fa/listen/</loc></url>
-  <url><loc>https://3obhan.github.io/fa/watch/</loc></url>
-  <url><loc>https://3obhan.github.io/fa/do/</loc></url>
+  <url><loc>https://3obhan.github.io/fa/watch/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/en/watch/"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/watch/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/watch/"/></url>
+  <url><loc>https://3obhan.github.io/hardo/</loc></url>
+  <url><loc>https://3obhan.github.io/</loc><xhtml:link rel="alternate" hreflang="en" href="https://3obhan.github.io/"/><xhtml:link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/"/></url>
+  <url><loc>https://3obhan.github.io/listen/</loc></url>
+  <url><loc>https://3obhan.github.io/read/</loc></url>
+  <url><loc>https://3obhan.github.io/watch/</loc></url>
 </urlset>
