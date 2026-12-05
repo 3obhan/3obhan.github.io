@@ -1,10 +1,67 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ed0010"><meta name="description" content="شنیدنی؛ بخشی از آرشیو هنری سبحان گنجی."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://3obhan.github.io/fa/listen/"><link rel="alternate" hreflang="en" href="https://3obhan.github.io/en/listen/"><link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/listen/"><link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/en/listen/"><link rel="stylesheet" href="../../styles/site.css"><title>شنیدنی — Sobhan Ganji</title></head>
 <body class="archive-page fa section-listen"><header class="site-header home-header archive-header"><a class="brand" href="/fa/">SOBHAN GANJI</a><nav class="site-nav" aria-label="ناوبری اصلی"><a href="/fa/listen/" class="active">شنیدنی</a><a href="/fa/watch/">دیدنی</a><a href="/fa/read/">خواندنی</a><a href="/fa/do/">کردنی</a><a class="lang-button language-switch" href="/en/listen/" aria-label="English">EN</a></nav></header>
-<main class="archive-main"><section class="archive-portrait"><img src="../../assets/Sobhan_Ganji_pic.jpg" alt="پرترهٔ سبحان گنجی" fetchpriority="high"></section><div class="archive-red-gap"></div><div class="archive-title"><h1>شنیدنی</h1></div><section class="archive-content" aria-label="پخش‌کنندهٔ اسپاتیفای"><div class="walkman-shell">
-<div class="walkman-topline"><span>SG / AUDIO</span><span>PORTABLE STEREO</span><span>PLAYLIST 01</span></div>
-<div class="walkman-brand">WALKMAN<span>®</span></div>
-<div class="walkman-display"><div class="cassette-window" aria-hidden="true"><div class="cassette-label"><span>SOBHAN GANJI</span><b>STEREO MIXTAPE</b><small>HIGH BIAS • TYPE II</small></div><div class="cassette-reels"><i></i><i></i></div><div class="cassette-tape"></div></div><div class="walkman-controls" aria-hidden="true"><span>◀◀</span><span>▶</span><span>■</span><span>▶▶</span></div></div>
-<div class="walkman-lower"><div class="walkman-status"><span>SPOTIFY / PLAYLIST</span><span>SG—001</span></div>
-<iframe style="border-radius:12px" width="100%" height="352" title="Spotify Embed: Sobhan Ganji" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" src="https://open.spotify.com/embed/playlist/4LoPf9oU1TwEENQDh59Ail?si=3tNubKn4TcSN_XBp_34g_w&amp;utm_source=oembed&amp;pi=MGTuqzrIRDWAz"></iframe>
-</div><div class="walkman-bottom"><span>PLAY YOUR SOUND</span><span>SOBHAN GANJI · LISTEN</span></div></div></section><section class="archive-signature"><img src="../../assets/signature.png" alt="Sobhan Ganji"></section><nav class="archive-bottom-nav" aria-label="بخش‌های سایت"><a href="/fa/do/">کردنی</a><a href="/fa/listen/" class="current">شنیدنی</a><a href="/fa/read/">خواندنی</a><a href="/fa/watch/">دیدنی</a></nav></main><footer class="site-footer"><div class="footer-top"><div><div class="eyebrow" data-en="GET IN TOUCH" data-fa="با من در ارتباط باشید">GET IN TOUCH</div><div class="footer-name">SOBHAN GANJI</div></div><div class="footer-links"><a href="/fa/" data-en="HOME ↗" data-fa="خانه ↗">HOME ↗</a><a href="/fa/read/" data-en="BOOKS ↗" data-fa="کتاب‌ها ↗">BOOKS ↗</a><a href="/fa/watch/" data-en="VIDEO ↗" data-fa="ویدیو ↗">VIDEO ↗</a><a href="mailto:Sobhan.Ganji@Yahoo.com">EMAIL ↗</a></div></div><div class="copyright"><span>© 2026 SOBHAN GANJI</span><span>DIGITAL ALBUMS</span></div></footer><script src="../../scripts/site.js" defer></script></body></html>
+<main class="archive-main"><section class="archive-portrait"><img src="../../assets/Sobhan_Ganji_pic.jpg" alt="پرترهٔ سبحان گنجی" fetchpriority="high"></section><div class="archive-red-gap"></div><div class="archive-title"><h1>شنیدنی</h1></div><section class="archive-content" aria-label="پخش‌کنندهٔ اختصاصی اسپاتیفای"><script>
+(function(){
+  var ctrl=null,pos=0,dur=0,paused=true,dragging=false,dragSec=0;
+  var knob=document.getElementById("sgKnob"),tcV=document.getElementById("sgTc"),focusB=document.getElementById("sgFocus"),playB=document.getElementById("sgPlay"),pauseB=document.getElementById("sgPause"),ticks=document.getElementById("sgTicks");
+  function pad(n,w){var t=String(n);while(t.length<w)t="0"+t;return t;}
+  function fmtTC(sec){sec=Math.max(0,sec);var total=Math.floor(sec),ms=Math.floor((sec-total)*1000);return pad(Math.floor(total/3600),2)+":"+pad(Math.floor(total%3600/60),2)+":"+pad(total%60,2)+":"+pad(ms,3);}
+  function paint(){var p=dur>0?pos/dur:0;knob.style.transform="translate(-50%,-50%) rotate("+(-135+270*p)+"deg)";tcV.textContent=fmtTC(pos);knob.setAttribute("aria-valuemin","0");knob.setAttribute("aria-valuemax",String(Math.floor(dur)));knob.setAttribute("aria-valuenow",String(Math.floor(pos)));}
+  function paintDrag(){var p=dur>0?dragSec/dur:0;knob.style.transform="translate(-50%,-50%) rotate("+(-135+270*p)+"deg)";tcV.textContent=fmtTC(dragSec);knob.setAttribute("aria-valuenow",String(Math.floor(dragSec)));}
+  function setState(){playB.className="sgdev-pbtn sgdev-play"+(paused?"":" on");pauseB.className="sgdev-pbtn sgdev-pause"+(paused?" on":"");}
+  for(var i=0;i<9;i++){var t=document.createElement("span");t.className="sgdev-tick";var a=-120+i*30;t.style.transform="rotate("+a+"deg) translateY(-69px)";ticks.appendChild(t);}
+  window.onSpotifyIframeApiReady=function(api){
+    api.createController(document.getElementById("sgEmbed"),{uri:"spotify:playlist:4LoPf9oU1TwEENQDh59Ail",width:"100%",height:352},function(c){
+      ctrl=c;playB.disabled=false;pauseB.disabled=false;focusB.disabled=false;
+      c.addListener("playback_update",function(e){pos=e.data.position/1000;dur=e.data.duration/1000;paused=e.data.isPaused;if(!dragging)paint();setState();});
+      setState();paint();
+    });
+  };
+  playB.addEventListener("click",function(){if(ctrl)ctrl.resume();});
+  pauseB.addEventListener("click",function(){if(ctrl)ctrl.pause();});
+  focusB.addEventListener("click",function(){if(!ctrl)return;if(ctrl.togglePlayPause)ctrl.togglePlayPause();else if(paused)ctrl.resume();else ctrl.pause();});
+  function angleFromEvent(e){var r=knob.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;var deg=Math.atan2(e.clientX-cx,-(e.clientY-cy))*180/Math.PI;if(deg>135)deg=135;if(deg<-135)deg=-135;return deg;}
+  knob.addEventListener("pointerdown",function(e){if(!ctrl||dur<=0)return;dragging=true;try{knob.setPointerCapture(e.pointerId);}catch(err){}dragSec=(angleFromEvent(e)+135)/270*dur;paintDrag();e.preventDefault();});
+  knob.addEventListener("pointermove",function(e){if(!dragging)return;dragSec=(angleFromEvent(e)+135)/270*dur;paintDrag();});
+  function endDrag(){if(!dragging)return;dragging=false;if(ctrl)ctrl.seek(dragSec);}
+  knob.addEventListener("pointerup",endDrag);knob.addEventListener("pointercancel",endDrag);
+  knob.addEventListener("keydown",function(e){if(!ctrl||dur<=0)return;var d=0;if(e.key==="ArrowUp"||e.key==="ArrowRight")d=5;else if(e.key==="ArrowDown"||e.key==="ArrowLeft")d=-5;else if(e.key==="Home"){ctrl.seek(0);e.preventDefault();return;}else if(e.key==="End"){ctrl.seek(dur);e.preventDefault();return;}else return;var t=pos+d;if(t<0)t=0;if(t>dur)t=dur;ctrl.seek(t);e.preventDefault();});
+  paint();
+  var apiScript=document.createElement("script");apiScript.src="https://open.spotify.com/embed/iframe-api/v1";apiScript.async=true;document.head.appendChild(apiScript);
+})();
+</script>
+<style>
+.sgdev{max-width:680px;margin:24px auto;background:linear-gradient(168deg,#f4f4f1,#e8e8e5 52%,#d9d9d6);border:1px solid #c9c9c5;border-radius:30px;box-shadow:0 30px 60px rgba(27,25,21,.20),inset 0 1px 0 #fff,inset 0 -3px 8px rgba(27,25,21,.07);padding:20px 20px 26px;font-family:Tahoma,Arial,sans-serif;color:#1b1915}
+.sgdev-screen{position:relative;background:#0b0b0d;border-radius:26px;padding:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 3px 14px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.55)}
+.sgdev-screen::after{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 34%);pointer-events:none;z-index:2}
+.sgdev-screen .sgdev-embed{border-radius:18px;overflow:hidden;position:relative;z-index:1}
+.sgdev-screen iframe{display:block;width:100%;height:352px;border:0}
+.sgdev-tc{position:absolute;right:26px;bottom:20px;z-index:3;font-family:Menlo,Consolas,monospace;font-size:15px;letter-spacing:.1em;color:#f4f4f2;text-shadow:0 1px 4px rgba(0,0,0,.85);pointer-events:none}
+.sgdev-deck{margin-top:26px;display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.sgdev-knobcol{display:flex;flex-direction:column;align-items:center;gap:16px;width:160px;flex:none}
+.sgdev-knobstage{position:relative;width:150px;height:150px}
+.sgdev-tick{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#a3a3a0}
+.sgdev-knob{position:absolute;left:50%;top:50%;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#f1f1ee 55%,#dededa 100%);box-shadow:0 14px 26px rgba(27,25,21,.25),inset 0 2px 3px #fff,inset 0 -5px 9px rgba(27,25,21,.12);cursor:grab;touch-action:none;outline:none}
+.sgdev-knob:active{cursor:grabbing}
+.sgdev-marker{position:absolute;left:50%;top:9px;width:5px;height:22px;margin-left:-2.5px;border-radius:3px;background:#e63312}
+.sgdev-focus{display:flex;align-items:center;justify-content:center;gap:9px;width:160px;height:46px;background:linear-gradient(180deg,#17171a,#0c0c0e);color:#fff;border:0;border-radius:10px;font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.28em;text-indent:.28em;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+.sgdev-focus svg{flex:none}.sgdev-focus:active{transform:translateY(1px)}.sgdev-focus:disabled{opacity:.45;cursor:default}
+.sgdev-btns{display:flex;flex-direction:column;gap:14px;width:140px;flex:none;padding-top:2px}
+.sgdev-pbtn{height:66px;border:0;border-radius:16px;font-size:15px;font-weight:600;letter-spacing:.14em;cursor:pointer;font-family:inherit;color:#fff}
+.sgdev-pbtn:active{transform:translateY(2px)}.sgdev-pbtn:disabled{opacity:.4;cursor:default}
+.sgdev-play{background:linear-gradient(180deg,#f0341c,#c81e08);box-shadow:0 10px 20px rgba(200,30,8,.32),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.18)}
+.sgdev-pause{background:linear-gradient(180deg,#55555a,#343438);box-shadow:0 10px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.4)}
+.sgdev-pbtn.on.sgdev-play{box-shadow:0 4px 10px rgba(200,30,8,.3),inset 0 0 0 2px rgba(255,255,255,.85),inset 0 -3px 0 rgba(0,0,0,.18)}
+.sgdev-pbtn.on.sgdev-pause{box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.4)}
+.sgdev-grille{width:152px;height:152px;flex:none;border-radius:50%;border:2px solid #c6c6c3;background-color:#dbdbd8;background-image:radial-gradient(circle,#4c4a45 1.1px,transparent 1.45px);background-size:6px 6px;background-position:center;box-shadow:inset 0 3px 10px rgba(27,25,21,.18)}
+@media(max-width:560px){.sgdev{padding:14px 12px 18px}.sgdev-deck{flex-wrap:wrap;justify-content:center}.sgdev-grille{width:118px;height:118px}.sgdev-tc{font-size:13px;right:18px;bottom:14px}.sgdev-btns{width:128px}.sgdev-pbtn{height:58px}.sgdev-knobcol{width:140px}.sgdev-focus{width:140px}}
+</style>
+<div class="sgdev">
+  <div class="sgdev-screen"><div class="sgdev-embed" id="sgEmbed"></div><div class="sgdev-tc" id="sgTc">00:00:00:000</div></div>
+  <div class="sgdev-deck">
+    <div class="sgdev-knobcol"><div class="sgdev-knobstage"><div id="sgTicks"></div><div class="sgdev-knob" id="sgKnob" tabindex="0" role="slider" aria-label="Seek"><span class="sgdev-marker"></span></div></div><button class="sgdev-focus" id="sgFocus" type="button" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="#fff" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>FOCUS</button></div>
+    <div class="sgdev-btns"><button class="sgdev-pbtn sgdev-play" id="sgPlay" type="button" disabled>PLAY</button><button class="sgdev-pbtn sgdev-pause" id="sgPause" type="button" disabled>PAUSE</button></div>
+    <div class="sgdev-grille"></div>
+  </div>
+</div></section><section class="archive-signature"><img src="../../assets/signature.png" alt="Sobhan Ganji"></section><nav class="archive-bottom-nav" aria-label="بخش‌های سایت"><a href="/fa/do/">کردنی</a><a href="/fa/listen/" class="current">شنیدنی</a><a href="/fa/read/">خواندنی</a><a href="/fa/watch/">دیدنی</a></nav></main><footer class="site-footer"><div class="footer-top"><div><div class="eyebrow" data-en="GET IN TOUCH" data-fa="با من در ارتباط باشید">GET IN TOUCH</div><div class="footer-name">SOBHAN GANJI</div></div><div class="footer-links"><a href="/fa/" data-en="HOME ↗" data-fa="خانه ↗">HOME ↗</a><a href="/fa/read/" data-en="BOOKS ↗" data-fa="کتاب‌ها ↗">BOOKS ↗</a><a href="/fa/watch/" data-en="VIDEO ↗" data-fa="ویدیو ↗">VIDEO ↗</a><a href="mailto:Sobhan.Ganji@Yahoo.com">EMAIL ↗</a></div></div><div class="copyright"><span>© 2026 SOBHAN GANJI</span><span>DIGITAL ALBUMS</span></div></footer><script src="../../scripts/site.js" defer></script></body></html>
