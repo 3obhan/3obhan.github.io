@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Sobhan Ganji — Iranian artist born in March 1986 in Tehran. Archive of his poems, books, songs, short films and the products he makes under the name of Hardo." />
-<!-- آدرس آیکون با توجه به قرارگیری در پوشه en اصلاح شد -->
 <link rel="icon" href="../assets/Sobhan_Ganji_icon.jpg" />
 <title>SOBHAN GANJI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -131,7 +130,7 @@
   /* ---------- Bottom Section (Shelves + Bars) ---------- */
   .bottom-section {
     position: relative;
-    background-color: var(--red); /* پس‌زمینه قرمز برای فواصل بین نوارها */
+    background-color: var(--red); /* پس‌زمینه قرمز صاف */
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -148,6 +147,8 @@
     width: 100%;
     height: auto;
     display: block;
+    /* این خط جادویی باعث می‌شود پس‌زمینه سفید عکس ناپدید شده و با قرمز ترکیب شود */
+    mix-blend-mode: multiply; 
   }
 
   /* قفسه پایین (آینه شده) */
@@ -175,16 +176,16 @@
     font-size: clamp(26px, 5.5vw, 38px);
     letter-spacing: 4px;
     line-height: 1;
-    padding: 12px 0; /* فاصله بالا و پایین متن */
+    padding: 12px 0; 
     transition: background-color 0.2s;
   }
 
-  /* این بخش باعث می‌شود متن دقیقاً هم‌تراز با لوگو و ABOUT شود */
+  /* تراز کردن دقیق متن با هدر و ABOUT */
   .nav-bar span {
     display: block;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px; /* دقیقا برابر با پدینگ هدر */
+    padding: 0 20px; 
   }
 
   .nav-bar:hover {
@@ -284,7 +285,7 @@
 <div class="bottom-section">
   
   <!-- قفسه بالا -->
-  <!-- اگر نام پوشه شما دقیقا assest است، آدرس زیر را به ../assest/shelf.jpg تغییر دهید -->
+  <!-- دقت کنید که نام پوشه شما دقیقا assets یا assest است -->
   <div class="shelf-top">
     <img src="../assets/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
   </div>
