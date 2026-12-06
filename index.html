@@ -57,12 +57,15 @@
     padding:10px 9px; min-height:40px;
     display:inline-flex; align-items:center;
   }
-  nav a:hover{ color:var(--black); }
   nav a.fa-btn{
     background:var(--black); color:var(--white);
     padding:10px 14px; margin-left:6px;
   }
-  nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
+  @media (hover:hover){
+    nav a:hover{ color:var(--black); }
+    nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
+    .nav-bar:hover{ background-color:var(--red); color:var(--black); }
+  }
 
   /* ---------- Hero ---------- */
   .hero img{ width:100%; height:auto; filter:grayscale(1); }
@@ -121,8 +124,8 @@
     margin:0 0 10px 0;
   }
   .signature{
-    width:min(340px, 78vw); height:auto;
-    margin:60px auto 20px;
+    width:min(180px, 46vw); height:auto;
+    margin:28px auto 24px;
     filter: brightness(0) invert(1);
     position: relative; z-index: 2;
   }
@@ -136,19 +139,24 @@
     width: 100%;
   }
 
-  /* Shelf photos: red gradient overlays fade the top and bottom edges
-     into the red background. (mix-blend-mode: multiply was removed:
-     it turns the white photo red, so the shelf vanished.) */
+  /* Shelf photos: the white photo is multiplied onto the red background,
+     so white becomes red and only the shelf edge and grey gradient show
+     as a darker-red relief — no white band. brightness(0.8) deepens the
+     relief so the shelf stays visible. Red gradient overlays fade the
+     top and bottom edges into the background. */
   .shelf-top, .shelf-bottom {
     width: 100%;
     line-height: 0;
     position: relative;
+    background-color: var(--red);
   }
 
   .shelf-top img, .shelf-bottom img {
     width: 100%;
     height: auto;
     display: block;
+    mix-blend-mode: multiply;
+    filter: brightness(0.75) contrast(1.4);
   }
 
   .shelf-top::before, .shelf-top::after,
@@ -156,7 +164,7 @@
     content: "";
     position: absolute;
     left: 0; right: 0;
-    height: 24%;
+    height: 12%;
     pointer-events: none;
     z-index: 1;
   }
@@ -187,14 +195,14 @@
   .nav-bar {
     display: block;
     width: 100%;
-    background-color: var(--black);
+    background-color: #000000;
     color: var(--white);
     text-decoration: none;
     font-family: "Bebas Neue", "Oswald", sans-serif;
-    font-size: clamp(26px, 5.5vw, 38px);
+    font-size: clamp(30px, 6vw, 42px);
     letter-spacing: 4px;
     line-height: 1;
-    padding: 12px 0;
+    padding: 14px 0;
     transition: background-color 0.2s;
   }
 
@@ -204,11 +212,6 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
-  }
-
-  .nav-bar:hover {
-    background-color: var(--red);
-    color: var(--black);
   }
 
   /* ---------- Footer ---------- */
@@ -259,9 +262,10 @@
     .footer-logo{ font-size:28px; }
     .socials{ gap:10px; }
     .socials a{ width:42px; height:42px; min-height:42px; }
-    .about-flex { align-items:flex-start; gap:10px; }
-    .about-text { margin-top: 10px; }
-    .nav-bar { padding: 10px 0; }
+    .about-name{ font-size:clamp(64px, 18vw, 90px); }
+    .about-flex { flex-direction:column; align-items:flex-start; gap:14px; }
+    .about-text { margin-top: 0; max-width:100%; }
+    .nav-bar { padding: 12px 0; }
   }
 </style>
 </head>
