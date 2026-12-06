@@ -90,7 +90,7 @@
     position: relative;
     z-index: 2;
   }
-  
+
   .about-name-container { position: relative; }
   .about-name-container::before,
   .about-name-container::after {
@@ -112,7 +112,7 @@
   }
   .about-name .b{ color:var(--black); }
   .about-name .w{ color:var(--white); }
-  
+
   .about-text{
     flex:1 1 320px; max-width:560px;
     font-size:clamp(19px, 2.6vw, 27px);
@@ -130,13 +130,15 @@
   /* ---------- Bottom Section (Shelves + Bars) ---------- */
   .bottom-section {
     position: relative;
-    background-color: var(--red); /* پس‌زمینه قرمز صاف */
+    background-color: var(--red);
     display: flex;
     flex-direction: column;
     width: 100%;
   }
 
-  /* تنظیمات عکس‌های قفسه */
+  /* Shelf photos: red gradient overlays fade the top and bottom edges
+     into the red background. (mix-blend-mode: multiply was removed:
+     it turns the white photo red, so the shelf vanished.) */
   .shelf-top, .shelf-bottom {
     width: 100%;
     line-height: 0;
@@ -147,23 +149,39 @@
     width: 100%;
     height: auto;
     display: block;
-    /* این خط جادویی باعث می‌شود پس‌زمینه سفید عکس ناپدید شده و با قرمز ترکیب شود */
-    mix-blend-mode: multiply; 
   }
 
-  /* قفسه پایین (آینه شده) */
+  .shelf-top::before, .shelf-top::after,
+  .shelf-bottom::before, .shelf-bottom::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 24%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .shelf-top::before, .shelf-bottom::before {
+    top: 0;
+    background: linear-gradient(180deg, var(--red) 0%, rgba(227,6,19,0) 100%);
+  }
+  .shelf-top::after, .shelf-bottom::after {
+    bottom: 0;
+    background: linear-gradient(0deg, var(--red) 0%, rgba(227,6,19,0) 100%);
+  }
+
+  /* Mirrored bottom shelf */
   .shelf-bottom img {
     transform: scaleY(-1);
   }
 
-  /* نوارهای مشکی منظم و تمام‌عرض */
+  /* Black bars, full-width and even */
   .nav-bars {
     display: flex;
     flex-direction: column;
     width: 100%;
     position: relative;
     z-index: 5;
-    gap: 4px; /* ایجاد خطوط قرمز باریک بین نوارها */
+    gap: 4px;
   }
 
   .nav-bar {
@@ -176,16 +194,16 @@
     font-size: clamp(26px, 5.5vw, 38px);
     letter-spacing: 4px;
     line-height: 1;
-    padding: 12px 0; 
+    padding: 12px 0;
     transition: background-color 0.2s;
   }
 
-  /* تراز کردن دقیق متن با هدر و ABOUT */
+  /* Align text with header and ABOUT */
   .nav-bar span {
     display: block;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px; 
+    padding: 0 20px;
   }
 
   .nav-bar:hover {
@@ -283,14 +301,13 @@
 
 <!-- BOTTOM SECTION: Shelves & Full-width Bars -->
 <div class="bottom-section">
-  
-  <!-- قفسه بالا -->
-  <!-- دقت کنید که نام پوشه شما دقیقا assets یا assest است -->
+
+  <!-- Top shelf -->
   <div class="shelf-top">
     <img src="../assets/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
   </div>
 
-  <!-- نوارهای مشکی تمام‌عرض و منظم -->
+  <!-- Black bars, full-width and even -->
   <nav class="nav-bars" aria-label="Sections">
     <a class="nav-bar" href="/en/do/"><span>DO</span></a>
     <a class="nav-bar" href="/en/listen/"><span>LISTEN</span></a>
@@ -298,11 +315,11 @@
     <a class="nav-bar" href="/en/watch/"><span>WATCH</span></a>
   </nav>
 
-  <!-- قفسه پایین (آینه‌شده) -->
+  <!-- Bottom shelf (mirrored) -->
   <div class="shelf-bottom">
     <img src="../assets/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
   </div>
-  
+
 </div>
 
 <!-- Footer -->
