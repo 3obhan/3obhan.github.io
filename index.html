@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Sobhan Ganji — Iranian artist born in March 1986 in Tehran. Archive of his poems, books, songs, short films and the products he makes under the name of Hardo." />
+<link rel="icon" href="../assest/Sobhan_Ganji_icon.jpg" />
 <title>SOBHAN GANJI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,16 +35,17 @@
     position:sticky; top:0; z-index:50;
     background-color:var(--red);
     background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 16px);
+    border-bottom:4px solid var(--black);
   }
   .header-inner{
     max-width:1200px; margin:0 auto;
     display:flex; align-items:center; justify-content:space-between;
     flex-wrap:wrap; gap:6px 14px;
-    padding:15px 20px;
+    padding:10px 20px;
   }
   .logo{
     font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:38px; letter-spacing:1px; line-height:1;
+    font-size:34px; letter-spacing:2px; line-height:1;
     text-decoration:none; white-space:nowrap;
   }
   .logo .b{ color:var(--black); }
@@ -63,56 +65,40 @@
   nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
 
   /* ---------- Hero ---------- */
-  .hero{ margin:0; padding:0; line-height:0; }
   .hero img{ width:100%; height:auto; filter:grayscale(1); }
 
-  /* ---------- Section bars (Full Width) ---------- */
-  .bar-wrap { 
-    background: var(--black); 
-    width: 100%;
-    position: relative;
-  }
-  .bar-wrap::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(227,6,19,0.4) 100%);
-    pointer-events: none;
-  }
+  /* ---------- Section bars (ABOUT) ---------- */
+  .bar-wrap{ background:var(--black); width: 100%; }
   .bar{
-    color:var(--white);
+    background:var(--black); color:var(--white);
     font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:clamp(32px, 5.5vw, 45px);
+    font-size:clamp(26px, 5.5vw, 38px);
     letter-spacing:4px; line-height:1;
-    padding:12px 20px 8px;
+    padding:10px 20px 8px;
     max-width:1200px; margin:0 auto;
+  }
+
+  /* ---------- About ---------- */
+  .about-block{
+    max-width:1200px; margin:0 auto;
+    padding:24px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-flex{
+    display:flex; flex-wrap:wrap; gap:10px 40px; align-items:flex-end;
     position: relative;
     z-index: 2;
   }
-
-  /* ---------- About Section ---------- */
-  .about-block{
-    max-width:1200px; margin:0 auto;
-    padding:40px 20px 20px;
-    position: relative;
-  }
-  .about-flex{
-    display:flex; flex-wrap:wrap; gap:20px 40px; align-items:flex-end;
-  }
   
-  .about-name-container {
-    position: relative;
-    z-index: 1;
-  }
+  .about-name-container { position: relative; }
   
   .about-name-container::before,
   .about-name-container::after {
     content: "";
     position: absolute;
-    left: -20vw;
-    right: 0;
-    height: 12px;
-    background-color: var(--red-dark);
+    left: -100vw; width: 200vw; height: 14px;
+    background-color: rgba(139, 0, 0, 0.8);
     z-index: -1;
   }
   .about-name-container::before { top: 25%; }
@@ -122,106 +108,120 @@
     font-family:"Bebas Neue","Oswald",sans-serif;
     font-size:clamp(80px, 13vw, 140px);
     line-height:.8; letter-spacing:2px;
-    margin:0;
-    white-space:nowrap;
+    margin:0; white-space:nowrap;
     position: relative;
   }
   .about-name .b{ color:var(--black); }
   .about-name .w{ color:var(--white); }
   
   .about-text{
-    flex:1 1 300px; max-width:550px;
-    font-size:clamp(18px, 2.5vw, 24px);
-    font-weight:500; line-height:1.5; letter-spacing:.5px;
+    flex:1 1 320px; max-width:560px;
+    font-size:clamp(19px, 2.6vw, 27px);
+    font-weight:500; line-height:1.45; letter-spacing:.5px;
     text-transform:uppercase; color:var(--white);
     margin:0 0 10px 0;
   }
-  
   .signature{
-    width:min(300px, 60vw); height:auto;
-    margin:60px auto 40px;
+    width:min(340px, 78vw); height:auto;
+    margin:60px auto 20px;
     filter: brightness(0) invert(1);
+    position: relative; z-index: 2;
   }
 
-  /* ---------- Bottom Section (Shelves + Nav Bars) ---------- */
+  /* ---------- Bottom Section (Shelves + Bars) ---------- */
   .bottom-section {
     position: relative;
-    padding-bottom: 50px; /* فاصله تا فوتر */
-  }
-
-  /* یک لایه گرادیانت تیره/قرمز روی کل بخش پایینی برای ایجاد عمق */
-  .bottom-section::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 0%, rgba(227,6,19,0.3) 20%, rgba(0,0,0,0.6) 60%, #100000 100%);
-    pointer-events: none;
-    z-index: 10;
+    background-color: var(--red); /* پس‌زمینه قرمز ساده تا عکس قفسه کاملا دیده شود */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
   }
 
   /* قفسه‌ها */
-  .shelf {
-    position: relative;
+  .shelf-top, .shelf-bottom {
+    width: 100%;
     line-height: 0;
-    z-index: 1;
+    position: relative;
   }
-  .shelf img {
+
+  .shelf-top img, .shelf-bottom img {
     width: 100%;
     height: auto;
     display: block;
+    /* ماسک و شفافیت حذف شد تا عکس shelf.jpg کاملا واضح باشد */
   }
 
-  /* محو کردن قفسه بالا در پس‌زمینه قرمز */
-  .shelf-top::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, var(--red) 0%, rgba(227,6,19,0) 30%, rgba(0,0,0,0.5) 100%);
-    pointer-events: none;
-  }
-
-  /* محو کردن قفسه پایین (قرینه) در پس‌زمینه تیره */
+  /* قفسه پایین (آینه شده) */
   .shelf-bottom img {
     transform: scaleY(-1);
   }
-  .shelf-bottom::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.8) 50%, #100000 100%);
-    pointer-events: none;
+
+  /* نوارهای مشکی منظم و تمام‌عرض */
+  .nav-bars {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+    gap: 4px; /* ایجاد فاصله برای دیده شدن پس‌زمینه قرمز/قفسه بین نوارها */
   }
 
-  /* نوارهای مشکی ناوبری */
-  .nav-bars{ 
-    display:flex; 
-    flex-direction: column;
-    position: relative; 
-    z-index: 5; 
-    gap: 4px; /* ایجاد فاصله بین نوارها تا قفسه پشت آن دیده شود */
-    margin: 10px 0;
+  .nav-bar {
+    display: block;
+    width: 100%;
+    background-color: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    font-family: "Bebas Neue", "Oswald", sans-serif;
+    font-size: clamp(26px, 5.5vw, 38px);
+    letter-spacing: 4px;
+    line-height: 1;
+    padding: 12px 0; /* پدینگ افقی صفر شد تا نوار تمام عرض باشد */
+    transition: background-color 0.2s;
   }
-  a.nav-bar{
-    display:block; background:#000000; color:#FFFFFF;
-    text-decoration:none;
-    font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:clamp(32px, 5.5vw, 45px);
-    letter-spacing:4px; line-height:1;
-    padding:12px 20px 8px;
-    transition: background 0.2s;
+
+  /* تراز کردن دقیق متن داخل نوارها با هدر و ABOUT */
+  .nav-bar span {
+    display: block;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* دقیقا برابر با پدینگ بقیه بخش‌ها */
   }
-  a.nav-bar span{ display:block; max-width:1200px; margin:0 auto; }
-  a.nav-bar:hover{ background:var(--red); color:var(--black); }
+
+  .nav-bar:hover {
+    background-color: var(--red);
+    color: var(--black);
+  }
 
   /* ---------- Footer ---------- */
-  footer {
-    background: #000;
-    border-top: 2px solid var(--red);
-    position: relative;
-    z-index: 15;
+  footer{
+    background-color:var(--red);
+    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 16px);
   }
+  .footer-strip{ background:var(--white); }
+  .footer-strip-inner{
+    max-width:1200px; margin:0 auto; padding:14px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px 20px;
+  }
+  .footer-logo{
+    font-family:"Bebas Neue","Oswald",sans-serif;
+    font-size:34px; letter-spacing:2px; line-height:1;
+    white-space:nowrap;
+  }
+  .footer-logo .r{ color:var(--red); }
+  .footer-logo .k{ color:var(--black); }
+  .socials{ display:flex; align-items:center; gap:14px; }
+  .socials a{
+    width:46px; height:46px; min-height:46px; border-radius:50%;
+    background:var(--black); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; flex:0 0 auto;
+  }
+  .socials a:hover{ background:var(--red); }
+  .socials svg{ display:block; }
   .footer-bottom{
-    max-width:1200px; margin:0 auto; padding:30px 20px;
+    max-width:1200px; margin:0 auto; padding:20px 20px 28px;
     display:flex; align-items:center; justify-content:space-between;
     flex-wrap:wrap; gap:10px 24px;
   }
@@ -233,15 +233,17 @@
     padding:8px 0; min-height:36px;
     display:inline-flex; align-items:center;
   }
-  .footer-links a:hover{ color:var(--red); }
+  .footer-links a:hover{ color:var(--black); }
 
-  @media (max-width:600px){
+  @media (max-width:560px){
+    .logo{ font-size:28px; }
+    nav a{ font-size:13px; padding:10px 6px; }
+    .footer-logo{ font-size:28px; }
+    .socials{ gap:10px; }
+    .socials a{ width:42px; height:42px; min-height:42px; }
     .about-flex { align-items:flex-start; gap:10px; }
     .about-text { margin-top: 10px; }
-    .logo{ font-size:30px; }
-    nav a{ font-size:13px; padding:10px 6px; }
-    .about-name-container::before,
-    .about-name-container::after { left: -10vw; }
+    .nav-bar { padding: 10px 0; }
   }
 </style>
 </head>
@@ -263,34 +265,31 @@
 
 <!-- HOME / ABOUT -->
 <div class="hero">
-  <img src="assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
+  <img src="../assest/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
 </div>
 
 <section id="about">
-  <!-- نوار ABOUT -->
   <div class="bar-wrap"><h2 class="bar" style="margin-top:0;">ABOUT</h2></div>
-  
   <div class="about-block">
     <div class="about-flex">
-      <!-- کانتینر نام برای اعمال خطوط قرمز در پس‌زمینه -->
       <div class="about-name-container">
-        <h1 class="about-name"><span class="b">SOBHAN</span><span class="w">GANJI</span></h1>
+        <h1 class="about-name"><span class="b">SOBHAN</span><br /><span class="w">GANJI</span></h1>
       </div>
-      <p class="about-text">IS AN IRANIAN ARTIST BORN ON MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
+      <p class="about-text">IS AN IRANIAN ARTIST BORN IN MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
     </div>
-    <img class="signature" src="assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
+    <img class="signature" src="../assest/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
   </div>
 </section>
 
-<!-- BOTTOM SECTION (Shelf + Bars + Shelf) -->
+<!-- BOTTOM SECTION: Shelves & Full-width Bars -->
 <div class="bottom-section">
   
-  <!-- قفسه بالا -->
-  <div class="shelf shelf-top">
-    <img src="assets/shelf.jpg" alt="" aria-hidden="true" loading="lazy" />
+  <!-- قفسه بالا (کاملا واضح) -->
+  <div class="shelf-top">
+    <img src="../assest/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
   </div>
 
-  <!-- نوارهای ناوبری -->
+  <!-- نوارهای مشکی تمام‌عرض و منظم -->
   <nav class="nav-bars" aria-label="Sections">
     <a class="nav-bar" href="/en/do/"><span>DO</span></a>
     <a class="nav-bar" href="/en/listen/"><span>LISTEN</span></a>
@@ -298,15 +297,34 @@
     <a class="nav-bar" href="/en/watch/"><span>WATCH</span></a>
   </nav>
 
-  <!-- قفسه پایین (قرینه) -->
-  <div class="shelf shelf-bottom">
-    <img src="assets/shelf.jpg" alt="" aria-hidden="true" loading="lazy" />
+  <!-- قفسه پایین (آینه‌شده و کاملا واضح) -->
+  <div class="shelf-bottom">
+    <img src="../assest/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
   </div>
-
+  
 </div>
 
 <!-- Footer -->
 <footer>
+  <div class="footer-strip">
+    <div class="footer-strip-inner">
+      <span class="footer-logo"><span class="r">SOBHAN</span><span class="k">GANJI</span></span>
+      <div class="socials">
+        <a href="https://youtube.com/@SobhanGanji" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+        </a>
+        <a href="https://instagram.com/3obhan/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="currentColor"/></svg>
+        </a>
+        <a href="https://t.me/3obhan" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.37l-.38 4.02c.55 0 .79-.24 1.08-.53l2.6-2.48 5.38 3.94c.99.55 1.69.26 1.96-.91L22.9 4.6c.31-1.45-.52-2.02-1.48-1.66L2.4 9.6c-1.42.55-1.4 1.34-.24 1.7l4.86 1.52L18.3 5.7c.53-.35 1.02-.16.62.19L9.04 15.37z"/></svg>
+        </a>
+        <a href="https://x.com/3obhan" target="_blank" rel="noopener" aria-label="X">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
   <div class="footer-bottom">
     <span class="copy">© 2026 SOBHAN GANJI</span>
     <div class="footer-links">
