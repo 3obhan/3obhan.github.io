@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Sobhan Ganji — Iranian artist born in March 1986 in Tehran. Archive of his poems, books, songs, short films and the products he makes under the name of Hardo." />
-<link rel="icon" href="../assets/Sobhan_Ganji_icon.jpg" />
+<link rel="icon" href="assets/Sobhan_Ganji_icon.jpg" />
 <title>SOBHAN GANJI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,9 +74,9 @@
   .bar{
     background:var(--black); color:var(--white);
     font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:clamp(34px, 7vw, 54px);
-    letter-spacing:6px; line-height:1;
-    padding:16px 20px 12px;
+    font-size:clamp(26px, 5.5vw, 38px);
+    letter-spacing:4px; line-height:1;
+    padding:10px 20px 8px;
     max-width:1200px; margin:0 auto;
   }
   .bar-wrap{ background:var(--black); }
@@ -85,7 +85,7 @@
   /* ---------- About ---------- */
   .about-block{
     max-width:1200px; margin:0 auto;
-    padding:44px 20px 10px;
+    padding:24px 20px 8px;
   }
   .about-flex{
     display:flex; flex-wrap:wrap; gap:10px 40px; align-items:flex-start;
@@ -107,28 +107,28 @@
   }
   .signature{
     width:min(340px, 78vw); height:auto;
-    margin:34px auto 40px;
+    margin:24px auto 28px;
   }
 
   /* ---------- Navigation block (shelves + section bars) ---------- */
-  .shelf-blend{
-    width:100%; height:auto; display:block;
-    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-    mask-image:linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  }
-  .shelf-flip{ transform:scaleY(-1); }
+  .shelf{ position:relative; }
+  .shelf img{ width:100%; height:auto; display:block; }
+  .shelf::before,.shelf::after{ content:""; position:absolute; left:0; right:0; height:24%; pointer-events:none; z-index:1; }
+  .shelf::before{ top:0; background:linear-gradient(180deg, var(--red) 0%, rgba(227,6,19,0) 100%); }
+  .shelf::after{ bottom:0; background:linear-gradient(0deg, var(--red) 0%, rgba(227,6,19,0) 100%); }
+  .shelf-flip img{ transform:scaleY(-1); }
   .nav-bars{ display:block; }
   a.nav-bar{
-    display:block; background:var(--black); color:var(--white);
+    display:block; background:#000000; color:#FFFFFF;
     text-decoration:none;
     font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:clamp(34px, 7vw, 54px);
-    letter-spacing:6px; line-height:1;
-    padding:16px 20px 12px;
+    font-size:clamp(26px, 5.5vw, 38px);
+    letter-spacing:4px; line-height:1;
+    padding:10px 20px 8px;
   }
   a.nav-bar span{ display:block; max-width:1200px; margin:0 auto; }
   a.nav-bar:hover{ color:var(--red); }
-  a.nav-bar + a.nav-bar{ margin-top:5px; }
+  a.nav-bar + a.nav-bar{ margin-top:4px; }
 
   /* ---------- Footer ---------- */
   footer{
@@ -188,10 +188,10 @@
     <a class="logo" href="#about"><span class="b">SOBHAN</span><span class="w">GANJI</span></a>
     <nav>
       <a href="#about">ABOUT</a>
-      <a href="#listen">LISTEN</a>
-      <a href="#watch">WATCH</a>
-      <a href="#read">READ</a>
-      <a href="#do">DO</a>
+      <a href="/en/listen/">LISTEN</a>
+      <a href="/en/watch/">WATCH</a>
+      <a href="/en/read/">READ</a>
+      <a href="/en/do/">DO</a>
       <a class="fa-btn" href="/fa/">FA</a>
     </nav>
   </div>
@@ -199,7 +199,7 @@
 
 <!-- HOME / ABOUT -->
 <div class="hero">
-  <img src="../assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
+  <img src="assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
 </div>
 
 <section id="about">
@@ -209,20 +209,20 @@
       <h1 class="about-name"><span class="b">SOBHAN</span><br /><span class="w">GANJI</span></h1>
       <p class="about-text">IS AN IRANIAN ARTIST BORN IN MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
     </div>
-    <img class="signature" src="../assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
+    <img class="signature" src="assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
   </div>
 </section>
 
 <!-- NAVIGATION: shelf / section bars / mirrored shelf -->
 <div class="nav-block">
-  <img class="shelf-blend" src="../assets/shelf.jpg" alt="" aria-hidden="true" loading="lazy" />
+  <div class="shelf"><img src="assets/shelf.jpg" alt="" aria-hidden="true" loading="lazy" /></div>
   <nav class="nav-bars" aria-label="Sections">
     <a class="nav-bar" href="/en/listen/"><span>LISTEN</span></a>
     <a class="nav-bar" href="/en/read/"><span>READ</span></a>
     <a class="nav-bar" href="/en/watch/"><span>WATCH</span></a>
     <a class="nav-bar" href="/en/do/"><span>DO</span></a>
   </nav>
-  <img class="shelf-blend shelf-flip" src="../assets/shelf.jpg" alt="" aria-hidden="true" loading="lazy" />
+  <div class="shelf shelf-flip"><img src="assets/shelf.jpg" alt="" aria-hidden="true" loading="lazy" /></div>
 </div>
 
 <footer>
@@ -254,6 +254,7 @@
       <a href="https://music.apple.com/us/artist/sobhan-ganji/1611798955" target="_blank" rel="noopener">APPLE MUSIC</a>
       <a href="https://www.amazon.com/author/sobhanganji" target="_blank" rel="noopener">AMAZON</a>
       <a href="https://www.imdb.com/name/nm13623573/" target="_blank" rel="noopener">IMDb</a>
+      <a href="https://www.shazam.com/artist/-/1611798955" target="_blank" rel="noopener">SHAZAM</a>
     </div>
   </div>
 </footer>
