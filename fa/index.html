@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="سبحان گنجی — هنرمند ایرانی. آرشیو شعرها، کتاب‌ها، آهنگ‌ها، فیلم‌های کوتاه و دو محصولی که تحت عنوان برند هردو توسعه  داده" />
+    <meta name="description" content="سبحان گنجی — هنرمند ایرانی. آرشیو شعرها، کتاب‌ها، آهنگ‌ها، فیلم‌های کوتاه و دو محصولی که با نام هاردو می‌سازد." />
     <link rel="icon" href="../assets/Sobhan_Ganji_icon.jpg" />
     <title>سبحان گنجی</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -114,21 +114,22 @@
       .bar-inner {
         max-width: 1200px;
         margin: 0 auto;
-        padding: 12px 16px;
+        padding: 10px 20px 8px;
       }
       .bar h2 {
         margin: 0;
         font-family: "Vazirmatn", Tahoma, sans-serif;
         font-weight: 900;
-        font-size: clamp(28px, 6vw, 42px);
-        line-height: 1.3;
+        font-size: clamp(26px, 5.5vw, 38px);
+        letter-spacing: 4px;
+        line-height: 1;
       }
 
       /* ---------- About ---------- */
       .about-block {
         max-width: 1200px;
         margin: 0 auto;
-        padding: 44px 16px 8px;
+        padding: 24px 16px 0;
       }
       .about-flex {
         display: flex;
@@ -155,30 +156,35 @@
         line-height: 1.9;
       }
       .signature {
-        padding: 30px 16px 48px;
+        margin: 24px auto 28px;
+        padding: 0 16px;
         display: flex;
         justify-content: center;
       }
       .signature img { width: min(190px, 45vw); height: auto; }
 
       /* ---------- Page navigation: shelf / bars / flipped shelf ---------- */
-      .shelf-photo img {
-        width: 100%;
-        height: clamp(200px, 38vw, 460px);
-        object-fit: cover;
-        object-position: center 50%;
-        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-        mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      .shelf { position: relative; }
+      .shelf img { width: 100%; height: auto; display: block; }
+      .shelf::before, .shelf::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 24%;
+        pointer-events: none;
+        z-index: 1;
       }
-      .shelf-photo.flip img { transform: scaleY(-1); }
+      .shelf::before { top: 0; background: linear-gradient(180deg, var(--red) 0%, rgba(227, 6, 19, 0) 100%); }
+      .shelf::after { bottom: 0; background: linear-gradient(0deg, var(--red) 0%, rgba(227, 6, 19, 0) 100%); }
+      .shelf-flip img { transform: scaleY(-1); }
       .nav-bars {
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        padding: 10px 0;
+        gap: 4px;
       }
       .nav-bar {
-        background: var(--black);
+        background: #000000;
         color: var(--white);
         text-decoration: none;
         display: block;
@@ -186,17 +192,18 @@
       .nav-bar-inner {
         max-width: 1200px;
         margin: 0 auto;
-        padding: 12px 16px;
+        padding: 10px 20px 8px;
         display: block;
         font-family: "Vazirmatn", Tahoma, sans-serif;
         font-weight: 900;
-        font-size: clamp(28px, 6vw, 42px);
-        line-height: 1.3;
+        font-size: clamp(26px, 5.5vw, 38px);
+        letter-spacing: 4px;
+        line-height: 1;
       }
       .nav-bar:hover .nav-bar-inner, .nav-bar:focus-visible .nav-bar-inner { color: var(--red); }
 
       /* ---------- Footer ---------- */
-      footer.site-footer { margin-top: 8px; }
+      footer.site-footer { margin-top: 0; }
       .footer-strip {
         background: var(--white);
       }
@@ -302,7 +309,7 @@
         <div class="about-block">
           <div class="about-flex">
             <div class="about-name" aria-hidden="true"><span class="b">SOBHAN</span><span class="w">GANJI</span></div>
-            <p class="about-text">هنرمند ایرانی است که در اسفند ۱۳۶۴ در تهران به دنیا آمده. این وب‌سایت آرشیوی از آثار هنری اوست؛ شعرها، کتاب‌ها، آهنگ‌ها، فیلم‌های کوتاه و دو محصول برند هردو </p>
+            <p class="about-text">هنرمند ایرانی است که در مارس ۱۹۸۶ در تهران به دنیا آمد. این وب‌سایت آرشیوی از آثار هنری اوست؛ شعرها، کتاب‌ها، آهنگ‌ها، فیلم‌های کوتاه و دو محصولی که با نام هاردو می‌سازد.</p>
           </div>
         </div>
         <div class="signature">
@@ -312,7 +319,7 @@
 
       <!-- PAGE NAVIGATION / پیوند بخش‌ها -->
       <nav class="page-nav" aria-label="بخش‌های سایت">
-        <div class="shelf-photo">
+        <div class="shelf">
           <img src="../assets/shelf.jpg" alt="" loading="lazy" />
         </div>
         <div class="nav-bars">
@@ -321,7 +328,7 @@
           <a class="nav-bar" href="/fa/watch/"><span class="nav-bar-inner">دیدنی</span></a>
           <a class="nav-bar" href="/fa/do/"><span class="nav-bar-inner">کردنی</span></a>
         </div>
-        <div class="shelf-photo flip">
+        <div class="shelf shelf-flip">
           <img src="../assets/shelf.jpg" alt="" loading="lazy" />
         </div>
       </nav>
@@ -357,6 +364,7 @@
           <a href="https://music.apple.com/us/artist/sobhan-ganji/1611798955" target="_blank" rel="noopener">Apple Music</a>
           <a href="https://www.amazon.com/author/sobhanganji" target="_blank" rel="noopener">Amazon</a>
           <a href="https://www.imdb.com/name/nm13623573/" target="_blank" rel="noopener">IMDb</a>
+          <a href="https://www.shazam.com/artist/-/1611798955" target="_blank" rel="noopener">Shazam</a>
         </nav>
       </div>
     </footer>
