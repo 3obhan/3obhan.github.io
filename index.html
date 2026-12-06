@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Sobhan Ganji — Iranian artist born in March 1986 in Tehran. Archive of his poems, books, songs, short films and the products he makes under the name of Hardo." />
-<link rel="icon" href="../assest/Sobhan_Ganji_icon.jpg" />
+<!-- آدرس آیکون با توجه به قرارگیری در پوشه en اصلاح شد -->
+<link rel="icon" href="../assets/Sobhan_Ganji_icon.jpg" />
 <title>SOBHAN GANJI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,7 +93,6 @@
   }
   
   .about-name-container { position: relative; }
-  
   .about-name-container::before,
   .about-name-container::after {
     content: "";
@@ -131,13 +131,13 @@
   /* ---------- Bottom Section (Shelves + Bars) ---------- */
   .bottom-section {
     position: relative;
-    background-color: var(--red); /* پس‌زمینه قرمز ساده تا عکس قفسه کاملا دیده شود */
+    background-color: var(--red); /* پس‌زمینه قرمز برای فواصل بین نوارها */
     display: flex;
     flex-direction: column;
     width: 100%;
   }
 
-  /* قفسه‌ها */
+  /* تنظیمات عکس‌های قفسه */
   .shelf-top, .shelf-bottom {
     width: 100%;
     line-height: 0;
@@ -148,7 +148,6 @@
     width: 100%;
     height: auto;
     display: block;
-    /* ماسک و شفافیت حذف شد تا عکس shelf.jpg کاملا واضح باشد */
   }
 
   /* قفسه پایین (آینه شده) */
@@ -163,7 +162,7 @@
     width: 100%;
     position: relative;
     z-index: 5;
-    gap: 4px; /* ایجاد فاصله برای دیده شدن پس‌زمینه قرمز/قفسه بین نوارها */
+    gap: 4px; /* ایجاد خطوط قرمز باریک بین نوارها */
   }
 
   .nav-bar {
@@ -176,16 +175,16 @@
     font-size: clamp(26px, 5.5vw, 38px);
     letter-spacing: 4px;
     line-height: 1;
-    padding: 12px 0; /* پدینگ افقی صفر شد تا نوار تمام عرض باشد */
+    padding: 12px 0; /* فاصله بالا و پایین متن */
     transition: background-color 0.2s;
   }
 
-  /* تراز کردن دقیق متن داخل نوارها با هدر و ABOUT */
+  /* این بخش باعث می‌شود متن دقیقاً هم‌تراز با لوگو و ABOUT شود */
   .nav-bar span {
     display: block;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px; /* دقیقا برابر با پدینگ بقیه بخش‌ها */
+    padding: 0 20px; /* دقیقا برابر با پدینگ هدر */
   }
 
   .nav-bar:hover {
@@ -265,7 +264,7 @@
 
 <!-- HOME / ABOUT -->
 <div class="hero">
-  <img src="../assest/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
+  <img src="../assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
 </div>
 
 <section id="about">
@@ -277,16 +276,17 @@
       </div>
       <p class="about-text">IS AN IRANIAN ARTIST BORN IN MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
     </div>
-    <img class="signature" src="../assest/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
+    <img class="signature" src="../assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
   </div>
 </section>
 
 <!-- BOTTOM SECTION: Shelves & Full-width Bars -->
 <div class="bottom-section">
   
-  <!-- قفسه بالا (کاملا واضح) -->
+  <!-- قفسه بالا -->
+  <!-- اگر نام پوشه شما دقیقا assest است، آدرس زیر را به ../assest/shelf.jpg تغییر دهید -->
   <div class="shelf-top">
-    <img src="../assest/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
+    <img src="../assets/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
   </div>
 
   <!-- نوارهای مشکی تمام‌عرض و منظم -->
@@ -297,9 +297,9 @@
     <a class="nav-bar" href="/en/watch/"><span>WATCH</span></a>
   </nav>
 
-  <!-- قفسه پایین (آینه‌شده و کاملا واضح) -->
+  <!-- قفسه پایین (آینه‌شده) -->
   <div class="shelf-bottom">
-    <img src="../assest/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
+    <img src="../assets/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
   </div>
   
 </div>
