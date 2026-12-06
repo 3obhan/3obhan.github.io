@@ -1,66 +1,262 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ed0010">
-<meta name="description" content="Official website of Sobhan Ganji — an archive of his writing, poetry, music, films and digital projects.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://3obhan.github.io/">
-<link rel="alternate" hreflang="en" href="https://3obhan.github.io/">
-<link rel="alternate" hreflang="fa" href="https://3obhan.github.io/fa/">
-<link rel="alternate" hreflang="x-default" href="https://3obhan.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Sobhan Ganji — Official Website">
-<meta property="og:description" content="Official website of Sobhan Ganji — an archive of his writing, poetry, music, films and digital projects.">
-<meta property="og:url" content="https://3obhan.github.io/">
-<meta property="og:image" content="https://3obhan.github.io/assets/Sobhan_Ganji_pic.jpg">
-<title>Sobhan Ganji — Official Website</title>
-<link rel="stylesheet" href="styles/site.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Sobhan Ganji — Iranian artist born in March 1986 in Tehran. Archive of his poems, books, songs, short films and the products he makes under the name of Hardo." />
+<link rel="icon" href="../assets/Sobhan_Ganji_icon.jpg" />
+<title>SOBHAN GANJI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --red:#E30613;
+    --red-dark:#B00410;
+    --black:#000000;
+    --ink:#111111;
+    --white:#FFFFFF;
+    --grey:#8a8a8a;
+    --grey-dark:#5c5c5c;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:"Oswald", Arial, sans-serif;
+    color:var(--white);
+    background-color:var(--red);
+    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 16px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background-color:var(--red);
+    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 16px);
+    border-bottom:4px solid var(--black);
+  }
+  .header-inner{
+    max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:6px 14px;
+    padding:10px 16px;
+  }
+  .logo{
+    font-family:"Bebas Neue","Oswald",sans-serif;
+    font-size:34px; letter-spacing:2px; line-height:1;
+    text-decoration:none; white-space:nowrap;
+  }
+  .logo .b{ color:var(--black); }
+  .logo .w{ color:var(--white); }
+  nav{ display:flex; align-items:center; flex-wrap:wrap; gap:2px 4px; }
+  nav a{
+    font-weight:600; font-size:15px; letter-spacing:2px;
+    text-decoration:none; color:var(--white);
+    padding:10px 9px; min-height:40px;
+    display:inline-flex; align-items:center;
+  }
+  nav a:hover{ color:var(--black); }
+  nav a.fa-btn{
+    background:var(--black); color:var(--white);
+    padding:10px 14px; margin-left:6px;
+  }
+  nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
+
+  /* ---------- Hero ---------- */
+  .hero img{ width:100%; height:auto; filter:grayscale(1); }
+
+  /* ---------- Section bars ---------- */
+  .bar{
+    background:var(--black); color:var(--white);
+    font-family:"Bebas Neue","Oswald",sans-serif;
+    font-size:clamp(34px, 7vw, 54px);
+    letter-spacing:6px; line-height:1;
+    padding:16px 20px 12px;
+    max-width:1200px; margin:0 auto;
+  }
+  .bar-wrap{ background:var(--black); }
+  .section-photo{ width:100%; height:auto; }
+
+  /* ---------- About ---------- */
+  .about-block{
+    max-width:1200px; margin:0 auto;
+    padding:44px 20px 10px;
+  }
+  .about-flex{
+    display:flex; flex-wrap:wrap; gap:10px 40px; align-items:flex-start;
+  }
+  .about-name{
+    font-family:"Bebas Neue","Oswald",sans-serif;
+    font-size:clamp(58px, 11vw, 118px);
+    line-height:.92; letter-spacing:2px;
+    margin:0;
+  }
+  .about-name .b{ color:var(--black); }
+  .about-name .w{ color:var(--white); }
+  .about-text{
+    flex:1 1 320px; max-width:560px;
+    font-size:clamp(19px, 2.6vw, 27px);
+    font-weight:500; line-height:1.45; letter-spacing:.5px;
+    text-transform:uppercase; color:var(--white);
+    margin:10px 0 0;
+  }
+  .signature{
+    width:min(340px, 78vw); height:auto;
+    margin:34px auto 40px;
+  }
+
+  /* ---------- Navigation block (shelves + section bars) ---------- */
+  .shelf-blend{
+    width:100%; height:auto; display:block;
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image:linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  }
+  .shelf-flip{ transform:scaleY(-1); }
+  .nav-bars{ display:block; }
+  a.nav-bar{
+    display:block; background:var(--black); color:var(--white);
+    text-decoration:none;
+    font-family:"Bebas Neue","Oswald",sans-serif;
+    font-size:clamp(34px, 7vw, 54px);
+    letter-spacing:6px; line-height:1;
+    padding:16px 20px 12px;
+  }
+  a.nav-bar span{ display:block; max-width:1200px; margin:0 auto; }
+  a.nav-bar:hover{ color:var(--red); }
+  a.nav-bar + a.nav-bar{ margin-top:5px; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background-color:var(--red);
+    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 16px);
+  }
+  .footer-strip{ background:var(--white); }
+  .footer-strip-inner{
+    max-width:1200px; margin:0 auto; padding:14px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px 20px;
+  }
+  .footer-logo{
+    font-family:"Bebas Neue","Oswald",sans-serif;
+    font-size:34px; letter-spacing:2px; line-height:1;
+    white-space:nowrap;
+  }
+  .footer-logo .r{ color:var(--red); }
+  .footer-logo .k{ color:var(--black); }
+  .socials{ display:flex; align-items:center; gap:14px; }
+  .socials a{
+    width:46px; height:46px; min-height:46px; border-radius:50%;
+    background:var(--black); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; flex:0 0 auto;
+  }
+  .socials a:hover{ background:var(--red); }
+  .socials svg{ display:block; }
+  .footer-bottom{
+    max-width:1200px; margin:0 auto; padding:20px 20px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px 24px;
+  }
+  .copy{ font-weight:600; letter-spacing:2px; font-size:15px; color:var(--white); }
+  .footer-links{ display:flex; flex-wrap:wrap; gap:6px 20px; }
+  .footer-links a{
+    font-weight:600; font-size:13px; letter-spacing:2px;
+    color:var(--white); text-decoration:none;
+    padding:8px 0; min-height:36px;
+    display:inline-flex; align-items:center;
+  }
+  .footer-links a:hover{ color:var(--black); }
+
+  @media (max-width:560px){
+    .logo{ font-size:28px; }
+    nav a{ font-size:13px; padding:10px 6px; }
+    .footer-logo{ font-size:28px; }
+    .socials{ gap:10px; }
+    .socials a{ width:42px; height:42px; min-height:42px; }
+  }
+</style>
 </head>
-<body class="home-page ">
-<header class="site-header home-header">
-<a class="brand" href="/" aria-label="Sobhan Ganji home">SOBHAN <span>GANJI</span></a>
-<nav class="site-nav" aria-label="Main navigation">
-<a href="#about">ABOUT</a>
-<a href="/en/listen/">LISTEN</a>
-<a href="/en/watch/">WATCH</a>
-<a href="/en/read/">READ</a>
-<a href="/en/do/">DO</a>
-<a class="lang-button language-switch" href="/fa/" aria-label="تغییر زبان به فارسی">FA</a>
-</nav>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#about"><span class="b">SOBHAN</span><span class="w">GANJI</span></a>
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="#listen">LISTEN</a>
+      <a href="#watch">WATCH</a>
+      <a href="#read">READ</a>
+      <a href="#do">DO</a>
+      <a class="fa-btn" href="/fa/">FA</a>
+    </nav>
+  </div>
 </header>
-<main>
-<section class="home-portrait" aria-label="Portrait of Sobhan Ganji">
-<img src="assets/Sobhan_Ganji_pic.jpg" alt="Black and white portrait of Sobhan Ganji" fetchpriority="high">
-</section>
-<section class="home-about-title" id="about"><div class="home-content-width">ABOUT</div></section>
-<section class="home-bio"><p>SOBHAN GANJI IS AN IRANIAN ARTIST BORN MARCH 1986 IN TEHRAN. THIS WEBSITE IS AN ARCHIVE OF HIS ARTISTIC ACTIVITIES.</p></section>
-<div class="home-red-spacer" aria-hidden="true"></div>
-<nav class="home-category-list" aria-label="Explore the work">
-<div class="home-signature"><img src="assets/signature.png" alt="Sobhan Ganji"></div>
-<div class="home-category-links">
-<a href="/en/do/">DO</a>
-<a href="/en/watch/">WATCH</a>
-<a href="/en/read/">READ</a>
-<a href="/en/listen/">LISTEN</a>
+
+<!-- HOME / ABOUT -->
+<div class="hero">
+  <img src="../assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
 </div>
-</nav>
-</main>
-<footer class="site-footer home-footer">
-<div class="footer-top"><div><div class="eyebrow">GET IN TOUCH</div><div class="footer-name">SOBHAN GANJI</div></div>
-<div class="footer-links">
-<a href="mailto:Sobhan.Ganji@Yahoo.com">EMAIL ↗</a>
-<a href="https://instagram.com/3obhan/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
-<a href="https://github.com/3obhan" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-<a href="https://youtube.com/@SobhanGanji" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
-<a href="https://open.spotify.com/artist/326jmF8ho8Znjrk8ryoYny" target="_blank" rel="noopener noreferrer">SPOTIFY ↗</a>
-<a href="https://music.apple.com/us/artist/sobhan-ganji/1611798955" target="_blank" rel="noopener noreferrer">APPLE MUSIC ↗</a>
-<a href="https://www.amazon.com/author/sobhanganji" target="_blank" rel="noopener noreferrer">AMAZON ↗</a>
-<a href="https://www.imdb.com/name/nm13623573/" target="_blank" rel="noopener noreferrer">IMDb ↗</a>
-<a href="https://www.shazam.com/artist/-/1611798955" target="_blank" rel="noopener noreferrer">SHAZAM ↗</a>
-</div></div>
-<div class="copyright"><span>© 2026 SOBHAN GANJI</span><span>INDEPENDENTLY CREATED.</span></div>
+
+<section id="about">
+  <div class="bar-wrap"><h2 class="bar" style="margin-top:0;">ABOUT</h2></div>
+  <div class="about-block">
+    <div class="about-flex">
+      <h1 class="about-name"><span class="b">SOBHAN</span><br /><span class="w">GANJI</span></h1>
+      <p class="about-text">IS AN IRANIAN ARTIST BORN IN MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
+    </div>
+    <img class="signature" src="../assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
+  </div>
+</section>
+
+<!-- NAVIGATION: shelf / section bars / mirrored shelf -->
+<div class="nav-block">
+  <img class="shelf-blend" src="../assets/shelf.jpg" alt="" aria-hidden="true" loading="lazy" />
+  <nav class="nav-bars" aria-label="Sections">
+    <a class="nav-bar" href="/en/listen/"><span>LISTEN</span></a>
+    <a class="nav-bar" href="/en/read/"><span>READ</span></a>
+    <a class="nav-bar" href="/en/watch/"><span>WATCH</span></a>
+    <a class="nav-bar" href="/en/do/"><span>DO</span></a>
+  </nav>
+  <img class="shelf-blend shelf-flip" src="../assets/shelf.jpg" alt="" aria-hidden="true" loading="lazy" />
+</div>
+
+<footer>
+  <div class="footer-strip">
+    <div class="footer-strip-inner">
+      <span class="footer-logo"><span class="r">SOBHAN</span><span class="k">GANJI</span></span>
+      <div class="socials">
+        <a href="https://youtube.com/@SobhanGanji" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+        </a>
+        <a href="https://instagram.com/3obhan/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="currentColor"/></svg>
+        </a>
+        <a href="https://t.me/3obhan" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.37l-.38 4.02c.55 0 .79-.24 1.08-.53l2.6-2.48 5.38 3.94c.99.55 1.69.26 1.96-.91L22.9 4.6c.31-1.45-.52-2.02-1.48-1.66L2.4 9.6c-1.42.55-1.4 1.34-.24 1.7l4.86 1.52L18.3 5.7c.53-.35 1.02-.16.62.19L9.04 15.37z"/></svg>
+        </a>
+        <a href="https://x.com/3obhan" target="_blank" rel="noopener" aria-label="X">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="copy">© 2026 SOBHAN GANJI</span>
+    <div class="footer-links">
+      <a href="mailto:Sobhan.Ganji@Yahoo.com">EMAIL</a>
+      <a href="https://github.com/3obhan" target="_blank" rel="noopener">GITHUB</a>
+      <a href="https://open.spotify.com/artist/326jmF8ho8Znjrk8ryoYny" target="_blank" rel="noopener">SPOTIFY</a>
+      <a href="https://music.apple.com/us/artist/sobhan-ganji/1611798955" target="_blank" rel="noopener">APPLE MUSIC</a>
+      <a href="https://www.amazon.com/author/sobhanganji" target="_blank" rel="noopener">AMAZON</a>
+      <a href="https://www.imdb.com/name/nm13623573/" target="_blank" rel="noopener">IMDb</a>
+    </div>
+  </div>
 </footer>
-<script src="scripts/site.js" defer></script>
-</body></html>
+
+</body>
+</html>
