@@ -212,14 +212,12 @@
 
 
 /* Shared site identity: archive pages use the same visual system as Home / About. */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&display=swap');
 .archive-page{background:#e30613;color:#fff;font-family:"Oswald",Arial,sans-serif}
 .archive-main{background:#e30613}
 .archive-header{min-height:clamp(112px,20.5vw,230px);padding:15px clamp(20px,5.2vw,64px);background-color:#e30613;background-image:repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 2px,transparent 2px 16px);border-bottom:4px solid #000;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .archive-header .brand{font-family:"Bebas Neue","Oswald",sans-serif;font-size:clamp(28px,5vw,46px);font-weight:400;letter-spacing:1px;color:#000}
 .archive-header .site-nav{display:flex;align-items:center;gap:clamp(5px,1.2vw,18px);flex-wrap:nowrap}
 .archive-header .site-nav a{font-family:"Bebas Neue","Oswald",sans-serif;font-size:clamp(15px,2.2vw,23px);font-weight:400;letter-spacing:1px;color:#000;padding:9px 5px}
-.archive-header .site-nav a:first-child{color:#fff}
 .archive-header .site-nav a:hover,.archive-header .site-nav a.active{color:#fff}
 .archive-header .site-nav .lang-button{background:#000;color:#fff;border:0;padding:9px 13px}
 .archive-portrait,.archive-hero-image{height:clamp(260px,56vw,650px);overflow:hidden;border-bottom:4px solid #000;background:#111}
@@ -261,3 +259,9 @@
  .archive-content,.archive-main>.section{padding:25px 16px;min-height:240px}
  .archive-signature{height:220px}
 }
+
+/* Active item follows the current archive, never the first nav item. */
+.archive-page.section-read .archive-header .site-nav a[href*="/read/"],
+.archive-page.section-listen .archive-header .site-nav a[href*="/listen/"],
+.archive-page.section-watch .archive-header .site-nav a[href*="/watch/"],
+.archive-page.section-do .archive-header .site-nav a[href*="/do/"]{color:#fff}
