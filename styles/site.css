@@ -209,3 +209,55 @@
 .sg-btn-play:active{transform:translateY(4px)}
 .sg-btn-play.is-playing{box-shadow:0 0 20px #f006,0 12px 24px #0009,inset 0 2px 4px #ffffff80,inset 0 -6px 10px #640000cc}
 @media(max-width:650px){.sg-retro-device{padding:16px;min-height:390px}.sg-speaker-holes{top:185px;right:22px}.sg-bottom-controls{gap:22px}}
+
+
+/* Shared site identity: archive pages use the same visual system as Home / About. */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&display=swap');
+.archive-page{background:#e30613;color:#fff;font-family:"Oswald",Arial,sans-serif}
+.archive-main{background:#e30613}
+.archive-header{min-height:clamp(112px,20.5vw,230px);padding:15px clamp(20px,5.2vw,64px);background-color:#e30613;background-image:repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 2px,transparent 2px 16px);border-bottom:4px solid #000;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.archive-header .brand{font-family:"Bebas Neue","Oswald",sans-serif;font-size:clamp(28px,5vw,46px);font-weight:400;letter-spacing:1px;color:#000}
+.archive-header .site-nav{display:flex;align-items:center;gap:clamp(5px,1.2vw,18px);flex-wrap:nowrap}
+.archive-header .site-nav a{font-family:"Bebas Neue","Oswald",sans-serif;font-size:clamp(15px,2.2vw,23px);font-weight:400;letter-spacing:1px;color:#000;padding:9px 5px}
+.archive-header .site-nav a:first-child{color:#fff}
+.archive-header .site-nav a:hover,.archive-header .site-nav a.active{color:#fff}
+.archive-header .site-nav .lang-button{background:#000;color:#fff;border:0;padding:9px 13px}
+.archive-portrait,.archive-hero-image{height:clamp(260px,56vw,650px);overflow:hidden;border-bottom:4px solid #000;background:#111}
+.archive-portrait img,.archive-hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:grayscale(1)}
+.archive-red-gap{height:clamp(55px,9vw,125px);background:#e30613}
+.archive-title{height:clamp(54px,7vw,74px);display:flex;align-items:center;background:#000;border:0;border-bottom:4px solid #e30613;padding:0 clamp(30px,12vw,125px)}
+.archive-title h1{margin:0;color:#fff;font-family:"Bebas Neue","Oswald",sans-serif;font-size:clamp(30px,4.2vw,44px);font-weight:400;letter-spacing:1px;line-height:1}
+.archive-content,.archive-main>.section{display:block;background:#e30613;color:#fff;padding:clamp(35px,5vw,70px) clamp(22px,8vw,100px);min-height:280px}
+.archive-content>.section{background:transparent;color:#fff;padding:0;width:100%}
+.archive-content .section-heading,.archive-main>.section .section-heading{border-bottom:1px solid rgba(0,0,0,.35)}
+.archive-content .section-heading h2,.archive-content h2,.archive-content h3,.archive-main>.section h2,.archive-main>.section h3{color:#000}
+.archive-content p,.archive-content .product-intro,.archive-main>.section p{color:#fff}
+.archive-content .products-grid,.archive-content .video-grid,.archive-content .program-grid,.archive-content .works-grid,.archive-main>.section .works-grid{max-width:1200px;margin-left:auto;margin-right:auto;background:#000;border-color:#000}
+.archive-content .product-card,.archive-content .video-card,.archive-content .work-card,.archive-content .program-card,.archive-main>.section .work-card{background:#000;color:#fff;border-color:#e30613}
+.archive-content .product-card p,.archive-content .video-card p,.archive-content .work-card p,.archive-main>.section .work-card p{color:#ddd}
+.archive-category-card{background:#000;border:1px solid #000;color:#fff}
+.archive-category-card .cat-no,.archive-category-card .cat-arrow{color:#fff}
+.archive-category-card h2{color:#fff}
+.archive-category-card p,.archive-subtitle{color:#fff}
+.archive-category-card:hover{background:#b00410;border-color:#000}
+.archive-signature{height:clamp(220px,35vw,360px);background:linear-gradient(180deg,#e30613 0%,#e30613 72%,#b00410 100%);box-shadow:inset 0 -22px 34px #68000855}
+.archive-signature img{filter:brightness(0) invert(1)}
+/* The four-bar shelf composition belongs exclusively to the Home / About page. */
+.archive-page-nav,.archive-page .archive-bottom-nav{display:none!important}
+.archive-footer,.site-footer{background-color:#e30613;background-image:repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 2px,transparent 2px 16px);color:#fff;padding:30px clamp(20px,6vw,90px)}
+.archive-footer .footer-name,.site-footer .footer-name{color:#000}
+.archive-footer a,.site-footer a{color:#fff}
+.archive-footer .copyright,.site-footer .copyright{border-top:1px solid rgba(0,0,0,.35);padding-top:16px}
+.fa.archive-page .archive-content{direction:rtl;text-align:right}
+.fa.archive-page .archive-header .site-nav a{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:clamp(12px,2vw,19px);letter-spacing:0}
+.fa.archive-page .archive-title h1,.fa.archive-page .archive-category-card h2{font-family:"Vazirmatn",Tahoma,sans-serif}
+@media(max-width:650px){
+ .archive-header{padding:10px 12px;min-height:118px;gap:6px 8px;flex-direction:row}
+ .archive-header .brand{font-size:clamp(20px,5vw,30px)}
+ .archive-header .site-nav{gap:2px;justify-content:flex-end;flex-wrap:nowrap}
+ .archive-header .site-nav a{font-size:clamp(10px,2.5vw,14px);padding:8px 3px}
+ .archive-header .site-nav .lang-button{padding:7px 8px;font-size:12px}
+ .archive-portrait,.archive-hero-image{height:clamp(260px,57vw,440px)}
+ .archive-content,.archive-main>.section{padding:25px 16px;min-height:240px}
+ .archive-signature{height:220px}
+}
