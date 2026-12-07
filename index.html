@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Sobhan Ganji — Iranian artist born in March 1986 in Tehran. Archive of his poems, books, songs, short films and the products he makes under the name of Hardo." />
-<link rel="icon" href="assets/Sobhan_Ganji_icon.jpg" />
-<title>SOBHAN GANJI</title>
+<meta name="description" content="هنرمند ایرانی است که در اسفند ۱۳۶۴ در تهران به دنیا آمد." />
+<link rel="icon" href="../assets/Sobhan_Ganji_icon.PNG" />
+<title>درباره — سبحان گنجی</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Vazirmatn:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
     --red:#E30613;
@@ -21,10 +21,9 @@
   html{ scroll-behavior:smooth; overflow-x:hidden; }
   body{
     margin:0;
-    font-family:"Oswald", Arial, sans-serif;
+    font-family:"Oswald","Vazirmatn", Arial, sans-serif;
     color:var(--white);
     background-color:var(--red);
-    /* افکت خطوط افقی ملایم در پس‌زمینه قرمز (دقیقاً مثل عکس) */
     background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.1) 0 2px, rgba(0,0,0,0) 2px 16px);
     -webkit-font-smoothing:antialiased;
   }
@@ -53,14 +52,17 @@
   .logo .w{ color:var(--white); }
   nav{ display:flex; align-items:center; flex-wrap:wrap; gap:2px 4px; }
   nav a{
-    font-weight:600; font-size:16px; letter-spacing:2px;
+    font-family:"Vazirmatn","Oswald",sans-serif;
+    font-weight:700; font-size:17px; letter-spacing:0;
     text-decoration:none; color:var(--white);
     padding:10px 9px; min-height:40px;
     display:inline-flex; align-items:center;
   }
   nav a.fa-btn{
+    font-family:"Bebas Neue","Oswald",sans-serif;
     background:var(--black); color:var(--white);
-    padding:10px 14px; margin-left:6px;
+    padding:10px 14px; margin-inline-start:6px;
+    font-size:16px; letter-spacing:2px;
   }
 
   /* ---------- Hero ---------- */
@@ -69,64 +71,83 @@
   /* ---------- Section bars ---------- */
   .bar-wrap{ background:var(--black); width: 100%; }
   .bar{
-    background:var(--black); color:var(--white);
-    font-family:"Bebas Neue","Oswald",sans-serif;
+    background:var(--black); color:var(--red);
+    font-family:"Vazirmatn","Bebas Neue","Oswald",sans-serif; font-weight:900;
     font-size:clamp(32px, 5.5vw, 45px);
-    letter-spacing:4px; line-height:1;
+    letter-spacing:0; line-height:1.5;
     padding:12px 20px 10px;
     max-width:1200px; margin:0 auto;
   }
 
-  /* ---------- About ---------- */
-  .about-block{
+  /* ---------- Content ---------- */
+  .content-block{
     max-width:1200px; margin:0 auto;
-    padding:30px 20px 40px;
-    position: relative;
-    overflow: hidden;
+    padding:34px 20px 40px;
   }
-  .about-flex{
-    display:flex; flex-wrap:wrap; gap:10px 40px; align-items:flex-end;
-    position: relative;
-    z-index: 2;
-  }
-
-  /* کانتینر نام برای اعمال خطوط قرمز در پس‌زمینه */
-  .about-name-container {
-    position: relative;
+  .content-intro{
+    font-family:"Vazirmatn","Oswald",sans-serif; font-weight:700;
+    font-size:clamp(18px, 2.5vw, 24px);
+    line-height:1.8; color:var(--white);
+    margin:0 0 28px;
   }
 
-  /* دو خط قرمز افقی که از سمت چپ می‌آیند و زیر اسم می‌روند */
-  .about-name-container::before,
-  .about-name-container::after {
-    content: "";
-    position: absolute;
-    left: -100vw; /* امتداد به سمت چپ کل صفحه */
-    width: 200vw;
-    height: 14px;
-    background-color: rgba(139, 0, 0, 0.8); /* قرمز تیره */
-    z-index: -1;
-  }
-  .about-name-container::before { top: 25%; }
-  .about-name-container::after { top: 65%; }
-
+  /* ---------- About (home) ---------- */
   .about-name{
     font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:clamp(80px, 13vw, 140px);
-    line-height:.8; letter-spacing:2px;
-    margin:0; white-space:nowrap;
-    position: relative;
+    font-size:clamp(64px, 13vw, 120px);
+    line-height:1; letter-spacing:2px; color:var(--white);
+    text-align:center; margin:6px 0 10px;
   }
-  .about-name .b{ color:var(--black); }
-  .about-name .w{ color:var(--white); }
-
+  .about-born{
+    font-family:"Oswald","Vazirmatn",sans-serif;
+    font-weight:600; font-size:clamp(15px, 2.2vw, 20px);
+    letter-spacing:4px; color:var(--white);
+    text-align:center; margin:0 0 30px;
+  }
   .about-text{
-    flex:1 1 320px; max-width:550px;
+    font-family:"Vazirmatn","Oswald",sans-serif; font-weight:700;
     font-size:clamp(18px, 2.5vw, 24px);
-    font-weight:500; line-height:1.5; letter-spacing:.5px;
-    text-transform:uppercase; color:var(--white);
-    margin:0 0 5px 0;
+    line-height:2; color:var(--white);
+    max-width:820px; margin:0 auto;
   }
 
+  /* ---------- Archive cards ---------- */
+  .archive-grid{
+    display:flex; flex-wrap:wrap; gap:clamp(12px, 2vw, 20px);
+    justify-content:center;
+  }
+  .archive-card{
+    flex:1 1 220px; max-width:340px; min-height:190px;
+    background:var(--black); color:var(--white);
+    text-decoration:none; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; padding:30px 22px;
+    transition:transform .2s;
+  }
+  .archive-card .no{
+    font-family:"Bebas Neue","Oswald",sans-serif;
+    font-size:20px; letter-spacing:3px; color:var(--red);
+  }
+  .archive-card .card-title{
+    font-family:"Vazirmatn",Tahoma,sans-serif; font-weight:900;
+    font-size:clamp(28px, 4vw, 36px); line-height:1.6;
+  }
+  .archive-card .card-desc{
+    font-family:"Vazirmatn","Oswald",sans-serif; font-weight:500;
+    font-size:clamp(15px, 2vw, 18px); line-height:1.8; color:#bbb;
+    margin:0;
+  }
+  .archive-card .card-link{
+    font-family:"Bebas Neue","Oswald",sans-serif;
+    font-size:18px; letter-spacing:2px; color:var(--red);
+  }
+
+  .back-link{
+    display:block; text-align:center; margin-top:26px;
+    font-weight:700; font-size:16px;
+    color:var(--white); text-decoration:none;
+    padding:10px 0; min-height:40px;
+  }
   .signature{
     width:min(180px, 46vw); height:auto;
     margin:28px auto 24px;
@@ -137,13 +158,11 @@
   /* ---------- Bottom Section (Shelves + Bars) ---------- */
   .bottom-section {
     position: relative;
-    background-color: var(--red); /* پس‌زمینه قرمز ساده برای ترکیب با عکس */
+    background-color: var(--red);
     display: flex;
     flex-direction: column;
     width: 100%;
   }
-
-  /* تنظیمات عکس‌های قفسه — باریک و چسبیده به نوارها */
   .shelf-top, .shelf-bottom {
     width: 100%;
     height: clamp(180px, 32vw, 220px);
@@ -152,19 +171,15 @@
     position: relative;
     background-color: var(--red);
   }
-
   .shelf-top img, .shelf-bottom img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
     display: block;
-    /* این دستور جادویی باعث حذف پس‌زمینه سفید عکس و ترکیب آن با قرمز می‌شود */
     mix-blend-mode: multiply;
     filter: brightness(0.75) contrast(1.4);
   }
-
-  /* محو شدن لبه‌های قفسه در قرمز */
   .shelf-top::before, .shelf-top::after,
   .shelf-bottom::before, .shelf-bottom::after {
     content: "";
@@ -177,51 +192,46 @@
   }
   .shelf-top::before, .shelf-bottom::before { top: 0; background: linear-gradient(180deg, var(--red) 0%, rgba(227, 6, 19, 0) 100%); }
   .shelf-top::after, .shelf-bottom::after { bottom: 0; background: linear-gradient(0deg, var(--red) 0%, rgba(227, 6, 19, 0) 100%); }
-
-  /* قفسه پایین (آینه شده) */
   .shelf-bottom img {
     transform: scaleY(-1);
   }
-
-  /* نوارهای مشکی تمام‌عرض و منظم */
   .nav-bars {
     display: flex;
     flex-direction: column;
     width: 100%;
     position: relative;
     z-index: 5;
-    gap: 4px; /* ایجاد فاصله برای دیده شدن پس‌زمینه قرمز بین نوارها */
+    gap: 4px;
   }
-
   .nav-bar {
     display: block;
     width: 100%;
     background-color: var(--black);
     color: var(--white);
     text-decoration: none;
-    font-family: "Bebas Neue", "Oswald", sans-serif;
+    font-family: "Vazirmatn","Bebas Neue","Oswald",sans-serif; font-weight:900;
     font-size: clamp(32px, 5.5vw, 45px);
-    letter-spacing: 4px;
-    line-height: 1;
+    letter-spacing: 0;
+    line-height: 1.5;
     padding: 12px 0;
     transition: background-color 0.2s;
   }
-
-  /* تراز کردن دقیق متن با هدر و ABOUT */
   .nav-bar span {
     display: block;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
   }
+  .nav-bar.current{ background-color:var(--red); color:var(--black); }
 
-  /* هاور فقط برای دستگاه‌هایی که موس دارن — تو موبایل بعد از لمس گیر نمی‌کنه */
   @media (hover:hover){
     nav a:hover{ color:var(--black); }
     nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
     .nav-bar:hover{ background-color:var(--red); color:var(--black); }
     .socials a:hover{ background:var(--red); }
     .footer-links a:hover{ color:var(--black); }
+    .back-link:hover{ color:var(--black); }
+    .archive-card:hover{ transform:translateY(-6px); }
   }
 
   /* ---------- Footer ---------- */
@@ -268,20 +278,16 @@
     .header-inner{ padding:10px 12px; gap:6px 8px; }
     .logo{ font-size:22px; }
     nav{ gap:2px; }
-    nav a{ font-size:11px; letter-spacing:.5px; padding:10px 3px; }
-    nav a.fa-btn{ padding:8px 8px; margin-left:2px; }
+    nav a{ font-size:14px; padding:10px 3px; }
+    nav a.fa-btn{ padding:8px 8px; margin-inline-start:2px; font-size:13px; }
     .footer-logo{ font-size:28px; }
     .socials{ gap:10px; }
     .socials a{ width:42px; height:42px; min-height:42px; }
-    .about-flex { flex-direction:column; align-items:flex-start; gap:14px; }
-    .about-name{ font-size:clamp(64px, 18vw, 90px); }
-    .about-name .w{ display:block; } /* موبایل: اسم دو خطی می‌شه تا هیچ‌وقت بریده نشه */
-    .about-text { margin-top:0; max-width:100%; }
     .nav-bar { padding: 10px 0; font-size: 28px; }
   }
   @media (max-width:400px){
     .logo{ font-size:20px; }
-    nav a{ font-size:10px; letter-spacing:.5px; padding:10px 3px; }
+    nav a{ font-size:13px; padding:10px 3px; }
   }
 </style>
 </head>
@@ -289,58 +295,45 @@
 
 <header>
   <div class="header-inner">
-    <a class="logo" href="#about"><span class="b">SOBHAN</span><span class="w">GANJI</span></a>
+    <a class="logo" href="/fa/"><span class="b">SOBHAN</span><span class="w">GANJI</span></a>
     <nav>
-      <a href="#about">ABOUT</a>
-      <a href="/en/listen/">LISTEN</a>
-      <a href="/en/watch/">WATCH</a>
-      <a href="/en/read/">READ</a>
-      <a href="/en/do/">DO</a>
-      <a class="fa-btn" href="/fa/">FA</a>
+      <a href="/fa/">درباره</a>
+      <a href="/fa/listen/">شنیدنی</a>
+      <a href="/fa/watch/">دیدنی</a>
+      <a href="/fa/read/">خواندنی</a>
+      <a href="/fa/do/">کردنی</a>
+      <a class="fa-btn" href="/">EN</a>
     </nav>
   </div>
 </header>
 
-<!-- HOME / ABOUT -->
 <div class="hero">
-  <img src="assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
+  <img src="../assets/Sobhan_Ganji_pic.PNG" alt="سبحان گنجی" />
 </div>
 
-<section id="about">
-  <div class="bar-wrap"><h2 class="bar" style="margin-top:0;">ABOUT</h2></div>
+<div class="bar-wrap"><h1 class="bar">درباره</h1></div>
 
-  <div class="about-block">
-    <div class="about-flex">
-      <div class="about-name-container">
-        <h1 class="about-name"><span class="b">SOBHAN</span><span class="w">GANJI</span></h1>
-      </div>
-      <p class="about-text">IS AN IRANIAN ARTIST BORN IN MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
-    </div>
-    <img class="signature" src="assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
-  </div>
-</section>
+<div class="content-block">
+  <h2 class="about-name">SOBHAN GANJI</h2>
+  <p class="about-born">BORN IN MARCH 1986</p>
+  <p class="about-text">هنرمند ایرانی است که در اسفند ۱۳۶۴ در تهران به دنیا آمده. این وب‌سایت آرشیوی از آثار هنری اوست؛ شعرها، کتاب‌ها، آهنگ‌ها، فیلم‌های کوتاه و  محصولات برند هردو.</p>
+  <img class="signature" src="../assets/signature.png" alt="امضای سبحان گنجی" />
+</div>
 
 <!-- BOTTOM SECTION: Shelves & Full-width Bars -->
 <div class="bottom-section">
-
-  <!-- قفسه بالا (از عکس شما استفاده شده) -->
   <div class="shelf-top">
-    <img src="assets/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
+    <img src="../assets/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
   </div>
-
-  <!-- نوارهای مشکی تمام‌عرض و منظم -->
   <nav class="nav-bars" aria-label="Sections">
-    <a class="nav-bar" href="/en/do/"><span>DO</span></a>
-    <a class="nav-bar" href="/en/listen/"><span>LISTEN</span></a>
-    <a class="nav-bar" href="/en/read/"><span>READ</span></a>
-    <a class="nav-bar" href="/en/watch/"><span>WATCH</span></a>
+    <a class="nav-bar" href="/fa/do/"><span>کردنی</span></a>
+    <a class="nav-bar" href="/fa/listen/"><span>شنیدنی</span></a>
+    <a class="nav-bar" href="/fa/read/"><span>خواندنی</span></a>
+    <a class="nav-bar" href="/fa/watch/"><span>دیدنی</span></a>
   </nav>
-
-  <!-- قفسه پایین (آینه‌شده از عکس شما) -->
   <div class="shelf-bottom">
-    <img src="assets/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
+    <img src="../assets/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
   </div>
-
 </div>
 
 <!-- Footer -->
