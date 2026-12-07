@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Sobhan Ganji — Iranian artist born in March 1986 in Tehran. Archive of his poems, books, songs, short films and the products he makes under the name of Hardo." />
-<link rel="icon" href="../assets/Sobhan_Ganji_icon.jpg" />
+<link rel="icon" href="assets/Sobhan_Ganji_icon.jpg" />
 <title>SOBHAN GANJI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,12 +58,10 @@
     padding:10px 9px; min-height:40px;
     display:inline-flex; align-items:center;
   }
-  nav a:hover{ color:var(--black); }
   nav a.fa-btn{
     background:var(--black); color:var(--white);
     padding:10px 14px; margin-left:6px;
   }
-  nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
 
   /* ---------- Hero ---------- */
   .hero img{ width:100%; height:auto; filter:grayscale(1); }
@@ -91,12 +89,12 @@
     position: relative;
     z-index: 2;
   }
-  
+
   /* کانتینر نام برای اعمال خطوط قرمز در پس‌زمینه */
   .about-name-container {
     position: relative;
   }
-  
+
   /* دو خط قرمز افقی که از سمت چپ می‌آیند و زیر اسم می‌روند */
   .about-name-container::before,
   .about-name-container::after {
@@ -120,7 +118,7 @@
   }
   .about-name .b{ color:var(--black); }
   .about-name .w{ color:var(--white); }
-  
+
   .about-text{
     flex:1 1 320px; max-width:550px;
     font-size:clamp(18px, 2.5vw, 24px);
@@ -128,10 +126,10 @@
     text-transform:uppercase; color:var(--white);
     margin:0 0 5px 0;
   }
-  
+
   .signature{
-    width:min(300px, 60vw); height:auto;
-    margin:60px auto 20px;
+    width:min(180px, 46vw); height:auto;
+    margin:28px auto 24px;
     filter: brightness(0) invert(1);
     position: relative; z-index: 2;
   }
@@ -145,20 +143,40 @@
     width: 100%;
   }
 
-  /* تنظیمات عکس‌های قفسه */
+  /* تنظیمات عکس‌های قفسه — باریک و چسبیده به نوارها */
   .shelf-top, .shelf-bottom {
     width: 100%;
+    height: clamp(180px, 32vw, 220px);
+    overflow: hidden;
     line-height: 0;
     position: relative;
+    background-color: var(--red);
   }
 
   .shelf-top img, .shelf-bottom img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
     /* این دستور جادویی باعث حذف پس‌زمینه سفید عکس و ترکیب آن با قرمز می‌شود */
-    mix-blend-mode: multiply; 
+    mix-blend-mode: multiply;
+    filter: brightness(0.75) contrast(1.4);
   }
+
+  /* محو شدن لبه‌های قفسه در قرمز */
+  .shelf-top::before, .shelf-top::after,
+  .shelf-bottom::before, .shelf-bottom::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .shelf-top::before, .shelf-bottom::before { top: 0; background: linear-gradient(180deg, var(--red) 0%, rgba(227, 6, 19, 0) 100%); }
+  .shelf-top::after, .shelf-bottom::after { bottom: 0; background: linear-gradient(0deg, var(--red) 0%, rgba(227, 6, 19, 0) 100%); }
 
   /* قفسه پایین (آینه شده) */
   .shelf-bottom img {
@@ -194,12 +212,16 @@
     display: block;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px; 
+    padding: 0 20px;
   }
 
-  .nav-bar:hover {
-    background-color: var(--red);
-    color: var(--black);
+  /* هاور فقط برای دستگاه‌هایی که موس دارن — تو موبایل بعد از لمس گیر نمی‌کنه */
+  @media (hover:hover){
+    nav a:hover{ color:var(--black); }
+    nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
+    .nav-bar:hover{ background-color:var(--red); color:var(--black); }
+    .socials a:hover{ background:var(--red); }
+    .footer-links a:hover{ color:var(--black); }
   }
 
   /* ---------- Footer ---------- */
@@ -227,7 +249,6 @@
     display:flex; align-items:center; justify-content:center;
     text-decoration:none; flex:0 0 auto;
   }
-  .socials a:hover{ background:var(--red); }
   .socials svg{ display:block; }
   .footer-bottom{
     max-width:1200px; margin:0 auto; padding:20px 20px 28px;
@@ -242,17 +263,25 @@
     padding:8px 0; min-height:36px;
     display:inline-flex; align-items:center;
   }
-  .footer-links a:hover{ color:var(--black); }
 
   @media (max-width:560px){
-    .logo{ font-size:30px; }
-    nav a{ font-size:14px; padding:10px 6px; }
+    .header-inner{ padding:10px 12px; gap:6px 8px; }
+    .logo{ font-size:22px; }
+    nav{ gap:2px; }
+    nav a{ font-size:11px; letter-spacing:.5px; padding:10px 3px; }
+    nav a.fa-btn{ padding:8px 8px; margin-left:2px; }
     .footer-logo{ font-size:28px; }
     .socials{ gap:10px; }
     .socials a{ width:42px; height:42px; min-height:42px; }
-    .about-flex { align-items:flex-start; gap:10px; }
-    .about-text { margin-top: 10px; }
+    .about-flex { flex-direction:column; align-items:flex-start; gap:14px; }
+    .about-name{ font-size:clamp(64px, 18vw, 90px); }
+    .about-name .w{ display:block; } /* موبایل: اسم دو خطی می‌شه تا هیچ‌وقت بریده نشه */
+    .about-text { margin-top:0; max-width:100%; }
     .nav-bar { padding: 10px 0; font-size: 28px; }
+  }
+  @media (max-width:400px){
+    .logo{ font-size:20px; }
+    nav a{ font-size:10px; letter-spacing:.5px; padding:10px 3px; }
   }
 </style>
 </head>
@@ -274,29 +303,29 @@
 
 <!-- HOME / ABOUT -->
 <div class="hero">
-  <img src="../assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
+  <img src="assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
 </div>
 
 <section id="about">
   <div class="bar-wrap"><h2 class="bar" style="margin-top:0;">ABOUT</h2></div>
-  
+
   <div class="about-block">
     <div class="about-flex">
       <div class="about-name-container">
         <h1 class="about-name"><span class="b">SOBHAN</span><span class="w">GANJI</span></h1>
       </div>
-      <p class="about-text">IS AN IRANIAN ARTIST BORN ON MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
+      <p class="about-text">IS AN IRANIAN ARTIST BORN IN MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
     </div>
-    <img class="signature" src="../assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
+    <img class="signature" src="assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
   </div>
 </section>
 
 <!-- BOTTOM SECTION: Shelves & Full-width Bars -->
 <div class="bottom-section">
-  
+
   <!-- قفسه بالا (از عکس شما استفاده شده) -->
   <div class="shelf-top">
-    <img src="../assets/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
+    <img src="assets/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
   </div>
 
   <!-- نوارهای مشکی تمام‌عرض و منظم -->
@@ -309,9 +338,9 @@
 
   <!-- قفسه پایین (آینه‌شده از عکس شما) -->
   <div class="shelf-bottom">
-    <img src="../assets/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
+    <img src="assets/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
   </div>
-  
+
 </div>
 
 <!-- Footer -->
@@ -339,12 +368,10 @@
     <span class="copy">© 2026 SOBHAN GANJI</span>
     <div class="footer-links">
       <a href="mailto:Sobhan.Ganji@Yahoo.com">EMAIL</a>
-      <a href="https://github.com/3obhan" target="_blank" rel="noopener">GITHUB</a>
       <a href="https://open.spotify.com/artist/326jmF8ho8Znjrk8ryoYny" target="_blank" rel="noopener">SPOTIFY</a>
       <a href="https://music.apple.com/us/artist/sobhan-ganji/1611798955" target="_blank" rel="noopener">APPLE MUSIC</a>
       <a href="https://www.amazon.com/author/sobhanganji" target="_blank" rel="noopener">AMAZON</a>
       <a href="https://www.imdb.com/name/nm13623573/" target="_blank" rel="noopener">IMDb</a>
-      <a href="https://www.shazam.com/artist/-/1611798955" target="_blank" rel="noopener">SHAZAM</a>
     </div>
   </div>
 </footer>
