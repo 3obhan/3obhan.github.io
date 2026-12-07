@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Sobhan Ganji — Iranian artist born in March 1986 in Tehran. Archive of his poems, books, songs, short films and the products he makes under the name of Hardo." />
-<link rel="icon" href="../assets/Sobhan_Ganji_icon.jpg" />
+<link rel="icon" href="../assets/Sobhan_Ganji_icon.PNG" />
 <title>SOBHAN GANJI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
     font-family:"Oswald", Arial, sans-serif;
     color:var(--white);
     background-color:var(--red);
-    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 16px);
+    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.1) 0 2px, rgba(0,0,0,0) 2px 16px);
     -webkit-font-smoothing:antialiased;
   }
   img{ display:block; max-width:100%; }
@@ -34,95 +34,77 @@
   header{
     position:sticky; top:0; z-index:50;
     background-color:var(--red);
-    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 16px);
+    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.1) 0 2px, rgba(0,0,0,0) 2px 16px);
     border-bottom:4px solid var(--black);
   }
   .header-inner{
     max-width:1200px; margin:0 auto;
     display:flex; align-items:center; justify-content:space-between;
     flex-wrap:wrap; gap:6px 14px;
-    padding:10px 20px;
+    padding:15px 20px;
   }
   .logo{
     font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:34px; letter-spacing:2px; line-height:1;
+    font-size:38px; letter-spacing:1px; line-height:1;
     text-decoration:none; white-space:nowrap;
   }
   .logo .b{ color:var(--black); }
   .logo .w{ color:var(--white); }
   nav{ display:flex; align-items:center; flex-wrap:wrap; gap:2px 4px; }
   nav a{
-    font-weight:600; font-size:15px; letter-spacing:2px;
+    font-family:"Oswald",sans-serif;
+    font-weight:700; font-size:17px; letter-spacing:0;
     text-decoration:none; color:var(--white);
     padding:10px 9px; min-height:40px;
     display:inline-flex; align-items:center;
   }
   nav a.fa-btn{
+    font-family:"Bebas Neue","Oswald",sans-serif;
     background:var(--black); color:var(--white);
-    padding:10px 14px; margin-left:6px;
-  }
-  @media (hover:hover){
-    nav a:hover{ color:var(--black); }
-    nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
-    .nav-bar:hover{ background-color:var(--red); color:var(--black); }
+    padding:10px 14px; margin-inline-start:6px;
+    font-size:16px; letter-spacing:2px;
   }
 
   /* ---------- Hero ---------- */
   .hero img{ width:100%; height:auto; filter:grayscale(1); }
 
-  /* ---------- Section bars (ABOUT) ---------- */
+  /* ---------- Section bars ---------- */
   .bar-wrap{ background:var(--black); width: 100%; }
   .bar{
-    background:var(--black); color:var(--white);
-    font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:clamp(26px, 5.5vw, 38px);
-    letter-spacing:4px; line-height:1;
-    padding:10px 20px 8px;
+    background:var(--black); color:var(--red);
+    font-family:"Bebas Neue","Oswald",sans-serif; font-weight:900;
+    font-size:clamp(32px, 5.5vw, 45px);
+    letter-spacing:0; line-height:1.5;
+    padding:12px 20px 10px;
     max-width:1200px; margin:0 auto;
   }
 
-  /* ---------- About ---------- */
-  .about-block{
+  /* ---------- Content ---------- */
+  .content-block{
     max-width:1200px; margin:0 auto;
-    padding:24px 20px 40px;
-    position: relative;
-    overflow: hidden;
-  }
-  .about-flex{
-    display:flex; flex-wrap:wrap; gap:10px 40px; align-items:flex-end;
-    position: relative;
-    z-index: 2;
+    padding:34px 20px 40px;
   }
 
-  .about-name-container { position: relative; }
-  .about-name-container::before,
-  .about-name-container::after {
-    content: "";
-    position: absolute;
-    left: -100vw; width: 200vw; height: 14px;
-    background-color: rgba(139, 0, 0, 0.8);
-    z-index: -1;
-  }
-  .about-name-container::before { top: 25%; }
-  .about-name-container::after { top: 65%; }
-
+  /* ---------- About (home) ---------- */
   .about-name{
     font-family:"Bebas Neue","Oswald",sans-serif;
-    font-size:clamp(80px, 13vw, 140px);
-    line-height:.8; letter-spacing:2px;
-    margin:0; white-space:nowrap;
-    position: relative;
+    font-size:clamp(64px, 13vw, 120px);
+    line-height:1; letter-spacing:2px; color:var(--white);
+    text-align:center; margin:6px 0 10px;
   }
-  .about-name .b{ color:var(--black); }
-  .about-name .w{ color:var(--white); }
-
+  .about-born{
+    font-family:"Oswald",sans-serif;
+    font-weight:600; font-size:clamp(15px, 2.2vw, 20px);
+    letter-spacing:4px; color:var(--white);
+    text-align:center; margin:0 0 30px;
+  }
   .about-text{
-    flex:1 1 320px; max-width:560px;
-    font-size:clamp(19px, 2.6vw, 27px);
-    font-weight:500; line-height:1.45; letter-spacing:.5px;
-    text-transform:uppercase; color:var(--white);
-    margin:0 0 10px 0;
+    font-family:"Oswald",sans-serif; font-weight:700;
+    font-size:clamp(18px, 2.5vw, 24px);
+    line-height:2; color:var(--white);
+    max-width:820px; margin:0 auto;
   }
+
   .signature{
     width:min(180px, 46vw); height:auto;
     margin:28px auto 24px;
@@ -138,51 +120,38 @@
     flex-direction: column;
     width: 100%;
   }
-
-  /* Shelf photos: the white photo is multiplied onto the red background,
-     so white becomes red and only the shelf edge and grey gradient show
-     as a darker-red relief — no white band. brightness(0.8) deepens the
-     relief so the shelf stays visible. Red gradient overlays fade the
-     top and bottom edges into the background. */
   .shelf-top, .shelf-bottom {
     width: 100%;
+    height: clamp(180px, 32vw, 220px);
+    overflow: hidden;
     line-height: 0;
     position: relative;
     background-color: var(--red);
   }
-
   .shelf-top img, .shelf-bottom img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
     mix-blend-mode: multiply;
     filter: brightness(0.75) contrast(1.4);
   }
-
   .shelf-top::before, .shelf-top::after,
   .shelf-bottom::before, .shelf-bottom::after {
     content: "";
     position: absolute;
-    left: 0; right: 0;
+    left: 0;
+    right: 0;
     height: 12%;
     pointer-events: none;
     z-index: 1;
   }
-  .shelf-top::before, .shelf-bottom::before {
-    top: 0;
-    background: linear-gradient(180deg, var(--red) 0%, rgba(227,6,19,0) 100%);
-  }
-  .shelf-top::after, .shelf-bottom::after {
-    bottom: 0;
-    background: linear-gradient(0deg, var(--red) 0%, rgba(227,6,19,0) 100%);
-  }
-
-  /* Mirrored bottom shelf */
+  .shelf-top::before, .shelf-bottom::before { top: 0; background: linear-gradient(180deg, var(--red) 0%, rgba(227, 6, 19, 0) 100%); }
+  .shelf-top::after, .shelf-bottom::after { bottom: 0; background: linear-gradient(0deg, var(--red) 0%, rgba(227, 6, 19, 0) 100%); }
   .shelf-bottom img {
     transform: scaleY(-1);
   }
-
-  /* Black bars, full-width and even */
   .nav-bars {
     display: flex;
     flex-direction: column;
@@ -191,33 +160,39 @@
     z-index: 5;
     gap: 4px;
   }
-
   .nav-bar {
     display: block;
     width: 100%;
-    background-color: #000000;
+    background-color: var(--black);
     color: var(--white);
     text-decoration: none;
-    font-family: "Bebas Neue", "Oswald", sans-serif;
-    font-size: clamp(30px, 6vw, 42px);
-    letter-spacing: 4px;
-    line-height: 1;
-    padding: 14px 0;
+    font-family: "Bebas Neue","Oswald",sans-serif; font-weight:900;
+    font-size: clamp(32px, 5.5vw, 45px);
+    letter-spacing: 0;
+    line-height: 1.5;
+    padding: 12px 0;
     transition: background-color 0.2s;
   }
-
-  /* Align text with header and ABOUT */
   .nav-bar span {
     display: block;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
   }
+  .nav-bar.current{ background-color:var(--red); color:var(--black); }
+
+  @media (hover:hover){
+    nav a:hover{ color:var(--black); }
+    nav a.fa-btn:hover{ background:var(--white); color:var(--black); }
+    .nav-bar:hover{ background-color:var(--red); color:var(--black); }
+    .socials a:hover{ background:var(--red); }
+    .footer-links a:hover{ color:var(--black); }
+  }
 
   /* ---------- Footer ---------- */
   footer{
     background-color:var(--red);
-    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 16px);
+    background-image:repeating-linear-gradient(180deg, rgba(0,0,0,.1) 0 2px, rgba(0,0,0,0) 2px 16px);
   }
   .footer-strip{ background:var(--white); }
   .footer-strip-inner{
@@ -239,7 +214,6 @@
     display:flex; align-items:center; justify-content:center;
     text-decoration:none; flex:0 0 auto;
   }
-  .socials a:hover{ background:var(--red); }
   .socials svg{ display:block; }
   .footer-bottom{
     max-width:1200px; margin:0 auto; padding:20px 20px 28px;
@@ -254,18 +228,21 @@
     padding:8px 0; min-height:36px;
     display:inline-flex; align-items:center;
   }
-  .footer-links a:hover{ color:var(--black); }
 
   @media (max-width:560px){
-    .logo{ font-size:28px; }
-    nav a{ font-size:13px; padding:10px 6px; }
+    .header-inner{ padding:10px 12px; gap:6px 8px; }
+    .logo{ font-size:22px; }
+    nav{ gap:2px; }
+    nav a{ font-size:14px; padding:10px 3px; }
+    nav a.fa-btn{ padding:8px 8px; margin-inline-start:2px; font-size:13px; }
     .footer-logo{ font-size:28px; }
     .socials{ gap:10px; }
     .socials a{ width:42px; height:42px; min-height:42px; }
-    .about-name{ font-size:clamp(64px, 18vw, 90px); }
-    .about-flex { flex-direction:column; align-items:flex-start; gap:14px; }
-    .about-text { margin-top: 0; max-width:100%; }
-    .nav-bar { padding: 12px 0; }
+    .nav-bar { padding: 10px 0; font-size: 28px; }
+  }
+  @media (max-width:400px){
+    .logo{ font-size:20px; }
+    nav a{ font-size:13px; padding:10px 3px; }
   }
 </style>
 </head>
@@ -273,9 +250,9 @@
 
 <header>
   <div class="header-inner">
-    <a class="logo" href="#about"><span class="b">SOBHAN</span><span class="w">GANJI</span></a>
+    <a class="logo" href="/en/"><span class="b">SOBHAN</span><span class="w">GANJI</span></a>
     <nav>
-      <a href="#about">ABOUT</a>
+      <a href="/en/">ABOUT</a>
       <a href="/en/listen/">LISTEN</a>
       <a href="/en/watch/">WATCH</a>
       <a href="/en/read/">READ</a>
@@ -285,45 +262,32 @@
   </div>
 </header>
 
-<!-- HOME / ABOUT -->
 <div class="hero">
-  <img src="../assets/Sobhan_Ganji_pic.jpg" alt="Black-and-white portrait of Sobhan Ganji" />
+  <img src="../assets/Sobhan_Ganji_pic.PNG" alt="Black-and-white portrait of Sobhan Ganji" />
 </div>
 
-<section id="about">
-  <div class="bar-wrap"><h2 class="bar" style="margin-top:0;">ABOUT</h2></div>
-  <div class="about-block">
-    <div class="about-flex">
-      <div class="about-name-container">
-        <h1 class="about-name"><span class="b">SOBHAN</span><br /><span class="w">GANJI</span></h1>
-      </div>
-      <p class="about-text">IS AN IRANIAN ARTIST BORN IN MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
-    </div>
-    <img class="signature" src="../assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
-  </div>
-</section>
+<div class="bar-wrap"><h1 class="bar">ABOUT</h1></div>
+
+<div class="content-block">
+  <h2 class="about-name">SOBHAN GANJI</h2>
+  <p class="about-text">IS AN IRANIAN ARTIST BORN IN MARCH 1986 IN TEHRAN. AND THIS WEBSITE WILL BE AN ARCHIVE FOR HIS ARTISTIC WORKS LIKE HIS POEMS, BOOKS, SONGS, SHORT FILMS AND TWO PRODUCTS HE MAKES UNDER THE NAME OF HARDO</p>
+  <img class="signature" src="../assets/signature.png" alt="Calligraphy signature of Sobhan Ganji" />
+</div>
 
 <!-- BOTTOM SECTION: Shelves & Full-width Bars -->
 <div class="bottom-section">
-
-  <!-- Top shelf -->
   <div class="shelf-top">
     <img src="../assets/shelf.jpg" alt="Shelf Top" aria-hidden="true" />
   </div>
-
-  <!-- Black bars, full-width and even -->
   <nav class="nav-bars" aria-label="Sections">
     <a class="nav-bar" href="/en/do/"><span>DO</span></a>
     <a class="nav-bar" href="/en/listen/"><span>LISTEN</span></a>
     <a class="nav-bar" href="/en/read/"><span>READ</span></a>
     <a class="nav-bar" href="/en/watch/"><span>WATCH</span></a>
   </nav>
-
-  <!-- Bottom shelf (mirrored) -->
   <div class="shelf-bottom">
     <img src="../assets/shelf.jpg" alt="Shelf Bottom" aria-hidden="true" />
   </div>
-
 </div>
 
 <!-- Footer -->
@@ -351,12 +315,10 @@
     <span class="copy">© 2026 SOBHAN GANJI</span>
     <div class="footer-links">
       <a href="mailto:Sobhan.Ganji@Yahoo.com">EMAIL</a>
-      <a href="https://github.com/3obhan" target="_blank" rel="noopener">GITHUB</a>
       <a href="https://open.spotify.com/artist/326jmF8ho8Znjrk8ryoYny" target="_blank" rel="noopener">SPOTIFY</a>
       <a href="https://music.apple.com/us/artist/sobhan-ganji/1611798955" target="_blank" rel="noopener">APPLE MUSIC</a>
       <a href="https://www.amazon.com/author/sobhanganji" target="_blank" rel="noopener">AMAZON</a>
       <a href="https://www.imdb.com/name/nm13623573/" target="_blank" rel="noopener">IMDb</a>
-      <a href="https://www.shazam.com/artist/-/1611798955" target="_blank" rel="noopener">SHAZAM</a>
     </div>
   </div>
 </footer>
