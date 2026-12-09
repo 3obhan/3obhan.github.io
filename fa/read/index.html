@@ -269,6 +269,20 @@
     .logo{ font-size:20px; }
     nav a{ font-size:13px; padding:10px 3px; }
   }
+
+/* کشویی زیربخش‌ها در صفحهٔ همان آرشیو */
+.archive-accordion-list{display:flex;flex-direction:column;gap:8px;max-width:1000px;margin:0 auto}
+.archive-accordion{background:#000;border:1px solid rgba(255,255,255,.14);color:#fff}
+.archive-accordion>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;font-family:"Vazirmatn",Tahoma,sans-serif;font-size:clamp(20px,3vw,30px);font-weight:900}
+.archive-accordion>summary::-webkit-details-marker{display:none}
+.archive-accordion>summary::after{content:"+";font:400 27px/1 Arial,sans-serif;color:#E30613}
+.archive-accordion[open]>summary{color:#E30613}
+.archive-accordion[open]>summary::after{content:"−"}
+.archive-accordion-panel{padding:0 22px 18px;border-top:1px solid #333;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:"Vazirmatn",Tahoma,sans-serif}
+.archive-accordion-panel p{margin:14px 0 0;color:#bbb;font-size:15px}
+.archive-accordion-panel a{display:inline-flex;margin-top:12px;padding:9px 14px;background:#E30613;color:#000;font-weight:900;white-space:nowrap}
+.archive-accordion-panel a:hover{background:#fff}
+
 </style>
 </head>
 <body>
@@ -296,25 +310,10 @@
 <div class="content-block">
   <p class="content-intro">سه آرشیو مستقل</p>
 
-  <div class="archive-grid">
-    <a class="archive-card" href="/fa/read/poetry/">
-      <span class="no">01 / READ</span>
-      <span class="card-title">شعر</span>
-      <span class="card-desc">آرشیو شعرها</span>
-      <span class="card-link">↗</span>
-    </a>
-    <a class="archive-card" href="/fa/read/notes/">
-      <span class="no">02 / READ</span>
-      <span class="card-title">یادداشت</span>
-      <span class="card-desc">یادداشت‌ها و جستارها</span>
-      <span class="card-link">↗</span>
-    </a>
-    <a class="archive-card" href="/fa/read/books/">
-      <span class="no">03 / READ</span>
-      <span class="card-title">کتاب</span>
-      <span class="card-desc">کتاب‌های فارسی و انگلیسی</span>
-      <span class="card-link">↗</span>
-    </a>
+  <div class="archive-accordion-list">
+    <details class="archive-accordion"><summary><span>01 / READ — شعر</span></summary><div class="archive-accordion-panel"><div><p>آرشیو شعرها</p></div><a href="/fa/read/poetry/">ورود به آرشیو ↗</a></div></details>
+    <details class="archive-accordion"><summary><span>02 / READ — یادداشت</span></summary><div class="archive-accordion-panel"><div><p>یادداشت‌ها و جستارها</p></div><a href="/fa/read/notes/">ورود به آرشیو ↗</a></div></details>
+    <details class="archive-accordion"><summary><span>03 / READ — کتاب</span></summary><div class="archive-accordion-panel"><div><p>کتاب‌های فارسی و انگلیسی</p></div><a href="/fa/read/books/">ورود به آرشیو ↗</a></div></details>
   </div>
 
   <img class="signature" src="../../assets/signature.png" alt="امضای سبحان گنجی" />
@@ -369,5 +368,11 @@
   </div>
 </footer>
 
-</body>
+<script>
+document.querySelectorAll('.archive-accordion').forEach(function(item){
+ item.addEventListener('toggle',function(){
+  if(item.open)item.parentElement.querySelectorAll(':scope > .archive-accordion[open]').forEach(function(other){if(other!==item)other.open=false;});
+ });
+});
+</script></body>
 </html>
