@@ -1,0 +1,1517 @@
+(function () {
+  'use strict';
+
+  var LANG_KEY = 'sg_lang_v1';
+  var DATA = window.SG_DATA || {};
+  var POEMS = window.SG_POEMS || [];
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  var FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+  function toFaDigits(v) {
+    return String(v == null ? '' : v).replace(/\d/g, function (d) {
+      return FA_DIGITS[Number(d)];
+    });
+  }
+
+  function toEnDigits(v) {
+    return String(v == null ? '' : v).replace(/[۰-۹]/g, function (d) {
+      return String(FA_DIGITS.indexOf(d));
+    });
+  }
+
+  function fmtDigits(v, isFa) {
+    return isFa ? toFaDigits(v) : toEnDigits(v);
+  }
+
+  function fmtPct(v, isFa) {
+    var n = Math.round(v);
+    return isFa ? toFaDigits(n) + '٪' : n + '%';
+  }
+
+  function getLang() {
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      return saved === 'fa' ? 'fa' : 'en';
+    } catch (e) {
+      return 'en';
+    }
+  }
+
+  function setLang(lang) {
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch (e) {
+      // ignore storage errors
+    }
+    applyLangAttr(lang);
+  }
+
+  function applyLangAttr(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.body.classList.remove('lang-fa', 'lang-en');
+    document.body.classList.add(lang === 'fa' ? 'lang-fa' : 'lang-en');
+  }
+
+  function consumeUrlParams() {
+    var mode = '';
+    try {
+      if (typeof URLSearchParams === 'undefined') return mode;
+      var sp = new URLSearchParams(window.location.search);
+      var qLang = sp.get('lang');
+      if (qLang === 'fa' || qLang === 'en') {
+        setLang(qLang);
+      }
+      mode = (sp.get('mode') || '').toLowerCase();
+      if ((sp.has('lang') || sp.has('mode')) && window.history && window.history.replaceState) {
+        sp.delete('lang');
+        sp.delete('mode');
+        var rest = sp.toString();
+        var nextUrl = window.location.pathname + (rest ? '?' + rest : '') + window.location.hash;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch (e) {
+      // ignore URL parsing errors
+    }
+    return mode;
+  }
+
+  function openLegalModal(type) {
+    var modal = document.getElementById('sg-legal-modal');
+    var titleEl = document.getElementById('sg-legal-title');
+    var bodyEl = document.getElementById('sg-legal-body');
+    if (!modal || !titleEl || !bodyEl) return;
+
+    var lang = getLang();
+    var isFa = lang === 'fa';
+    if (type === 'privacy') {
+      titleEl.textContent = isFa ? 'حریم خصوصی و داده‌های کاربر' : 'Privacy & Static Architecture';
+      bodyEl.textContent = isFa
+        ? 'این وب‌سایت به‌صورت کامل ایستا (Static) اجرا می‌شود و هیچ‌گونه ردیاب، کوکی تبلیغاتی یا پایگاه داده سمت سرور برای ذخیره اطلاعات شخصی ندارد. تنها ترجیح زبان در مرورگر شما (localStorage) نگهداری می‌شود.'
+        : 'This archive operates as a pure static web build without advertising trackers, server databases, or profiling cookies. Only your language preference remains locally in your browser.';
+    } else {
+      titleEl.textContent = isFa ? 'مجوز آثار و حق نشر' : 'Copyright & Works License';
+      bodyEl.textContent = isFa
+        ? 'کلیه شعرها، کتاب‌ها، یادداشت‌ها، آثار موسیقایی، پادکست‌ها، فیلم‌های کوتاه و طراحی‌ها تحت نام سبحان گنجی و ابزارهای «منطک» و «آقای دادگر» تحت نام شرکت «هر دو» منتشر شده‌اند.'
+        : 'All poems, books, essays, music releases, podcasts, short films, graphic works, and Hardo tools (Mantec & Mr Judge) are published by Sobhan Ganji.';
+    }
+    modal.classList.add('is-open');
+  }
+
+  function injectSharedChrome(activeKey, onRerender) {
+    var lang = getLang();
+    var isFa = lang === 'fa';
+    applyLangAttr(lang);
+
+    var headerSlot = document.getElementById('sg-header');
+    if (headerSlot) {
+      var brandHtml = isFa
+        ? '<span class="brand-black">سبحان</span><span class="brand-white">گنجی</span>'
+        : '<span class="brand-black">SOBHAN</span><span class="brand-white">GANJI</span>';
+
+      var links = [
+        { key: 'listen', href: './listen.html', en: 'LISTEN', fa: 'شنیدنی' },
+        { key: 'watch', href: './watch.html', en: 'WATCH', fa: 'دیدنی' },
+        { key: 'read', href: './read.html', en: 'READ', fa: 'خواندنی' },
+        { key: 'do', href: './do.html', en: 'DO', fa: 'کردنی' },
+      ];
+
+      var navHtml = links
+        .map(function (l) {
+          var activeCls = activeKey === l.key ? ' is-active' : '';
+          return (
+            '<a class="nav-link' + activeCls + '" href="' + l.href + '">' +
+            (isFa ? l.fa : l.en) +
+            '</a>'
+          );
+        })
+        .join('');
+
+      headerSlot.innerHTML =
+        '<header class="site-header">' +
+        '<div class="nav-inner">' +
+        '<a class="brand-mark" href="./index.html" aria-label="Home / About">' + brandHtml + '</a>' +
+        '<nav class="nav-links" aria-label="' + (isFa ? 'بخش‌های سایت' : 'Site sections') + '">' +
+        navHtml +
+        '</nav>' +
+        '<button type="button" id="sg-lang-toggle" class="lang-btn">' + (isFa ? 'EN' : 'FA') + '</button>' +
+        '</div></header>';
+
+      var langBtn = document.getElementById('sg-lang-toggle');
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          setLang(getLang() === 'fa' ? 'en' : 'fa');
+          injectSharedChrome(activeKey, onRerender);
+          if (typeof onRerender === 'function') onRerender();
+        });
+      }
+    }
+
+    var footerSlot = document.getElementById('sg-footer');
+    if (footerSlot) {
+      var linksData = DATA.STUDIO_LINKS || {};
+      footerSlot.innerHTML =
+        '<footer class="site-footer" id="contact">' +
+        '<div class="container">' +
+        '<div class="footer-top">' +
+        '<div>' +
+        '<p class="eyebrow" style="color:rgba(255,255,255,0.9);">' +
+        (isFa ? 'ارتباط مستقیم و پیوندها' : 'DIRECT LINKS & STUDIO') +
+        '</p>' +
+        '<div class="font-condensed" style="font-size:clamp(26px,4vw,44px);font-weight:700;color:#fff;text-transform:uppercase;">' +
+        (isFa ? 'سبحان گنجی و شرکت هر دو' : 'SOBHAN GANJI · HARDO') +
+        '</div></div></div>' +
+        '<div class="footer-links">' +
+        '<a href="' + esc(linksData.mantecUrl || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer">' + (isFa ? 'اپلیکیشن منطک ↗' : 'MANTEC APP ↗') + '</a>' +
+        '<a href="' + esc(linksData.mrJudgeUrl || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer">' + (isFa ? 'اپلیکیشن آقای دادگر ↗' : 'MR JUDGE APP ↗') + '</a>' +
+        '<a href="' + esc(linksData.github || 'https://github.com/3obhan') + '" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>' +
+        '<a href="mailto:' + esc(linksData.email || 'Sobhan.Ganji@Yahoo.com') + '">EMAIL ↗</a>' +
+        '<a href="' + esc(linksData.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer">SPOTIFY ↗</a>' +
+        '<a href="' + esc(linksData.youtubePlaylist || '#') + '" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>' +
+        '<a href="' + esc(linksData.amazonShort || '#') + '" target="_blank" rel="noopener noreferrer">AMAZON ↗</a>' +
+        '<button type="button" id="sg-privacy-btn" style="background:none;border:none;font-weight:800;cursor:pointer;padding:0;color:inherit;">' + (isFa ? 'حریم خصوصی' : 'PRIVACY') + '</button>' +
+        '<button type="button" id="sg-license-btn" style="background:none;border:none;font-weight:800;cursor:pointer;padding:0;color:inherit;">' + (isFa ? 'مجوز آثار' : 'LICENSE') + '</button>' +
+        '</div>' +
+        '<div class="footer-bottom">' +
+        '<span>' +
+        (isFa
+          ? '© ۱۴۰۵ سبحان گنجی و شرکت هر دو — نسخه گیت‌هاب'
+          : '© 2026 SOBHAN GANJI & HARDO COMPANY — GITHUB PAGES EDITION.') +
+        '</span>' +
+        '<a class="enamad-badge" referrerPolicy="origin" target="_blank" rel="noopener noreferrer" href="' +
+        esc(linksData.enamadUrl || 'https://trustseal.enamad.ir/') + '" aria-label="eNamad">' +
+        '<img referrerpolicy="origin" src="./assets/enamad.png" alt="eNamad Trust Seal" />' +
+        '</a></div></div></footer>';
+
+      var privBtn = document.getElementById('sg-privacy-btn');
+      if (privBtn) privBtn.addEventListener('click', function () { openLegalModal('privacy'); });
+      var licBtn = document.getElementById('sg-license-btn');
+      if (licBtn) licBtn.addEventListener('click', function () { openLegalModal('license'); });
+    }
+
+    if (!document.getElementById('sg-legal-modal')) {
+      var overlayHtml =
+        '<div id="sg-legal-modal" class="modal-backdrop" role="dialog" aria-modal="true">' +
+        '<div class="modal-box">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+        '<h3 id="sg-legal-title" class="font-condensed" style="margin:0;font-size:24px;"></h3>' +
+        '<button type="button" id="sg-close-legal" class="btn">✕</button></div>' +
+        '<p id="sg-legal-body" style="font-size:14px;line-height:1.8;color:#d4d4d8;margin:0;"></p>' +
+        '</div></div>';
+
+      var wrap = document.createElement('div');
+      wrap.innerHTML = overlayHtml;
+      document.body.appendChild(wrap);
+
+      document.getElementById('sg-close-legal').addEventListener('click', function () {
+        document.getElementById('sg-legal-modal').classList.remove('is-open');
+      });
+      document.getElementById('sg-legal-modal').addEventListener('click', function (e) {
+        if (e.target.id === 'sg-legal-modal') e.target.classList.remove('is-open');
+      });
+    }
+  }
+
+  function dedicatedBackStripHtml(isFa) {
+    return (
+      '<div class="dedicated-back-strip">' +
+      '<div class="dedicated-back-inner">' +
+      '<a href="./index.html" class="dedicated-back-link">' +
+      (isFa ? '→ بازگشت به صفحه اصلی' : '← Back to Home Page') +
+      '</a>' +
+      '<span class="font-mono-tabular" style="color:#888888;text-transform:uppercase;">' +
+      (isFa ? 'صفحه اختصاصی بخش' : 'DEDICATED SECTION PAGE') +
+      '</span>' +
+      '</div></div>'
+    );
+  }
+
+  /* ==================== HOME / ABOUT PAGE (CONCISE ACCORDION DRAWERS) ==================== */
+  function initHomePage() {
+    consumeUrlParams();
+    var root = document.getElementById('home-root');
+    var bio = DATA.ARTIST_BIO || {};
+    var albums = DATA.STORE_ALBUMS || [];
+    var books = DATA.STORE_BOOKS || [];
+    var enBooks = DATA.ENGLISH_BOOKS || [];
+    var notes = DATA.NOTES_DATA || [];
+    var films = DATA.STORE_FILMS || [];
+    var playlists = DATA.VIDEO_PLAYLISTS_DATA || [];
+    var apps = DATA.HARDO_APPS || [];
+
+    var openState = {
+      about: true,
+      do: false,
+      listen: false,
+      read: false,
+      watch: false,
+    };
+
+    var studioAlbums = albums.filter(function (a) { return a.releaseKind === 'album'; });
+    var epCount = albums.filter(function (a) { return a.releaseKind === 'ep'; }).length;
+    var singleCount = albums.filter(function (a) { return a.releaseKind === 'single'; }).length;
+
+    function briefPanelHtml(key, isFa) {
+      if (!openState[key]) return '';
+      var mantec = apps[0] || {};
+      var mrJudge = apps[1] || {};
+      var arrowChar = isFa ? '←' : '→';
+
+      if (key === 'do') {
+        return (
+          '<div class="accordion-brief-panel"><div class="accordion-brief-inner">' +
+          '<div class="brief-visual-grid-3">' +
+          '<a href="./do.html" class="brief-logo-card">' +
+          '<div class="brief-logo-thumb" style="background:#fff;"><img src="./assets/Hardo_Logo.png" alt="Hardo" /></div>' +
+          '<div style="min-width:0;"><div style="font-size:13px;font-weight:800;">' + (isFa ? 'شرکت هر دو' : 'Hardo') + '</div>' +
+          '<div class="font-mono-tabular" style="font-size:11px;color:#999;">' + (isFa ? fmtDigits(2, true) + ' ابزار زنده' : '2 Live Apps') + '</div></div></a>' +
+          '<a href="' + esc(mantec.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="brief-logo-card">' +
+          '<div class="brief-logo-thumb"><img src="./assets/Mantec_Logo.png" alt="Mantec" /></div>' +
+          '<div style="min-width:0;"><div style="font-size:13px;font-weight:800;">' + (isFa ? 'منطک ↗' : 'Mantec ↗') + '</div>' +
+          '<div class="font-mono-tabular" style="font-size:10px;color:#999;">' + (isFa ? 'سنجش منطق' : 'Logic Auditor') + '</div></div></a>' +
+          '<a href="' + esc(mrJudge.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="brief-logo-card">' +
+          '<div class="brief-logo-thumb"><img src="./assets/Mr-Judge_Logo.png" alt="Mr Judge" /></div>' +
+          '<div style="min-width:0;"><div style="font-size:13px;font-weight:800;">' + (isFa ? 'آقای دادگر ↗' : 'Mr Judge ↗') + '</div>' +
+          '<div class="font-mono-tabular" style="font-size:10px;color:#999;">' + (isFa ? 'داوری ۰ تا ۱۰۰' : '0–100 Arbitrator') + '</div></div></a>' +
+          '</div>' +
+          '<a href="./do.html" class="btn btn-red">' + (isFa ? 'صفحه کردنی ' : 'Open DO ') + arrowChar + '</a>' +
+          '</div></div>'
+        );
+      }
+
+      if (key === 'listen') {
+        var coverTiles = studioAlbums.slice(0, 4)
+          .map(function (al) {
+            return (
+              '<a href="./listen.html" class="brief-media-tile is-square">' +
+              '<img src="' + esc(al.artworkUrl || './assets/listen_page.jpg') + '" alt="' + esc(al.title) + '" />' +
+              '<span class="brief-media-cap">' + esc(al.title) + '</span></a>'
+            );
+          })
+          .join('');
+        return (
+          '<div class="accordion-brief-panel"><div class="accordion-brief-inner">' +
+          '<div class="brief-visual-grid-4">' + coverTiles + '</div>' +
+          '<div class="brief-listen-meta font-mono-tabular" style="font-weight:400;color:#aaa;">' +
+          '<span>' + (isFa ? fmtDigits(studioAlbums.length, true) + ' آلبوم' : studioAlbums.length + ' Albums') + '</span>' +
+          '<span>' + (isFa ? fmtDigits(epCount, true) + ' مینی‌آلبوم' : epCount + ' EPs') + '</span>' +
+          '<span>' + (isFa ? fmtDigits(singleCount, true) + ' تک‌ترک' : singleCount + ' Singles') + '</span>' +
+          '<span style="color:#e7010e;font-weight:700;">' + (isFa ? 'پادکست' : 'Podcasts') + '</span>' +
+          '</div>' +
+          '<a href="./listen.html" class="btn btn-red">' + (isFa ? 'صفحه شنیدنی ' : 'Open LISTEN ') + arrowChar + '</a>' +
+          '</div></div>'
+        );
+      }
+
+      if (key === 'read') {
+        var readTilesHtml = isFa
+          ? '<div class="brief-visual-grid-3">' +
+            '<a href="./read.html" class="brief-stat-card"><div style="font-size:14px;font-weight:800;color:#fff;">کتاب‌ها</div><div class="brief-stat-sub">' + fmtDigits(books.length, true) + ' کتاب</div></a>' +
+            '<a href="./read.html" class="brief-stat-card"><div style="font-size:14px;font-weight:800;color:#fff;">شعرها</div><div class="brief-stat-sub">' + fmtDigits(POEMS.length, true) + ' شعر</div></a>' +
+            '<a href="./read.html" class="brief-stat-card"><div style="font-size:14px;font-weight:800;color:#fff;">یادداشت‌ها</div><div class="brief-stat-sub">' + fmtDigits(notes.length, true) + ' یادداشت</div></a>' +
+            '</div>'
+          : '<div class="brief-visual-grid-3">' +
+            enBooks
+              .map(function (b) {
+                return (
+                  '<a href="' + esc(b.amazonUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="brief-book-paper">' +
+                  '<div style="font-size:12px;font-weight:800;line-height:1.35;">' + esc(b.titleEn) + '</div>' +
+                  '<span class="font-mono-tabular" style="font-size:10px;font-weight:700;color:#e7010e;">Amazon ↗</span>' +
+                  '</a>'
+                );
+              })
+              .join('') +
+            '</div>';
+        return (
+          '<div class="accordion-brief-panel"><div class="accordion-brief-inner">' +
+          '<a href="./read.html" class="brief-read-thumb"><img src="./assets/read_page.jpg" alt="Read" /></a>' +
+          readTilesHtml +
+          '<a href="./read.html" class="btn btn-red">' + (isFa ? 'صفحه خواندنی ' : 'Open READ ') + arrowChar + '</a>' +
+          '</div></div>'
+        );
+      }
+
+      var watchThumbs = [
+        { img: './assets/watch_page.jpg', focus: '76% 18%', label: isFa ? fmtDigits(films.length, true) + ' فیلم کوتاه' : films.length + ' Films' },
+        { img: 'https://i.ytimg.com/vi/AkU3_JLjzQ8/hqdefault.jpg', focus: 'center', label: isFa ? fmtDigits(playlists.length, true) + ' پلی‌لیست' : playlists.length + ' Playlists' },
+        { img: 'https://i.ytimg.com/vi/YpRcRocLmIA/hqdefault.jpg', focus: 'center', label: isFa ? 'طراحی‌ها' : 'Designs' },
+      ];
+      var watchTilesHtml = watchThumbs
+        .map(function (w) {
+          return (
+            '<a href="./watch.html" class="brief-media-tile is-video">' +
+            '<img src="' + esc(w.img) + '" alt="' + esc(w.label) + '" style="object-position:' + esc(w.focus) + ';" />' +
+            '<span class="brief-media-cap">' + esc(w.label) + '</span></a>'
+          );
+        })
+        .join('');
+      return (
+        '<div class="accordion-brief-panel"><div class="accordion-brief-inner">' +
+        '<div class="brief-visual-grid-3">' + watchTilesHtml + '</div>' +
+        '<a href="./watch.html" class="btn btn-red">' + (isFa ? 'صفحه دیدنی ' : 'Open WATCH ') + arrowChar + '</a>' +
+        '</div></div>'
+      );
+    }
+
+    function render() {
+      var lang = getLang();
+      var isFa = lang === 'fa';
+      var faBody = (bio.summary || '').replace(/^سبحان گنجی\s*/, '');
+      var enBody = (bio.summaryEn || '').replace(/^SOBHAN GANJI\s*/, '');
+
+      var bioHtml = isFa
+        ? '<p class="about-copy-fa"><span class="about-inline-mark"><span class="brand-black">سبحان</span><span class="brand-white">گنجی</span></span>' + esc(faBody) + '</p>'
+        : '<p class="about-copy-en"><span class="about-inline-mark"><span class="brand-black">SOBHAN</span><span class="brand-white">GANJI</span></span>' + esc(enBody) + '</p>';
+
+      var barsConfig = [
+        { key: 'do', cls: 'stagger-do', title: isFa ? 'کردنی' : 'DO' },
+        { key: 'listen', cls: 'stagger-listen', title: isFa ? 'شنیدنی' : 'LISTEN' },
+        { key: 'read', cls: 'stagger-read', title: isFa ? 'خواندنی' : 'READ' },
+        { key: 'watch', cls: 'stagger-watch', title: isFa ? 'دیدنی' : 'WATCH' },
+      ];
+
+      var barsHtml = barsConfig
+        .map(function (b) {
+          var isOpen = !!openState[b.key];
+          return (
+            '<div>' +
+            '<button type="button" class="recessed-bar-link ' + b.cls + '" data-toggle-home="' + b.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+            '<div class="recessed-bar-inner">' +
+            '<span class="section-bar-title">' + b.title + '</span>' +
+            '<span class="accordion-pm">' + (isOpen ? '−' : '+') + '</span>' +
+            '</div></button>' +
+            briefPanelHtml(b.key, isFa) +
+            '</div>'
+          );
+        })
+        .join('');
+
+      root.innerHTML =
+        '<section class="portrait-stage">' +
+        '<div class="portrait-frame"><div class="portrait-inner">' +
+        '<img src="./assets/about_page.jpg" alt="' + (isFa ? 'پرتره سبحان گنجی' : 'Sobhan Ganji portrait by the window') + '" class="portrait-img" onerror="this.src=\'./assets/Sobhan_Ganji_pic.jpg\'" />' +
+        '</div></div>' +
+        '<div class="red-top-depth" aria-hidden="true"></div>' +
+        '</section>' +
+
+        '<section>' +
+        '<button type="button" class="section-bar-btn" data-toggle-home="about" aria-expanded="' + (openState.about ? 'true' : 'false') + '">' +
+        '<div class="section-bar-inner"><span class="section-bar-title">' + (isFa ? 'درباره' : 'ABOUT') + '</span><span class="accordion-pm">' + (openState.about ? '−' : '+') + '</span></div>' +
+        '</button>' +
+        (openState.about ? '<div class="about-striped-stage"><div class="about-copy-wrap">' + bioHtml + '</div></div>' : '') +
+        '</section>' +
+
+        (openState.about
+          ? '<div class="signature-band"><img src="./assets/signature.png" alt="' + (isFa ? 'امضای سبحان گنجی' : 'Sobhan Ganji signature') + '" class="signature-img" /></div>'
+          : '') +
+
+        '<section class="shelf-bay-wrapper">' +
+        '<div class="shelf-relief-wrap shelf-relief-wrap--top">' +
+        '<img src="./assets/shelf.jpg" alt="" aria-hidden="true" class="shelf-relief-img" />' +
+        '</div>' +
+
+        '<div class="recessed-bars-bay">' +
+        barsHtml +
+        '</div>' +
+
+        '<div class="shelf-relief-wrap shelf-relief-wrap--bottom" aria-hidden="true">' +
+        '<img src="./assets/shelf.jpg" alt="" class="shelf-relief-img shelf-relief-img--flipped" />' +
+        '</div>' +
+        '</section>';
+
+      root.querySelectorAll('[data-toggle-home]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-toggle-home');
+          openState[key] = !openState[key];
+          render();
+        });
+      });
+    }
+    injectSharedChrome('home', render);
+    render();
+  }
+
+  /* ==================== LISTEN: APPLE IPOD SHUFFLE & PODCASTS ==================== */
+  function initListenPage() {
+    var initMode = consumeUrlParams();
+    var root = document.getElementById('listen-root');
+    var albums = DATA.STORE_ALBUMS || [];
+    var podcasts = DATA.PODCASTS_DATA || [];
+    var links = DATA.STUDIO_LINKS || {};
+    var listenMode = initMode === 'podcasts' ? 'podcasts' : 'music';
+    var selectedAlbumId = albums[0] ? albums[0].id : '';
+    var activeTrackId = albums[0] && albums[0].tracks[0] ? albums[0].tracks[0].id : '';
+    var shuffleMode = true;
+    var showSpotifyEmbed = false;
+    var isPlaying = false;
+    var volume = 0.72;
+    var progressSec = 0;
+    var durationSec = 30;
+    var audioEl = new Audio();
+    audioEl.preload = 'metadata';
+
+    var allTracks = [];
+    albums.forEach(function (al) {
+      al.tracks.forEach(function (tr) {
+        allTracks.push({ album: al, track: tr });
+      });
+    });
+
+    var playableTracks = allTracks.filter(function (item) {
+      return Boolean(item.track && item.track.sampleAudioUrl);
+    });
+
+    function fmtTime(s) {
+      if (!s || isNaN(s)) return '0:00';
+      var m = Math.floor(s / 60);
+      var r = Math.floor(s % 60);
+      return m + ':' + (r < 10 ? '0' : '') + r;
+    }
+
+    function updateScrubberDom() {
+      var isFa = getLang() === 'fa';
+      var scrubber = document.getElementById('sg-shuffle-scrub');
+      var timeEl = document.getElementById('sg-shuffle-time');
+      if (scrubber) {
+        scrubber.max = String(Math.max(1, durationSec));
+        scrubber.value = String(Math.min(durationSec, progressSec));
+      }
+      if (timeEl) {
+        timeEl.textContent = fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa);
+      }
+    }
+
+    audioEl.addEventListener('loadedmetadata', function () {
+      if (audioEl.duration && !isNaN(audioEl.duration)) {
+        durationSec = Math.round(audioEl.duration);
+        updateScrubberDom();
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', function () {
+      if (audioEl.duration && !isNaN(audioEl.duration)) {
+        durationSec = Math.round(audioEl.duration);
+        progressSec = Math.floor(audioEl.currentTime);
+        updateScrubberDom();
+      }
+    });
+
+    audioEl.addEventListener('ended', function () {
+      isPlaying = false;
+      progressSec = 0;
+      stepTrack(1);
+    });
+
+    audioEl.addEventListener('error', function () {
+      isPlaying = false;
+      render();
+    });
+
+    function startCurrentTrackAudio() {
+      var pair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+      var sampleUrl = pair && pair.track && pair.track.sampleAudioUrl;
+      if (!sampleUrl) {
+        audioEl.pause();
+        audioEl.removeAttribute('src');
+        isPlaying = false;
+        progressSec = 0;
+        return;
+      }
+      if (audioEl.getAttribute('src') !== sampleUrl) {
+        audioEl.src = sampleUrl;
+      }
+      audioEl.volume = volume;
+      isPlaying = true;
+      audioEl.play().catch(function () {
+        isPlaying = false;
+        render();
+      });
+    }
+
+    function pauseAudio() {
+      audioEl.pause();
+      isPlaying = false;
+    }
+
+    function stepTrack(dir) {
+      if (shuffleMode && playableTracks.length > 0) {
+        var pool = playableTracks.filter(function (item) { return item.track.id !== activeTrackId; });
+        var candidates = pool.length ? pool : playableTracks;
+        var pick = candidates[Math.floor(Math.random() * candidates.length)];
+        if (pick) {
+          selectedAlbumId = pick.album.id;
+          activeTrackId = pick.track.id;
+        }
+      } else {
+        var alb = albums.find(function (a) { return a.id === selectedAlbumId; }) || albums[0];
+        var albPlayable = alb && alb.tracks ? alb.tracks.filter(function (t) { return Boolean(t.sampleAudioUrl); }) : [];
+        if (albPlayable.length > 0) {
+          var idx = alb.tracks.findIndex(function (t) { return t.id === activeTrackId; });
+          for (var offset = 1; offset <= alb.tracks.length; offset++) {
+            var nextIdx = (((idx === -1 ? 0 : idx) + dir * offset) % alb.tracks.length + alb.tracks.length) % alb.tracks.length;
+            if (alb.tracks[nextIdx].sampleAudioUrl) {
+              activeTrackId = alb.tracks[nextIdx].id;
+              break;
+            }
+          }
+        } else if (playableTracks.length > 0) {
+          selectedAlbumId = playableTracks[0].album.id;
+          activeTrackId = playableTracks[0].track.id;
+        }
+      }
+      progressSec = 0;
+      startCurrentTrackAudio();
+      render();
+    }
+
+    function renderGroup(labelFa, labelEn, items, isFa) {
+      if (!items.length) return '';
+      var selectedAlbum = albums.find(function (a) { return a.id === selectedAlbumId; }) || albums[0];
+      var tiles = items
+        .map(function (al) {
+          var selCls = al.id === selectedAlbum.id ? ' is-selected' : '';
+          var art = al.artworkUrl || './assets/listen_page.jpg';
+          return (
+            '<button type="button" class="album-tile' + selCls + '" data-album-id="' + esc(al.id) + '">' +
+            '<img src="' + esc(art) + '" alt="' + esc(al.title) + '" class="album-tile-cover" />' +
+            '<div style="font-size:12px;font-weight:800;color:#fff;">' + esc(al.title) + '</div>' +
+            '<div style="font-size:11px;color:#999;">' + fmtDigits(al.tracks.length, isFa) + (isFa ? ' ترک' : ' tracks') + '</div>' +
+            '</button>'
+          );
+        })
+        .join('');
+      return (
+        '<div style="margin-bottom:14px;">' +
+        '<div style="font-size:11px;font-weight:800;color:#e7010e;margin-bottom:8px;">' + (isFa ? labelFa : labelEn) + '</div>' +
+        '<div class="album-grid-3">' + tiles + '</div>' +
+        '</div>'
+      );
+    }
+
+    function render() {
+      var lang = getLang();
+      var isFa = lang === 'fa';
+      var selectedAlbum = albums.find(function (a) { return a.id === selectedAlbumId; }) || albums[0];
+      var foundPair = allTracks.find(function (p) { return p.track.id === activeTrackId; }) || allTracks[0];
+      var activeAlbum = foundPair ? foundPair.album : selectedAlbum;
+      var activeTrack = foundPair ? foundPair.track : selectedAlbum.tracks[0];
+
+      var eps = albums.filter(function (a) { return a.releaseKind === 'ep'; });
+      var studioAlbums = albums.filter(function (a) { return a.releaseKind === 'album'; });
+      var singles = albums.filter(function (a) { return a.releaseKind === 'single'; });
+
+      var stageHtml = '';
+      if (listenMode === 'podcasts') {
+        var podCards = podcasts
+          .map(function (pod) {
+            var segHtml = (pod.segments || [])
+              .map(function (seg, idx) {
+                var segName = isFa ? seg : (pod.segmentsEn && pod.segmentsEn[idx]) || seg;
+                return (
+                  '<div style="border:1px solid #26262e;background:#08080a;padding:18px;">' +
+                  '<div class="font-mono-tabular" style="font-size:11px;color:#888;font-weight:400;">' + fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + '</div>' +
+                  '<div style="font-size:18px;font-weight:800;color:#fff;margin-top:6px;">' + esc(segName) + '</div>' +
+                  '</div>'
+                );
+              })
+              .join('');
+            return (
+              '<div class="brochure-card">' +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid #222;padding-bottom:16px;margin-bottom:18px;">' +
+              '<div>' +
+              '<div class="eyebrow">' + (isFa ? 'پادکست‌های سبحان گنجی' : 'PODCAST SUITE') + '</div>' +
+              '<h2 style="margin:4px 0 6px;font-size:24px;font-weight:800;color:#fff;">' + esc(isFa ? pod.title : pod.titleEn) + '</h2>' +
+              '<p style="margin:0;font-size:13px;color:#b4b4bc;max-width:680px;line-height:1.7;">' + esc(isFa ? pod.description : pod.descriptionEn) + '</p>' +
+              '</div>' +
+              '<a href="' + esc(pod.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'شنیدن در اسپاتیفای ↗' : 'Listen on Spotify ↗') + '</a>' +
+              '</div>' +
+              '<div class="brochure-grid-3">' + segHtml + '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+        stageHtml = '<section class="dark-stage"><div class="container">' + podCards + '</div></section>';
+      } else {
+        var tracksHtml = selectedAlbum.tracks
+          .map(function (tr, i) {
+            var isCur = tr.id === activeTrack.id;
+            var hasAudio = Boolean(tr.sampleAudioUrl);
+            return (
+              '<div class="track-row' + (isCur ? ' is-active' : '') + '">' +
+              '<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">' +
+              '<button type="button" class="btn ' + (isCur && isPlaying ? 'btn-red' : '') + '" data-play-track="' + esc(tr.id) + '" style="' + (hasAudio ? '' : 'opacity:0.45;') + '">' +
+              (isCur && isPlaying ? '⏸' : '▶') +
+              '</button>' +
+              '<div>' +
+              '<div style="font-size:13px;font-weight:800;color:#fff;">' +
+              '<span class="font-mono-tabular" style="color:#777;font-weight:400;margin-inline-end:6px;">' + fmtDigits(String(i + 1).padStart(2, '0'), isFa) + '</span>' +
+              esc(tr.title) + '</div>' +
+              '<div style="font-size:11px;color:#888;">' + esc(tr.poet || '') +
+              (hasAudio ? '' : ' <span class="font-mono-tabular" style="color:#666;">· ' + (isFa ? 'فایل صوتی موجود نیست' : 'No audio') + '</span>') +
+              '</div>' +
+              '</div></div>' +
+              '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' + esc(fmtDigits(tr.duration || '3:20', isFa)) + '</span>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        stageHtml =
+          '<section class="dark-stage"><div class="container"><div class="split-grid-listen">' +
+          '<div class="shuffle-column">' +
+          '<div class="shuffle-header">' +
+          '<span class="font-mono-tabular" style="color:#888;">APPLE IPOD SHUFFLE</span>' +
+          '<button type="button" id="sg-shuffle-mode" class="btn ' + (shuffleMode ? 'btn-red' : '') + '">' +
+          (shuffleMode ? (isFa ? 'پخش تصادفی روشن' : 'Shuffle On') : (isFa ? 'پخش ترتیبی' : 'In Order')) +
+          '</button></div>' +
+
+          '<div class="shuffle-hw-top">' +
+          '<div class="shuffle-jack"></div>' +
+          '<button type="button" id="sg-hw-switch" class="shuffle-mode-switch" title="Shuffle / In Order"><span class="shuffle-mode-nub ' + (shuffleMode ? 'is-on' : '') + '"></span></button>' +
+          '<div class="shuffle-led ' + (isPlaying ? 'is-playing' : '') + '"></div>' +
+          '</div>' +
+
+          '<div class="shuffle-body">' +
+          '<div class="shuffle-gloss"></div>' +
+          '<div class="shuffle-wheel">' +
+          '<button type="button" id="sg-vol-up" class="wheel-btn wheel-plus" aria-label="Volume Up">+</button>' +
+          '<button type="button" id="sg-vol-down" class="wheel-btn wheel-minus" aria-label="Volume Down">−</button>' +
+          '<button type="button" id="sg-prev-track" class="wheel-btn wheel-prev" aria-label="Previous">⏮</button>' +
+          '<button type="button" id="sg-next-track" class="wheel-btn wheel-next" aria-label="Next">⏭</button>' +
+          '<button type="button" id="sg-play-toggle" class="wheel-center" aria-label="Play or Pause">' + (isPlaying ? '⏸' : '▶') + '</button>' +
+          '</div>' +
+          '<div class="shuffle-engraving">iPod shuffle · SG</div>' +
+          '</div>' +
+          '<div class="shuffle-clip"></div>' +
+
+          '<div class="now-playing-box">' +
+          '<div class="np-row">' +
+          '<img src="' + esc(activeTrack.artworkUrl || activeAlbum.artworkUrl || './assets/listen_page.jpg') + '" alt="" class="np-cover" />' +
+          '<div style="min-width:0;flex:1;">' +
+          '<div style="font-size:11px;font-weight:500;color:#aaa;">' + esc(activeAlbum.title) + ' · ' + esc(fmtDigits(activeAlbum.year, isFa)) + '</div>' +
+          '<div style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(activeTrack.title) + '</div>' +
+          '<div class="font-mono-tabular" id="sg-shuffle-time" style="font-size:11px;color:#888;">' +
+          (activeTrack.sampleAudioUrl ? fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa) : (isFa ? 'فایل صوتی این قطعه هنوز اضافه نشده' : 'Audio file pending')) +
+          '</div>' +
+          '</div></div>' +
+          '<input type="range" id="sg-shuffle-scrub" class="scrubber" min="0" max="' + Math.max(1, durationSec) + '" value="' + progressSec + '" />' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+          '<span class="font-mono-tabular" style="font-size:11px;color:#999;">' + (isFa ? 'صدا ' + fmtPct(volume * 100, true) : 'VOL ' + fmtPct(volume * 100, false)) + '</span>' +
+          (activeTrack.appleMusicUrl
+            ? '<a href="' + esc(activeTrack.appleMusicUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">Apple Music ↗</a>'
+            : '') +
+          '</div></div></div>' +
+
+          '<div style="display:flex;flex-direction:column;gap:20px;">' +
+          renderGroup('مینی آلبوم‌ها (' + fmtDigits(eps.length, true) + ')', 'EPs (' + eps.length + ')', eps, isFa) +
+          renderGroup('آلبوم‌ها (' + fmtDigits(studioAlbums.length, true) + ')', 'Studio Albums (' + studioAlbums.length + ')', studioAlbums, isFa) +
+          renderGroup('تک‌ترک‌ها (' + fmtDigits(singles.length, true) + ')', 'Singles (' + singles.length + ')', singles, isFa) +
+          '<div style="background:#111114;border:1px solid #26262e;padding:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">' +
+          '<div>' +
+          '<div style="font-size:18px;font-weight:800;color:#fff;">' + esc(selectedAlbum.title) + '</div>' +
+          '<div style="font-size:12px;color:#aaa;margin-top:4px;">' + esc(isFa ? selectedAlbum.description : selectedAlbum.descriptionEn || selectedAlbum.description) + '</div>' +
+          '</div>' +
+          '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">' +
+          (isFa ? 'پلی‌لیست اسپاتیفای ↗' : 'Spotify Playlist ↗') +
+          '</a></div>' +
+          '<div class="track-table">' + tracksHtml + '</div>' +
+          '<div style="border:1px solid #26262e;background:#0d0d10;padding:18px;display:flex;flex-direction:column;gap:14px;">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
+          '<div>' +
+          '<div style="font-size:15px;font-weight:800;color:#fff;">' + (isFa ? 'پخش مستقیم از سرور سایت (بدون نیاز به فیلترشکن)' : 'Direct Site Audio (No VPN Required)') + '</div>' +
+          '<div style="font-size:12px;color:#999;margin-top:4px;">' +
+          (isFa
+            ? 'تمامی ' + fmtDigits(playableTracks.length, true) + ' فایل صوتی و کاور آلبوم‌ها مستقیماً روی هاست همین وب‌سایت میزبانی می‌شوند تا داخل ایران بدون محدودیت پخش شوند.'
+            : 'All ' + playableTracks.length + ' audio files and covers stream directly from this host with zero blocked external CDNs.') +
+          '</div></div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          '<button type="button" id="sg-toggle-spotify" class="btn">' +
+          (showSpotifyEmbed ? (isFa ? 'بستن پلیر اسپاتیفای' : 'Hide Spotify Player') : (isFa ? 'نمایش پلیر اسپاتیفای' : 'Load Spotify Player')) +
+          '</button>' +
+          '<a href="' + esc(links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
+          '</div></div>' +
+          (showSpotifyEmbed
+            ? '<iframe title="Sobhan Ganji Official Playlist on Spotify" style="border-radius:0;border:0;width:100%;height:152px;" src="' + esc(links.spotifyEmbedUrl) + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'
+            : '') +
+          '</div></div></div></div></section>';
+      }
+
+      root.innerHTML =
+        dedicatedBackStripHtml(isFa) +
+        '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
+        '<div class="page-banner-copy">' +
+        '<div><p class="eyebrow">' + (isFa ? 'بخش شنیدنی · پخش‌کننده اپل شافل و پادکست‌ها' : 'LISTEN · APPLE IPOD SHUFFLE & PODCASTS') + '</p>' +
+        '<h1 class="page-title">' + (isFa ? 'موسیقی و پادکست‌ها' : 'MUSIC & PODCASTS') + '</h1></div>' +
+        '<div class="action-row">' +
+        '<button type="button" id="sg-listen-music" class="btn ' + (listenMode === 'music' ? 'btn-red' : '') + '">' + (isFa ? 'موسیقی' : 'Music') + '</button>' +
+        '<button type="button" id="sg-listen-pods" class="btn ' + (listenMode === 'podcasts' ? 'btn-red' : '') + '">' + (isFa ? 'پادکست‌ها' : 'Podcasts') + '</button>' +
+        '<a href="' + esc(links.audiomackUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Audiomack ↗</a>' +
+        '<a href="' + esc(links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
+        '<a href="' + esc(links.appleMusic || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Apple Music ↗</a>' +
+        '</div></div>' +
+        '<div class="page-banner-frame"><img src="./assets/listen_page.jpg" alt="Sobhan Ganji Studio" class="page-banner-img page-banner-img--listen" /></div>' +
+        '</div></div></section>' +
+        stageHtml;
+
+      document.getElementById('sg-listen-music').addEventListener('click', function () { listenMode = 'music'; render(); });
+      document.getElementById('sg-listen-pods').addEventListener('click', function () { listenMode = 'podcasts'; render(); });
+
+      if (listenMode === 'music') {
+        document.getElementById('sg-shuffle-mode').addEventListener('click', function () {
+          shuffleMode = !shuffleMode;
+          render();
+        });
+        document.getElementById('sg-hw-switch').addEventListener('click', function () {
+          shuffleMode = !shuffleMode;
+          render();
+        });
+        var toggleSpotifyBtn = document.getElementById('sg-toggle-spotify');
+        if (toggleSpotifyBtn) {
+          toggleSpotifyBtn.addEventListener('click', function () {
+            showSpotifyEmbed = !showSpotifyEmbed;
+            render();
+          });
+        }
+        document.getElementById('sg-play-toggle').addEventListener('click', function () {
+          if (isPlaying) {
+            pauseAudio();
+          } else {
+            var pair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+            if (!pair || !pair.track.sampleAudioUrl) {
+              if (playableTracks.length > 0) {
+                selectedAlbumId = playableTracks[0].album.id;
+                activeTrackId = playableTracks[0].track.id;
+              }
+            }
+            startCurrentTrackAudio();
+          }
+          render();
+        });
+        document.getElementById('sg-prev-track').addEventListener('click', function () { stepTrack(-1); });
+        document.getElementById('sg-next-track').addEventListener('click', function () { stepTrack(1); });
+        document.getElementById('sg-vol-up').addEventListener('click', function () {
+          volume = Math.min(1, volume + 0.12);
+          audioEl.volume = volume;
+          render();
+        });
+        document.getElementById('sg-vol-down').addEventListener('click', function () {
+          volume = Math.max(0.05, volume - 0.12);
+          audioEl.volume = volume;
+          render();
+        });
+        document.getElementById('sg-shuffle-scrub').addEventListener('input', function (e) {
+          progressSec = Number(e.target.value);
+          if (audioEl.duration && !isNaN(audioEl.duration)) {
+            audioEl.currentTime = progressSec;
+          }
+          var timeEl = document.getElementById('sg-shuffle-time');
+          var isFaNow = getLang() === 'fa';
+          if (timeEl) timeEl.textContent = fmtDigits(fmtTime(progressSec), isFaNow) + ' / ' + fmtDigits(fmtTime(durationSec), isFaNow);
+        });
+        root.querySelectorAll('[data-album-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedAlbumId = btn.getAttribute('data-album-id');
+            render();
+          });
+        });
+        root.querySelectorAll('[data-play-track]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tid = btn.getAttribute('data-play-track');
+            var clickedPair = allTracks.find(function (p) { return p.track.id === tid; });
+            if (activeTrackId === tid && isPlaying) {
+              pauseAudio();
+            } else {
+              activeTrackId = tid;
+              progressSec = 0;
+              if (clickedPair && clickedPair.track.sampleAudioUrl) {
+                startCurrentTrackAudio();
+              } else {
+                pauseAudio();
+              }
+            }
+            render();
+          });
+        });
+      }
+    }
+
+    injectSharedChrome('listen', render);
+    render();
+  }
+
+  /* ==================== WATCH: FILMS, VIDEOS & DESIGNS PAGE ==================== */
+  function initWatchPage() {
+    var initMode = consumeUrlParams();
+    var root = document.getElementById('watch-root');
+    var films = DATA.STORE_FILMS || [];
+    var playlists = DATA.VIDEO_PLAYLISTS_DATA || [];
+    var designs = DATA.DESIGN_WORKS_DATA || [];
+    var links = DATA.STUDIO_LINKS || {};
+    var watchMode = initMode === 'videos' || initMode === 'designs' ? initMode : 'films';
+    var activeFilmId = films[0] ? films[0].id : '';
+
+    function render() {
+      var lang = getLang();
+      var isFa = lang === 'fa';
+      var activeFilm = films.find(function (f) { return f.id === activeFilmId; }) || films[0];
+      var reelIndex = activeFilm.playlistIndex || 1;
+      var totalReels = fmtDigits(String(films.length).padStart(2, '0'), isFa);
+      var curReelStr = fmtDigits(String(reelIndex).padStart(2, '0'), isFa);
+      var embedUrl = 'https://www.youtube.com/embed/' + encodeURIComponent(activeFilm.youtubeId) + '?rel=0&modestbranding=1';
+
+      var bodyHtml = '';
+      if (watchMode === 'videos') {
+        var plHtml = playlists
+          .map(function (pl, i) {
+            return (
+              '<div class="reel-card">' +
+              '<div>' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#888;font-weight:400;margin-bottom:6px;">' +
+              (isFa ? 'پلی‌لیست ' + fmtDigits(String(i + 1).padStart(2, '0'), true) : 'Playlist ' + String(i + 1).padStart(2, '0')) +
+              '</div>' +
+              '<h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#fff;">' + esc(isFa ? pl.title : pl.titleEn) + '</h3>' +
+              '<p style="margin:0;font-size:13px;line-height:1.7;color:#aaa;">' + esc(isFa ? pl.description : pl.descriptionEn) + '</p>' +
+              '</div>' +
+              '<a href="' + esc(pl.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'مشاهده در یوتیوب ↗' : 'Watch on YouTube ↗') + '</a>' +
+              '</div>'
+            );
+          })
+          .join('');
+        bodyHtml =
+          '<section class="cinema-stage"><div class="container">' +
+          '<div class="reel-grid">' + plHtml + '</div>' +
+          '</div></section>';
+      } else if (watchMode === 'designs') {
+        var desHtml = designs
+          .map(function (d) {
+            return (
+              '<div class="reel-card" style="padding:0;overflow:hidden;">' +
+              '<div style="aspect-ratio:4/3;background:#141418;display:flex;align-items:center;justify-content:center;padding:20px;border-bottom:1px solid #222229;">' +
+              '<img src="' + esc(d.imageUrl) + '" alt="' + esc(isFa ? d.title : d.titleEn) + '" style="max-width:100%;max-height:100%;object-fit:contain;" />' +
+              '</div>' +
+              '<div style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+              '<div style="min-width:0;">' +
+              '<div style="font-size:11px;font-weight:800;color:#e7010e;margin-bottom:4px;">' + esc(isFa ? d.kind : d.kindEn) + '</div>' +
+              '<h3 style="margin:0;font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? d.title : d.titleEn) + '</h3>' +
+              '</div>' +
+              (d.portfolioUrl
+                ? '<a href="' + esc(d.portfolioUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 10px;font-size:11px;">PDF ↗</a>'
+                : '') +
+              '</div></div>'
+            );
+          })
+          .join('');
+        bodyHtml =
+          '<section class="cinema-stage"><div class="container">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;">' +
+          '<h2 style="margin:0;font-size:22px;font-weight:800;color:#fff;">' + (isFa ? 'لوگوها، آیکون‌ها، کاورآرت‌ها و دیگر کارهای گرافیکی' : 'Logos, Icons, Cover Art & Graphic Design') + '</h2>' +
+          '<div class="action-row">' +
+          '<a href="' + esc(links.logosPdfUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'پورتفولیو لوگوها (PDF) ↗' : 'Logos Portfolio (PDF) ↗') + '</a>' +
+          '<a href="' + esc(links.coversPdfUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'پورتفولیو کاورآرت‌ها (PDF) ↗' : 'Cover Art Portfolio (PDF) ↗') + '</a>' +
+          '</div></div>' +
+          '<div class="reel-grid">' + desHtml + '</div>' +
+          '</div></section>';
+      } else {
+        var reelsHtml = films
+          .map(function (f, i) {
+            var activeCls = f.id === activeFilm.id ? ' is-active' : '';
+            return (
+              '<div class="reel-card' + activeCls + '">' +
+              '<div>' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#888;font-weight:400;margin-bottom:6px;">' +
+              (isFa ? 'فیلم ' + fmtDigits(String(i + 1).padStart(2, '0'), true) : 'Reel ' + String(i + 1).padStart(2, '0')) +
+              ' · ' + esc(fmtDigits(f.year, isFa)) + ' · ' + esc(fmtDigits(f.duration, isFa)) + '</div>' +
+              '<h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#fff;">' + esc(isFa ? f.title : f.titleEn || f.title) + '</h3>' +
+              '<p style="margin:0;font-size:12px;line-height:1.7;color:#aaa;">' + esc(isFa ? f.synopsis : f.synopsisEn || f.synopsis) + '</p>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+              '<button type="button" class="btn ' + (f.id === activeFilm.id ? 'btn-red' : '') + '" data-watch-reel="' + esc(f.id) + '">' +
+              (f.id === activeFilm.id ? (isFa ? 'در حال پخش روی پرده' : 'Now Screening') : (isFa ? 'پخش روی پرده' : 'Screen Film')) +
+              '</button>' +
+              (f.youtubeUrl
+                ? '<a href="' + esc(f.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">YouTube ↗</a>'
+                : '') +
+              '</div></div>'
+            );
+          })
+          .join('');
+
+        bodyHtml =
+          '<section class="cinema-stage"><div class="container" style="display:flex;flex-direction:column;gap:36px;">' +
+          '<div class="cinema-screen-wrap">' +
+          '<div class="cinema-top-mask">' +
+          '<span class="font-mono-tabular">' + (isFa ? 'اکران ' + curReelStr + ' از ' + totalReels : 'Reel ' + curReelStr + ' / ' + totalReels) + '</span>' +
+          '<span class="font-mono-tabular" style="color:#999;font-weight:400;">' + esc(fmtDigits(activeFilm.year, isFa)) + ' · ' + esc(fmtDigits(activeFilm.duration, isFa)) + '</span>' +
+          '</div>' +
+          '<div class="cinema-iframe-wrap">' +
+          '<iframe class="cinema-iframe" src="' + embedUrl + '" title="' + esc(activeFilm.titleEn || activeFilm.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+          '</div>' +
+          '<div class="cinema-bottom-deck">' +
+          '<div style="max-width:680px;">' +
+          '<div style="font-size:11px;font-weight:800;color:#e7010e;">' + esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) + '</div>' +
+          '<h2 style="margin:4px 0 8px;font-size:24px;font-weight:800;color:#fff;">' + esc(isFa ? activeFilm.title : activeFilm.titleEn || activeFilm.title) + '</h2>' +
+          '<p style="margin:0;font-size:13px;line-height:1.7;color:#bbb;">' + esc(isFa ? activeFilm.synopsis : activeFilm.synopsisEn || activeFilm.synopsis) + '</p>' +
+          '</div>' +
+          '<div class="action-row">' +
+          (activeFilm.youtubeUrl
+            ? '<a href="' + esc(activeFilm.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'تماشا در یوتیوب رسمی ↗' : 'Watch on YouTube ↗') + '</a>'
+            : '') +
+          '</div></div></div>' +
+          '<div class="reel-grid">' + reelsHtml + '</div>' +
+          '</div></section>';
+      }
+
+      root.innerHTML =
+        dedicatedBackStripHtml(isFa) +
+        '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
+        '<div class="page-banner-copy">' +
+        '<div><p class="eyebrow">' + (isFa ? 'بخش دیدنی · تالار نمایش سینما' : 'WATCH · PRIVATE SCREENING ROOM') + '</p>' +
+        '<h1 class="page-title">' + (isFa ? 'فیلم‌ها، ویدیوها و طراحی‌ها' : 'FILMS, VIDEOS & GRAPHIC DESIGNS') + '</h1></div>' +
+        '<div class="action-row">' +
+        '<button type="button" id="sg-watch-films" class="btn ' + (watchMode === 'films' ? 'btn-red' : '') + '">' + (isFa ? 'فیلم‌ها (' + fmtDigits(films.length, true) + ')' : 'Films (' + films.length + ')') + '</button>' +
+        '<button type="button" id="sg-watch-videos" class="btn ' + (watchMode === 'videos' ? 'btn-red' : '') + '">' + (isFa ? 'ویدیوها (' + fmtDigits(playlists.length, true) + ')' : 'Videos (' + playlists.length + ')') + '</button>' +
+        '<button type="button" id="sg-watch-designs" class="btn ' + (watchMode === 'designs' ? 'btn-red' : '') + '">' + (isFa ? 'طراحی‌ها' : 'Designs') + '</button>' +
+        '<a href="' + esc(links.youtubePlaylist || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">YouTube ↗</a>' +
+        '</div></div>' +
+        '<div class="page-banner-frame"><img src="./assets/watch_page.jpg" alt="Sobhan Ganji Cinema" class="page-banner-img page-banner-img--watch" /></div>' +
+        '</div></div></section>' +
+        bodyHtml;
+
+      document.getElementById('sg-watch-films').addEventListener('click', function () { watchMode = 'films'; render(); });
+      document.getElementById('sg-watch-videos').addEventListener('click', function () { watchMode = 'videos'; render(); });
+      document.getElementById('sg-watch-designs').addEventListener('click', function () { watchMode = 'designs'; render(); });
+
+      root.querySelectorAll('[data-watch-reel]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilmId = btn.getAttribute('data-watch-reel');
+          render();
+          window.scrollTo({ top: 180, behavior: 'smooth' });
+        });
+      });
+    }
+
+    injectSharedChrome('watch', render);
+    render();
+  }
+
+  /* ==================== READ: KINDLE E-INK READER PAGE ==================== */
+  function initReadPage() {
+    var initMode = consumeUrlParams();
+    var root = document.getElementById('read-root');
+    var books = DATA.STORE_BOOKS || [];
+    var enBooks = DATA.ENGLISH_BOOKS || [];
+    var notes = DATA.NOTES_DATA || [];
+    var categories = DATA.POETRY_CATEGORIES || [];
+    var libraryMode = initMode === 'poems' || initMode === 'notes' ? initMode : 'books';
+    var bookCatFilter = 'all';
+    var selectedBookId = books[0] ? books[0].id : '';
+    var selectedEnBookId = enBooks[0] ? enBooks[0].id : '';
+    var selectedCat = 'chekeh';
+    var searchQ = '';
+    var selectedPoemId = POEMS[0] ? POEMS[0].id : '';
+    var selectedNoteId = notes[0] ? notes[0].id : '';
+    var fontSizeClass = 'font-md';
+
+    function getCounts() {
+      var counts = { chekeh: 0, chameh: 0, chekameh: 0, chartakeh: 0, taraneh: 0 };
+      POEMS.forEach(function (p) {
+        if (counts[p.category] != null) counts[p.category] += 1;
+      });
+      return counts;
+    }
+
+    function getFilteredBooks(isFa) {
+      if (!isFa) return enBooks;
+      if (bookCatFilter === 'all') return books;
+      return books.filter(function (b) { return b.bookCategory === bookCatFilter; });
+    }
+
+    function getFilteredPoems() {
+      var q = searchQ.trim().toLowerCase();
+      return POEMS.filter(function (p) {
+        if (p.category !== selectedCat) return false;
+        if (!q) return true;
+        if ((p.title || '').toLowerCase().indexOf(q) !== -1) return true;
+        return (p.verses || []).some(function (v) {
+          return (v.text || '').toLowerCase().indexOf(q) !== -1;
+        });
+      });
+    }
+
+    function groupCouplets(poem) {
+      var rows = [];
+      var verses = poem.verses || [];
+      var i = 0;
+      while (i < verses.length) {
+        var v = verses[i];
+        if (!v.text || !v.text.trim()) {
+          rows.push({ blank: true });
+          i += 1;
+          continue;
+        }
+        if (v.pos === 0 && i + 1 < verses.length && verses[i + 1].pos === 1) {
+          rows.push({ left: v.text, right: verses[i + 1].text });
+          i += 2;
+          continue;
+        }
+        rows.push({ left: v.text });
+        i += 1;
+      }
+      return rows;
+    }
+
+    function render() {
+      var lang = getLang();
+      var isFa = lang === 'fa';
+      var effectiveMode = isFa ? libraryMode : 'books';
+      var counts = getCounts();
+      var filteredBooks = getFilteredBooks(isFa);
+      var filteredPoems = getFilteredPoems();
+      var activePoem = filteredPoems.find(function (p) { return p.id === selectedPoemId; }) || filteredPoems[0] || POEMS[0];
+      var activePoemIndex = Math.max(0, filteredPoems.findIndex(function (p) { return activePoem && p.id === activePoem.id; }));
+      var activeId = isFa ? selectedBookId : selectedEnBookId;
+      var selectedBook = filteredBooks.find(function (b) { return b.id === activeId; }) || filteredBooks[0] || {};
+      var activeBookIndex = Math.max(0, filteredBooks.findIndex(function (b) { return b.id === selectedBook.id; }));
+      var activeNote = notes.find(function (n) { return n.id === selectedNoteId; }) || notes[0];
+      var activeNoteIndex = Math.max(0, notes.findIndex(function (n) { return activeNote && n.id === activeNote.id; }));
+
+      var sidebarHtml = '';
+      if (effectiveMode === 'books') {
+        var bCatBtns = '';
+        if (isFa) {
+          var bCats = [
+            { id: 'all', fa: 'همه (' + fmtDigits(books.length, true) + ')' },
+            { id: 'poetry', fa: 'شعر (' + fmtDigits(books.filter(function (b) { return b.bookCategory === 'poetry'; }).length, true) + ')' },
+            { id: 'fiction', fa: 'داستانی (' + fmtDigits(books.filter(function (b) { return b.bookCategory === 'fiction'; }).length, true) + ')' },
+            { id: 'nonfiction', fa: 'غیرداستانی (' + fmtDigits(books.filter(function (b) { return b.bookCategory === 'nonfiction'; }).length, true) + ')' },
+          ];
+          bCatBtns = '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + bCats
+            .map(function (c) {
+              return '<button type="button" class="btn ' + (bookCatFilter === c.id ? 'btn-red' : '') + '" data-book-cat="' + c.id + '">' + esc(c.fa) + '</button>';
+            })
+            .join('') + '</div>';
+        }
+
+        var bookListHtml = filteredBooks
+          .map(function (b, idx) {
+            var sel = b.id === selectedBook.id ? ' is-selected' : '';
+            var metaLine = isFa ? fmtDigits(b.description || ((b.type || '') + ' - ' + (b.year || '')), true) : 'Amazon';
+            return (
+              '<button type="button" class="read-list-item' + sel + '" data-book-id="' + esc(b.id) + '">' +
+              '<div>' +
+              '<div style="font-size:11px;color:#777;font-weight:400;" class="font-mono-tabular">' + fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + ' · ' + esc(metaLine) + '</div>' +
+              '<div style="font-size:13px;font-weight:800;">' + esc(isFa ? b.title : b.titleEn || b.title) + '</div>' +
+              '</div></button>'
+            );
+          })
+          .join('');
+
+        var storeLinksHtml =
+          (selectedBook.appleBooksUrl || selectedBook.amazonUrl || selectedBook.academiaUrl)
+            ? '<div style="border-top:1px solid #26262e;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;">' +
+              (selectedBook.appleBooksUrl
+                ? '<a href="' + esc(selectedBook.appleBooksUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">Apple Books ↗</a>'
+                : '') +
+              (selectedBook.amazonUrl
+                ? '<a href="' + esc(selectedBook.amazonUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">Amazon ↗</a>'
+                : '') +
+              (selectedBook.academiaUrl
+                ? '<a href="' + esc(selectedBook.academiaUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">Academia.edu ↗</a>'
+                : '') +
+              '</div>'
+            : '';
+
+        sidebarHtml =
+          '<div class="read-index-box">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">' +
+          '<span>' + (isFa ? 'فهرست کتاب‌های فارسی' : 'English Books on Amazon') + '</span>' +
+          '<span class="font-mono-tabular" style="color:#888;font-weight:400;">' + fmtDigits(filteredBooks.length, isFa) + (isFa ? ' کتاب' : ' titles') + '</span>' +
+          '</div>' +
+          bCatBtns +
+          '<div class="read-list">' + bookListHtml + '</div>' +
+          storeLinksHtml +
+          '</div>';
+      } else if (effectiveMode === 'poems') {
+        var catsHtml = categories
+          .map(function (c) {
+            var act = selectedCat === c.id ? ' btn-red' : '';
+            return (
+              '<button type="button" class="btn' + act + '" data-poem-cat="' + esc(c.id) + '">' +
+              esc(c.title) + ' (' + fmtDigits(counts[c.id] || 0, true) + ')</button>'
+            );
+          })
+          .join('');
+
+        var listHtml = filteredPoems.length
+          ? filteredPoems
+              .map(function (p, idx) {
+                var sel = activePoem && p.id === activePoem.id ? ' is-selected' : '';
+                var firstLine = (p.verses.find(function (v) { return v.text && v.text.trim(); }) || {}).text || '';
+                return (
+                  '<button type="button" class="read-list-item' + sel + '" data-poem-id="' + esc(p.id) + '">' +
+                  '<div style="min-width:0;">' +
+                  '<div style="font-size:13px;font-weight:800;">' +
+                  '<span class="font-mono-tabular" style="color:#777;font-weight:400;margin-inline-end:6px;">' + fmtDigits(String(idx + 1).padStart(2, '0'), true) + '</span>' +
+                  esc(p.title) + '</div>' +
+                  '<div style="font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px;">' + esc(firstLine) + '</div>' +
+                  '</div></button>'
+                );
+              })
+              .join('')
+          : '<div style="padding:24px;text-align:center;font-size:12px;color:#888;">شعری یافت نشد.</div>';
+
+        sidebarHtml =
+          '<div class="read-index-box">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">' +
+          '<span>فهرست بخش‌های شعر</span>' +
+          '<span class="font-mono-tabular" style="color:#888;font-weight:400;">' + fmtDigits(POEMS.length, true) + ' شعر</span>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + catsHtml + '</div>' +
+          '<input type="text" id="sg-poem-search" class="field-input" value="' + esc(searchQ) + '" placeholder="جستجو در عنوان یا مصراع..." />' +
+          '<div class="read-list">' + listHtml + '</div>' +
+          '</div>';
+      } else {
+        var notesHtml = notes
+          .map(function (n, idx) {
+            var sel = activeNote && n.id === activeNote.id ? ' is-selected' : '';
+            return (
+              '<button type="button" class="read-list-item' + sel + '" data-note-id="' + esc(n.id) + '">' +
+              '<div>' +
+              '<div style="font-size:11px;color:#888;font-weight:400;" class="font-mono-tabular">' + fmtDigits(String(idx + 1).padStart(2, '0'), true) + ' · ' + esc(n.subtitle) + '</div>' +
+              '<div style="font-size:14px;font-weight:800;">' + esc(n.title) + '</div>' +
+              '</div></button>'
+            );
+          })
+          .join('');
+        sidebarHtml =
+          '<div class="read-index-box">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">' +
+          '<span>یادداشت‌های سبحان گنجی</span>' +
+          '<span class="font-mono-tabular" style="color:#888;font-weight:400;">' + fmtDigits(notes.length, true) + ' یادداشت</span>' +
+          '</div>' +
+          '<div class="read-list">' + notesHtml + '</div>' +
+          '</div>';
+      }
+
+      var kindleInnerHtml = '';
+      var pct = 100;
+      if (effectiveMode === 'books') {
+        pct = Math.round(((activeBookIndex + 1) / Math.max(1, filteredBooks.length)) * 100);
+        var bookSub = isFa
+          ? fmtDigits(selectedBook.description || ((selectedBook.type || '') + ' - ' + (selectedBook.year || '')), true)
+          : 'Available on Amazon';
+        kindleInnerHtml =
+          '<div dir="' + (isFa ? 'rtl' : 'ltr') + '" style="border-bottom:1px solid #d9d0c0;padding-bottom:16px;margin-bottom:18px;">' +
+          '<div style="font-size:11px;font-weight:700;color:#575148;">' + esc(bookSub) + '</div>' +
+          '<h2 style="margin:8px 0 6px;font-size:24px;font-weight:800;">' + esc(isFa ? selectedBook.title : selectedBook.titleEn || selectedBook.title) + '</h2>' +
+          '<div style="font-size:12px;color:#575148;">' + (isFa ? 'نویسنده: سبحان گنجی' : 'Author: Sobhan Ganji') + '</div>' +
+          '</div>' +
+          (selectedBook.excerpt
+            ? '<blockquote dir="' + (isFa ? 'rtl' : 'ltr') + '" style="margin:0 0 16px;padding:16px;background:rgba(0,0,0,0.04);border-inline-start:3px solid #e7010e;white-space:pre-line;">' + esc(selectedBook.excerpt) + '</blockquote>'
+            : '') +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          (selectedBook.amazonUrl
+            ? '<a href="' + esc(selectedBook.amazonUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'مشاهده در آمازون ↗' : 'View on Amazon ↗') + '</a>'
+            : '') +
+          (selectedBook.appleBooksUrl
+            ? '<a href="' + esc(selectedBook.appleBooksUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'مشاهده در اپل بوکس ↗' : 'View on Apple Books ↗') + '</a>'
+            : '') +
+          (selectedBook.academiaUrl
+            ? '<a href="' + esc(selectedBook.academiaUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'مشاهده در اکادمیا ↗' : 'View on Academia.edu ↗') + '</a>'
+            : '') +
+          '</div>';
+      } else if (effectiveMode === 'poems' && activePoem) {
+        pct = filteredPoems.length ? Math.round(((activePoemIndex + 1) / filteredPoems.length) * 100) : 100;
+        var coupletRows = groupCouplets(activePoem)
+          .map(function (row) {
+            if (row.blank) return '<div style="height:12px;"></div>';
+            if (row.right) {
+              return (
+                '<div class="couplet-row has-hemistich">' +
+                '<div>' + esc(row.left) + '</div>' +
+                '<div>' + esc(row.right) + '</div>' +
+                '</div>'
+              );
+            }
+            return '<div class="couplet-row"><div>' + esc(row.left) + '</div></div>';
+          })
+          .join('');
+
+        kindleInnerHtml =
+          '<div dir="rtl" style="margin-bottom:20px;border-bottom:1px solid #d9d0c0;padding-bottom:12px;">' +
+          '<div style="font-size:11px;font-weight:500;color:#575148;">' + esc(activePoem.categoryLabelFa) + ' · ' + esc(fmtDigits(activePoem.poemNumber, true)) + '</div>' +
+          '<h2 style="margin:4px 0 0;font-size:22px;font-weight:800;">' + esc(activePoem.title) + '</h2>' +
+          '</div>' +
+          '<div dir="rtl">' + coupletRows + '</div>';
+      } else if (activeNote) {
+        pct = Math.round(((activeNoteIndex + 1) / Math.max(1, notes.length)) * 100);
+        kindleInnerHtml =
+          '<div dir="rtl" style="border-bottom:1px solid #d9d0c0;padding-bottom:12px;margin-bottom:18px;">' +
+          '<div style="font-size:11px;font-weight:800;color:#e7010e;">' + esc(activeNote.subtitle) + '</div>' +
+          '<h2 style="margin:6px 0 6px;font-size:24px;font-weight:800;">' + esc(activeNote.title) + '</h2>' +
+          '</div>' +
+          '<p dir="rtl" style="margin:0;line-height:2;color:#575148;white-space:pre-line;">' +
+          esc(activeNote.description || 'عنوان ثبت‌شده در بخش یادداشت‌ها. متن کامل یادداشت پس از بارگذاری در همین صفحه نمایش داده می‌شود.') +
+          '</p>';
+      }
+
+      var headerActionsHtml = isFa
+        ? '<button type="button" id="sg-mode-books" class="btn ' + (effectiveMode === 'books' ? 'btn-red' : '') + '">کتاب‌ها (' + fmtDigits(books.length, true) + ')</button>' +
+          '<button type="button" id="sg-mode-poems" class="btn ' + (effectiveMode === 'poems' ? 'btn-red' : '') + '">شعرها (' + fmtDigits(POEMS.length, true) + ')</button>' +
+          '<button type="button" id="sg-mode-notes" class="btn ' + (effectiveMode === 'notes' ? 'btn-red' : '') + '">یادداشت‌ها (' + fmtDigits(notes.length, true) + ')</button>'
+        : '<span class="btn btn-red">Amazon Books (' + enBooks.length + ')</span>' +
+          '<button type="button" id="sg-switch-fa-read" class="btn">Persian Archive (FA) →</button>';
+
+      root.innerHTML =
+        dedicatedBackStripHtml(isFa) +
+        '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
+        '<div class="page-banner-copy">' +
+        '<div><p class="eyebrow">' + (isFa ? 'بخش خواندنی · کتابخوان کیندل' : 'READ · ENGLISH AMAZON LIBRARY') + '</p>' +
+        '<h1 class="page-title">' + (isFa ? 'کتاب‌ها، شعرها و یادداشت‌ها' : 'ENGLISH BOOKS ON AMAZON') + '</h1></div>' +
+        '<div class="action-row">' +
+        headerActionsHtml +
+        '</div></div>' +
+        '<div class="page-banner-frame"><img src="./assets/read_page.jpg" alt="Sobhan Ganji Kindle Reader" class="page-banner-img page-banner-img--read" /></div>' +
+        '</div></div></section>' +
+
+        '<section class="kindle-stage"><div class="container"><div class="split-grid-read">' +
+        sidebarHtml +
+        '<div>' +
+        '<div class="kindle-chassis">' +
+        '<div class="kindle-screen">' +
+        '<div class="kindle-topbar">' +
+        '<div style="display:flex;gap:6px;">' +
+        '<button type="button" id="sg-font-sm" class="btn" style="padding:3px 9px;background:#e5dfd2;color:#171717;border-color:#c9c1b2;">A−</button>' +
+        '<button type="button" id="sg-font-lg" class="btn" style="padding:3px 9px;background:#e5dfd2;color:#171717;border-color:#c9c1b2;">A+</button>' +
+        '</div></div>' +
+        '<div class="kindle-body ' + fontSizeClass + '">' + kindleInnerHtml + '</div>' +
+        '<div>' +
+        '<div class="kindle-progress-bar"><div class="kindle-progress-fill" style="width:' + pct + '%;"></div></div>' +
+        '<div class="kindle-footer">' +
+        '<button type="button" id="sg-kindle-prev" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? '‹ صفحه قبل' : '‹ Prev Page') + '</button>' +
+        '<span class="font-mono-tabular">' + fmtPct(pct, isFa) + '</span>' +
+        '<button type="button" id="sg-kindle-next" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'صفحه بعد ›' : 'Next Page ›') + '</button>' +
+        '</div></div></div>' +
+        '<div class="kindle-chin">kindle · Sobhan Ganji Library</div>' +
+        '</div></div></div></div></section>';
+
+      var modeBooksBtn = document.getElementById('sg-mode-books');
+      var modePoemsBtn = document.getElementById('sg-mode-poems');
+      var modeNotesBtn = document.getElementById('sg-mode-notes');
+      var switchFaBtn = document.getElementById('sg-switch-fa-read');
+      if (modeBooksBtn) modeBooksBtn.addEventListener('click', function () { libraryMode = 'books'; render(); });
+      if (modePoemsBtn) modePoemsBtn.addEventListener('click', function () { libraryMode = 'poems'; render(); });
+      if (modeNotesBtn) modeNotesBtn.addEventListener('click', function () { libraryMode = 'notes'; render(); });
+      if (switchFaBtn) {
+        switchFaBtn.addEventListener('click', function () {
+          setLang('fa');
+          injectSharedChrome('read', render);
+          render();
+        });
+      }
+      document.getElementById('sg-font-sm').addEventListener('click', function () {
+        fontSizeClass = fontSizeClass === 'font-lg' ? 'font-md' : 'font-sm';
+        render();
+      });
+      document.getElementById('sg-font-lg').addEventListener('click', function () {
+        fontSizeClass = fontSizeClass === 'font-sm' ? 'font-md' : 'font-lg';
+        render();
+      });
+      document.getElementById('sg-kindle-prev').addEventListener('click', function () {
+        if (effectiveMode === 'books') {
+          var prevBook = filteredBooks[(activeBookIndex - 1 + filteredBooks.length) % filteredBooks.length];
+          if (prevBook) {
+            if (isFa) selectedBookId = prevBook.id;
+            else selectedEnBookId = prevBook.id;
+          }
+        } else if (effectiveMode === 'notes' && notes.length) {
+          selectedNoteId = notes[(activeNoteIndex - 1 + notes.length) % notes.length].id;
+        } else if (filteredPoems.length) {
+          selectedPoemId = filteredPoems[(activePoemIndex - 1 + filteredPoems.length) % filteredPoems.length].id;
+        }
+        render();
+      });
+      document.getElementById('sg-kindle-next').addEventListener('click', function () {
+        if (effectiveMode === 'books') {
+          var nextBook = filteredBooks[(activeBookIndex + 1) % filteredBooks.length];
+          if (nextBook) {
+            if (isFa) selectedBookId = nextBook.id;
+            else selectedEnBookId = nextBook.id;
+          }
+        } else if (effectiveMode === 'notes' && notes.length) {
+          selectedNoteId = notes[(activeNoteIndex + 1) % notes.length].id;
+        } else if (filteredPoems.length) {
+          selectedPoemId = filteredPoems[(activePoemIndex + 1) % filteredPoems.length].id;
+        }
+        render();
+      });
+
+      var searchEl = document.getElementById('sg-poem-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', function (e) {
+          searchQ = e.target.value;
+          var pos = searchEl.selectionStart || searchQ.length;
+          render();
+          var again = document.getElementById('sg-poem-search');
+          if (again) {
+            again.focus();
+            again.setSelectionRange(pos, pos);
+          }
+        });
+      }
+
+      root.querySelectorAll('[data-book-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bookCatFilter = btn.getAttribute('data-book-cat');
+          var nextList = getFilteredBooks(true);
+          if (nextList[0]) selectedBookId = nextList[0].id;
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-poem-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedCat = btn.getAttribute('data-poem-cat');
+          var first = POEMS.find(function (p) { return p.category === selectedCat; });
+          if (first) selectedPoemId = first.id;
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-poem-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedPoemId = btn.getAttribute('data-poem-id');
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-note-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedNoteId = btn.getAttribute('data-note-id');
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-book-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var clickedId = btn.getAttribute('data-book-id');
+          if (isFa) selectedBookId = clickedId;
+          else selectedEnBookId = clickedId;
+          render();
+        });
+      });
+    }
+
+    injectSharedChrome('read', render);
+    render();
+  }
+
+  /* ==================== DO: HARDO BROCHURE PAGE (MANTEC & MR JUDGE) ==================== */
+  function initDoPage() {
+    consumeUrlParams();
+    var root = document.getElementById('do-root');
+    var apps = DATA.HARDO_APPS || [];
+    var services = DATA.HARDO_SERVICES || [];
+
+    function render() {
+      var lang = getLang();
+      var isFa = lang === 'fa';
+      var mantecApp = apps[0] || {};
+      var mrJudgeApp = apps[1] || {};
+
+      var servicesHtml = services
+        .map(function (s) {
+          return (
+            '<div class="brochure-card">' +
+            '<div class="font-mono-tabular" style="font-size:12px;color:#888;font-weight:400;">' + esc(fmtDigits(s.number, isFa)) + '</div>' +
+            '<h3 style="margin:6px 0 8px;font-size:16px;font-weight:800;color:#fff;">' + esc(isFa ? s.title : s.titleEn) + '</h3>' +
+            '<p style="margin:0 0 10px;font-size:12px;color:#aaa;line-height:1.7;">' + esc(isFa ? s.description : s.descriptionEn) + '</p>' +
+            '<div style="font-size:11px;color:#777;">' + esc(isFa ? s.deliverables : s.deliverablesEn) + '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+
+      root.innerHTML =
+        dedicatedBackStripHtml(isFa) +
+        '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
+        '<div class="page-banner-copy">' +
+        '<div style="display:flex;align-items:center;gap:14px;">' +
+        '<img src="./assets/Hardo_Logo.png" alt="Hardo Logo" style="width:52px;height:52px;object-fit:contain;background:#fff;padding:6px;border:1px solid #333;flex-shrink:0;" />' +
+        '<div><p class="eyebrow">' + (isFa ? 'بخش کردنی · معرفی کامل دو ابزار شرکت هر دو' : 'DO · COMPLETE INTRODUCTION TO HARDO TOOLS') + '</p>' +
+        '<h1 class="page-title">' + (isFa ? 'شرکت «هر دو» — منطک و آقای دادگر' : 'HARDO — MANTEC & MR JUDGE') + '</h1></div></div>' +
+        '<div class="action-row">' +
+        '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'سایت منطک (ورسل) ↗' : 'Mantec on Vercel ↗') + '</a>' +
+        '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'سایت آقای دادگر (ورسل) ↗' : 'Mr Judge on Vercel ↗') + '</a>' +
+        '</div></div>' +
+        '<div class="page-banner-frame"><img src="./assets/do_page.jpg" alt="Hardo Company Brochure" class="page-banner-img page-banner-img--do" /></div>' +
+        '</div></div></section>' +
+
+        '<section class="brochure-stage"><div class="container" style="display:flex;flex-direction:column;gap:36px;">' +
+
+        '<div><div class="eyebrow">' + (isFa ? 'معرفی مهندسی شرکت «هر دو»' : 'HARDO CAPABILITIES') + '</div>' +
+        '<div class="brochure-grid-2">' + servicesHtml + '</div></div>' +
+
+        /* FOLIO 01: MANTEC COMPLETE BROCHURE */
+        '<div class="brochure-card" id="brochure-mantec">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
+        '<div style="display:flex;align-items:center;gap:14px;">' +
+        '<div class="app-logo-box"><img src="./assets/Mantec_Logo.png" alt="Mantec Logo" /></div>' +
+        '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۱ · تحلیلگر عقل محض' : 'Tool 01 · Fallacy Analyzer') + '</div>' +
+        '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mantecApp.name : mantecApp.nameEn) + '</h2>' +
+        '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mantecApp.tagline : mantecApp.taglineEn) + '</p>' +
+        '</div></div>' +
+        '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت اصلی منطک (Vercel) ↗' : 'Open Mantec Main Site ↗') + '</a>' +
+        '</div>' +
+        '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' + esc(isFa ? mantecApp.description : mantecApp.descriptionEn) + '</p>' +
+        '<div class="brochure-grid-2">' +
+        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'سنجش لایه اول: خطای دسته‌بندی' : 'Layer 1: Category Mistakes') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تشخیص نسبت‌دادن توانایی ذهنی به اندام حسی صرف یا جرم فیزیکی به مفاهیم غیرمادی و تناقض‌های درونی.' : 'Isolates category mistakes, physical absurdities, and invalid syllogisms.') + '</p></div>' +
+        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'سنجش لایه دوم: ۱۲+ مغالطه رایج' : 'Layer 2: 12+ Fallacies') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'شکار پهلوان‌پنبه، حمله شخصی، مصادره به مطلوب، تعمیم شتاب‌زده، دوراهی کاذب، شیب لغزنده و ... با نقل‌قول دقیق.' : 'Detects Strawman, Ad Hominem, Circular Reasoning, Hasty Generalization, False Dilemma, Slippery Slope, and more.') + '</p></div>' +
+        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'برگه امتحانی خط‌دار + مهر رسمی PDF' : 'Ruled Exam Paper + Official Seal PDF') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'نمایش خطاها روی برگه امتحانی با خودکار قرمز معلم و مهر «منطک تأیید شد» همراه با خروجی PDF.' : 'Marks findings in red teacher ink on lined exam paper with official circular Mantec seal and PDF export.') + '</p></div>' +
+        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('04', isFa) + ' · ' + (isFa ? 'حالت آفلاین و بایگانی تاریخچه' : 'Offline Fallback & History') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'موتور هیوریستیک آفلاین دوزبانه (فارسی/انگلیسی) به همراه ذخیره خودکار سوابق بررسی‌ها.' : 'Bilingual offline heuristic mode plus persistent inspection history.') + '</p></div>' +
+        '</div></div>' +
+
+        /* FOLIO 02: MR JUDGE COMPLETE BROCHURE */
+        '<div class="brochure-card" id="brochure-mrjudge">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
+        '<div style="display:flex;align-items:center;gap:14px;">' +
+        '<div class="app-logo-box"><img src="./assets/Mr-Judge_Logo.png" alt="Mr Judge Logo" /></div>' +
+        '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۲ · دیوان داوری منطقی-ریاضی' : 'Tool 02 · Mathematical Arbitrator') + '</div>' +
+        '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mrJudgeApp.name : mrJudgeApp.nameEn) + '</h2>' +
+        '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mrJudgeApp.tagline : mrJudgeApp.taglineEn) + '</p>' +
+        '</div></div>' +
+        '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت اصلی آقای دادگر (Vercel) ↗' : 'Open Mr Judge Main Site ↗') + '</a>' +
+        '</div>' +
+        '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' + esc(isFa ? mrJudgeApp.description : mrJudgeApp.descriptionEn) + '</p>' +
+        '<div class="brochure-grid-2">' +
+        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'امتیاز مستقل ۰ تا ۱۰۰ و دقت سورها' : 'Independent 0–100 Score & Set Logic') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'دو طرف جداگانه از ۱۰۰ امتیاز می‌گیرند (جمعشان الزاماً ۱۰۰ نیست). ادعاهای فراگیر بدون سند برابر ادعاهای دقیق و محدود شکست می‌خورند.' : 'Zero diplomatic ties: each side receives an independent 0–100 score. Unbounded claims lose against bounded, verified assertions.') + '</p></div>' +
+        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'لینک دعوت طرف مقابل + تایپ صوتی' : '2-Party Invite Link & Voice Dictation') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'ارسال لینک دعوت خصوصی برای طرف مقابل روی دستگاه دیگر و ثبت روایت از طریق ضبط صدا و تبدیل هوشمند به متن.' : 'Generate a temporary private invite URL so the other party responds remotely, alongside live speech-to-text dictation.') + '</p></div>' +
+        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'دادنامه رسمی PDF و راهکار سازش' : 'Official Decree PDF & Settlement') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تولید خلاصه اجرایی، تحلیل شواهد، راستی‌آزمایی ریاضی/تقویمی، راهکار سازش و فایل رسمی دادنامه PDF.' : 'Outputs executive summary, comparative evidence check, settlement recommendation, and multi-page Decree PDF.') + '</p></div>' +
+        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('04', isFa) + ' · ' + (isFa ? '۸ زبان، PWA و اندروید' : '8 Locales, Cloudflare & Android') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'پشتیبانی کامل از ۸ زبان زنده، اجرا روی Cloudflare Workers و D1 همراه با نسخه PWA و اندروید.' : 'Available in 8 languages across Web, Cloudflare edge workers, PWA, and native Android.') + '</p></div>' +
+        '</div></div>' +
+
+        '</div></section>';
+    }
+
+    injectSharedChrome('do', render);
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var page = document.body.getAttribute('data-page');
+    if (page === 'home') initHomePage();
+    else if (page === 'listen') initListenPage();
+    else if (page === 'watch') initWatchPage();
+    else if (page === 'read') initReadPage();
+    else if (page === 'do') initDoPage();
+  });
+})();

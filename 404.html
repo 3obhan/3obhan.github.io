@@ -1,3 +1,138 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ff0000"><title>Page not found — Sobhan Ganji</title><link rel="stylesheet" href="/styles/site.css"></head><body>
-<header class="site-header"><a class="brand" href="/">SOBHAN <span>GANJI</span></a><nav class="site-nav"><a href="/" data-en="Home" data-fa="خانه">Home</a><a href="/book/" data-en="Books" data-fa="کتاب‌ها">Books</a><a href="/music/" data-en="Music" data-fa="موسیقی">Music</a><a href="/video/" data-en="Video" data-fa="ویدیو">Video</a><button class="lang-button" type="button">FA</button></nav></header><main><section class="hero"><div class="hero-inner"><div class="eyebrow">404</div><h1><span data-en="PAGE NOT FOUND" data-fa="صفحه پیدا نشد">PAGE NOT FOUND</span><span class="light">.</span></h1><p class="hero-copy" data-en="This page is not here. Return to the homepage to explore the work." data-fa="این صفحه پیدا نشد. برای دیدن آثار به صفحهٔ اصلی برگردید.">This page is not here. Return to the homepage to explore the work.</p><div class="hero-rule"><a href="/" data-en="BACK HOME ↗" data-fa="بازگشت به خانه ↗">BACK HOME ↗</a><span>SOBHAN GANJI</span></div></div></section></main><footer class="site-footer"><div class="copyright"><span>© 2026 SOBHAN GANJI</span><span>404</span></div></footer><script src="/scripts/site.js" defer></script></body></html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — SOBHAN GANJI</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/jpeg" href="/assets/Sobhan_Ganji_icon.jpg" />
+  <script>
+    (function () {
+      var rawPath = window.location.pathname || '/';
+      var path = rawPath.toLowerCase().replace(/\/+$/, '') || '/';
+      var target = null;
+      var lang = null;
+      var mode = null;
+
+      if (/^\/(fa|en)(\/|$)/.test(path)) {
+        lang = path.slice(1, 3);
+        var rest = path.slice(3) || '/';
+
+        if (rest === '/' || rest === '') {
+          target = '/index.html';
+        } else if (rest.indexOf('/read/poetry') === 0) {
+          target = '/read.html';
+          mode = 'poems';
+        } else if (rest.indexOf('/read/notes') === 0) {
+          target = '/read.html';
+          mode = 'notes';
+        } else if (rest.indexOf('/read/books') === 0 || rest.indexOf('/read') === 0) {
+          target = '/read.html';
+          mode = 'books';
+        } else if (
+          rest.indexOf('/listen/recitation') === 0 ||
+          rest.indexOf('/listen/sedastan') === 0
+        ) {
+          target = '/listen.html';
+          mode = 'podcasts';
+        } else if (rest.indexOf('/listen') === 0) {
+          target = '/listen.html';
+          mode = 'music';
+        } else if (rest.indexOf('/watch/music-videos') === 0) {
+          target = '/watch.html';
+          mode = 'videos';
+        } else if (rest.indexOf('/watch/design') === 0) {
+          target = '/watch.html';
+          mode = 'designs';
+        } else if (rest.indexOf('/watch') === 0) {
+          target = '/watch.html';
+          mode = 'films';
+        } else if (rest.indexOf('/do') === 0) {
+          target = '/do.html';
+        }
+      } else if (path === '/listen') {
+        target = '/listen.html';
+      } else if (path === '/watch') {
+        target = '/watch.html';
+      } else if (path === '/read') {
+        target = '/read.html';
+      } else if (path === '/do') {
+        target = '/do.html';
+      }
+
+      if (target) {
+        try {
+          if (lang) localStorage.setItem('sg_lang_v1', lang);
+        } catch (e) {}
+        var params = [];
+        if (lang) params.push('lang=' + encodeURIComponent(lang));
+        if (mode) params.push('mode=' + encodeURIComponent(mode));
+        var qs = params.length ? '?' + params.join('&') : '';
+        window.location.replace(target + qs);
+      }
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #e7010e;
+      color: #050505;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      background: #050505;
+      color: #ffffff;
+      padding: 42px 32px;
+      max-width: 480px;
+      width: 100%;
+      border: 2px solid #050505;
+    }
+    .code {
+      font-size: 64px;
+      font-weight: 800;
+      color: #e7010e;
+      line-height: 1;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 12px 0;
+      letter-spacing: 0.04em;
+    }
+    p {
+      font-size: 13px;
+      color: #bbbbbb;
+      margin: 0 0 24px;
+      line-height: 1.8;
+    }
+    .btn {
+      display: inline-block;
+      background: #e7010e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 12px 22px;
+      letter-spacing: 0.06em;
+    }
+    .btn:hover {
+      background: #ffffff;
+      color: #050505;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="code">404</div>
+    <h1>PAGE NOT FOUND</h1>
+    <p dir="rtl">این صفحه وجود ندارد. به صفحه اصلی درباره سبحان گنجی بازگردید.</p>
+    <a href="/" class="btn">RETURN TO ABOUT / HOME</a>
+  </main>
+</body>
+</html>
