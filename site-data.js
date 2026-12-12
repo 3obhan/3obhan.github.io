@@ -559,7 +559,7 @@ window.SG_DATA = {
       "description": "مینی‌آلبوم منتشرشده در سپتامبر ۲۰۲۲ شامل ۴ قطعه: منمنه، دشتسون، اسپیک، قمرو.",
       "descriptionEn": "Released Sep 14, 2022 — 4-track EP: Menmene, Dashtesun, Espik, Ghamaroo.",
       "coverAccent": "from-emerald-900 via-teal-950 to-zinc-950",
-      "artworkUrl": "./assets/listen_page.jpg",
+      "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
       "spotifyUrl": "https://open.spotify.com/track/5wx8MYS4bE4nfQHDbhgOVl",
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
@@ -576,6 +576,7 @@ window.SG_DATA = {
           "duration": "۰۲:۳۴",
           "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲)",
           "lyricsEn": "From the EP Menmene (2022)",
+          "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
           "spotifyUrl": "https://open.spotify.com/track/5wx8MYS4bE4nfQHDbhgOVl"
         },
         {
@@ -587,6 +588,7 @@ window.SG_DATA = {
           "duration": "۰۳:۲۵",
           "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲)",
           "lyricsEn": "From the EP Menmene (2022)",
+          "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
           "spotifyUrl": "https://open.spotify.com/track/2WkWCqxvfgSM0ZlF116TH3"
         },
         {
@@ -598,6 +600,7 @@ window.SG_DATA = {
           "duration": "۰۴:۲۶",
           "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲)",
           "lyricsEn": "From the EP Menmene (2022)",
+          "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
           "spotifyUrl": "https://open.spotify.com/track/2t5jBHp3Yc7tGnaqQFFVP6"
         },
         {
@@ -609,6 +612,7 @@ window.SG_DATA = {
           "duration": "۰۲:۲۱",
           "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲)",
           "lyricsEn": "From the EP Menmene (2022)",
+          "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6slVN0IzQBPH7hFO5VGtoC"
         }
       ]
@@ -623,7 +627,7 @@ window.SG_DATA = {
       "description": "مینی‌آلبوم منتشرشده در ژوئن ۲۰۲۳ شامل ۴ قطعه: سیگار برگ کوبا، و مطمئن شدنم، مسخ، از بس که خسته‌ام.",
       "descriptionEn": "Released Jun 6, 2023 — 4-track EP: Cigare Barge Cuba, Va Motmaen Shodanam, Maskh, Az Bas Ke Khasteam.",
       "coverAccent": "from-stone-900 via-zinc-900 to-black",
-      "artworkUrl": "./assets/listen_page.jpg",
+      "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
       "spotifyUrl": "https://open.spotify.com/track/6N1dpuF2fxvMmKWo8GmOio",
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
@@ -639,6 +643,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۵",
           "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
           "lyricsEn": "From the EP Exhaustion (2023)",
+          "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6N1dpuF2fxvMmKWo8GmOio"
         },
         {
@@ -650,6 +655,7 @@ window.SG_DATA = {
           "duration": "۰۵:۰۵",
           "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
           "lyricsEn": "From the EP Exhaustion (2023)",
+          "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6sufSg15ir0aLxYcO0kQsV"
         },
         {
@@ -661,6 +667,7 @@ window.SG_DATA = {
           "duration": "۰۵:۱۹",
           "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
           "lyricsEn": "From the EP Exhaustion (2023)",
+          "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
           "spotifyUrl": "https://open.spotify.com/track/5DomtOAO4hVFnXy5B5lufT"
         },
         {
@@ -672,6 +679,7 @@ window.SG_DATA = {
           "duration": "۰۲:۴۰",
           "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
           "lyricsEn": "From the EP Exhaustion (2023)",
+          "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
           "spotifyUrl": "https://open.spotify.com/track/0ML6JXglqkVWOlDcUNloOq"
         }
       ]
@@ -686,7 +694,7 @@ window.SG_DATA = {
       "description": "مینی‌آلبوم منتشرشده در ژوئیه ۲۰۲۳ شامل ۴ قطعه: بندر گناوه، منه کشت، خو، اوس تی سو.",
       "descriptionEn": "Released Jul 17, 2023 — 4-track EP: Bandar Ganaveh, Mone Kosht, Kho, Us Tey So.",
       "coverAccent": "from-amber-950 via-stone-900 to-black",
-      "artworkUrl": "./assets/listen_page.jpg",
+      "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
       "spotifyUrl": "https://open.spotify.com/track/6YpROSaysAhk4wG8ReYnFs",
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
@@ -702,6 +710,7 @@ window.SG_DATA = {
           "duration": "۰۲:۲۹",
           "lyrics": "از مینی‌آلبوم منه کشت (۲۰۲۳)",
           "lyricsEn": "From the EP Mone Kosht (2023)",
+          "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6YpROSaysAhk4wG8ReYnFs"
         },
         {
@@ -713,6 +722,7 @@ window.SG_DATA = {
           "duration": "۰۴:۴۷",
           "lyrics": "از مینی‌آلبوم منه کشت (۲۰۲۳)",
           "lyricsEn": "From the EP Mone Kosht (2023)",
+          "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
           "spotifyUrl": "https://open.spotify.com/track/47gT7hSmoE3uxVYONpdyrD"
         },
         {
@@ -724,6 +734,7 @@ window.SG_DATA = {
           "duration": "۰۳:۵۲",
           "lyrics": "از مینی‌آلبوم منه کشت (۲۰۲۳)",
           "lyricsEn": "From the EP Mone Kosht (2023)",
+          "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
           "spotifyUrl": "https://open.spotify.com/track/01A3Trk1LEoQiNhlkZ5j9G"
         },
         {
@@ -735,6 +746,7 @@ window.SG_DATA = {
           "duration": "۰۴:۰۸",
           "lyrics": "از مینی‌آلبوم منه کشت (۲۰۲۳)",
           "lyricsEn": "From the EP Mone Kosht (2023)",
+          "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
           "spotifyUrl": "https://open.spotify.com/track/36TCfPUSEfSEYc41EijpWY"
         }
       ]
@@ -1212,7 +1224,7 @@ window.SG_DATA = {
       "description": "آلبوم وقتی خوابی (ژانویه ۲۰۲۵) شامل ۹ قطعه: آدم تا بچه‌س، وقتی خوابی، بیفت، نسبتاً، داریم، شیخ و دلال، تکون نده، بلالا، ای میکس.",
       "descriptionEn": "Vaghti Khabi (Jan 25, 2025) — 9 studio tracks.",
       "coverAccent": "from-indigo-950 via-zinc-900 to-black",
-      "artworkUrl": "./assets/listen_page.jpg",
+      "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
       "spotifyUrl": "https://open.spotify.com/track/2Ag9BkiAN8DdkcErYutzvF",
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
@@ -1229,6 +1241,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۸",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3HCc2qDf6s6OeKEUNCdQX1"
         },
         {
@@ -1240,6 +1253,7 @@ window.SG_DATA = {
           "duration": "۰۳:۰۶",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/2Ag9BkiAN8DdkcErYutzvF"
         },
         {
@@ -1251,6 +1265,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۸",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/1RpTXcc5qdLK0ZSt3cJCzm"
         },
         {
@@ -1262,6 +1277,7 @@ window.SG_DATA = {
           "duration": "۰۳:۲۶",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6jIEOFa42opxor8EcnVK5p"
         },
         {
@@ -1273,6 +1289,7 @@ window.SG_DATA = {
           "duration": "۰۳:۰۰",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3hbD8I6jiSJ5R4YrqHN7MI"
         },
         {
@@ -1285,7 +1302,7 @@ window.SG_DATA = {
           "lyrics": "نقد اجتماعی و لحن تیز و طنزآمیز در کالبدشکافی روابط مدرن.",
           "lyricsEn": "Sharp satirical commentary dissecting modern relationships.",
           "sampleAudioUrl": "./assets/audio/dd-sheykh.m4a",
-          "artworkUrl": "./assets/listen_page.jpg",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6VO0cykyxC8bnU5MKsv3cI"
         },
         {
@@ -1297,6 +1314,7 @@ window.SG_DATA = {
           "duration": "۰۲:۲۲",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/1ZtKVV1ccqikbYaJVRa5Q3"
         },
         {
@@ -1308,6 +1326,7 @@ window.SG_DATA = {
           "duration": "۰۳:۳۱",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6wup60VHhrfOoVmNADyMsO"
         },
         {
@@ -1319,6 +1338,7 @@ window.SG_DATA = {
           "duration": "۰۴:۱۰",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3a2328fY7FYsktXUgENx9W"
         }
       ]
@@ -1378,7 +1398,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۸",
           "lyrics": "تک‌آهنگ (۲۰۲۲)",
           "lyricsEn": "Standalone Single (2022)",
-          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "artworkUrl": "./assets/covers/sg-colt22.jpg",
           "spotifyUrl": "https://open.spotify.com/track/0stTSUqFwzQhQsvHHwazrh"
         },
         {
@@ -1519,7 +1539,7 @@ window.SG_DATA = {
           "duration": "۰۳:۱۷",
           "lyrics": "تک‌آهنگ (۲۰۲۴)",
           "lyricsEn": "Standalone Single (2024)",
-          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "artworkUrl": "./assets/covers/sg-khodaro.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3GHM4T91nbJiCV991cEZje"
         },
         {
@@ -1543,7 +1563,7 @@ window.SG_DATA = {
           "duration": "۰۲:۰۸",
           "lyrics": "تک‌آهنگ (۲۰۲۴)",
           "lyricsEn": "Standalone Single (2024)",
-          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "artworkUrl": "./assets/covers/sg-ya.jpg",
           "spotifyUrl": "https://open.spotify.com/track/4zcMqr02OlyOqmH52jwIsP"
         },
         {
@@ -1606,7 +1626,7 @@ window.SG_DATA = {
           "duration": "۰۲:۴۱",
           "lyrics": "تک‌آهنگ مشترک (۲۰۲۵)",
           "lyricsEn": "Collaborative Single (2025)",
-          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "artworkUrl": "./assets/covers/sg-emsal.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3ogUevCplwygdEOtYlS3Zj"
         },
         {
@@ -1618,7 +1638,7 @@ window.SG_DATA = {
           "duration": "۰۲:۱۴",
           "lyrics": "تک‌آهنگ (۲۰۲۵)",
           "lyricsEn": "Standalone Single (2025)",
-          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "artworkUrl": "./assets/covers/sg-heni.jpg",
           "spotifyUrl": "https://open.spotify.com/track/1JfR9KnqOhFlqB6FS0hOFX"
         },
         {

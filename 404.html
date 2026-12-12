@@ -5,58 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — SOBHAN GANJI</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" type="image/png" href="/assets/Sobhan_Ganji_icon.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261212" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=20261212" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=20261212" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261212" />
   <script>
     (function () {
       var rawPath = window.location.pathname || '/';
       var path = rawPath.toLowerCase().replace(/\/+$/, '') || '/';
       var target = null;
       var lang = null;
-      var mode = null;
 
       if (/^\/(fa|en)(\/|$)/.test(path)) {
         lang = path.slice(1, 3);
-        var rest = path.slice(3) || '/';
+        path = path.slice(3) || '/';
+      }
 
-        if (rest === '/' || rest === '') {
-          target = '/index.html';
-        } else if (rest.indexOf('/read/poetry') === 0) {
-          target = '/read.html';
-          mode = 'poems';
-        } else if (rest.indexOf('/read/notes') === 0) {
-          target = '/read.html';
-          mode = 'notes';
-        } else if (rest.indexOf('/read/books') === 0 || rest.indexOf('/read') === 0) {
-          target = '/read.html';
-          mode = 'books';
-        } else if (
-          rest.indexOf('/listen/recitation') === 0 ||
-          rest.indexOf('/listen/sedastan') === 0
-        ) {
-          target = '/listen.html';
-          mode = 'podcasts';
-        } else if (rest.indexOf('/listen') === 0) {
-          target = '/listen.html';
-          mode = 'music';
-        } else if (rest.indexOf('/watch/music-videos') === 0) {
-          target = '/watch.html';
-          mode = 'videos';
-        } else if (rest.indexOf('/watch/design') === 0) {
-          target = '/watch.html';
-          mode = 'designs';
-        } else if (rest.indexOf('/watch') === 0) {
-          target = '/watch.html';
-          mode = 'films';
-        } else if (rest.indexOf('/do') === 0) {
-          target = '/do.html';
-        }
-      } else if (path === '/listen') {
-        target = '/listen.html';
-      } else if (path === '/watch') {
-        target = '/watch.html';
-      } else if (path === '/read') {
+      if (path === '/' || path === '') {
+        target = '/index.html';
+      } else if (path.indexOf('/read/poetry') === 0 || path.indexOf('/read/poems') === 0) {
+        target = '/read-poems.html';
+      } else if (path.indexOf('/read/notes') === 0) {
+        target = '/read-notes.html';
+      } else if (path.indexOf('/read/books') === 0) {
+        target = '/read-books.html';
+      } else if (path.indexOf('/read') === 0) {
         target = '/read.html';
-      } else if (path === '/do') {
+      } else if (path.indexOf('/listen/recitation') === 0 || path.indexOf('/listen/sedastan') === 0 || path.indexOf('/listen/podcasts') === 0) {
+        target = '/listen-podcasts.html';
+      } else if (path.indexOf('/listen/music') === 0) {
+        target = '/listen-music.html';
+      } else if (path.indexOf('/listen') === 0) {
+        target = '/listen.html';
+      } else if (path.indexOf('/watch/music-videos') === 0 || path.indexOf('/watch/videos') === 0) {
+        target = '/watch-videos.html';
+      } else if (path.indexOf('/watch/design') === 0) {
+        target = '/watch-designs.html';
+      } else if (path.indexOf('/watch/films') === 0) {
+        target = '/watch-films.html';
+      } else if (path.indexOf('/watch') === 0) {
+        target = '/watch.html';
+      } else if (path.indexOf('/do/mantec') === 0) {
+        target = '/do-mantec.html';
+      } else if (path.indexOf('/do/mr-judge') === 0) {
+        target = '/do-mr-judge.html';
+      } else if (path.indexOf('/do/vajhe-tasfie') === 0) {
+        target = '/do-vajhe-tasfie.html';
+      } else if (path.indexOf('/do') === 0) {
         target = '/do.html';
       }
 
@@ -64,10 +59,7 @@
         try {
           if (lang) localStorage.setItem('sg_lang_v1', lang);
         } catch (e) {}
-        var params = [];
-        if (lang) params.push('lang=' + encodeURIComponent(lang));
-        if (mode) params.push('mode=' + encodeURIComponent(mode));
-        var qs = params.length ? '?' + params.join('&') : '';
+        var qs = lang ? '?lang=' + encodeURIComponent(lang) : '';
         window.location.replace(target + qs);
       }
     })();

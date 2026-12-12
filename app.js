@@ -221,15 +221,58 @@
     }
   }
 
-  function dedicatedBackStripHtml(isFa) {
+  function getSubPage(initMode, allowed) {
+    var attr = (document.body.getAttribute('data-subpage') || '').toLowerCase();
+    if (attr && allowed.indexOf(attr) !== -1) return attr;
+    if (initMode && allowed.indexOf(initMode) !== -1) return initMode;
+    return '';
+  }
+
+  function dedicatedBackStripHtml(isFa, sectionKey, subKey) {
+    var secMeta = {
+      listen: { href: './listen.html', fa: 'شنیدنی', en: 'LISTEN' },
+      watch: { href: './watch.html', fa: 'دیدنی', en: 'WATCH' },
+      read: { href: './read.html', fa: 'خواندنی', en: 'READ' },
+      do: { href: './do.html', fa: 'کردنی', en: 'DO' },
+    }[sectionKey] || { href: './index.html', fa: 'اصلی', en: 'HOME' };
+
+    var subLabelMap = {
+      music: { fa: 'موسیقی', en: 'MUSIC' },
+      podcasts: { fa: 'پادکست‌ها', en: 'PODCASTS' },
+      films: { fa: 'فیلم‌ها', en: 'FILMS' },
+      videos: { fa: 'ویدیوها', en: 'VIDEOS' },
+      designs: { fa: 'طراحی‌ها', en: 'DESIGNS' },
+      books: { fa: 'کتاب‌ها', en: 'BOOKS' },
+      poems: { fa: 'شعرها', en: 'POEMS' },
+      notes: { fa: 'یادداشت‌ها', en: 'NOTES' },
+      mantec: { fa: 'منطک', en: 'MANTEC' },
+      'mr-judge': { fa: 'آقای دادگر', en: 'MR JUDGE' },
+      'vajhe-tasfie': { fa: 'وجه تصفیه', en: 'VAJHE TASFIE' },
+    };
+
+    var navLeft = subKey
+      ? '<div class="dedicated-crumb-nav">' +
+        '<a href="' + secMeta.href + '" class="dedicated-back-link">' +
+        (isFa ? '→ بازگشت به بخش ' + secMeta.fa : '← Back to ' + secMeta.en) +
+        '</a>' +
+        '<span style="color:#444;">/</span>' +
+        '<a href="./index.html" class="dedicated-back-link" style="color:#888888;">' +
+        (isFa ? 'صفحه اصلی' : 'Home') +
+        '</a></div>'
+      : '<a href="./index.html" class="dedicated-back-link">' +
+        (isFa ? '→ بازگشت به صفحه اصلی' : '← Back to Home Page') +
+        '</a>';
+
+    var rightLabel = subKey && subLabelMap[subKey]
+      ? (isFa ? 'بخش ' + secMeta.fa + ' · ' + subLabelMap[subKey].fa : secMeta.en + ' · ' + subLabelMap[subKey].en)
+      : (isFa ? 'صفحه اختصاصی بخش ' + secMeta.fa : secMeta.en + ' SECTION');
+
     return (
       '<div class="dedicated-back-strip">' +
       '<div class="dedicated-back-inner">' +
-      '<a href="./index.html" class="dedicated-back-link">' +
-      (isFa ? '→ بازگشت به صفحه اصلی' : '← Back to Home Page') +
-      '</a>' +
+      navLeft +
       '<span class="font-mono-tabular" style="color:#888888;text-transform:uppercase;">' +
-      (isFa ? 'صفحه اختصاصی بخش' : 'DEDICATED SECTION PAGE') +
+      esc(rightLabel) +
       '</span>' +
       '</div></div>'
     );
@@ -269,8 +312,8 @@
           focus: '78% 15%',
           alt: isFa ? 'بخش شنیدنی' : 'LISTEN Section',
           parts: isFa
-            ? ['مینی‌آلبوم‌ها', 'آلبوم‌ها', 'تک‌ترک‌ها', 'پادکست‌ها']
-            : ['EPs', 'Albums', 'Singles', 'Podcasts'],
+            ? ['موسیقی', 'پادکست‌ها']
+            : ['Music', 'Podcasts'],
         },
         read: {
           href: './read.html',
@@ -392,14 +435,14 @@
     render();
   }
 
-  /* ==================== LISTEN: APPLE IPOD SHUFFLE & PODCASTS ==================== */
+  /* ==================== LISTEN: HUB + DEDICATED MUSIC / PODCASTS SUB-PAGES ==================== */
   function initListenPage() {
     var initMode = consumeUrlParams();
+    var subPage = getSubPage(initMode, ['music', 'podcasts']);
     var root = document.getElementById('listen-root');
     var albums = DATA.STORE_ALBUMS || [];
     var podcasts = DATA.PODCASTS_DATA || [];
     var links = DATA.STUDIO_LINKS || {};
-    var listenMode = initMode === 'podcasts' ? 'podcasts' : 'music';
     var selectedAlbumId = albums[0] ? albums[0].id : '';
     var activeTrackId = albums[0] && albums[0].tracks[0] ? albums[0].tracks[0].id : '';
     var shuffleMode = true;
@@ -553,6 +596,71 @@
     function render() {
       var lang = getLang();
       var isFa = lang === 'fa';
+      var enterArrow = isFa ? '←' : '→';
+
+      if (!subPage) {
+        var portalCards = [
+          {
+            href: './listen-music.html',
+            kicker: isFa ? fmtDigits(albums.length, true) + ' انتشار' : albums.length + ' Releases',
+            title: isFa ? 'موسیقی' : 'Music',
+            desc: isFa
+              ? 'مجموعه کامل آلبوم‌ها، مینی‌آلبوم‌ها و تک‌آهنگ‌های سبحان گنجی همراه با پخش‌کننده مستقیم اپل آی‌پاد شافل.'
+              : 'Complete catalog of studio albums, EPs, and singles playable directly on the interactive Apple iPod Shuffle.',
+            cta: isFa ? 'ورود به صفحه موسیقی' : 'Open Music Page',
+          },
+          {
+            href: './listen-podcasts.html',
+            kicker: isFa ? 'پادکست‌های گفتاری' : 'Audio & Poetry Shows',
+            title: isFa ? 'پادکست‌ها' : 'Podcasts',
+            desc: isFa
+              ? 'برنامه‌های صوتی «صداستان»، «دکلمه» و تفسیر و خوانش آثار ادبی در فرمت پادکست رسمی.'
+              : 'Spoken-word series featuring Sedastan, Declameh recitations, and literary commentary shows.',
+            cta: isFa ? 'ورود به صفحه پادکست‌ها' : 'Open Podcasts Page',
+          },
+        ];
+
+        var portalHtml = portalCards
+          .map(function (c) {
+            return (
+              '<a href="' + c.href + '" class="hub-portal-card">' +
+              '<div>' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#888;margin-bottom:14px;">' + esc(c.kicker) + '</div>' +
+              '<h3 class="hub-portal-title">' + esc(c.title) + '</h3>' +
+              '<p class="hub-portal-desc" style="margin-top:12px;">' + esc(c.desc) + '</p>' +
+              '</div>' +
+              '<div class="hub-portal-foot">' +
+              '<span>' + esc(c.cta) + '</span>' +
+              '<span class="hub-portal-arrow" aria-hidden="true">' + enterArrow + '</span>' +
+              '</div></a>'
+            );
+          })
+          .join('');
+
+        root.innerHTML =
+          dedicatedBackStripHtml(isFa, 'listen', '') +
+          '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
+          '<div class="page-banner-copy">' +
+          '<div><p class="eyebrow">' + (isFa ? 'بخش شنیدنی · موسیقی و پادکست‌ها' : 'LISTEN · MUSIC & PODCASTS') + '</p>' +
+          '<h1 class="page-title">' + (isFa ? 'شنیدنی — موسیقی و پادکست‌ها' : 'MUSIC & PODCASTS') + '</h1></div>' +
+          '<p style="margin:0;font-size:13px;color:#a1a1aa;max-width:560px;line-height:1.75;">' +
+          (isFa
+            ? 'برای ورود به صفحه اختصاصی پخش‌کننده موسیقی یا پادکست‌ها، یکی از دو بخش زیر را انتخاب کنید.'
+            : 'Choose Music or Podcasts below to open its dedicated standalone listening page.') +
+          '</p>' +
+          '<div class="action-row">' +
+          '<a href="' + esc(links.audiomackUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Audiomack ↗</a>' +
+          '<a href="' + esc(links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
+          '<a href="' + esc(links.appleMusic || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Apple Music ↗</a>' +
+          '</div></div>' +
+          '<div class="page-banner-frame"><img src="./assets/listen_page.jpg" alt="Sobhan Ganji Studio" class="page-banner-img page-banner-img--listen" /></div>' +
+          '</div></div></section>' +
+          '<section class="hub-stage"><div class="container"><div class="hub-portal-grid-2">' +
+          portalHtml +
+          '</div></div></section>';
+        return;
+      }
+
       var selectedAlbum = albums.find(function (a) { return a.id === selectedAlbumId; }) || albums[0];
       var foundPair = allTracks.find(function (p) { return p.track.id === activeTrackId; }) || allTracks[0];
       var activeAlbum = foundPair ? foundPair.album : selectedAlbum;
@@ -563,7 +671,7 @@
       var singles = albums.filter(function (a) { return a.releaseKind === 'single'; });
 
       var stageHtml = '';
-      if (listenMode === 'podcasts') {
+      if (subPage === 'podcasts') {
         var podCards = podcasts
           .map(function (pod) {
             var segHtml = (pod.segments || [])
@@ -640,11 +748,15 @@
           '<div class="shuffle-body">' +
           '<div class="shuffle-gloss"></div>' +
           '<div class="shuffle-wheel">' +
-          '<button type="button" id="sg-vol-up" class="wheel-btn wheel-plus" aria-label="Volume Up">+</button>' +
-          '<button type="button" id="sg-vol-down" class="wheel-btn wheel-minus" aria-label="Volume Down">−</button>' +
-          '<button type="button" id="sg-prev-track" class="wheel-btn wheel-prev" aria-label="Previous">⏮</button>' +
-          '<button type="button" id="sg-next-track" class="wheel-btn wheel-next" aria-label="Next">⏭</button>' +
-          '<button type="button" id="sg-play-toggle" class="wheel-center" aria-label="Play or Pause">' + (isPlaying ? '⏸' : '▶') + '</button>' +
+          '<button type="button" id="sg-vol-up" class="wheel-btn wheel-plus" aria-label="Volume Up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
+          '<button type="button" id="sg-vol-down" class="wheel-btn wheel-minus" aria-label="Volume Down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
+          '<button type="button" id="sg-prev-track" class="wheel-btn wheel-prev" aria-label="Previous"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>' +
+          '<button type="button" id="sg-next-track" class="wheel-btn wheel-next" aria-label="Next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>' +
+          '<button type="button" id="sg-play-toggle" class="wheel-center" aria-label="Play or Pause">' +
+          (isPlaying
+            ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>'
+            : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(1px)"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>') +
+          '</button>' +
           '</div>' +
           '<div class="shuffle-engraving">iPod shuffle · SG</div>' +
           '</div>' +
@@ -708,26 +820,19 @@
       }
 
       root.innerHTML =
-        dedicatedBackStripHtml(isFa) +
-        '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
-        '<div class="page-banner-copy">' +
-        '<div><p class="eyebrow">' + (isFa ? 'بخش شنیدنی · پخش‌کننده اپل شافل و پادکست‌ها' : 'LISTEN · APPLE IPOD SHUFFLE & PODCASTS') + '</p>' +
-        '<h1 class="page-title">' + (isFa ? 'موسیقی و پادکست‌ها' : 'MUSIC & PODCASTS') + '</h1></div>' +
+        dedicatedBackStripHtml(isFa, 'listen', subPage) +
+        '<section class="page-banner"><div class="container">' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">' +
+        '<div><p class="eyebrow">' + (subPage === 'podcasts' ? (isFa ? 'شنیدنی · صفحه پادکست‌ها' : 'LISTEN · PODCASTS PAGE') : (isFa ? 'شنیدنی · صفحه موسیقی' : 'LISTEN · MUSIC PAGE')) + '</p>' +
+        '<h1 class="page-title">' + (subPage === 'podcasts' ? (isFa ? 'پادکست‌ها' : 'PODCASTS') : (isFa ? 'موسیقی' : 'MUSIC')) + '</h1></div>' +
         '<div class="action-row">' +
-        '<button type="button" id="sg-listen-music" class="btn ' + (listenMode === 'music' ? 'btn-red' : '') + '">' + (isFa ? 'موسیقی' : 'Music') + '</button>' +
-        '<button type="button" id="sg-listen-pods" class="btn ' + (listenMode === 'podcasts' ? 'btn-red' : '') + '">' + (isFa ? 'پادکست‌ها' : 'Podcasts') + '</button>' +
         '<a href="' + esc(links.audiomackUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Audiomack ↗</a>' +
         '<a href="' + esc(links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
         '<a href="' + esc(links.appleMusic || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Apple Music ↗</a>' +
-        '</div></div>' +
-        '<div class="page-banner-frame"><img src="./assets/listen_page.jpg" alt="Sobhan Ganji Studio" class="page-banner-img page-banner-img--listen" /></div>' +
-        '</div></div></section>' +
+        '</div></div></div></section>' +
         stageHtml;
 
-      document.getElementById('sg-listen-music').addEventListener('click', function () { listenMode = 'music'; render(); });
-      document.getElementById('sg-listen-pods').addEventListener('click', function () { listenMode = 'podcasts'; render(); });
-
-      if (listenMode === 'music') {
+      if (subPage === 'music') {
         document.getElementById('sg-shuffle-mode').addEventListener('click', function () {
           shuffleMode = !shuffleMode;
           render();
@@ -810,26 +915,125 @@
     render();
   }
 
-  /* ==================== WATCH: FILMS, VIDEOS & DESIGNS PAGE ==================== */
+  /* ==================== WATCH: HUB + DEDICATED FILMS / VIDEOS / DESIGNS SUB-PAGES ==================== */
   function initWatchPage() {
     var initMode = consumeUrlParams();
+    var subPage = getSubPage(initMode, ['films', 'videos', 'designs']);
     var root = document.getElementById('watch-root');
     var films = DATA.STORE_FILMS || [];
     var playlists = DATA.VIDEO_PLAYLISTS_DATA || [];
     var designs = DATA.DESIGN_WORKS_DATA || [];
     var links = DATA.STUDIO_LINKS || {};
-    var watchMode = initMode === 'videos' || initMode === 'designs' ? initMode : 'films';
     var activeFilmId = films[0] ? films[0].id : '';
+
+    var makePages = function (prefix, count) {
+      var arr = [];
+      for (var i = 1; i <= count; i++) {
+        var num = i < 10 ? '0' + i : String(i);
+        arr.push(prefix + num + '.jpg');
+      }
+      return arr;
+    };
+
+    var portfolios = [
+      {
+        key: 'logos',
+        titleFa: 'پورتفولیو لوگوها و نشان‌ها',
+        titleEn: 'Logos & Identity Portfolio',
+        pages: makePages('./assets/portfolio-logos/page-', 7)
+      },
+      {
+        key: 'covers',
+        titleFa: 'پورتفولیو کاورآرت‌ها و طراحی جلد',
+        titleEn: 'Cover Art & Graphic Portfolio',
+        pages: makePages('./assets/portfolio-covers/page-', 12)
+      }
+    ];
+
+    var pageIdxMap = { logos: 0, covers: 0 };
+    var viewModeMap = { logos: 'book', covers: 'book' };
+    var lightbox = null;
 
     function render() {
       var lang = getLang();
       var isFa = lang === 'fa';
+      var enterArrow = isFa ? '←' : '→';
+
+      if (!subPage) {
+        var watchPortals = [
+          {
+            href: './watch-films.html',
+            kicker: isFa ? fmtDigits(films.length, true) + ' فیلم کوتاه' : films.length + ' Short Films',
+            title: isFa ? 'فیلم‌ها' : 'Films',
+            desc: isFa
+              ? 'تماشای مستقیم ۱۱ فیلم کوتاه و تجربی سبحان گنجی بر پرده خصوصی سینما در داخل همین سایت.'
+              : 'Eleven experimental and narrative short films screened directly inside the site’s private theater.',
+            cta: isFa ? 'ورود به صفحه فیلم‌ها' : 'Open Films Page',
+          },
+          {
+            href: './watch-videos.html',
+            kicker: isFa ? fmtDigits(playlists.length, true) + ' فهرست پخش' : playlists.length + ' Playlists',
+            title: isFa ? 'ویدیوها' : 'Videos',
+            desc: isFa
+              ? 'مجموعه پلی‌لیست‌های رسمی موزیک‌ویدیوها، اجراها، مستندها و آثار تصویری در کانال یوتیوب.'
+              : 'Curated YouTube video playlists featuring music videos, readings, and experimental visual works.',
+            cta: isFa ? 'ورود به صفحه ویدیوها' : 'Open Videos Page',
+          },
+          {
+            href: './watch-designs.html',
+            kicker: isFa ? 'لوگوها، آیکون‌ها و کاورآرت‌ها' : 'Portfolios & Identity',
+            title: isFa ? 'طراحی‌ها' : 'Designs',
+            desc: isFa
+              ? 'نمایشگر درون‌صفحه‌ای پورتفولیو لوگوها، نشان‌ها، کاورآرت‌ها و طراحی‌های گرافیکی با قابلیت بزرگ‌نمایی.'
+              : 'Inline 7-page logos & identity portfolio and 12-page cover art portfolio with gallery zoom mode.',
+            cta: isFa ? 'ورود به صفحه طراحی‌ها' : 'Open Designs Page',
+          },
+        ];
+
+        var watchPortalHtml = watchPortals
+          .map(function (c) {
+            return (
+              '<a href="' + c.href + '" class="hub-portal-card">' +
+              '<div>' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#888;margin-bottom:14px;">' + esc(c.kicker) + '</div>' +
+              '<h3 class="hub-portal-title">' + esc(c.title) + '</h3>' +
+              '<p class="hub-portal-desc" style="margin-top:12px;">' + esc(c.desc) + '</p>' +
+              '</div>' +
+              '<div class="hub-portal-foot">' +
+              '<span>' + esc(c.cta) + '</span>' +
+              '<span class="hub-portal-arrow" aria-hidden="true">' + enterArrow + '</span>' +
+              '</div></a>'
+            );
+          })
+          .join('');
+
+        root.innerHTML =
+          dedicatedBackStripHtml(isFa, 'watch', '') +
+          '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
+          '<div class="page-banner-copy">' +
+          '<div><p class="eyebrow">' + (isFa ? 'بخش دیدنی · تالار نمایش سینما' : 'WATCH · PRIVATE SCREENING ROOM') + '</p>' +
+          '<h1 class="page-title">' + (isFa ? 'دیدنی — فیلم‌ها، ویدیوها و طراحی‌ها' : 'FILMS, VIDEOS & DESIGNS') + '</h1></div>' +
+          '<p style="margin:0;font-size:13px;color:#a1a1aa;max-width:560px;line-height:1.75;">' +
+          (isFa
+            ? 'برای ورود به صفحه اختصاصی فیلم‌ها، ویدیوها یا طراحی‌ها، بخش مورد نظر را انتخاب کنید.'
+            : 'Choose Films, Videos, or Designs below to open its dedicated standalone page.') +
+          '</p>' +
+          '<div class="action-row">' +
+          '<a href="' + esc(links.youtubePlaylist || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">YouTube ↗</a>' +
+          '</div></div>' +
+          '<div class="page-banner-frame"><img src="./assets/watch_page.jpg" alt="Sobhan Ganji Cinema" class="page-banner-img page-banner-img--watch" /></div>' +
+          '</div></div></section>' +
+          '<section class="hub-stage"><div class="container"><div class="hub-portal-grid-3">' +
+          watchPortalHtml +
+          '</div></div></section>';
+        return;
+      }
+
       var activeFilm = films.find(function (f) { return f.id === activeFilmId; }) || films[0];
       var embedUrl = 'https://www.youtube.com/embed/' + encodeURIComponent(activeFilm.youtubeId) + '?rel=0&modestbranding=1';
-      var coversPdfUrl = links.coversPdfUrl || './assets/Portfolio_throw_covers.pdf';
 
       var bodyHtml = '';
-      if (watchMode === 'videos') {
+      if (subPage === 'videos') {
         var plHtml = playlists
           .map(function (pl) {
             return (
@@ -847,7 +1051,7 @@
           '<section class="cinema-stage"><div class="container">' +
           '<div class="reel-grid">' + plHtml + '</div>' +
           '</div></section>';
-      } else if (watchMode === 'designs') {
+      } else if (subPage === 'designs') {
         var desHtml = designs
           .map(function (d) {
             return (
@@ -859,58 +1063,80 @@
               '<div style="min-width:0;">' +
               '<div style="font-size:11px;font-weight:800;color:#e7010e;margin-bottom:4px;">' + esc(isFa ? d.kind : d.kindEn) + '</div>' +
               '<h3 style="margin:0;font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? d.title : d.titleEn) + '</h3>' +
-              '</div>' +
-              (d.portfolioUrl
-                ? '<a href="' + esc(d.portfolioUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 10px;font-size:11px;">PDF ↗</a>'
-                : '') +
-              '</div></div>'
+              '</div></div></div>'
             );
           })
           .join('');
 
-        var logosPdfUrl = links.logosPdfUrl || './assets/Portfolio-Logos-Compressed.pdf';
-        var buildPdfBox = function (url, fileName, titleText, fallbackOpenText) {
-          return (
-            '<div style="border:1px solid #26262f;background:#0a0a0e;margin-bottom:24px;">' +
-            '<div style="padding:12px 18px;background:#0f0f14;border-bottom:1px solid #222229;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
-            '<div style="font-size:13px;font-weight:800;color:#fff;">' + esc(titleText) + '</div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-            '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;">' + (isFa ? 'نمایش در صفحه جدید ↗' : 'Open Full View ↗') + '</a>' +
-            '<a href="' + esc(url) + '" download="' + esc(fileName) + '" class="btn" style="padding:6px 12px;font-size:11px;">' + (isFa ? 'دانلود PDF' : 'Download PDF') + '</a>' +
-            '</div></div>' +
-            '<div style="width:100%;aspect-ratio:4/3;min-height:380px;max-height:780px;background:#111116;">' +
-            '<object data="' + esc(url) + '#view=FitH&navpanes=0" type="application/pdf" style="width:100%;height:100%;display:block;" aria-label="' + esc(titleText) + '">' +
-            '<iframe src="' + esc(url) + '#view=FitH&navpanes=0" title="' + esc(titleText) + '" style="width:100%;height:100%;border:0;display:block;">' +
-            '<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;">' +
-            '<p style="margin:0;font-size:13px;color:#ccc;">' + (isFa ? 'مرورگر شما نمایش مستقیم PDF را پشتیبانی نمی‌کند. برای مشاهده فایل کامل روی دکمه زیر کلیک کنید.' : 'Your browser cannot display inline PDFs directly. Open or download the file below.') + '</p>' +
-            '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + esc(fallbackOpenText) + '</a>' +
-            '</div></iframe></object></div></div>'
-          );
-        };
+        var portfolioHtml = portfolios
+          .map(function (pf) {
+            var idx = pageIdxMap[pf.key] || 0;
+            var mode = viewModeMap[pf.key] || 'book';
+            var total = pf.pages.length;
+            var labelText = isFa ? pf.titleFa : pf.titleEn;
 
-        var pdfEmbedHtml =
-          buildPdfBox(
-            logosPdfUrl,
-            'Portfolio-Logos-Compressed.pdf',
-            isFa ? 'پورتفولیو لوگوها (PDF)' : 'Logos Portfolio (PDF)',
-            isFa ? 'مشاهده فایل PDF لوگوها ↗' : 'Open Logos PDF ↗'
-          ) +
-          buildPdfBox(
-            coversPdfUrl,
-            'Portfolio_throw_covers.pdf',
-            isFa ? 'پورتفولیو کاورآرت‌ها (PDF)' : 'Cover Art Portfolio (PDF)',
-            isFa ? 'مشاهده فایل PDF کاورآرت‌ها ↗' : 'Open Cover Art PDF ↗'
-          );
+            var viewerBody = '';
+            if (mode === 'grid') {
+              viewerBody =
+                '<div class="portfolio-grid">' +
+                pf.pages
+                  .map(function (src, pIdx) {
+                    return (
+                      '<button type="button" class="portfolio-grid-card" data-pf-zoom="' + pf.key + '" data-pf-page="' + pIdx + '">' +
+                      '<img src="' + esc(src) + '" alt="' + esc(labelText) + ' - ' + (pIdx + 1) + '" loading="lazy" />' +
+                      '<div style="padding-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#999;">' +
+                      '<span class="font-mono-tabular">' + (isFa ? 'صفحه ' + fmtDigits(pIdx + 1, true) : 'Page ' + (pIdx + 1)) + '</span>' +
+                      '<span style="color:#e7010e;font-weight:700;">' + (isFa ? 'بزرگ‌نمایی' : 'Inspect') + '</span>' +
+                      '</div></button>'
+                    );
+                  })
+                  .join('') +
+                '</div>';
+            } else {
+              var thumbs = pf.pages
+                .map(function (src, pIdx) {
+                  return (
+                    '<button type="button" class="portfolio-thumb-btn ' + (pIdx === idx ? 'is-active' : '') + '" data-pf-jump="' + pf.key + '" data-pf-page="' + pIdx + '">' +
+                    '<img src="' + esc(src) + '" alt="' + (pIdx + 1) + '" loading="lazy" />' +
+                    '</button>'
+                  );
+                })
+                .join('');
+              viewerBody =
+                '<div class="portfolio-stage">' +
+                '<img src="' + esc(pf.pages[idx]) + '" alt="' + esc(labelText) + ' - ' + (idx + 1) + '" data-pf-zoom="' + pf.key + '" data-pf-page="' + idx + '" />' +
+                '</div>' +
+                '<div class="portfolio-thumbs">' + thumbs + '</div>';
+            }
+
+            return (
+              '<div class="portfolio-reader">' +
+              '<div class="portfolio-reader-bar">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">' +
+              '<span style="font-size:14px;font-weight:800;color:#fff;">' + esc(labelText) + '</span>' +
+              '<span class="font-mono-tabular" style="font-size:11px;color:#888;">' +
+              (isFa ? 'صفحه ' + fmtDigits(idx + 1, true) + ' از ' + fmtDigits(total, true) : 'Page ' + (idx + 1) + ' / ' + total) +
+              '</span></div>' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+              '<button type="button" class="btn" style="padding:6px 10px;font-size:11px;" data-pf-mode="' + pf.key + '">' +
+              (mode === 'book' ? (isFa ? 'نمایش همه صفحات' : 'All Pages') : (isFa ? 'نمای تک‌صفحه' : 'Single Page')) +
+              '</button>' +
+              (mode === 'book'
+                ? '<button type="button" class="btn" style="padding:6px 10px;font-size:11px;" data-pf-step="' + pf.key + '" data-pf-dir="-1">' + (isFa ? 'قبلی' : 'Prev') + '</button>' +
+                  '<button type="button" class="btn" style="padding:6px 10px;font-size:11px;" data-pf-step="' + pf.key + '" data-pf-dir="1">' + (isFa ? 'بعدی' : 'Next') + '</button>' +
+                  '<button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11px;" data-pf-zoom="' + pf.key + '" data-pf-page="' + idx + '">' + (isFa ? 'بزرگ‌نمایی' : 'Zoom') + '</button>'
+                : '') +
+              '</div></div>' +
+              viewerBody +
+              '</div>'
+            );
+          })
+          .join('');
 
         bodyHtml =
           '<section class="cinema-stage"><div class="container">' +
-          '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;">' +
-          '<h2 style="margin:0;font-size:22px;font-weight:800;color:#fff;">' + (isFa ? 'لوگوها، آیکون‌ها، کاورآرت‌ها و دیگر کارهای گرافیکی' : 'Logos, Icons, Cover Art & Graphic Design') + '</h2>' +
-          '<div class="action-row">' +
-          '<a href="' + esc(logosPdfUrl) + '" download="Portfolio-Logos-Compressed.pdf" class="btn btn-red">' + (isFa ? 'دانلود پورتفولیو لوگوها (PDF)' : 'Download Logos PDF') + '</a>' +
-          '<a href="' + esc(coversPdfUrl) + '" download="Portfolio_throw_covers.pdf" class="btn">' + (isFa ? 'دانلود پورتفولیو کاورآرت‌ها (PDF)' : 'Download Cover Art PDF') + '</a>' +
-          '</div></div>' +
-          pdfEmbedHtml +
+          '<h2 style="margin:0 0 20px;font-size:22px;font-weight:800;color:#fff;">' + (isFa ? 'لوگوها، آیکون‌ها، کاورآرت‌ها و دیگر کارهای گرافیکی' : 'Logos, Icons, Cover Art & Graphic Design') + '</h2>' +
+          portfolioHtml +
           '<div class="reel-grid">' + desHtml + '</div>' +
           '</div></section>';
       } else {
@@ -927,7 +1153,7 @@
               '</div>' +
               '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
               '<button type="button" class="btn ' + (f.id === activeFilm.id ? 'btn-red' : '') + '" data-watch-reel="' + esc(f.id) + '">' +
-              (f.id === activeFilm.id ? (isFa ? 'در حال پخش روی پرده' : 'Now Screening') : (isFa ? 'پخش روی پرده' : 'Screen Film')) +
+              esc(isFa ? f.title : f.titleEn || f.title) +
               '</button>' +
               (f.youtubeUrl
                 ? '<a href="' + esc(f.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">YouTube ↗</a>'
@@ -941,8 +1167,8 @@
           '<section class="cinema-stage"><div class="container" style="display:flex;flex-direction:column;gap:36px;">' +
           '<div class="cinema-screen-wrap">' +
           '<div class="cinema-top-mask">' +
-          '<span>' + esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) + '</span>' +
-          '<span style="color:#999;font-weight:400;">' + (isFa ? 'در حال پخش' : 'Now Screening') + '</span>' +
+          '<span style="font-weight:700;color:#fff;">' + esc(isFa ? activeFilm.title : activeFilm.titleEn || activeFilm.title) + '</span>' +
+          '<span style="color:#888;font-weight:400;">' + esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) + '</span>' +
           '</div>' +
           '<div class="cinema-iframe-wrap">' +
           '<iframe class="cinema-iframe" src="' + embedUrl + '" title="' + esc(activeFilm.titleEn || activeFilm.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
@@ -962,48 +1188,132 @@
           '</div></section>';
       }
 
-      root.innerHTML =
-        dedicatedBackStripHtml(isFa) +
-        '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
-        '<div class="page-banner-copy">' +
-        '<div><p class="eyebrow">' + (isFa ? 'بخش دیدنی · تالار نمایش سینما' : 'WATCH · PRIVATE SCREENING ROOM') + '</p>' +
-        '<h1 class="page-title">' + (isFa ? 'فیلم‌ها، ویدیوها و طراحی‌ها' : 'FILMS, VIDEOS & GRAPHIC DESIGNS') + '</h1></div>' +
-        '<div class="action-row">' +
-        '<button type="button" id="sg-watch-films" class="btn ' + (watchMode === 'films' ? 'btn-red' : '') + '">' + (isFa ? 'فیلم‌ها' : 'Films') + '</button>' +
-        '<button type="button" id="sg-watch-videos" class="btn ' + (watchMode === 'videos' ? 'btn-red' : '') + '">' + (isFa ? 'ویدیوها' : 'Videos') + '</button>' +
-        '<button type="button" id="sg-watch-designs" class="btn ' + (watchMode === 'designs' ? 'btn-red' : '') + '">' + (isFa ? 'طراحی‌ها' : 'Designs') + '</button>' +
-        '<a href="' + esc(links.youtubePlaylist || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">YouTube ↗</a>' +
-        '</div></div>' +
-        '<div class="page-banner-frame"><img src="./assets/watch_page.jpg" alt="Sobhan Ganji Cinema" class="page-banner-img page-banner-img--watch" /></div>' +
-        '</div></div></section>' +
-        bodyHtml;
+      var lightboxHtml = '';
+      if (lightbox) {
+        var lbPf = portfolios.find(function (p) { return p.key === lightbox.key; });
+        if (lbPf) {
+          lightboxHtml =
+            '<div class="portfolio-lightbox" id="sg-pf-lightbox">' +
+            '<div class="portfolio-lightbox-bar">' +
+            '<div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;">' +
+            '<span>' + esc(isFa ? lbPf.titleFa : lbPf.titleEn) + '</span>' +
+            '<span class="font-mono-tabular" style="color:#999;font-weight:400;">' +
+            (isFa ? 'صفحه ' + fmtDigits(lightbox.page + 1, true) + ' از ' + fmtDigits(lbPf.pages.length, true) : (lightbox.page + 1) + ' / ' + lbPf.pages.length) +
+            '</span></div>' +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<button type="button" class="btn" style="padding:6px 12px;" id="sg-lb-prev">' + (isFa ? 'قبلی' : 'Prev') + '</button>' +
+            '<button type="button" class="btn" style="padding:6px 12px;" id="sg-lb-next">' + (isFa ? 'بعدی' : 'Next') + '</button>' +
+            '<button type="button" class="btn btn-red" style="padding:6px 12px;" id="sg-lb-close">' + (isFa ? 'بستن ×' : 'Close ×') + '</button>' +
+            '</div></div>' +
+            '<div class="portfolio-lightbox-body">' +
+            '<img src="' + esc(lbPf.pages[lightbox.page]) + '" alt="' + (lightbox.page + 1) + '" />' +
+            '</div></div>';
+        }
+      }
 
-      document.getElementById('sg-watch-films').addEventListener('click', function () { watchMode = 'films'; render(); });
-      document.getElementById('sg-watch-videos').addEventListener('click', function () { watchMode = 'videos'; render(); });
-      document.getElementById('sg-watch-designs').addEventListener('click', function () { watchMode = 'designs'; render(); });
+      var subBannerMap = {
+        films: { eyebrow: isFa ? 'دیدنی · صفحه فیلم‌ها' : 'WATCH · FILMS PAGE', title: isFa ? 'فیلم‌ها' : 'FILMS' },
+        videos: { eyebrow: isFa ? 'دیدنی · صفحه ویدیوها' : 'WATCH · VIDEOS PAGE', title: isFa ? 'ویدیوها' : 'VIDEOS' },
+        designs: { eyebrow: isFa ? 'دیدنی · صفحه طراحی‌ها' : 'WATCH · DESIGNS PAGE', title: isFa ? 'طراحی‌ها' : 'DESIGNS' },
+      };
+      var curSubBanner = subBannerMap[subPage];
+
+      root.innerHTML =
+        dedicatedBackStripHtml(isFa, 'watch', subPage) +
+        '<section class="page-banner"><div class="container">' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">' +
+        '<div><p class="eyebrow">' + curSubBanner.eyebrow + '</p>' +
+        '<h1 class="page-title">' + curSubBanner.title + '</h1></div>' +
+        '<div class="action-row">' +
+        '<a href="' + esc(links.youtubePlaylist || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">YouTube ↗</a>' +
+        '</div></div></div></section>' +
+        bodyHtml +
+        lightboxHtml;
 
       root.querySelectorAll('[data-watch-reel]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           activeFilmId = btn.getAttribute('data-watch-reel');
           render();
-          window.scrollTo({ top: 180, behavior: 'smooth' });
+          window.scrollTo({ top: 140, behavior: 'smooth' });
         });
       });
+
+      root.querySelectorAll('[data-pf-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-pf-mode');
+          viewModeMap[key] = viewModeMap[key] === 'book' ? 'grid' : 'book';
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-pf-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-pf-step');
+          var dir = Number(btn.getAttribute('data-pf-dir')) || 1;
+          var pf = portfolios.find(function (p) { return p.key === key; });
+          if (!pf) return;
+          pageIdxMap[key] = (pageIdxMap[key] + dir + pf.pages.length) % pf.pages.length;
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-pf-jump]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-pf-jump');
+          var pg = Number(btn.getAttribute('data-pf-page')) || 0;
+          pageIdxMap[key] = pg;
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-pf-zoom]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var key = el.getAttribute('data-pf-zoom');
+          var pg = Number(el.getAttribute('data-pf-page')) || 0;
+          lightbox = { key: key, page: pg };
+          render();
+        });
+      });
+
+      var lbBox = document.getElementById('sg-pf-lightbox');
+      if (lbBox && lightbox) {
+        var lbPfActive = portfolios.find(function (p) { return p.key === lightbox.key; });
+        document.getElementById('sg-lb-close').addEventListener('click', function () {
+          lightbox = null;
+          render();
+        });
+        document.getElementById('sg-lb-prev').addEventListener('click', function () {
+          if (!lbPfActive) return;
+          lightbox.page = (lightbox.page - 1 + lbPfActive.pages.length) % lbPfActive.pages.length;
+          render();
+        });
+        document.getElementById('sg-lb-next').addEventListener('click', function () {
+          if (!lbPfActive) return;
+          lightbox.page = (lightbox.page + 1) % lbPfActive.pages.length;
+          render();
+        });
+        lbBox.addEventListener('click', function (e) {
+          if (e.target === lbBox || e.target.classList.contains('portfolio-lightbox-body')) {
+            lightbox = null;
+            render();
+          }
+        });
+      }
     }
 
     injectSharedChrome('watch', render);
     render();
   }
 
-  /* ==================== READ: KINDLE E-INK READER PAGE ==================== */
+  /* ==================== READ: HUB + DEDICATED BOOKS / POEMS / NOTES PAGES (NARROW SINGLE-PAGE KINDLE) ==================== */
   function initReadPage() {
     var initMode = consumeUrlParams();
+    var subPage = getSubPage(initMode, ['books', 'poems', 'notes']);
     var root = document.getElementById('read-root');
     var books = DATA.STORE_BOOKS || [];
     var enBooks = DATA.ENGLISH_BOOKS || [];
     var notes = DATA.NOTES_DATA || [];
     var categories = DATA.POETRY_CATEGORIES || [];
-    var libraryMode = initMode === 'poems' || initMode === 'notes' ? initMode : 'books';
     var bookCatFilter = 'all';
     var selectedBookId = books[0] ? books[0].id : '';
     var selectedEnBookId = enBooks[0] ? enBooks[0].id : '';
@@ -1064,7 +1374,88 @@
     function render() {
       var lang = getLang();
       var isFa = lang === 'fa';
-      var effectiveMode = isFa ? libraryMode : 'books';
+      var enterArrow = isFa ? '←' : '→';
+
+      if (!subPage) {
+        var readPortals = [
+          {
+            href: './read-books.html',
+            kicker: isFa ? fmtDigits(books.length, true) + ' کتاب' : enBooks.length + ' Amazon Books',
+            title: isFa ? 'کتاب‌ها' : 'Books',
+            desc: isFa
+              ? 'فهرست کامل آثار مکتوب فارسی در بخش‌های شعر، داستان و نقد ادبی همراه با گزیده متن در کیندل و لینک فروشگاه‌ها.'
+              : 'Published English works by Sobhan Ganji on Amazon alongside reading excerpts and direct store pages.',
+            cta: isFa ? 'ورود به صفحه کتاب‌ها' : 'Open Books Page',
+          },
+          {
+            href: './read-poems.html',
+            kicker: isFa ? fmtDigits(POEMS.length, true) + ' شعر' : POEMS.length + ' Persian Poems',
+            title: isFa ? 'شعرها' : 'Poetry Archive',
+            desc: isFa
+              ? 'آرشیو کامل شعرها در ۵ بخش چکه، چامه، چکامه، چارتکه و ترانه همراه با جست‌وجو و نمایش تک‌صفحه‌ای در کیندل.'
+              : 'Complete 5-form Persian poetry archive (Chekeh, Chameh, Chekameh, Chartakeh, Taraneh) in a single-page Kindle view.',
+            cta: isFa ? 'ورود به صفحه شعرها' : 'Open Poetry Page',
+          },
+          {
+            href: './read-notes.html',
+            kicker: isFa ? fmtDigits(notes.length, true) + ' یادداشت' : notes.length + ' Persian Essays',
+            title: isFa ? 'یادداشت‌ها' : 'Notes & Essays',
+            desc: isFa
+              ? 'مجموعه یادداشت‌ها، جستارهای انتقادی و نوشته‌های کوتاه ادبی سبحان گنجی برای مطالعه در کتاب‌خوان کیندل.'
+              : 'Fifteen literary and critical notes in Persian, accessible in a dedicated single-page reader.',
+            cta: isFa ? 'ورود به صفحه یادداشت‌ها' : 'Open Notes Page',
+          },
+        ];
+
+        var readPortalHtml = readPortals
+          .map(function (c) {
+            return (
+              '<a href="' + c.href + '" class="hub-portal-card">' +
+              '<div>' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#888;margin-bottom:14px;">' + esc(c.kicker) + '</div>' +
+              '<h3 class="hub-portal-title">' + esc(c.title) + '</h3>' +
+              '<p class="hub-portal-desc" style="margin-top:12px;">' + esc(c.desc) + '</p>' +
+              '</div>' +
+              '<div class="hub-portal-foot">' +
+              '<span>' + esc(c.cta) + '</span>' +
+              '<span class="hub-portal-arrow" aria-hidden="true">' + enterArrow + '</span>' +
+              '</div></a>'
+            );
+          })
+          .join('');
+
+        root.innerHTML =
+          dedicatedBackStripHtml(isFa, 'read', '') +
+          '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
+          '<div class="page-banner-copy">' +
+          '<div><p class="eyebrow">' + (isFa ? 'بخش خواندنی · کتابخوان کیندل' : 'READ · BOOKS, POETRY & ESSAYS') + '</p>' +
+          '<h1 class="page-title">' + (isFa ? 'کتاب‌ها، شعرها و یادداشت‌ها' : 'BOOKS, POETRY & NOTES') + '</h1></div>' +
+          '<p style="margin:0;font-size:13px;color:#a1a1aa;max-width:560px;line-height:1.75;">' +
+          (isFa
+            ? 'برای ورود به صفحه اختصاصی هر بخش، یکی از سه بخش کتاب‌ها، شعرها یا یادداشت‌ها را انتخاب کنید.'
+            : 'Select Books, Poetry, or Notes below to open its dedicated standalone reading page.') +
+          '</p>' +
+          (!isFa
+            ? '<div class="action-row"><button type="button" id="sg-switch-fa-read" class="btn">Switch to Persian (FA) →</button></div>'
+            : '') +
+          '</div>' +
+          '<div class="page-banner-frame"><img src="./assets/read_page.jpg" alt="Sobhan Ganji Kindle Reader" class="page-banner-img page-banner-img--read" /></div>' +
+          '</div></div></section>' +
+          '<section class="hub-stage"><div class="container"><div class="hub-portal-grid-3">' +
+          readPortalHtml +
+          '</div></div></section>';
+
+        var swBtnHub = document.getElementById('sg-switch-fa-read');
+        if (swBtnHub) {
+          swBtnHub.addEventListener('click', function () {
+            setLang('fa');
+            injectSharedChrome('read', render);
+            render();
+          });
+        }
+        return;
+      }
+
       var counts = getCounts();
       var filteredBooks = getFilteredBooks(isFa);
       var filteredPoems = getFilteredPoems();
@@ -1077,7 +1468,7 @@
       var activeNoteIndex = Math.max(0, notes.findIndex(function (n) { return activeNote && n.id === activeNote.id; }));
 
       var sidebarHtml = '';
-      if (effectiveMode === 'books') {
+      if (subPage === 'books') {
         var bCatBtns = '';
         if (isFa) {
           var bCats = [
@@ -1132,7 +1523,7 @@
           '<div class="read-list">' + bookListHtml + '</div>' +
           storeLinksHtml +
           '</div>';
-      } else if (effectiveMode === 'poems') {
+      } else if (subPage === 'poems') {
         var catsHtml = categories
           .map(function (c) {
             var act = selectedCat === c.id ? ' btn-red' : '';
@@ -1164,11 +1555,11 @@
         sidebarHtml =
           '<div class="read-index-box">' +
           '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">' +
-          '<span>فهرست بخش‌های شعر</span>' +
-          '<span class="font-mono-tabular" style="color:#888;font-weight:400;">' + fmtDigits(POEMS.length, true) + ' شعر</span>' +
+          '<span>' + (isFa ? 'فهرست بخش‌های شعر' : 'Poetry Sections') + '</span>' +
+          '<span class="font-mono-tabular" style="color:#888;font-weight:400;">' + fmtDigits(POEMS.length, isFa) + (isFa ? ' شعر' : ' poems') + '</span>' +
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + catsHtml + '</div>' +
-          '<input type="text" id="sg-poem-search" class="field-input" value="' + esc(searchQ) + '" placeholder="جستجو در عنوان یا مصراع..." />' +
+          '<input type="text" id="sg-poem-search" class="field-input" value="' + esc(searchQ) + '" placeholder="' + (isFa ? 'جستجو در عنوان یا مصراع...' : 'Search titles or lines...') + '" />' +
           '<div class="read-list">' + listHtml + '</div>' +
           '</div>';
       } else {
@@ -1178,7 +1569,7 @@
             return (
               '<button type="button" class="read-list-item' + sel + '" data-note-id="' + esc(n.id) + '">' +
               '<div>' +
-              '<div style="font-size:11px;color:#888;font-weight:400;" class="font-mono-tabular">' + fmtDigits(String(idx + 1).padStart(2, '0'), true) + ' · ' + esc(n.subtitle) + '</div>' +
+              '<div style="font-size:11px;color:#888;font-weight:400;" class="font-mono-tabular">' + fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + ' · ' + esc(n.subtitle) + '</div>' +
               '<div style="font-size:14px;font-weight:800;">' + esc(n.title) + '</div>' +
               '</div></button>'
             );
@@ -1187,8 +1578,8 @@
         sidebarHtml =
           '<div class="read-index-box">' +
           '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">' +
-          '<span>یادداشت‌های سبحان گنجی</span>' +
-          '<span class="font-mono-tabular" style="color:#888;font-weight:400;">' + fmtDigits(notes.length, true) + ' یادداشت</span>' +
+          '<span>' + (isFa ? 'فهرست یادداشت‌ها' : 'Notes Index') + '</span>' +
+          '<span class="font-mono-tabular" style="color:#888;font-weight:400;">' + fmtDigits(notes.length, isFa) + (isFa ? ' یادداشت' : ' notes') + '</span>' +
           '</div>' +
           '<div class="read-list">' + notesHtml + '</div>' +
           '</div>';
@@ -1196,7 +1587,7 @@
 
       var kindleInnerHtml = '';
       var pct = 100;
-      if (effectiveMode === 'books') {
+      if (subPage === 'books') {
         pct = Math.round(((activeBookIndex + 1) / Math.max(1, filteredBooks.length)) * 100);
         var bookSub = isFa
           ? fmtDigits(selectedBook.description || ((selectedBook.type || '') + ' - ' + (selectedBook.year || '')), true)
@@ -1204,11 +1595,11 @@
         kindleInnerHtml =
           '<div dir="' + (isFa ? 'rtl' : 'ltr') + '" style="border-bottom:1px solid #d9d0c0;padding-bottom:16px;margin-bottom:18px;">' +
           '<div style="font-size:11px;font-weight:700;color:#575148;">' + esc(bookSub) + '</div>' +
-          '<h2 style="margin:8px 0 6px;font-size:24px;font-weight:800;">' + esc(isFa ? selectedBook.title : selectedBook.titleEn || selectedBook.title) + '</h2>' +
+          '<h2 style="margin:8px 0 6px;font-size:21px;font-weight:800;">' + esc(isFa ? selectedBook.title : selectedBook.titleEn || selectedBook.title) + '</h2>' +
           '<div style="font-size:12px;color:#575148;">' + (isFa ? 'نویسنده: سبحان گنجی' : 'Author: Sobhan Ganji') + '</div>' +
           '</div>' +
           (selectedBook.excerpt
-            ? '<blockquote dir="' + (isFa ? 'rtl' : 'ltr') + '" style="margin:0 0 16px;padding:16px;background:rgba(0,0,0,0.04);border-inline-start:3px solid #e7010e;white-space:pre-line;">' + esc(selectedBook.excerpt) + '</blockquote>'
+            ? '<blockquote dir="' + (isFa ? 'rtl' : 'ltr') + '" style="margin:0 0 16px;padding:14px;background:rgba(0,0,0,0.04);border-inline-start:3px solid #e7010e;white-space:pre-line;">' + esc(selectedBook.excerpt) + '</blockquote>'
             : '') +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
           (selectedBook.amazonUrl
@@ -1221,16 +1612,16 @@
             ? '<a href="' + esc(selectedBook.academiaUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'مشاهده در اکادمیا ↗' : 'View on Academia.edu ↗') + '</a>'
             : '') +
           '</div>';
-      } else if (effectiveMode === 'poems' && activePoem) {
+      } else if (subPage === 'poems' && activePoem) {
         pct = filteredPoems.length ? Math.round(((activePoemIndex + 1) / filteredPoems.length) * 100) : 100;
         var coupletRows = groupCouplets(activePoem)
           .map(function (row) {
             if (row.blank) return '<div style="height:12px;"></div>';
             if (row.right) {
               return (
-                '<div class="couplet-row has-hemistich">' +
+                '<div class="couplet-row">' +
                 '<div>' + esc(row.left) + '</div>' +
-                '<div>' + esc(row.right) + '</div>' +
+                '<div class="couplet-b">' + esc(row.right) + '</div>' +
                 '</div>'
               );
             }
@@ -1240,8 +1631,8 @@
 
         kindleInnerHtml =
           '<div dir="rtl" style="margin-bottom:20px;border-bottom:1px solid #d9d0c0;padding-bottom:12px;">' +
-          '<div style="font-size:11px;font-weight:500;color:#575148;">' + esc(activePoem.categoryLabelFa) + ' · ' + esc(fmtDigits(activePoem.poemNumber, true)) + '</div>' +
-          '<h2 style="margin:4px 0 0;font-size:22px;font-weight:800;">' + esc(activePoem.title) + '</h2>' +
+          '<div style="font-size:11px;font-weight:500;color:#575148;">' + esc(activePoem.categoryLabelFa) + ' · ' + esc(fmtDigits(activePoem.poemNumber, isFa)) + '</div>' +
+          '<h2 style="margin:4px 0 0;font-size:20px;font-weight:800;">' + esc(activePoem.title) + '</h2>' +
           '</div>' +
           '<div dir="rtl">' + coupletRows + '</div>';
       } else if (activeNote) {
@@ -1249,30 +1640,29 @@
         kindleInnerHtml =
           '<div dir="rtl" style="border-bottom:1px solid #d9d0c0;padding-bottom:12px;margin-bottom:18px;">' +
           '<div style="font-size:11px;font-weight:800;color:#e7010e;">' + esc(activeNote.subtitle) + '</div>' +
-          '<h2 style="margin:6px 0 6px;font-size:24px;font-weight:800;">' + esc(activeNote.title) + '</h2>' +
+          '<h2 style="margin:6px 0 6px;font-size:21px;font-weight:800;">' + esc(activeNote.title) + '</h2>' +
           '</div>' +
           '<p dir="rtl" style="margin:0;line-height:2;color:#575148;white-space:pre-line;">' +
           esc(activeNote.description || 'عنوان ثبت‌شده در بخش یادداشت‌ها. متن کامل یادداشت پس از بارگذاری در همین صفحه نمایش داده می‌شود.') +
           '</p>';
       }
 
-      var headerActionsHtml = isFa
-        ? '<button type="button" id="sg-mode-books" class="btn ' + (effectiveMode === 'books' ? 'btn-red' : '') + '">کتاب‌ها (' + fmtDigits(books.length, true) + ')</button>' +
-          '<button type="button" id="sg-mode-poems" class="btn ' + (effectiveMode === 'poems' ? 'btn-red' : '') + '">شعرها (' + fmtDigits(POEMS.length, true) + ')</button>' +
-          '<button type="button" id="sg-mode-notes" class="btn ' + (effectiveMode === 'notes' ? 'btn-red' : '') + '">یادداشت‌ها (' + fmtDigits(notes.length, true) + ')</button>'
-        : '<span class="btn btn-red">Amazon Books (' + enBooks.length + ')</span>' +
-          '<button type="button" id="sg-switch-fa-read" class="btn">Persian Archive (FA) →</button>';
+      var readSubHeaderMap = {
+        books: { eyebrow: isFa ? 'خواندنی · صفحه کتاب‌ها' : 'READ · BOOKS PAGE', title: isFa ? 'کتاب‌ها' : 'BOOKS' },
+        poems: { eyebrow: isFa ? 'خواندنی · صفحه شعرها' : 'READ · POETRY PAGE', title: isFa ? 'شعرها' : 'POEMS' },
+        notes: { eyebrow: isFa ? 'خواندنی · صفحه یادداشت‌ها' : 'READ · NOTES PAGE', title: isFa ? 'یادداشت‌ها' : 'NOTES' },
+      };
+      var curReadSub = readSubHeaderMap[subPage];
 
       root.innerHTML =
-        dedicatedBackStripHtml(isFa) +
-        '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
-        '<div class="page-banner-copy">' +
-        '<div><p class="eyebrow">' + (isFa ? 'بخش خواندنی · کتابخوان کیندل' : 'READ · ENGLISH AMAZON LIBRARY') + '</p>' +
-        '<h1 class="page-title">' + (isFa ? 'کتاب‌ها، شعرها و یادداشت‌ها' : 'ENGLISH BOOKS ON AMAZON') + '</h1></div>' +
-        '<div class="action-row">' +
-        headerActionsHtml +
-        '</div></div>' +
-        '<div class="page-banner-frame"><img src="./assets/read_page.jpg" alt="Sobhan Ganji Kindle Reader" class="page-banner-img page-banner-img--read" /></div>' +
+        dedicatedBackStripHtml(isFa, 'read', subPage) +
+        '<section class="page-banner"><div class="container">' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">' +
+        '<div><p class="eyebrow">' + curReadSub.eyebrow + '</p>' +
+        '<h1 class="page-title">' + curReadSub.title + '</h1></div>' +
+        (!isFa && subPage === 'books'
+          ? '<div class="action-row"><button type="button" id="sg-switch-fa-read" class="btn">کتاب‌های فارسی (FA) →</button></div>'
+          : '') +
         '</div></div></section>' +
 
         '<section class="kindle-stage"><div class="container"><div class="split-grid-read">' +
@@ -1296,13 +1686,7 @@
         '<div class="kindle-chin">kindle · Sobhan Ganji Library</div>' +
         '</div></div></div></div></section>';
 
-      var modeBooksBtn = document.getElementById('sg-mode-books');
-      var modePoemsBtn = document.getElementById('sg-mode-poems');
-      var modeNotesBtn = document.getElementById('sg-mode-notes');
       var switchFaBtn = document.getElementById('sg-switch-fa-read');
-      if (modeBooksBtn) modeBooksBtn.addEventListener('click', function () { libraryMode = 'books'; render(); });
-      if (modePoemsBtn) modePoemsBtn.addEventListener('click', function () { libraryMode = 'poems'; render(); });
-      if (modeNotesBtn) modeNotesBtn.addEventListener('click', function () { libraryMode = 'notes'; render(); });
       if (switchFaBtn) {
         switchFaBtn.addEventListener('click', function () {
           setLang('fa');
@@ -1319,13 +1703,13 @@
         render();
       });
       document.getElementById('sg-kindle-prev').addEventListener('click', function () {
-        if (effectiveMode === 'books') {
+        if (subPage === 'books') {
           var prevBook = filteredBooks[(activeBookIndex - 1 + filteredBooks.length) % filteredBooks.length];
           if (prevBook) {
             if (isFa) selectedBookId = prevBook.id;
             else selectedEnBookId = prevBook.id;
           }
-        } else if (effectiveMode === 'notes' && notes.length) {
+        } else if (subPage === 'notes' && notes.length) {
           selectedNoteId = notes[(activeNoteIndex - 1 + notes.length) % notes.length].id;
         } else if (filteredPoems.length) {
           selectedPoemId = filteredPoems[(activePoemIndex - 1 + filteredPoems.length) % filteredPoems.length].id;
@@ -1333,13 +1717,13 @@
         render();
       });
       document.getElementById('sg-kindle-next').addEventListener('click', function () {
-        if (effectiveMode === 'books') {
+        if (subPage === 'books') {
           var nextBook = filteredBooks[(activeBookIndex + 1) % filteredBooks.length];
           if (nextBook) {
             if (isFa) selectedBookId = nextBook.id;
             else selectedEnBookId = nextBook.id;
           }
-        } else if (effectiveMode === 'notes' && notes.length) {
+        } else if (subPage === 'notes' && notes.length) {
           selectedNoteId = notes[(activeNoteIndex + 1) % notes.length].id;
         } else if (filteredPoems.length) {
           selectedPoemId = filteredPoems[(activePoemIndex + 1) % filteredPoems.length].id;
@@ -1407,149 +1791,247 @@
     render();
   }
 
-  /* ==================== DO: HARDO BROCHURE PAGE (MANTEC & MR JUDGE) ==================== */
+  /* ==================== DO: HUB + DEDICATED MANTEC / MR JUDGE / VAJHE TASFIE SUB-PAGES ==================== */
   function initDoPage() {
-    consumeUrlParams();
+    var initMode = consumeUrlParams();
+    var subPage = getSubPage(initMode, ['mantec', 'mr-judge', 'vajhe-tasfie']);
     var root = document.getElementById('do-root');
     var apps = DATA.HARDO_APPS || [];
     var services = DATA.HARDO_SERVICES || [];
+    var glossary = DATA.VAJHE_TASFIE_GLOSSARY || [];
+
+    function buildGlossaryRows(items, fa) {
+      if (!items.length) {
+        return (
+          '<tr><td colspan="2" style="padding:24px 16px;text-align:center;font-size:12px;color:#888;background:#0e0e12;">' +
+          (fa ? 'موردی با این جست‌وجو پیدا نشد.' : 'No matching entries found.') +
+          '</td></tr>'
+        );
+      }
+      return items
+        .map(function (row, idx) {
+          var bg = idx % 2 === 0 ? '#0d0d10' : '#131318';
+          return (
+            '<tr style="background:' + bg + ';border-bottom:1px solid #24242c;">' +
+            '<td style="padding:10px 14px;font-weight:700;color:#fff;text-align:center;border-left:1px solid #24242c;white-space:nowrap;">' + esc(row.word) + '</td>' +
+            '<td style="padding:10px 18px;color:#e2e2e7;text-align:center;line-height:1.75;">' + esc(row.compound) + '</td>' +
+            '</tr>'
+          );
+        })
+        .join('');
+    }
 
     function render() {
       var lang = getLang();
       var isFa = lang === 'fa';
+      var enterArrow = isFa ? '←' : '→';
       var mantecApp = apps[0] || {};
       var mrJudgeApp = apps[1] || {};
       var linksData = DATA.STUDIO_LINKS || {};
       var vajheUrl = linksData.vajheTasfieUrl || 'https://www.facebook.com/vajhetasfie/';
 
-      var servicesHtml = services
-        .map(function (s) {
-          return (
-            '<div class="brochure-card">' +
-            '<div class="font-mono-tabular" style="font-size:12px;color:#888;font-weight:400;">' + esc(fmtDigits(s.number, isFa)) + '</div>' +
-            '<h3 style="margin:6px 0 8px;font-size:16px;font-weight:800;color:#fff;">' + esc(isFa ? s.title : s.titleEn) + '</h3>' +
-            '<p style="margin:0 0 10px;font-size:12px;color:#aaa;line-height:1.7;">' + esc(isFa ? s.description : s.descriptionEn) + '</p>' +
-            '<div style="font-size:11px;color:#777;">' + esc(isFa ? s.deliverables : s.deliverablesEn) + '</div>' +
-            '</div>'
-          );
-        })
-        .join('');
+      if (!subPage) {
+        var doCards = [
+          {
+            href: './do-mantec.html',
+            logo: './assets/Mantec_Logo.png',
+            logoBg: '#f7f7f5',
+            kicker: isFa ? 'ابزار ۰۱ · هر دو' : 'Tool 01 · Hardo',
+            title: isFa ? mantecApp.name : mantecApp.nameEn,
+            desc: isFa ? mantecApp.tagline : mantecApp.taglineEn,
+            cta: isFa ? 'ورود به صفحه منطک' : 'Open Mantec Page',
+          },
+          {
+            href: './do-mr-judge.html',
+            logo: './assets/Mr-Judge_Logo.png',
+            logoBg: '#f7f7f5',
+            kicker: isFa ? 'ابزار ۰۲ · هر دو' : 'Tool 02 · Hardo',
+            title: isFa ? mrJudgeApp.name : mrJudgeApp.nameEn,
+            desc: isFa ? mrJudgeApp.tagline : mrJudgeApp.taglineEn,
+            cta: isFa ? 'ورود به صفحه آقای دادگر' : 'Open Mr Judge Page',
+          },
+          {
+            href: './do-vajhe-tasfie.html',
+            logo: './assets/Vajhe_Tasfie_Logo.jpg',
+            logoBg: '#fef100',
+            kicker: isFa ? 'صفحه ۰۳ · فیسبوک' : 'Page 03 · Archive',
+            title: isFa ? 'وجه تصفیه' : 'Vajhe Tasfie',
+            desc: isFa
+              ? 'صفحه فیسبوک و واژه‌نامه ترکیب نهایی واژه در عصر صفت‌سالاری'
+              : 'Official Facebook page & Era of Adjective-ocracy Persian Lexicon',
+            cta: isFa ? 'ورود به صفحه وجه تصفیه' : 'Open Vajhe Tasfie Page',
+          },
+        ];
 
-      var glossary = DATA.VAJHE_TASFIE_GLOSSARY || [];
-
-      function buildGlossaryRows(items, fa) {
-        if (!items.length) {
-          return (
-            '<tr><td colspan="2" style="padding:24px 16px;text-align:center;font-size:12px;color:#888;background:#0e0e12;">' +
-            (fa ? 'موردی با این جست‌وجو پیدا نشد.' : 'No matching entries found.') +
-            '</td></tr>'
-          );
-        }
-        return items
-          .map(function (row, idx) {
-            var bg = idx % 2 === 0 ? '#0d0d10' : '#131318';
+        var doPortalHtml = doCards
+          .map(function (c) {
             return (
-              '<tr style="background:' + bg + ';border-bottom:1px solid #24242c;">' +
-              '<td style="padding:10px 14px;font-weight:700;color:#fff;text-align:center;border-left:1px solid #24242c;white-space:nowrap;">' + esc(row.word) + '</td>' +
-              '<td style="padding:10px 18px;color:#e2e2e7;text-align:center;line-height:1.75;">' + esc(row.compound) + '</td>' +
-              '</tr>'
+              '<a href="' + c.href + '" class="hub-portal-card--light">' +
+              '<div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">' +
+              '<div style="width:56px;height:56px;border:2px solid #050505;padding:6px;background:' + c.logoBg + ';display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
+              '<img src="' + esc(c.logo) + '" alt="' + esc(c.title) + '" style="max-width:100%;max-height:100%;object-fit:contain;display:block;" />' +
+              '</div>' +
+              '<span class="font-mono-tabular" style="font-size:11px;font-weight:700;color:#666;">' + esc(c.kicker) + '</span>' +
+              '</div>' +
+              '<h3 class="hub-portal-title">' + esc(c.title) + '</h3>' +
+              '<p class="hub-portal-desc" style="margin-top:10px;">' + esc(c.desc) + '</p>' +
+              '</div>' +
+              '<div class="hub-portal-foot">' +
+              '<span>' + esc(c.cta) + '</span>' +
+              '<span class="hub-portal-arrow" aria-hidden="true">' + enterArrow + '</span>' +
+              '</div></a>'
             );
           })
           .join('');
+
+        var manifestoServicesHtml = services
+          .map(function (s) {
+            return (
+              '<div class="manifesto-service-item">' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#777;">' + esc(fmtDigits(s.number, isFa)) + '</div>' +
+              '<h4 style="margin:6px 0;font-size:14px;font-weight:800;color:#050505;">' + esc(isFa ? s.title : s.titleEn) + '</h4>' +
+              '<p style="margin:0;font-size:12px;color:#555;line-height:1.7;">' + esc(isFa ? s.description : s.descriptionEn) + '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        root.innerHTML =
+          dedicatedBackStripHtml(isFa, 'do', '') +
+          '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
+          '<div class="page-banner-copy">' +
+          '<div style="display:flex;align-items:center;gap:14px;">' +
+          '<img src="./assets/Hardo_Logo.png" alt="Hardo Logo" style="width:52px;height:52px;object-fit:contain;background:#fff;padding:6px;border:1px solid #333;flex-shrink:0;" />' +
+          '<div><p class="eyebrow">' + (isFa ? 'بخش کردنی · معرفی محصولات و پروژه‌ها' : 'DO · HARDO PRODUCTS & PROJECTS') + '</p>' +
+          '<h1 class="page-title">' + (isFa ? 'شرکت «هر دو» و وجه تصفیه' : 'HARDO & VAJHE TASFIE') + '</h1></div></div>' +
+          '<div class="action-row">' +
+          '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'سایت منطک (ورسل) ↗' : 'Mantec on Vercel ↗') + '</a>' +
+          '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'سایت آقای دادگر (ورسل) ↗' : 'Mr Judge on Vercel ↗') + '</a>' +
+          '<a href="' + esc(vajheUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'وجه تصفیه (فیسبوک) ↗' : 'Vajhe Tasfie (Facebook) ↗') + '</a>' +
+          '</div></div>' +
+          '<div class="page-banner-frame"><img src="./assets/do_page.jpg" alt="Hardo Company Brochure" class="page-banner-img page-banner-img--do" /></div>' +
+          '</div></div></section>' +
+          '<section class="hub-stage--light"><div class="container">' +
+          '<div class="hub-portal-grid-3">' + doPortalHtml + '</div>' +
+          '<div class="brochure-manifesto-card"><div class="manifesto-grid">' +
+          '<div>' +
+          '<h2 style="margin:0 0 12px;font-size:26px;font-weight:800;line-height:1.3;color:#050505;">' +
+          (isFa ? 'ابزارهای استدلال عقل‌محور، سنجش مغالطات و داوری ریاضی' : 'Pure-reason auditing tools, mathematical arbitration, and multilingual PDF workflows.') +
+          '</h2>' +
+          '<p style="margin:0;font-size:13px;color:#444;line-height:1.8;">' +
+          (isFa ? 'فعالیت نرم‌افزاری شرکت «هر دو» بر ساخت دو ابزار تخصصی برای تحلیل منطقی استوار است: «منطک» و «آقای دادگر».' : 'Hardo builds two dedicated reasoning platforms live on Vercel: Mantec and Mr Judge.') +
+          '</p></div>' +
+          '<div class="manifesto-services-grid">' + manifestoServicesHtml + '</div>' +
+          '</div></div>' +
+          '</div></section>';
+        return;
+      }
+
+      var subBannerMap = {
+        mantec: {
+          eyebrow: isFa ? 'کردنی · صفحه منطک' : 'DO · MANTEC PAGE',
+          title: isFa ? mantecApp.name : mantecApp.nameEn,
+          url: mantecApp.url || 'https://mantecapp.vercel.app',
+          cta: isFa ? 'ورود به سایت منطک (Vercel) ↗' : 'Open Mantec Site ↗',
+        },
+        'mr-judge': {
+          eyebrow: isFa ? 'کردنی · صفحه آقای دادگر' : 'DO · MR JUDGE PAGE',
+          title: isFa ? mrJudgeApp.name : mrJudgeApp.nameEn,
+          url: mrJudgeApp.url || 'https://mr-judge.vercel.app',
+          cta: isFa ? 'ورود به سایت آقای دادگر (Vercel) ↗' : 'Open Mr Judge Site ↗',
+        },
+        'vajhe-tasfie': {
+          eyebrow: isFa ? 'کردنی · صفحه وجه تصفیه' : 'DO · VAJHE TASFIE PAGE',
+          title: isFa ? 'وجه تصفیه' : 'VAJHE TASFIE',
+          url: vajheUrl,
+          cta: isFa ? 'صفحه فیسبوک وجه تصفیه ↗' : 'Vajhe Tasfie (Facebook) ↗',
+        },
+      };
+      var curDoBanner = subBannerMap[subPage];
+
+      var folioHtml = '';
+      if (subPage === 'mantec') {
+        folioHtml =
+          '<div class="brochure-card" id="brochure-mantec">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
+          '<div style="display:flex;align-items:center;gap:14px;">' +
+          '<div class="app-logo-box"><img src="./assets/Mantec_Logo.png" alt="Mantec Logo" /></div>' +
+          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۱ · تحلیلگر عقل محض' : 'Tool 01 · Fallacy Analyzer') + '</div>' +
+          '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mantecApp.name : mantecApp.nameEn) + '</h2>' +
+          '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mantecApp.tagline : mantecApp.taglineEn) + '</p>' +
+          '</div></div>' +
+          '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت اصلی منطک (Vercel) ↗' : 'Open Mantec Main Site ↗') + '</a>' +
+          '</div>' +
+          '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' + esc(isFa ? mantecApp.description : mantecApp.descriptionEn) + '</p>' +
+          '<div class="brochure-grid-2">' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'سنجش لایه اول: خطای دسته‌بندی' : 'Layer 1: Category Mistakes') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تشخیص نسبت‌دادن توانایی ذهنی به اندام حسی صرف یا جرم فیزیکی به مفاهیم غیرمادی و تناقض‌های درونی.' : 'Isolates category mistakes, physical absurdities, and invalid syllogisms.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'سنجش لایه دوم: ۱۲+ مغالطه رایج' : 'Layer 2: 12+ Fallacies') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'شکار پهلوان‌پنبه، حمله شخصی، مصادره به مطلوب، تعمیم شتاب‌زده، دوراهی کاذب، شیب لغزنده و ... با نقل‌قول دقیق.' : 'Detects Strawman, Ad Hominem, Circular Reasoning, Hasty Generalization, False Dilemma, Slippery Slope, and more.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'برگه امتحانی خط‌دار + مهر رسمی PDF' : 'Ruled Exam Paper + Official Seal PDF') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'نمایش خطاها روی برگه امتحانی با خودکار قرمز معلم و مهر «منطک تأیید شد» همراه با خروجی PDF.' : 'Marks findings in red teacher ink on lined exam paper with official circular Mantec seal and PDF export.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('04', isFa) + ' · ' + (isFa ? 'حالت آفلاین و بایگانی تاریخچه' : 'Offline Fallback & History') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'موتور هیوریستیک آفلاین دوزبانه (فارسی/انگلیسی) به همراه ذخیره خودکار سوابق بررسی‌ها.' : 'Bilingual offline heuristic mode plus persistent inspection history.') + '</p></div>' +
+          '</div></div>';
+      } else if (subPage === 'mr-judge') {
+        folioHtml =
+          '<div class="brochure-card" id="brochure-mrjudge">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
+          '<div style="display:flex;align-items:center;gap:14px;">' +
+          '<div class="app-logo-box"><img src="./assets/Mr-Judge_Logo.png" alt="Mr Judge Logo" /></div>' +
+          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۲ · دیوان داوری منطقی-ریاضی' : 'Tool 02 · Mathematical Arbitrator') + '</div>' +
+          '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mrJudgeApp.name : mrJudgeApp.nameEn) + '</h2>' +
+          '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mrJudgeApp.tagline : mrJudgeApp.taglineEn) + '</p>' +
+          '</div></div>' +
+          '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت اصلی آقای دادگر (Vercel) ↗' : 'Open Mr Judge Main Site ↗') + '</a>' +
+          '</div>' +
+          '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' + esc(isFa ? mrJudgeApp.description : mrJudgeApp.descriptionEn) + '</p>' +
+          '<div class="brochure-grid-2">' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'امتیاز مستقل ۰ تا ۱۰۰ و دقت سورها' : 'Independent 0–100 Score & Set Logic') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'دو طرف جداگانه از ۱۰۰ امتیاز می‌گیرند (جمعشان الزاماً ۱۰۰ نیست). ادعاهای فراگیر بدون سند برابر ادعاهای دقیق و محدود شکست می‌خورند.' : 'Zero diplomatic ties: each side receives an independent 0–100 score. Unbounded claims lose against bounded, verified assertions.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'لینک دعوت طرف مقابل + تایپ صوتی' : '2-Party Invite Link & Voice Dictation') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'ارسال لینک دعوت خصوصی برای طرف مقابل روی دستگاه دیگر و ثبت روایت از طریق ضبط صدا و تبدیل هوشمند به متن.' : 'Generate a temporary private invite URL so the other party responds remotely, alongside live speech-to-text dictation.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'دادنامه رسمی PDF و راهکار سازش' : 'Official Decree PDF & Settlement') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تولید خلاصه اجرایی، تحلیل شواهد، راستی‌آزمایی ریاضی/تقویمی، راهکار سازش و فایل رسمی دادنامه PDF.' : 'Outputs executive summary, comparative evidence check, settlement recommendation, and multi-page Decree PDF.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('04', isFa) + ' · ' + (isFa ? '۸ زبان، PWA و اندروید' : '8 Locales, Cloudflare & Android') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'پشتیبانی کامل از ۸ زبان زنده، اجرا روی Cloudflare Workers و D1 همراه با نسخه PWA و اندروید.' : 'Available in 8 languages across Web, Cloudflare edge workers, PWA, and native Android.') + '</p></div>' +
+          '</div></div>';
+      } else {
+        folioHtml =
+          '<div class="brochure-card" id="brochure-vajhetasfie">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">' +
+          '<div style="display:flex;align-items:center;gap:14px;">' +
+          '<div class="app-logo-box" style="background:#fef100;padding:0;overflow:hidden;"><img src="./assets/Vajhe_Tasfie_Logo.jpg" alt="Vajhe Tasfie Logo" style="width:100%;height:100%;object-fit:cover;" /></div>' +
+          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'صفحه ۰۳ · صفحه فیسبوک' : 'Page 03 · Facebook Page') + '</div>' +
+          '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + (isFa ? 'وجه تصفیه' : 'Vajhe Tasfie') + '</h2>' +
+          '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + (isFa ? 'صفحه رسمی «وجه تصفیه» در فیسبوک' : 'Official “Vajhe Tasfie” Page on Facebook') + '</p>' +
+          '</div></div>' +
+          '<a href="' + esc(vajheUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'باز کردن صفحه وجه تصفیه (فیسبوک) ↗' : 'Open Vajhe Tasfie (Facebook) ↗') + '</a>' +
+          '</div>' +
+          '<p style="margin:14px 0 0;font-size:14px;line-height:1.9;color:#d4d4d8;">' + (isFa ? 'برای مشاهده مطالب، نوشته‌ها و فعالیت‌های صفحه «وجه تصفیه» مستقیماً وارد صفحه فیسبوک شوید.' : 'Open the dedicated “Vajhe Tasfie” page directly on Facebook.') + '</p>' +
+          '<div style="margin-top:22px;padding-top:20px;border-top:1px solid #222228;">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">' +
+          '<div>' +
+          '<h3 style="margin:0;font-size:17px;font-weight:800;color:#fff;">' + (isFa ? 'جدول ترکیب نهایی واژه در عصر صفت‌سالاری' : 'Vajhe Tasfie Lexicon — Era of Adjective-ocracy (Persian Original)') + '</h3>' +
+          '<div id="vajhe-count" class="font-mono-tabular" style="font-size:12px;color:#888;margin-top:4px;">' +
+          (isFa ? fmtDigits(glossary.length, true) + ' از ' + fmtDigits(glossary.length, true) + ' واژه' : glossary.length + ' of ' + glossary.length + ' entries') +
+          '</div></div>' +
+          '<input id="vajhe-search-input" type="text" dir="rtl" placeholder="' + (isFa ? 'جست‌وجو در واژه‌ها...' : 'Search Persian entries...') + '" style="background:#121216;border:1px solid #2a2a34;color:#fff;padding:8px 12px;font-size:12px;min-width:220px;" />' +
+          '</div>' +
+          '<div style="overflow-x:auto;border:1px solid #2b2b34;" dir="rtl">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:13px;">' +
+          '<thead><tr style="background:#18181e;color:#fff;border-bottom:1px solid #34343f;">' +
+          '<th style="padding:11px 14px;font-weight:700;text-align:center;border-left:1px solid #2b2b34;white-space:nowrap;width:130px;">واژهٔ امروزی</th>' +
+          '<th style="padding:11px 18px;font-weight:700;text-align:center;">ترکیب نهایی واژه در عصر صفت‌سالاری</th>' +
+          '</tr></thead>' +
+          '<tbody id="vajhe-tbody">' + buildGlossaryRows(glossary, isFa) + '</tbody>' +
+          '</table></div></div></div>';
       }
 
       root.innerHTML =
-        dedicatedBackStripHtml(isFa) +
-        '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
-        '<div class="page-banner-copy">' +
-        '<div style="display:flex;align-items:center;gap:14px;">' +
-        '<img src="./assets/Hardo_Logo.png" alt="Hardo Logo" style="width:52px;height:52px;object-fit:contain;background:#fff;padding:6px;border:1px solid #333;flex-shrink:0;" />' +
-        '<div><p class="eyebrow">' + (isFa ? 'بخش کردنی · معرفی کامل دو ابزار شرکت هر دو' : 'DO · COMPLETE INTRODUCTION TO HARDO TOOLS') + '</p>' +
-        '<h1 class="page-title">' + (isFa ? 'شرکت «هر دو» — منطک و آقای دادگر' : 'HARDO — MANTEC & MR JUDGE') + '</h1></div></div>' +
+        dedicatedBackStripHtml(isFa, 'do', subPage) +
+        '<section class="page-banner"><div class="container">' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">' +
+        '<div><p class="eyebrow">' + curDoBanner.eyebrow + '</p>' +
+        '<h1 class="page-title">' + esc(curDoBanner.title) + '</h1></div>' +
         '<div class="action-row">' +
-        '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'سایت منطک (ورسل) ↗' : 'Mantec on Vercel ↗') + '</a>' +
-        '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'سایت آقای دادگر (ورسل) ↗' : 'Mr Judge on Vercel ↗') + '</a>' +
-        '<a href="' + esc(vajheUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'وجه تصفیه (فیسبوک) ↗' : 'Vajhe Tasfie (Facebook) ↗') + '</a>' +
-        '</div></div>' +
-        '<div class="page-banner-frame"><img src="./assets/do_page.jpg" alt="Hardo Company Brochure" class="page-banner-img page-banner-img--do" /></div>' +
-        '</div></div></section>' +
-
-        '<section class="brochure-stage"><div class="container" style="display:flex;flex-direction:column;gap:36px;">' +
-
-        '<div><div class="eyebrow">' + (isFa ? 'معرفی مهندسی شرکت «هر دو»' : 'HARDO CAPABILITIES') + '</div>' +
-        '<div class="brochure-grid-2">' + servicesHtml + '</div></div>' +
-
-        /* FOLIO 01: MANTEC COMPLETE BROCHURE */
-        '<div class="brochure-card" id="brochure-mantec">' +
-        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
-        '<div style="display:flex;align-items:center;gap:14px;">' +
-        '<div class="app-logo-box"><img src="./assets/Mantec_Logo.png" alt="Mantec Logo" /></div>' +
-        '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۱ · تحلیلگر عقل محض' : 'Tool 01 · Fallacy Analyzer') + '</div>' +
-        '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mantecApp.name : mantecApp.nameEn) + '</h2>' +
-        '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mantecApp.tagline : mantecApp.taglineEn) + '</p>' +
-        '</div></div>' +
-        '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت اصلی منطک (Vercel) ↗' : 'Open Mantec Main Site ↗') + '</a>' +
-        '</div>' +
-        '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' + esc(isFa ? mantecApp.description : mantecApp.descriptionEn) + '</p>' +
-        '<div class="brochure-grid-2">' +
-        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'سنجش لایه اول: خطای دسته‌بندی' : 'Layer 1: Category Mistakes') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تشخیص نسبت‌دادن توانایی ذهنی به اندام حسی صرف یا جرم فیزیکی به مفاهیم غیرمادی و تناقض‌های درونی.' : 'Isolates category mistakes, physical absurdities, and invalid syllogisms.') + '</p></div>' +
-        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'سنجش لایه دوم: ۱۲+ مغالطه رایج' : 'Layer 2: 12+ Fallacies') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'شکار پهلوان‌پنبه، حمله شخصی، مصادره به مطلوب، تعمیم شتاب‌زده، دوراهی کاذب، شیب لغزنده و ... با نقل‌قول دقیق.' : 'Detects Strawman, Ad Hominem, Circular Reasoning, Hasty Generalization, False Dilemma, Slippery Slope, and more.') + '</p></div>' +
-        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'برگه امتحانی خط‌دار + مهر رسمی PDF' : 'Ruled Exam Paper + Official Seal PDF') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'نمایش خطاها روی برگه امتحانی با خودکار قرمز معلم و مهر «منطک تأیید شد» همراه با خروجی PDF.' : 'Marks findings in red teacher ink on lined exam paper with official circular Mantec seal and PDF export.') + '</p></div>' +
-        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('04', isFa) + ' · ' + (isFa ? 'حالت آفلاین و بایگانی تاریخچه' : 'Offline Fallback & History') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'موتور هیوریستیک آفلاین دوزبانه (فارسی/انگلیسی) به همراه ذخیره خودکار سوابق بررسی‌ها.' : 'Bilingual offline heuristic mode plus persistent inspection history.') + '</p></div>' +
-        '</div></div>' +
-
-        /* FOLIO 02: MR JUDGE COMPLETE BROCHURE */
-        '<div class="brochure-card" id="brochure-mrjudge">' +
-        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
-        '<div style="display:flex;align-items:center;gap:14px;">' +
-        '<div class="app-logo-box"><img src="./assets/Mr-Judge_Logo.png" alt="Mr Judge Logo" /></div>' +
-        '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۲ · دیوان داوری منطقی-ریاضی' : 'Tool 02 · Mathematical Arbitrator') + '</div>' +
-        '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mrJudgeApp.name : mrJudgeApp.nameEn) + '</h2>' +
-        '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mrJudgeApp.tagline : mrJudgeApp.taglineEn) + '</p>' +
-        '</div></div>' +
-        '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت اصلی آقای دادگر (Vercel) ↗' : 'Open Mr Judge Main Site ↗') + '</a>' +
-        '</div>' +
-        '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' + esc(isFa ? mrJudgeApp.description : mrJudgeApp.descriptionEn) + '</p>' +
-        '<div class="brochure-grid-2">' +
-        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'امتیاز مستقل ۰ تا ۱۰۰ و دقت سورها' : 'Independent 0–100 Score & Set Logic') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'دو طرف جداگانه از ۱۰۰ امتیاز می‌گیرند (جمعشان الزاماً ۱۰۰ نیست). ادعاهای فراگیر بدون سند برابر ادعاهای دقیق و محدود شکست می‌خورند.' : 'Zero diplomatic ties: each side receives an independent 0–100 score. Unbounded claims lose against bounded, verified assertions.') + '</p></div>' +
-        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'لینک دعوت طرف مقابل + تایپ صوتی' : '2-Party Invite Link & Voice Dictation') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'ارسال لینک دعوت خصوصی برای طرف مقابل روی دستگاه دیگر و ثبت روایت از طریق ضبط صدا و تبدیل هوشمند به متن.' : 'Generate a temporary private invite URL so the other party responds remotely, alongside live speech-to-text dictation.') + '</p></div>' +
-        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'دادنامه رسمی PDF و راهکار سازش' : 'Official Decree PDF & Settlement') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تولید خلاصه اجرایی، تحلیل شواهد، راستی‌آزمایی ریاضی/تقویمی، راهکار سازش و فایل رسمی دادنامه PDF.' : 'Outputs executive summary, comparative evidence check, settlement recommendation, and multi-page Decree PDF.') + '</p></div>' +
-        '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('04', isFa) + ' · ' + (isFa ? '۸ زبان، PWA و اندروید' : '8 Locales, Cloudflare & Android') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'پشتیبانی کامل از ۸ زبان زنده، اجرا روی Cloudflare Workers و D1 همراه با نسخه PWA و اندروید.' : 'Available in 8 languages across Web, Cloudflare edge workers, PWA, and native Android.') + '</p></div>' +
-        '</div></div>' +
-
-        /* FOLIO 03: VAJHE TASFIE FACEBOOK PAGE + LEXICON TABLE */
-        '<div class="brochure-card" id="brochure-vajhetasfie">' +
-        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">' +
-        '<div style="display:flex;align-items:center;gap:14px;">' +
-        '<div class="app-logo-box" style="background:#fef100;padding:0;overflow:hidden;"><img src="./assets/Vajhe_Tasfie_Logo.jpg" alt="Vajhe Tasfie Logo" style="width:100%;height:100%;object-fit:cover;" /></div>' +
-        '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'صفحه ۰۳ · صفحه فیسبوک' : 'Page 03 · Facebook Page') + '</div>' +
-        '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + (isFa ? 'وجه تصفیه' : 'Vajhe Tasfie') + '</h2>' +
-        '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + (isFa ? 'صفحه رسمی «وجه تصفیه» در فیسبوک' : 'Official “Vajhe Tasfie” Page on Facebook') + '</p>' +
-        '</div></div>' +
-        '<a href="' + esc(vajheUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'باز کردن صفحه وجه تصفیه (فیسبوک) ↗' : 'Open Vajhe Tasfie (Facebook) ↗') + '</a>' +
-        '</div>' +
-        '<p style="margin:14px 0 0;font-size:14px;line-height:1.9;color:#d4d4d8;">' + (isFa ? 'برای مشاهده مطالب، نوشته‌ها و فعالیت‌های صفحه «وجه تصفیه» مستقیماً وارد صفحه فیسبوک شوید.' : 'Open the dedicated “Vajhe Tasfie” page directly on Facebook.') + '</p>' +
-
-        '<div style="margin-top:22px;padding-top:20px;border-top:1px solid #222228;">' +
-        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">' +
-        '<div>' +
-        '<h3 style="margin:0;font-size:17px;font-weight:800;color:#fff;">' + (isFa ? 'جدول ترکیب نهایی واژه در عصر صفت‌سالاری' : 'Vajhe Tasfie Lexicon — Era of Adjective-ocracy (Persian Original)') + '</h3>' +
-        '<div id="vajhe-count" class="font-mono-tabular" style="font-size:12px;color:#888;margin-top:4px;">' +
-        (isFa ? fmtDigits(glossary.length, true) + ' از ' + fmtDigits(glossary.length, true) + ' واژه' : glossary.length + ' of ' + glossary.length + ' entries') +
-        '</div></div>' +
-        '<input id="vajhe-search-input" type="text" dir="rtl" placeholder="' + (isFa ? 'جست‌وجو در واژه‌ها...' : 'Search Persian entries...') + '" style="background:#121216;border:1px solid #2a2a34;color:#fff;padding:8px 12px;font-size:12px;min-width:220px;" />' +
-        '</div>' +
-        '<div style="overflow-x:auto;border:1px solid #2b2b34;" dir="rtl">' +
-        '<table style="width:100%;border-collapse:collapse;font-size:13px;">' +
-        '<thead><tr style="background:#18181e;color:#fff;border-bottom:1px solid #34343f;">' +
-        '<th style="padding:11px 14px;font-weight:700;text-align:center;border-left:1px solid #2b2b34;white-space:nowrap;width:130px;">واژهٔ امروزی</th>' +
-        '<th style="padding:11px 18px;font-weight:700;text-align:center;">ترکیب نهایی واژه در عصر صفت‌سالاری</th>' +
-        '</tr></thead>' +
-        '<tbody id="vajhe-tbody">' + buildGlossaryRows(glossary, isFa) + '</tbody>' +
-        '</table></div></div>' +
-
-        '</div>' +
-
+        '<a href="' + esc(curDoBanner.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + esc(curDoBanner.cta) + '</a>' +
+        '</div></div></div></section>' +
+        '<section class="brochure-stage"><div class="container">' +
+        folioHtml +
         '</div></section>';
 
       var searchEl = document.getElementById('vajhe-search-input');
