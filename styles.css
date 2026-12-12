@@ -526,6 +526,100 @@ img {
   }
 }
 
+.brief-profile-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+@media (min-width: 640px) {
+  .brief-profile-wrap {
+    padding: 24px 40px;
+  }
+}
+
+.brief-profile-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #050505;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.brief-profile-card:hover {
+  border-color: var(--bg-red);
+}
+
+.brief-profile-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.brief-profile-card:hover img {
+  transform: scale(1.02);
+}
+
+.brief-profile-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.9) 100%);
+  pointer-events: none;
+}
+
+.brief-profile-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brief-profile-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.brief-profile-part {
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+.brief-profile-sep {
+  color: var(--bg-red);
+  font-weight: 900;
+}
+
+.brief-profile-arrow {
+  width: 34px;
+  height: 34px;
+  background: var(--bg-red);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.brief-profile-card:hover .brief-profile-arrow {
+  background: #ffffff;
+  color: #050505;
+}
+
 .brief-visual-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -540,6 +634,14 @@ img {
   gap: 10px;
   flex: 1;
   min-width: 220px;
+}
+
+.brief-visual-grid-do {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+  min-width: 260px;
 }
 
 .brief-logo-card {
@@ -689,8 +791,17 @@ img {
   object-position: 50% 38%;
 }
 
+@media (max-width: 959px) {
+  .brief-visual-grid-do {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 639px) {
   .brief-visual-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .brief-visual-grid-do {
     grid-template-columns: 1fr;
   }
   .brief-listen-meta {

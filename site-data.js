@@ -9,9 +9,9 @@ window.SG_DATA = {
       "آهنگساز",
       "کارگردان فیلم کوتاه"
     ],
-    "summary": "سبحان گنجی (متولد ۱۷ اسفند ۱۳۶۴ در تهران) شاعر، نویسنده و آهنگساز ایرانی‌ست که کارگردانی فیلم‌های کوتاهی مثل چراغ ایرانی، چماق نارنجی (۲۰۰۹)، کشف استعداد یک بازنده برای مردن (۲۰۱۱) و ضلع کوچک مثلث (۲۰۱۲) را در کارنامه دارد. کتاب‌های او را می‌توان در سه دستهٔ مجموعه‌شعر (مانند قوای جنسی پانصد گراز را دارم (۲۰۰۵)، با من گناه کن (۲۰۰۷) و لای پای پاندا (۲۰۲۳))، داستانی (مانند رمان فیسبوک (۲۰۱۰)، داستان بلند هیچ کس تنها نیست (۲۰۱۱) و آن دراز (۲۰۱۲)) و مجموعه مقالات (مانند جادوی جعبه‌ای (۲۰۱۴)) جا داد. از آلبوم‌های موسیقی سبحان گنجی می‌توان از آلبوم‌های ژاکت آبیت (۲۰۲۲) و دور دوری (۲۰۲۵) نام برد.",
+    "summary": "سبحان گنجی (متولد ۱۷ اسفند ۱۳۶۴ در تهران) شاعر، نویسنده و آهنگساز ایرانی‌ست که کارگردانی فیلم‌های کوتاهی مثل چراغ ایرانی، چماق نارنجی (۲۰۰۹)، کشف استعداد یک بازنده برای مردن (۲۰۱۱) و ضلع کوچک مثلث (۲۰۱۲) را در کارنامه دارد. کتاب‌های او را می‌توان در سه دسته‌ی مجموعه شعر (مانند قوای جنسی پانصد گراز را دارم (۲۰۰۵)، با من گناه کن (۲۰۰۷) و لای پای پاندا (۲۰۲۳))، داستانی (مانند رمان فیسبوک (۲۰۱۰)، داستان بلند هیچکس تنها نیست (۲۰۱۱) و آن دراز (۲۰۱۲)) و مجموعه مقالات (مانند وتواصو (۲۰۱۴)) جا داد. از آلبوم‌های موسیقی سبحان گنجی می‌توان از آلبوم‌های ژاکت آبی تو (۲۰۲۲) و دور دوری (۲۰۲۵) نام برد.",
     "summaryEn": "SOBHAN GANJI (BORN MARCH 8, 1986 IN TEHRAN) IS AN IRANIAN POET, WRITER, AND COMPOSER WHOSE SHORT FILM CREDITS INCLUDE IRANIAN LAMP, ORANGE BATON (2009), DISCOVERING A LOSER’S TALENT FOR DYING (2011), AND THE SMALL SIDE OF THE TRIANGLE (2012). HIS BOOKS SPAN POETRY COLLECTIONS (I POSSESS THE VIRILITY OF 500 BOARS, 2005; SIN WITH ME, 2007; BETWEEN THE PANDA’S LEGS, 2023), FICTION (FACEBOOK NOVEL, 2010; NO ONE IS ALONE, 2011; THAT LONG ONE, 2012), AND ESSAYS (WATAVASOW, 2014), ALONGSIDE STUDIO ALBUMS SUCH AS YOUR BLUE JACKET (2022) AND DORE DOORI (2025).",
-    "quote": "«این وب‌سایت آرشیو آثار شنیدنی، دیدنی، خواندنی و ابزارهای کردنی سبحان گنجی است.»",
+    "quote": "«این وب‌سایت آرشیو کامل آثار شنیدنی، دیدنی، خواندنی و ابزارهای کردنی سبحان گنجی است.»",
     "links": {
       "appleMusic": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "audiomackUrl": "https://audiomack.com/sobhanganji",
@@ -25,8 +25,8 @@ window.SG_DATA = {
       "youtubePlaylist": "https://youtube.com/playlist?list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&si=n1EcmV4Uirt7RzEd",
       "youtubePlaylistId": "PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1",
       "youtubePrimaryVideoId": "AkU3_JLjzQ8",
-      "logosPdfUrl": "https://www.dropbox.com/scl/fi/cty0tx7dw1gb6313r73uq/Portfolio-Logos-Compressed.pdf?rlkey=1dc859tudoaq8pq7za1yj5xr9&st=wgjtwzfu&dl=0",
-      "coversPdfUrl": "https://www.dropbox.com/scl/fi/kg1dk13t5rxribglcs4xn/Portfolio_throw_covers.pdf?rlkey=rrie6vqtgabrugo03chpo96e3&st=02dxyn28&dl=0"
+      "logosPdfUrl": "./assets/Portfolio-Logos-Compressed.pdf",
+      "coversPdfUrl": "./assets/Portfolio_throw_covers.pdf"
     }
   },
   "STUDIO_LINKS": {
@@ -42,14 +42,15 @@ window.SG_DATA = {
     "youtubePlaylist": "https://youtube.com/playlist?list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&si=n1EcmV4Uirt7RzEd",
     "youtubePlaylistId": "PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1",
     "youtubePrimaryVideoId": "AkU3_JLjzQ8",
-    "logosPdfUrl": "https://www.dropbox.com/scl/fi/cty0tx7dw1gb6313r73uq/Portfolio-Logos-Compressed.pdf?rlkey=1dc859tudoaq8pq7za1yj5xr9&st=wgjtwzfu&dl=0",
-    "coversPdfUrl": "https://www.dropbox.com/scl/fi/kg1dk13t5rxribglcs4xn/Portfolio_throw_covers.pdf?rlkey=rrie6vqtgabrugo03chpo96e3&st=02dxyn28&dl=0",
+    "logosPdfUrl": "./assets/Portfolio-Logos-Compressed.pdf",
+    "coversPdfUrl": "./assets/Portfolio_throw_covers.pdf",
     "github": "https://github.com/3obhan",
     "email": "Sobhan.Ganji@Yahoo.com",
     "spotifyArtistId": "326jmF8ho8Znjrk8ryoYny",
     "spotifyEmbedUrl": "https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO1KHRs0?utm_source=generator&theme=0",
     "mantecUrl": "https://mantecapp.vercel.app",
     "mrJudgeUrl": "https://mr-judge.vercel.app",
+    "vajheTasfieUrl": "https://www.facebook.com/vajhetasfie/",
     "enamadUrl": "https://trustseal.enamad.ir/?id=8566264&Code=gCLOEWK33cfGubUjO6U4eYeX0HSO8Bj9",
     "enamadLogo": "./assets/enamad.png"
   },
@@ -58,35 +59,35 @@ window.SG_DATA = {
       "id": "chekeh",
       "title": "چکه‌ها",
       "titleEn": "Chekeh (Micro-Poems)",
-      "subtitle": "شعرهای کوتاه",
+      "subtitle": "شعرهای کوتاه، طرح‌واره‌ها و چکیده‌های لحظه‌ای",
       "subtitleEn": "Minimalist fragments, epigrams, and distilled moments"
     },
     {
       "id": "chameh",
       "title": "چامه‌ها",
       "titleEn": "Chameh (Free Verse)",
-      "subtitle": "شعرهای سپید و آزاد",
+      "subtitle": "شعرهای سپید، آزاد و عاشقانه‌های بلند",
       "subtitleEn": "Free verse, contemporary lyrics, and long poems"
     },
     {
       "id": "chekameh",
       "title": "چکامه‌ها",
       "titleEn": "Chekameh (Metrical Odes)",
-      "subtitle": "اشعار کلاسیک",
+      "subtitle": "غزل‌گونه‌ها، قصیده‌واره‌ها، چهارپاره‌ها و ترجیع‌بند",
       "subtitleEn": "Metrical odes, ghazals, stanzas, and structured forms"
     },
     {
       "id": "chartakeh",
       "title": "چارتکه‌ها",
       "titleEn": "Chartakeh (Quatrains)",
-      "subtitle": "دوبیتی‌ها، رباعی‌ها و دیگر چهار مصراعی‌ها",
+      "subtitle": "مجموعه کامل دوبیتی‌ها و چهارپاره‌های موجز",
       "subtitleEn": "Complete collection of four-line epigrams and couplets"
     },
     {
       "id": "taraneh",
       "title": "ترانه‌ها",
       "titleEn": "Taraneh (Song Lyrics)",
-      "subtitle": "ترانه‌های اجرا شده",
+      "subtitle": "ترانه‌های آلبوم‌ها و تک‌آهنگ‌های سبحان گنجی",
       "subtitleEn": "Original lyrics from studio albums and standalone singles"
     }
   ],
@@ -183,7 +184,7 @@ window.SG_DATA = {
     },
     {
       "id": "note-joush-shirin-essay",
-      "title": "اختصارِ مکرر — پیرامون قطعهٔ «جوش شیرین»",
+      "title": "اختصارِ مکرر — پیرامون قطعه‌ی «جوش شیرین»",
       "titleEn": "Repeated Brevity: On “Joush Shirin”",
       "subtitle": "نقد موسیقی",
       "subtitleEn": "Music Essay",
@@ -201,7 +202,7 @@ window.SG_DATA = {
     },
     {
       "id": "note-hamed-ahmadi",
-      "title": "کمی درباره‌ی قصیده‌ٔ سید حامد احمدی با ردیف گردن",
+      "title": "کمی درباره‌ی قصیده‌ی سید حامد احمدی با ردیف گردن",
       "titleEn": "On Seyyed Hamed Ahmadi’s Qasideh “Gardan”",
       "subtitle": "نقد شعر",
       "subtitleEn": "Poetry Critique",
@@ -404,119 +405,91 @@ window.SG_DATA = {
     {
       "id": "ep-joush-shirin",
       "title": "جوش شیرین",
+      "titleEn": "JUSHE SHIRIN",
       "releaseKind": "ep",
-      "year": "مینی‌آلبوم · EP",
-      "description": "مینی‌آلبوم شامل ۴ قطعه: سرو، جوش شیرین، رخوت، شباشب.",
-      "descriptionEn": "4-track EP: Sarv, Joush Shirin, Rekhat, Shabashab.",
+      "year": "مینی‌آلبوم · ۲۰۲۲",
+      "yearEn": "EP · 2022",
+      "description": "مینی‌آلبوم منتشرشده در مارس ۲۰۲۲ شامل ۴ قطعه: جوش شیرین، سرو، رخوت، شباشب.",
+      "descriptionEn": "Released Mar 22, 2022 — 4-track EP: JUSHE SHIRIN, SARV, REKHVAT, SHABAASHAB.",
       "coverAccent": "from-amber-800 via-zinc-900 to-black",
       "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-      "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk",
+      "spotifyUrl": "https://open.spotify.com/track/4WCmECDJONgAVk34CtVnD4",
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
-        "سبحان گنجی"
+        "سبحان گنجی",
+        "امیر گنجی",
+        "رضا آذر",
+        "نیما قنواتی",
+        "عظیمه نجفی",
+        "علی اسکویی"
       ],
       "tracks": [
         {
-          "id": "ep1-sarv",
-          "title": "سرو",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۲",
-          "lyrics": "از مینی‌آلبوم جوش شیرین",
-          "sampleAudioUrl": "./assets/audio/ep1-sarv.m4a",
-          "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
           "id": "ep1-joush",
           "title": "جوش شیرین",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۴۰",
-          "lyrics": "از مینی‌آلبوم جوش شیرین",
+          "titleEn": "JUSHE SHIRIN",
+          "poet": "سبحان گنجی، امیر گنجی، رضا آذر",
+          "poetEn": "Sobhan Ganji, Amir Ganji, Reza Azar",
+          "duration": "۰۱:۵۲",
+          "lyrics": "از مینی‌آلبوم جوش شیرین (۲۰۲۲)",
+          "lyricsEn": "From the EP JUSHE SHIRIN (2022)",
           "sampleAudioUrl": "./assets/audio/ep1-joush.m4a",
           "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/4WCmECDJONgAVk34CtVnD4"
+        },
+        {
+          "id": "ep1-sarv",
+          "title": "سرو",
+          "titleEn": "SARV",
+          "poet": "سبحان گنجی، نیما قنواتی، عظیمه نجفی، علی اسکویی",
+          "poetEn": "Sobhan Ganji, Nima Ghanavatie, Azime najafi, Ali Oscouie",
+          "duration": "۰۱:۳۱",
+          "lyrics": "از مینی‌آلبوم جوش شیرین (۲۰۲۲)",
+          "lyricsEn": "From the EP JUSHE SHIRIN (2022)",
+          "sampleAudioUrl": "./assets/audio/ep1-sarv.m4a",
+          "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/2JCjMtj3T63nYgmZhg2Y39"
         },
         {
           "id": "ep1-rekhat",
           "title": "رخوت",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۸",
-          "lyrics": "از مینی‌آلبوم جوش شیرین",
+          "titleEn": "REKHVAT",
+          "poet": "سبحان گنجی، امیر گنجی",
+          "poetEn": "Sobhan Ganji, Amir Ganji",
+          "duration": "۰۲:۲۵",
+          "lyrics": "از مینی‌آلبوم جوش شیرین (۲۰۲۲)",
+          "lyricsEn": "From the EP JUSHE SHIRIN (2022)",
           "sampleAudioUrl": "./assets/audio/ep1-rekhat.m4a",
           "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/3rddKXgIaRmXVyWvPiNuLB"
         },
         {
           "id": "ep1-shabashab",
           "title": "شباشب",
+          "titleEn": "SHABAASHAB",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۶",
-          "lyrics": "از مینی‌آلبوم جوش شیرین",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۱۲",
+          "lyrics": "از مینی‌آلبوم جوش شیرین (۲۰۲۲)",
+          "lyricsEn": "From the EP JUSHE SHIRIN (2022)",
           "sampleAudioUrl": "./assets/audio/ep1-shabashab.m4a",
           "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        }
-      ]
-    },
-    {
-      "id": "ep-manmaneh",
-      "title": "منمنه",
-      "releaseKind": "ep",
-      "year": "مینی‌آلبوم · EP",
-      "description": "مینی‌آلبوم شامل ۴ قطعه: منمنه، دشتسون، اسپیک، قمرو.",
-      "descriptionEn": "4-track EP: Manmaneh, Dashtesoon, Speak, Ghamaroo.",
-      "coverAccent": "from-emerald-900 via-teal-950 to-zinc-950",
-      "artworkUrl": "./assets/listen_page.jpg",
-      "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk",
-      "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
-      "poets": [
-        "سبحان گنجی"
-      ],
-      "tracks": [
-        {
-          "id": "ep2-manmaneh",
-          "title": "منمنه",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۰۵",
-          "lyrics": "از مینی‌آلبوم منمنه",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "ep2-dashtesoon",
-          "title": "دشتسون",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۳۴",
-          "lyrics": "از مینی‌آلبوم منمنه",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "ep2-speak",
-          "title": "اسپیک",
-          "poet": "سبحان گنجی",
-          "duration": "۰۲:۵۸",
-          "lyrics": "از مینی‌آلبوم منمنه",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "ep2-ghamaroo",
-          "title": "قمرو",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۴۲",
-          "lyrics": "از مینی‌آلبوم منمنه",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/0WIUFXfMXaEIts3KBR0F4C"
         }
       ]
     },
     {
       "id": "ep-covers-lover",
       "title": "چند تا کار کاور واسه یه سری لاور",
+      "titleEn": "A Few Covers For New Lovers",
       "releaseKind": "ep",
-      "year": "مینی‌آلبوم · EP",
-      "description": "مینی‌آلبوم کاورها: مث سگ، گند پارسی، نخور دیگه گه، عاشقت شدن.",
-      "descriptionEn": "4-track Cover EP: Mesle Sag, Gand Parsi, Nakhor Dige Goh, Asheghet Shodan.",
+      "year": "مینی‌آلبوم · ۲۰۲۲",
+      "yearEn": "EP · 2022",
+      "description": "مینی‌آلبوم کاورها (اوت ۲۰۲۲): مث سگ، گند پارسی، دوباره عشقت، نخور دیگه گه.",
+      "descriptionEn": "Released Aug 20, 2022 — 4-track Cover EP: Doggish, Persian Infection, Your Love Again, No More Shit.",
       "coverAccent": "from-rose-900 via-red-950 to-black",
       "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-      "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk",
+      "spotifyUrl": "https://open.spotify.com/track/0quEf6ZbY2kXu4IJciK5Ot",
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
         "سبحان گنجی"
@@ -525,230 +498,485 @@ window.SG_DATA = {
         {
           "id": "ep3-sag",
           "title": "مث سگ",
+          "titleEn": "Doggish",
           "poet": "کاور · سبحان گنجی",
-          "duration": "۰۳:۱۱",
+          "poetEn": "Cover · Sobhan Ganji",
+          "duration": "۰۲:۳۴",
           "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
+          "lyricsEn": "From the EP A Few Covers For New Lovers",
           "sampleAudioUrl": "./assets/audio/ep3-sag.m4a",
           "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/0quEf6ZbY2kXu4IJciK5Ot"
         },
         {
           "id": "ep3-gand",
           "title": "گند پارسی",
+          "titleEn": "Persian Infection",
           "poet": "کاور · سبحان گنجی",
-          "duration": "۰۳:۲۹",
+          "poetEn": "Cover · Sobhan Ganji",
+          "duration": "۰۴:۴۱",
           "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
+          "lyricsEn": "From the EP A Few Covers For New Lovers",
           "sampleAudioUrl": "./assets/audio/ep3-gand.m4a",
           "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/500920cwdo2MVrPZF0CjCN"
+        },
+        {
+          "id": "ep3-ashegh",
+          "title": "عاشقت شدن (دوباره عشق تو)",
+          "titleEn": "Your Love Again",
+          "poet": "کاور · سبحان گنجی",
+          "poetEn": "Cover · Sobhan Ganji",
+          "duration": "۰۲:۱۵",
+          "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
+          "lyricsEn": "From the EP A Few Covers For New Lovers",
+          "sampleAudioUrl": "./assets/audio/ep3-ashegh.m4a",
+          "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/62QAqmfF2okasjZXFZHGaU"
         },
         {
           "id": "ep3-nakhor",
           "title": "نخور دیگه گه",
+          "titleEn": "No More Shit",
           "poet": "کاور · سبحان گنجی",
-          "duration": "۰۲:۴۷",
+          "poetEn": "Cover · Sobhan Ganji",
+          "duration": "۰۱:۴۶",
           "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
+          "lyricsEn": "From the EP A Few Covers For New Lovers",
           "sampleAudioUrl": "./assets/audio/ep3-nakhor.m4a",
           "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/7zPSeMCWDgvC5jZVRp9WyU"
+        }
+      ]
+    },
+    {
+      "id": "ep-manmaneh",
+      "title": "منمنه",
+      "titleEn": "Menmene",
+      "releaseKind": "ep",
+      "year": "مینی‌آلبوم · ۲۰۲۲",
+      "yearEn": "EP · 2022",
+      "description": "مینی‌آلبوم منتشرشده در سپتامبر ۲۰۲۲ شامل ۴ قطعه: منمنه، دشتسون، اسپیک، قمرو.",
+      "descriptionEn": "Released Sep 14, 2022 — 4-track EP: Menmene, Dashtesun, Espik, Ghamaroo.",
+      "coverAccent": "from-emerald-900 via-teal-950 to-zinc-950",
+      "artworkUrl": "./assets/listen_page.jpg",
+      "spotifyUrl": "https://open.spotify.com/track/5wx8MYS4bE4nfQHDbhgOVl",
+      "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
+      "poets": [
+        "سبحان گنجی",
+        "سهیلا خواجه"
+      ],
+      "tracks": [
+        {
+          "id": "ep2-manmaneh",
+          "title": "منمنه",
+          "titleEn": "Menmene",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۳۴",
+          "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲)",
+          "lyricsEn": "From the EP Menmene (2022)",
+          "spotifyUrl": "https://open.spotify.com/track/5wx8MYS4bE4nfQHDbhgOVl"
         },
         {
-          "id": "ep3-ashegh",
-          "title": "عاشقت شدن",
-          "poet": "کاور · سبحان گنجی",
-          "duration": "۰۳:۳۸",
-          "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
-          "sampleAudioUrl": "./assets/audio/ep3-ashegh.m4a",
-          "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "id": "ep2-dashtesoon",
+          "title": "دشتسون",
+          "titleEn": "Dashtesun",
+          "poet": "سبحان گنجی، سهیلا خواجه",
+          "poetEn": "Sobhan Ganji, Soheila Khaje",
+          "duration": "۰۳:۲۵",
+          "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲)",
+          "lyricsEn": "From the EP Menmene (2022)",
+          "spotifyUrl": "https://open.spotify.com/track/2WkWCqxvfgSM0ZlF116TH3"
+        },
+        {
+          "id": "ep2-speak",
+          "title": "اسپیک",
+          "titleEn": "Espik",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۲۶",
+          "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲)",
+          "lyricsEn": "From the EP Menmene (2022)",
+          "spotifyUrl": "https://open.spotify.com/track/2t5jBHp3Yc7tGnaqQFFVP6"
+        },
+        {
+          "id": "ep2-ghamaroo",
+          "title": "قمرو",
+          "titleEn": "Ghamaroo",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۲۱",
+          "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲)",
+          "lyricsEn": "From the EP Menmene (2022)",
+          "spotifyUrl": "https://open.spotify.com/track/6slVN0IzQBPH7hFO5VGtoC"
+        }
+      ]
+    },
+    {
+      "id": "ep-exhaustion",
+      "title": "فرسودگی (خستگی)",
+      "titleEn": "Exhaustion",
+      "releaseKind": "ep",
+      "year": "مینی‌آلبوم · ۲۰۲۳",
+      "yearEn": "EP · 2023",
+      "description": "مینی‌آلبوم منتشرشده در ژوئن ۲۰۲۳ شامل ۴ قطعه: سیگار برگ کوبا، و مطمئن شدنم، مسخ، از بس که خسته‌ام.",
+      "descriptionEn": "Released Jun 6, 2023 — 4-track EP: Cigare Barge Cuba, Va Motmaen Shodanam, Maskh, Az Bas Ke Khasteam.",
+      "coverAccent": "from-stone-900 via-zinc-900 to-black",
+      "artworkUrl": "./assets/listen_page.jpg",
+      "spotifyUrl": "https://open.spotify.com/track/6N1dpuF2fxvMmKWo8GmOio",
+      "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
+      "poets": [
+        "سبحان گنجی"
+      ],
+      "tracks": [
+        {
+          "id": "ex-cuba",
+          "title": "سیگار برگ کوبا",
+          "titleEn": "Cigare Barge Cuba",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۵۵",
+          "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
+          "lyricsEn": "From the EP Exhaustion (2023)",
+          "spotifyUrl": "https://open.spotify.com/track/6N1dpuF2fxvMmKWo8GmOio"
+        },
+        {
+          "id": "ex-motmaen",
+          "title": "و مطمئن شدنم",
+          "titleEn": "Va Motmaen Shodanam",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۵:۰۵",
+          "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
+          "lyricsEn": "From the EP Exhaustion (2023)",
+          "spotifyUrl": "https://open.spotify.com/track/6sufSg15ir0aLxYcO0kQsV"
+        },
+        {
+          "id": "ex-maskh",
+          "title": "مسخ",
+          "titleEn": "Maskh",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۵:۱۹",
+          "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
+          "lyricsEn": "From the EP Exhaustion (2023)",
+          "spotifyUrl": "https://open.spotify.com/track/5DomtOAO4hVFnXy5B5lufT"
+        },
+        {
+          "id": "ex-khasteam",
+          "title": "از بس که خسته‌ام",
+          "titleEn": "Az Bas Ke Khasteam",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۴۰",
+          "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
+          "lyricsEn": "From the EP Exhaustion (2023)",
+          "spotifyUrl": "https://open.spotify.com/track/0ML6JXglqkVWOlDcUNloOq"
+        }
+      ]
+    },
+    {
+      "id": "ep-mone-kosht",
+      "title": "منه کشت",
+      "titleEn": "Mone Kosht",
+      "releaseKind": "ep",
+      "year": "مینی‌آلبوم · ۲۰۲۳",
+      "yearEn": "EP · 2023",
+      "description": "مینی‌آلبوم منتشرشده در ژوئیه ۲۰۲۳ شامل ۴ قطعه: بندر گناوه، منه کشت، خو، اوس تی سو.",
+      "descriptionEn": "Released Jul 17, 2023 — 4-track EP: Bandar Ganaveh, Mone Kosht, Kho, Us Tey So.",
+      "coverAccent": "from-amber-950 via-stone-900 to-black",
+      "artworkUrl": "./assets/listen_page.jpg",
+      "spotifyUrl": "https://open.spotify.com/track/6YpROSaysAhk4wG8ReYnFs",
+      "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
+      "poets": [
+        "سبحان گنجی"
+      ],
+      "tracks": [
+        {
+          "id": "mk-ganaveh",
+          "title": "بندر گناوه",
+          "titleEn": "Bandar Ganaveh",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۲۹",
+          "lyrics": "از مینی‌آلبوم منه کشت (۲۰۲۳)",
+          "lyricsEn": "From the EP Mone Kosht (2023)",
+          "spotifyUrl": "https://open.spotify.com/track/6YpROSaysAhk4wG8ReYnFs"
+        },
+        {
+          "id": "mk-mone",
+          "title": "منه کشت",
+          "titleEn": "Mone Kosht",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۴۷",
+          "lyrics": "از مینی‌آلبوم منه کشت (۲۰۲۳)",
+          "lyricsEn": "From the EP Mone Kosht (2023)",
+          "spotifyUrl": "https://open.spotify.com/track/47gT7hSmoE3uxVYONpdyrD"
+        },
+        {
+          "id": "mk-kho",
+          "title": "خو",
+          "titleEn": "Kho",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۵۲",
+          "lyrics": "از مینی‌آلبوم منه کشت (۲۰۲۳)",
+          "lyricsEn": "From the EP Mone Kosht (2023)",
+          "spotifyUrl": "https://open.spotify.com/track/01A3Trk1LEoQiNhlkZ5j9G"
+        },
+        {
+          "id": "mk-usteyso",
+          "title": "اوس تی سو",
+          "titleEn": "Us Tey So",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۰۸",
+          "lyrics": "از مینی‌آلبوم منه کشت (۲۰۲۳)",
+          "lyricsEn": "From the EP Mone Kosht (2023)",
+          "spotifyUrl": "https://open.spotify.com/track/36TCfPUSEfSEYc41EijpWY"
         }
       ]
     },
     {
       "id": "album-your-blue-jacket",
       "title": "ژاکت آبیت",
+      "titleEn": "Your Blue Jacket",
       "releaseKind": "album",
       "year": "آلبوم · ۲۰۲۲",
-      "description": "آلبوم ژاکت آبیت شامل ۷ قطعه: نوازش، ژاکت آبیت، زنگ می‌زنم، دوباره عشق، اتوپیا، فقط یه رب مونده، دو یکی.",
-      "descriptionEn": "Your Blue Jacket (2022) — 7 studio tracks.",
+      "yearEn": "Album · 2022",
+      "description": "آلبوم ژاکت آبیت (می ۲۰۲۲) شامل ۷ قطعه: خط نوازش، ژاکت آبیت، زنگ و زنگار، اتوپیا، مکرر، فقط یه رب مونده، دو یکی.",
+      "descriptionEn": "Your Blue Jacket (May 5, 2022) — 7 studio tracks.",
       "coverAccent": "from-cyan-900 via-blue-950 to-zinc-950",
       "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-      "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk",
+      "spotifyUrl": "https://open.spotify.com/track/7jh9ZyXm46ocsjKVwgqS30",
       "appleMusicUrl": "https://music.apple.com/us/album/your-blue-jacket/1611798953",
       "poets": [
-        "سبحان گنجی"
+        "سبحان گنجی",
+        "امیر کریم‌زاده",
+        "امیر گنجی",
+        "موسی مرادی"
       ],
       "tracks": [
         {
           "id": "yj-navazesh",
-          "title": "نوازش",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۸",
+          "title": "خط نوازش (برهٔ شهوت بر ریل عشوه)",
+          "titleEn": "Lust's Lamb on Flirt's Rail",
+          "poet": "سبحان گنجی، امیر کریم‌زاده",
+          "poetEn": "Sobhan Ganji, Amir KarimZade",
+          "duration": "۰۱:۵۲",
           "lyrics": "قطعه آغازین آلبوم ژاکت آبیت",
+          "lyricsEn": "Opening track of Your Blue Jacket",
           "sampleAudioUrl": "./assets/audio/yj-navazesh.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/28f9ojsrcDFOpHVE0TR86P"
         },
         {
           "id": "yj-jacket",
           "title": "ژاکت آبیت",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۱",
+          "titleEn": "Your Blue Jacket",
+          "poet": "سبحان گنجی، امیر گنجی",
+          "poetEn": "Sobhan Ganji, Amir Ganji",
+          "duration": "۰۴:۳۵",
           "lyrics": "ژاکت آبیت بر پشت صندلی مانده، بوی روزهای دور را می‌دهد...",
+          "lyricsEn": "Your blue jacket rests over the chair, carrying the scent of distant days...",
           "sampleAudioUrl": "./assets/audio/yj-jacket.m4a",
           "appleMusicUrl": "https://music.apple.com/us/album/your-blue-jacket-feat-amir-ganji/1611798953?i=1611798956",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/7jh9ZyXm46ocsjKVwgqS30"
         },
         {
           "id": "yj-zang",
-          "title": "زنگ می‌زنم",
+          "title": "زنگ و زنگار",
+          "titleEn": "Ring & Rust",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۶",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۱:۴۹",
           "lyrics": "زنگار گذر ایام بر فلزات و جان آدمی...",
+          "lyricsEn": "From the album Your Blue Jacket",
           "sampleAudioUrl": "./assets/audio/yj-zang.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "yj-dobareh",
-          "title": "دوباره عشق",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۰۱",
-          "lyrics": "از آلبوم ژاکت آبیت",
-          "sampleAudioUrl": "./assets/audio/yj-dobareh.m4a",
-          "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/4WoTR5LRF0xW7MCpcIfQB0"
         },
         {
           "id": "yj-utopia",
           "title": "اتوپیا",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۴",
+          "titleEn": "Utopia",
+          "poet": "سبحان گنجی، امیر کریم‌زاده",
+          "poetEn": "Sobhan Ganji, Amir KarimZade",
+          "duration": "۰۱:۳۸",
           "lyrics": "اتوپیا، ناکجاآبادی که در خیال جستجویش می‌کنیم.",
+          "lyricsEn": "Utopia, the nowhere-land sought in imagination.",
           "sampleAudioUrl": "./assets/audio/yj-utopia.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/6GHWWiIpQrvvdfwEtO3vZ3"
+        },
+        {
+          "id": "yj-dobareh",
+          "title": "مکرر",
+          "titleEn": "Frequent",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۰۶",
+          "lyrics": "از آلبوم ژاکت آبیت",
+          "lyricsEn": "From the album Your Blue Jacket",
+          "sampleAudioUrl": "./assets/audio/yj-dobareh.m4a",
+          "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/6W3pKjFVdM4PLC9X8xD0UO"
         },
         {
           "id": "yj-robb",
           "title": "فقط یه رب مونده",
-          "poet": "سبحان گنجی",
-          "duration": "۰۴:۰۰",
+          "titleEn": "Only a Quarter Left",
+          "poet": "سبحان گنجی، موسی مرادی",
+          "poetEn": "Sobhan Ganji, Mossi Moratti",
+          "duration": "۰۳:۱۰",
           "lyrics": "تنها یک ربع مانده به وقت رفتن...",
+          "lyricsEn": "Only fifteen minutes left until departure...",
           "sampleAudioUrl": "./assets/audio/yj-robb.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/79NdAO8uvTT5MajX2F3MLj"
         },
         {
           "id": "yj-doyeki",
           "title": "دو یکی",
+          "titleEn": "One Against One",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۳",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۵۸",
           "lyrics": "از آلبوم ژاکت آبیت",
+          "lyricsEn": "From the album Your Blue Jacket",
           "sampleAudioUrl": "./assets/audio/yj-doyeki.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/463iFhLdT2TiQhv7NTNWxj"
         }
       ]
     },
     {
       "id": "album-for-that-one-sg",
       "title": "واسه اون یکی اس.جی",
+      "titleEn": "For That One S.G",
       "releaseKind": "album",
       "year": "آلبوم · ۲۰۲۲",
-      "description": "آلبوم شامل ۷ قطعه: برفتی، طوسی ترسیده ورژن آلبوم، مرثیه، تو می‌دونی، با هم بودن، تو صنم، روال.",
-      "descriptionEn": "For That One S.G — 7 studio tracks.",
+      "yearEn": "Album · 2022",
+      "description": "آلبوم منتشرشده در اکتبر ۲۰۲۲ شامل ۷ قطعه: برفتی، طوسی ترسیده، مرثیه، با هم بودن، تو می‌دونی، تو صنم، روال.",
+      "descriptionEn": "For That One S.G (Oct 23, 2022) — 7 studio tracks.",
       "coverAccent": "from-rose-900 via-pink-950 to-zinc-950",
       "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-      "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk",
+      "spotifyUrl": "https://open.spotify.com/track/1W4lB3q46fafV0tprahPSr",
       "appleMusicUrl": "https://music.apple.com/us/album/for-that-one-s-g/1648577131",
       "poets": [
-        "سبحان گنجی"
+        "سبحان گنجی",
+        "اطهر مقصودی",
+        "مهسا اسدی"
       ],
       "tracks": [
         {
           "id": "sg-berafti",
           "title": "برفتی",
+          "titleEn": "Berafti",
           "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۳:۲۱",
           "lyrics": "برفتی و دل ما در هوای تو ماند...",
+          "lyricsEn": "From the album For That One S.G",
           "sampleAudioUrl": "./assets/audio/sg-berafti.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/1W4lB3q46fafV0tprahPSr"
         },
         {
           "id": "sg-tousi",
-          "title": "طوسی ترسیده ورژن آلبوم",
+          "title": "طوسی ترسیده (نسخه آلبوم)",
+          "titleEn": "Coward Gray",
           "poet": "سبحان گنجی",
-          "duration": "۰۴:۲۵",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۲۶",
           "lyrics": "رنگ خاکستری تردیدها در مواجهه با تصمیم‌های بزرگ زندگی.",
+          "lyricsEn": "Shades of gray hesitation facing life’s decisive moments.",
           "sampleAudioUrl": "./assets/audio/sg-tousi.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/1uCnFVn1XBeaV4SCgGDxdp"
         },
         {
           "id": "sg-elegy",
           "title": "مرثیه",
-          "poet": "سبحان گنجی",
-          "duration": "۰۱:۲۷",
+          "titleEn": "Elegy",
+          "poet": "سبحان گنجی، اطهر مقصودی",
+          "poetEn": "Sobhan Ganji, Athar Maghsoudi",
+          "duration": "۰۱:۲۸",
           "lyrics": "مرثیه‌ای کوتاه و عمیق بر جان و دل.",
+          "lyricsEn": "A brief, deep elegy for heart and soul.",
           "sampleAudioUrl": "./assets/audio/sg-elegy.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-tomidooni",
-          "title": "تو می‌دونی",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۶",
-          "lyrics": "تو می‌دونی که راز این کلمات در چیست...",
-          "sampleAudioUrl": "./assets/audio/sg-tomidooni.m4a",
-          "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/4NwbxfjMo3RAZrmzLLDBK0"
         },
         {
           "id": "sg-baham",
           "title": "با هم بودن",
-          "poet": "سبحان گنجی",
+          "titleEn": "Togetherness",
+          "poet": "سبحان گنجی، مهسا اسدی",
+          "poetEn": "Sobhan Ganji, Mahsa Asadi",
           "duration": "۰۲:۰۳",
           "lyrics": "با هم بودن، لمس دست‌های همدرد در سکوت خلوت شب.",
+          "lyricsEn": "Being together—touching kindred hands in the quiet of night.",
           "sampleAudioUrl": "./assets/audio/sg-baham.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/3No5ZoyZh5QGpp5RjwPpZx"
+        },
+        {
+          "id": "sg-tomidooni",
+          "title": "تو می‌دونی",
+          "titleEn": "To Midooni",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۲۷",
+          "lyrics": "تو می‌دونی که راز این کلمات در چیست...",
+          "lyricsEn": "You know what secret lies behind these words...",
+          "sampleAudioUrl": "./assets/audio/sg-tomidooni.m4a",
+          "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/61wrZfAdhRHXdfYewnWtGe"
         },
         {
           "id": "sg-tosanam",
           "title": "تو صنم",
+          "titleEn": "To Sanam",
           "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۲:۱۲",
           "lyrics": "تو صنم گوشه‌نشین دل مایی...",
+          "lyricsEn": "From the album For That One S.G",
           "sampleAudioUrl": "./assets/audio/sg-tosanam.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/5yfq5vHgr27cmaDp885uDH"
         },
         {
           "id": "sg-ravaal",
           "title": "روال",
+          "titleEn": "Ravaal",
           "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۳:۱۶",
           "lyrics": "روال معمول روزها و شکستن قالب‌های تکرار.",
+          "lyricsEn": "Daily routine and breaking molds of repetition.",
           "sampleAudioUrl": "./assets/audio/sg-ravaal.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/1tt78STzm0ljwvIT4RZYBB"
         }
       ]
     },
     {
       "id": "album-cherknevis",
       "title": "چرکنویس‌های خوش‌نویسی شده",
+      "titleEn": "Calligraphic Drafts",
       "releaseKind": "album",
-      "year": "آلبوم",
-      "description": "شامل ۹ قطعه: تاریخچه‌ی عاشقانه‌ی همه‌ی مردها، گیتار برقی رفیقم، برق می‌رود، پاشین، یک عاشقانه‌ی خاورمیانه‌ای کوتاه، جازی برای کشورم، اولی، شیمبورسکا، زنبیل و سکسکه.",
-      "descriptionEn": "Calligraphed Rough Drafts — 9 studio tracks.",
+      "year": "آلبوم · ۲۰۲۳",
+      "yearEn": "Album · 2023",
+      "description": "آلبوم منتشرشده در مارس ۲۰۲۳ شامل ۹ قطعه: تاریخچه‌ی عاشقانه‌ی همه‌ی مردها، گیتار برقی رفیقم، برق می‌رود، اولی، پاشین، جازی برای کشورم، شیمبورسکا، یک عاشقانه‌ی کوتاه خاورمیانه‌ای، زنبیل و سکسکه.",
+      "descriptionEn": "Calligraphic Drafts (Mar 20, 2023) — 9 studio tracks.",
       "coverAccent": "from-zinc-800 via-stone-900 to-black",
       "artworkUrl": "./assets/covers/cherknevis.jpg",
-      "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk",
+      "spotifyUrl": "https://open.spotify.com/track/4padLD9KdIICxkZo9DmGjN",
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
         "سبحان گنجی"
@@ -757,367 +985,681 @@ window.SG_DATA = {
         {
           "id": "ck-tarikhche",
           "title": "تاریخچه‌ی عاشقانه‌ی همه‌ی مردها",
+          "titleEn": "All Men's Romantic History",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۴۰",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۱:۲۲",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/4padLD9KdIICxkZo9DmGjN"
         },
         {
           "id": "ck-gitar",
           "title": "گیتار برقی رفیقم",
+          "titleEn": "My Friend's Electric Guitar",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۵",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۲۰",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/0nKkV60BVyZeagG2fTOi0b"
         },
         {
           "id": "ck-bargh",
           "title": "برق می‌رود",
+          "titleEn": "Bargh Miravad",
           "poet": "سبحان گنجی",
-          "duration": "۰۲:۵۴",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۰۱",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "ck-pashin",
-          "title": "پاشین",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۰۲",
-          "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
-          "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "ck-middleeast",
-          "title": "یک عاشقانه‌ی خاورمیانه‌ای کوتاه",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۴۹",
-          "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
-          "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "ck-jazz",
-          "title": "جازی برای کشورم",
-          "poet": "سبحان گنجی",
-          "duration": "۰۴:۰۸",
-          "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
-          "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/4B0zEJsZ4fJqd5HMFdI1rv"
         },
         {
           "id": "ck-avali",
           "title": "اولی",
+          "titleEn": "Avali",
           "poet": "سبحان گنجی",
-          "duration": "۰۲:۵۹",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۱:۴۹",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/08KYzmPwXDJWt8PnuUJ2CT"
+        },
+        {
+          "id": "ck-pashin",
+          "title": "پاشین",
+          "titleEn": "Paashin",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۱۴",
+          "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
+          "artworkUrl": "./assets/covers/cherknevis.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/7sLma3kJUYRlOqFZIQOVA3"
+        },
+        {
+          "id": "ck-jazz",
+          "title": "جازی برای کشورم",
+          "titleEn": "A Jazz for My Country",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۲۶",
+          "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
+          "artworkUrl": "./assets/covers/cherknevis.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/0G03irZlqLvJ1IwoHJtREF"
         },
         {
           "id": "ck-szymborska",
           "title": "شیمبورسکا",
+          "titleEn": "Szymborska",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۰",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۰۲",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/5pZHhXYfDISgujbQZTaRPw"
+        },
+        {
+          "id": "ck-middleeast",
+          "title": "یک عاشقانه‌ی کوتاه خاورمیانه‌ای",
+          "titleEn": "A Short Middle Eastern Romance",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۱:۳۷",
+          "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
+          "artworkUrl": "./assets/covers/cherknevis.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/5l9CHN8WWuX9g6Uwz8nppN"
         },
         {
           "id": "ck-zanbil",
           "title": "زنبیل و سکسکه",
+          "titleEn": "Zanbilo Sekseke",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۱",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۴۷",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
+          "lyricsEn": "From Calligraphic Drafts",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/1QVWymSl10PLfK2CkFCfIr"
         }
       ]
     },
     {
       "id": "album-dore-doori",
       "title": "دور دوری",
+      "titleEn": "Dore Doori",
       "releaseKind": "album",
-      "year": "آلبوم · ۲۰۲۵",
-      "description": "آلبوم دور دوری شامل ۸ قطعه: وو نفهمیدی، خودوم، تو عاشق کی بودی قبل از من، شیخ و دلال، هنوزم، قنددان، چه عجب شد، بی تو.",
-      "descriptionEn": "Dore Doori (2025) — 8 studio tracks.",
+      "year": "آلبوم · ۲۰۲۴",
+      "yearEn": "Album · 2024",
+      "description": "آلبوم دور دوری (ژانویه ۲۰۲۴) شامل ۷ قطعه: وو نفهمیدی، خودوم، تو عاشق کی بودی قبل از من، قصه‌ها، هنوزم، بی تو، چه عجب شد.",
+      "descriptionEn": "Dore Doori (Jan 24, 2024) — 7 studio tracks.",
       "coverAccent": "from-amber-800 via-orange-950 to-zinc-950",
       "artworkUrl": "./assets/covers/dore-doori.jpg",
-      "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk",
+      "spotifyUrl": "https://open.spotify.com/track/6fZKJCo56miQCmdNr8fqxb",
       "appleMusicUrl": "https://music.apple.com/us/album/dore-doori/1722040631",
       "poets": [
-        "سبحان گنجی"
+        "سبحان گنجی",
+        "موسی مرادی"
       ],
       "tracks": [
         {
           "id": "dd-vo",
           "title": "وو نفهمیدی",
+          "titleEn": "Vo Nafahmidi",
           "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۳:۲۸",
           "lyrics": "و نفهمیدی که چطور گذشت... چراغ‌های اتوبان در آینه بغل ماشین می‌رقصند.",
+          "lyricsEn": "And you didn’t notice how time slipped by... highway lights dance in the side mirror.",
           "sampleAudioUrl": "./assets/audio/dd-vo.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/6fZKJCo56miQCmdNr8fqxb"
         },
         {
           "id": "dd-khodom",
           "title": "خودوم",
+          "titleEn": "Xodom",
           "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۲:۴۰",
           "lyrics": "منم و خودم در میانه این همه سر و صدا، تنهایی خودساخته و آگاهانه.",
+          "lyricsEn": "Me and myself amid all the noise—deliberate, self-crafted solitude.",
           "sampleAudioUrl": "./assets/audio/dd-khodom.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/0RAsSvMSoA8Z008sezscZi"
         },
         {
           "id": "dd-toashegh",
           "title": "تو عاشق کی بودی قبل از من",
+          "titleEn": "To Asheghe Ki Budi Ghabl Az Man",
           "poet": "سبحان گنجی",
-          "duration": "۰۴:۱۱",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۱۲",
           "lyrics": "تو عاشق کی بودی قبل از من؟ پرسشی معلق میان نوستالژی و حقیقت.",
+          "lyricsEn": "Who did you love before me? A question suspended between nostalgia and truth.",
           "sampleAudioUrl": "./assets/audio/dd-toashegh.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/1lISTbJs68BYmUVJesBxWf"
         },
         {
-          "id": "dd-sheykh",
-          "title": "شیخ و دلال",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۴",
-          "lyrics": "نقد اجتماعی و لحن تیز و طنزآمیز در کالبدشکافی روابط مدرن.",
-          "sampleAudioUrl": "./assets/audio/dd-sheykh.m4a",
+          "id": "dd-ghesseha",
+          "title": "قصه‌ها",
+          "titleEn": "Ghesseha",
+          "poet": "سبحان گنجی، موسی مرادی",
+          "poetEn": "Sobhan Ganji, Mossi Moratti",
+          "duration": "۰۳:۳۵",
+          "lyrics": "از آلبوم دور دوری (۲۰۲۴)",
+          "lyricsEn": "From the album Dore Doori (2024)",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/5yS6txRXbVBEZG3ri38xJm"
         },
         {
           "id": "dd-hanoozam",
           "title": "هنوزم",
+          "titleEn": "Hanoozam",
           "poet": "سبحان گنجی",
-          "duration": "۰۴:۴۹",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۵۰",
           "lyrics": "هنوزم همان ردپاها بر برف خاطرات پیداست...",
+          "lyricsEn": "Still those same footprints remain across the snow of memory...",
           "sampleAudioUrl": "./assets/audio/dd-hanoozam.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "dd-ghanddan",
-          "title": "قنددان",
-          "poet": "سبحان گنجی",
-          "duration": "۰۲:۱۰",
-          "lyrics": "طنز تلخ و استعاره از شیرینی‌های تلخ روزگار.",
-          "sampleAudioUrl": "./assets/audio/dd-ghanddan.m4a",
-          "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "dd-cheajab",
-          "title": "چه عجب شد",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۳۰",
-          "lyrics": "چه عجب شد که تو هم یاد پریشانی ما افتادی...",
-          "sampleAudioUrl": "./assets/audio/dd-cheajab.m4a",
-          "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/3u5892URs1e3P707xonqtU"
         },
         {
           "id": "dd-bito",
           "title": "بی تو",
+          "titleEn": "Bi To",
           "poet": "سبحان گنجی",
-          "duration": "۰۴:۰۷",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۳۸",
           "lyrics": "از آلبوم دور دوری",
+          "lyricsEn": "From the album Dore Doori",
           "sampleAudioUrl": "./assets/audio/dd-bito.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/0TRF3mJqyjrulFZQcF7e1d"
+        },
+        {
+          "id": "dd-cheajab",
+          "title": "چه عجب شد",
+          "titleEn": "Che Ajab Shod",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۲۳",
+          "lyrics": "چه عجب شد که تو هم یاد پریشانی ما افتادی...",
+          "lyricsEn": "What a surprise that you finally remembered our unrest...",
+          "sampleAudioUrl": "./assets/audio/dd-cheajab.m4a",
+          "artworkUrl": "./assets/covers/dore-doori.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/1nB06GNNrq1546xZCJMlxh"
+        }
+      ]
+    },
+    {
+      "id": "album-vaghti-khabi",
+      "title": "وقتی خوابی",
+      "titleEn": "Vaghti Khabi",
+      "releaseKind": "album",
+      "year": "آلبوم · ۲۰۲۵",
+      "yearEn": "Album · 2025",
+      "description": "آلبوم وقتی خوابی (ژانویه ۲۰۲۵) شامل ۹ قطعه: آدم تا بچه‌س، وقتی خوابی، بیفت، نسبتاً، داریم، شیخ و دلال، تکون نده، بلالا، ای میکس.",
+      "descriptionEn": "Vaghti Khabi (Jan 25, 2025) — 9 studio tracks.",
+      "coverAccent": "from-indigo-950 via-zinc-900 to-black",
+      "artworkUrl": "./assets/listen_page.jpg",
+      "spotifyUrl": "https://open.spotify.com/track/2Ag9BkiAN8DdkcErYutzvF",
+      "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
+      "poets": [
+        "سبحان گنجی",
+        "امیرحسین یوسفی"
+      ],
+      "tracks": [
+        {
+          "id": "vk-adamtah",
+          "title": "آدم تا بچه‌س",
+          "titleEn": "Adam Ta Bachas",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۵۸",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
+          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "spotifyUrl": "https://open.spotify.com/track/3HCc2qDf6s6OeKEUNCdQX1"
+        },
+        {
+          "id": "vk-vaghtikhabi",
+          "title": "وقتی خوابی",
+          "titleEn": "Vaghti Khabi",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۰۶",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
+          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "spotifyUrl": "https://open.spotify.com/track/2Ag9BkiAN8DdkcErYutzvF"
+        },
+        {
+          "id": "vk-bioft",
+          "title": "بیفت",
+          "titleEn": "Bioft",
+          "poet": "سبحان گنجی، امیرحسین یوسفی",
+          "poetEn": "Sobhan Ganji, Amirhossein Yousefi",
+          "duration": "۰۲:۵۸",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
+          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "spotifyUrl": "https://open.spotify.com/track/1RpTXcc5qdLK0ZSt3cJCzm"
+        },
+        {
+          "id": "vk-nesbatan",
+          "title": "نسبتاً",
+          "titleEn": "Nesbatan",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۲۶",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
+          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "spotifyUrl": "https://open.spotify.com/track/6jIEOFa42opxor8EcnVK5p"
+        },
+        {
+          "id": "vk-daarim",
+          "title": "داریم",
+          "titleEn": "Daarim",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۰۰",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
+          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "spotifyUrl": "https://open.spotify.com/track/3hbD8I6jiSJ5R4YrqHN7MI"
+        },
+        {
+          "id": "vk-sheykh",
+          "title": "شیخ و دلال",
+          "titleEn": "Sheykh Va Dalal",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۳۳",
+          "lyrics": "نقد اجتماعی و لحن تیز و طنزآمیز در کالبدشکافی روابط مدرن.",
+          "lyricsEn": "Sharp satirical commentary dissecting modern relationships.",
+          "sampleAudioUrl": "./assets/audio/dd-sheykh.m4a",
+          "artworkUrl": "./assets/listen_page.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/6VO0cykyxC8bnU5MKsv3cI"
+        },
+        {
+          "id": "vk-tekun",
+          "title": "تکون نده",
+          "titleEn": "Tekun Nade",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۲۲",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
+          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "spotifyUrl": "https://open.spotify.com/track/1ZtKVV1ccqikbYaJVRa5Q3"
+        },
+        {
+          "id": "vk-bolala",
+          "title": "بلالا",
+          "titleEn": "Bolala",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۳۱",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
+          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "spotifyUrl": "https://open.spotify.com/track/6wup60VHhrfOoVmNADyMsO"
+        },
+        {
+          "id": "vk-eymix",
+          "title": "ای میکس",
+          "titleEn": "Ey Mix",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۱۰",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
+          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "spotifyUrl": "https://open.spotify.com/track/3a2328fY7FYsktXUgENx9W"
         }
       ]
     },
     {
       "id": "album-singles-collection",
       "title": "تک‌ترک‌ها",
+      "titleEn": "Singles",
       "releaseKind": "single",
-      "year": "تک‌آهنگ‌ها",
-      "description": "تمامی تک‌ترک‌های منتشرشده سبحان گنجی با پخش مستقیم.",
-      "descriptionEn": "Complete archive of 17 standalone singles by Sobhan Ganji.",
+      "year": "تک‌آهنگ‌ها · ۲۰۲۲–۲۰۲۶",
+      "yearEn": "Singles · 2022–2026",
+      "description": "آرشیو کامل ۲۵ تک‌آهنگ منتشرشده سبحان گنجی از ۲۰۲۲ تا ۲۰۲۶ به همراه لینک مستقیم اسپاتیفای.",
+      "descriptionEn": "Complete archive of all 25 standalone singles released from 2022 to 2026.",
       "coverAccent": "from-amber-700 via-purple-950 to-zinc-950",
       "artworkUrl": "./assets/covers/singles-halam.jpg",
       "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk",
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
-        "سبحان گنجی"
+        "سبحان گنجی",
+        "امیر گنجی",
+        "اطهر مقصودی",
+        "شولکس",
+        "سیاوش کامکار"
       ],
       "tracks": [
         {
-          "id": "sg-havaset-bu",
-          "title": "حواست بو",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۵",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-havaset-bu.m4a",
-          "artworkUrl": "./assets/covers/sg-havaset-bu.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "id": "sg-nimkat",
+          "title": "نیمکت خالی",
+          "titleEn": "Empty Bench",
+          "poet": "سبحان گنجی، امیر گنجی",
+          "poetEn": "Sobhan Ganji, Amir Ganji",
+          "duration": "۰۴:۴۵",
+          "lyrics": "تک‌آهنگ (۲۰۲۲)",
+          "lyricsEn": "Standalone Single (2022)",
+          "sampleAudioUrl": "./assets/audio/sg-nimkat.m4a",
+          "artworkUrl": "./assets/covers/sg-nimkat.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/12PArpgA2c7osTU1n2oiXD"
         },
         {
-          "id": "sg-pasaj",
-          "title": "پاساژ",
+          "id": "sg-thepast",
+          "title": "گذشته (د پست)",
+          "titleEn": "The Past",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۴",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-pasaj.m4a",
-          "artworkUrl": "./assets/covers/sg-pasaj.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-yalda",
-          "title": "یلدای من",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۳۹",
-          "lyrics": "طولانی‌ترین شب و رازهایی که در گیسوی شب جاریست.",
-          "sampleAudioUrl": "./assets/audio/sg-yalda.m4a",
-          "appleMusicUrl": "https://music.apple.com/us/album/yaldaye-man/6766403130?i=6766403131",
-          "artworkUrl": "./assets/covers/sg-yalda.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-doyeki-single",
-          "title": "دو یکی",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۳",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-doyeki-single.m4a",
-          "artworkUrl": "./assets/covers/sg-doyeki-single.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-modige",
-          "title": "مو دیگه",
-          "poet": "سبحان گنجی",
-          "duration": "۰۴:۰۱",
-          "lyrics": "مو دیگه تاب این دوری و سختی رو ندارم...",
-          "sampleAudioUrl": "./assets/audio/sg-modige.m4a",
-          "appleMusicUrl": "https://music.apple.com/us/album/mo-dige/1766433055?i=1766433056",
-          "artworkUrl": "./assets/covers/sg-modige.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-letsmake",
-          "title": "لتس میک ا بیبی بیبی (بیا بچه‌دار شیم عزیزم)",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۳۲",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-letsmake.m4a",
-          "artworkUrl": "./assets/covers/sg-letsmake.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-mikhamet",
-          "title": "می‌خوامت",
-          "poet": "سبحان گنجی",
-          "duration": "۰۲:۳۰",
-          "lyrics": "ترانه پرانرژی و ریتمیک عاشقانه با ملودی‌های جذاب.",
-          "sampleAudioUrl": "./assets/audio/sg-mikhamet.m4a",
-          "appleMusicUrl": "https://music.apple.com/us/album/mikhamet/1681578901?i=1681578903",
-          "artworkUrl": "./assets/covers/sg-mikhamet.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-nastypolicy",
-          "title": "نستی پالیسی (سیاست کثیف)",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۴۸",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-nastypolicy.m4a",
-          "artworkUrl": "./assets/covers/sg-nastypolicy.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-miravam",
-          "title": "می‌روم",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۱۹",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-miravam.m4a",
-          "artworkUrl": "./assets/covers/sg-miravam.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-haiku",
-          "title": "هایکو",
-          "poet": "سبحان گنجی",
-          "duration": "۰۲:۵۲",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-haiku.m4a",
-          "artworkUrl": "./assets/covers/sg-haiku.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-yektekeabr",
-          "title": "یک تکه ابر",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۳۶",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-yektekeabr.m4a",
-          "artworkUrl": "./assets/covers/sg-yektekeabr.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-pirouz",
-          "title": "پیروز",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۰۸",
-          "lyrics": "تک‌آهنگ",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۱:۳۹",
+          "lyrics": "تک‌آهنگ (۲۰۲۲)",
+          "lyricsEn": "Standalone Single (2022)",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/658Qdl6PdTW9hdMcRdeHVE"
         },
         {
-          "id": "sg-tousi-single",
-          "title": "طوسی ترسیده",
+          "id": "sg-colt22",
+          "title": "کلت کالیبر ۲۲",
+          "titleEn": "22 Caliber Colt",
           "poet": "سبحان گنجی",
-          "duration": "۰۴:۲۰",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-tousi-single.m4a",
-          "artworkUrl": "./assets/covers/sg-tousi-single.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۵۸",
+          "lyrics": "تک‌آهنگ (۲۰۲۲)",
+          "lyricsEn": "Standalone Single (2022)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/0stTSUqFwzQhQsvHHwazrh"
         },
         {
           "id": "sg-panda-single",
           "title": "لای پای پاندا",
+          "titleEn": "Between Panda's Legs",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۴۱",
-          "lyrics": "تک‌آهنگ",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۱:۱۳",
+          "lyrics": "تک‌آهنگ (۲۰۲۲)",
+          "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-panda-single.m4a",
           "artworkUrl": "./assets/covers/sg-panda-single.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "spotifyUrl": "https://open.spotify.com/track/7Ee8wGsAoiIZUdv95qA0U5"
         },
         {
-          "id": "sg-colt22",
-          "title": "کلت کالیبر بیست و دو",
+          "id": "sg-tousi-single",
+          "title": "طوسی ترسیده",
+          "titleEn": "Coward Gray",
           "poet": "سبحان گنجی",
-          "duration": "۰۳:۵۴",
-          "lyrics": "تک‌آهنگ",
-          "artworkUrl": "./assets/covers/singles-halam.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-thepast",
-          "title": "د پست (گذشته)",
-          "poet": "سبحان گنجی",
-          "duration": "۰۳:۲۷",
-          "lyrics": "تک‌آهنگ",
-          "artworkUrl": "./assets/covers/singles-halam.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
-        },
-        {
-          "id": "sg-nimkat",
-          "title": "نیمکت خالی",
-          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۴:۰۴",
-          "lyrics": "تک‌آهنگ",
-          "sampleAudioUrl": "./assets/audio/sg-nimkat.m4a",
-          "artworkUrl": "./assets/covers/sg-nimkat.jpg",
-          "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+          "lyrics": "تک‌آهنگ (۲۰۲۲)",
+          "lyricsEn": "Standalone Single (2022)",
+          "sampleAudioUrl": "./assets/audio/sg-tousi-single.m4a",
+          "artworkUrl": "./assets/covers/sg-tousi-single.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/4gDFaFtvfEKOTbQhkQhdaE"
+        },
+        {
+          "id": "sg-pirouz",
+          "title": "پیروز",
+          "titleEn": "Pirooz",
+          "poet": "سبحان گنجی، اطهر مقصودی",
+          "poetEn": "Sobhan Ganji, Athar Maghsoudi",
+          "duration": "۰۳:۰۰",
+          "lyrics": "تک‌آهنگ (۲۰۲۲)",
+          "lyricsEn": "Standalone Single (2022)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/6H9ltgg0Ws4rt77aM141AM"
+        },
+        {
+          "id": "sg-yektekeabr",
+          "title": "یک تکه ابر",
+          "titleEn": "Yek Teke Abr",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۵۲",
+          "lyrics": "تک‌آهنگ (۲۰۲۳)",
+          "lyricsEn": "Standalone Single (2023)",
+          "sampleAudioUrl": "./assets/audio/sg-yektekeabr.m4a",
+          "artworkUrl": "./assets/covers/sg-yektekeabr.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/5Z3q0oEprOWyXbubIEZZxp"
+        },
+        {
+          "id": "sg-haiku",
+          "title": "هایکو",
+          "titleEn": "Haiku",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۳۰",
+          "lyrics": "تک‌آهنگ (۲۰۲۳)",
+          "lyricsEn": "Standalone Single (2023)",
+          "sampleAudioUrl": "./assets/audio/sg-haiku.m4a",
+          "artworkUrl": "./assets/covers/sg-haiku.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/3J3UvoLw5cYhLplWQ07RY7"
+        },
+        {
+          "id": "sg-miravam",
+          "title": "می‌روم",
+          "titleEn": "Miravam",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۲۹",
+          "lyrics": "تک‌آهنگ (۲۰۲۳)",
+          "lyricsEn": "Standalone Single (2023)",
+          "sampleAudioUrl": "./assets/audio/sg-miravam.m4a",
+          "artworkUrl": "./assets/covers/sg-miravam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/7sTsFX1RSmag0ZtnzRnLyw"
+        },
+        {
+          "id": "sg-nastypolicy",
+          "title": "نستی پالیسی (سیاست کثیف)",
+          "titleEn": "Nasty Policy",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۳۲",
+          "lyrics": "تک‌آهنگ (۲۰۲۳)",
+          "lyricsEn": "Standalone Single (2023)",
+          "sampleAudioUrl": "./assets/audio/sg-nastypolicy.m4a",
+          "artworkUrl": "./assets/covers/sg-nastypolicy.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/3XRKNc6TYnlqoVK7WCo6yu"
+        },
+        {
+          "id": "sg-mikhamet",
+          "title": "می‌خوامت",
+          "titleEn": "Mikhamet",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۳۰",
+          "lyrics": "ترانه پرانرژی و ریتمیک عاشقانه با ملودی‌های جذاب.",
+          "lyricsEn": "An upbeat romantic track driven by rhythmic melodies.",
+          "sampleAudioUrl": "./assets/audio/sg-mikhamet.m4a",
+          "appleMusicUrl": "https://music.apple.com/us/album/mikhamet/1681578901?i=1681578903",
+          "artworkUrl": "./assets/covers/sg-mikhamet.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/6PAaQgEbNL1ikFi8EOQ4DA"
+        },
+        {
+          "id": "sg-plasticman",
+          "title": "مانیفست مرد پلاستیکی",
+          "titleEn": "Plastic Man Manifesto",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۵۴",
+          "lyrics": "تک‌آهنگ (۲۰۲۳)",
+          "lyricsEn": "Standalone Single (2023)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/2iz4ZJojEWiwBVkYTnrP1i"
+        },
+        {
+          "id": "sg-letsmake",
+          "title": "لتس میک ا بیبی بیبی",
+          "titleEn": "Let's Make a Baby Baby",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۲۲",
+          "lyrics": "تک‌آهنگ (۲۰۲۳)",
+          "lyricsEn": "Standalone Single (2023)",
+          "sampleAudioUrl": "./assets/audio/sg-letsmake.m4a",
+          "artworkUrl": "./assets/covers/sg-letsmake.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/5VjoQZMZniXo3qvYxhvblb"
+        },
+        {
+          "id": "sg-khodaro",
+          "title": "خدا رو",
+          "titleEn": "Khoda Ro",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۱۷",
+          "lyrics": "تک‌آهنگ (۲۰۲۴)",
+          "lyricsEn": "Standalone Single (2024)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/3GHM4T91nbJiCV991cEZje"
+        },
+        {
+          "id": "sg-halambade",
+          "title": "حالم بده",
+          "titleEn": "Halam Bade",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۶:۰۴",
+          "lyrics": "تک‌آهنگ (۲۰۲۴)",
+          "lyricsEn": "Standalone Single (2024)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/0taszSOIEahe5bt1FllD2W"
+        },
+        {
+          "id": "sg-ya",
+          "title": "یا",
+          "titleEn": "Ya",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۰۸",
+          "lyrics": "تک‌آهنگ (۲۰۲۴)",
+          "lyricsEn": "Standalone Single (2024)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/4zcMqr02OlyOqmH52jwIsP"
+        },
+        {
+          "id": "sg-modige",
+          "title": "مو دیگه",
+          "titleEn": "Mo Dige",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۴:۰۱",
+          "lyrics": "مو دیگه تاب این دوری و سختی رو ندارم...",
+          "lyricsEn": "I can no longer bear this distance and hardship...",
+          "sampleAudioUrl": "./assets/audio/sg-modige.m4a",
+          "appleMusicUrl": "https://music.apple.com/us/album/mo-dige/1766433055?i=1766433056",
+          "artworkUrl": "./assets/covers/sg-modige.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/4TzlgawFQmVxsD81RJlqvx"
+        },
+        {
+          "id": "sg-rabeteha",
+          "title": "رابطه‌ها",
+          "titleEn": "Rabeteha",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۳۴",
+          "lyrics": "تک‌آهنگ (۲۰۲۵)",
+          "lyricsEn": "Standalone Single (2025)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/14IjECxOvFAST4ekBL6oI8"
+        },
+        {
+          "id": "sg-doyeki-single",
+          "title": "دو یکی",
+          "titleEn": "Do Yeki",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۵۲",
+          "lyrics": "تک‌آهنگ (۲۰۲۵)",
+          "lyricsEn": "Standalone Single (2025)",
+          "sampleAudioUrl": "./assets/audio/sg-doyeki-single.m4a",
+          "artworkUrl": "./assets/covers/sg-doyeki-single.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/5VFkdF7Fq7tqtOSf7vb9k1"
+        },
+        {
+          "id": "sg-ghesseha-single",
+          "title": "قصه‌ها",
+          "titleEn": "Ghesseha",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۵۰",
+          "lyrics": "تک‌آهنگ (۲۰۲۵)",
+          "lyricsEn": "Standalone Single (2025)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/0m4bLDUVy8pBJt9oMPin5v"
+        },
+        {
+          "id": "sg-emsal",
+          "title": "امسال",
+          "titleEn": "Emsal",
+          "poet": "شولکس، سیاوش کامکار، سبحان گنجی",
+          "poetEn": "Sholex, Siavash Kamkar, Sobhan Ganji",
+          "duration": "۰۲:۴۱",
+          "lyrics": "تک‌آهنگ مشترک (۲۰۲۵)",
+          "lyricsEn": "Collaborative Single (2025)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/3ogUevCplwygdEOtYlS3Zj"
+        },
+        {
+          "id": "sg-heni",
+          "title": "هنی",
+          "titleEn": "Heni",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۱۴",
+          "lyrics": "تک‌آهنگ (۲۰۲۵)",
+          "lyricsEn": "Standalone Single (2025)",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/1JfR9KnqOhFlqB6FS0hOFX"
+        },
+        {
+          "id": "sg-pasaj",
+          "title": "پاساژ",
+          "titleEn": "Passage",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۲:۵۲",
+          "lyrics": "تک‌آهنگ (۲۰۲۶)",
+          "lyricsEn": "Standalone Single (2026)",
+          "sampleAudioUrl": "./assets/audio/sg-pasaj.m4a",
+          "artworkUrl": "./assets/covers/sg-pasaj.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/18Yxq32E1JTWj8qO6XlUZO"
+        },
+        {
+          "id": "sg-yalda",
+          "title": "یلدای من",
+          "titleEn": "Yaldaye Man",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۳:۳۹",
+          "lyrics": "طولانی‌ترین شب و رازهایی که در گیسوی شب جاریست.",
+          "lyricsEn": "The longest night and secrets woven into the darkness.",
+          "sampleAudioUrl": "./assets/audio/sg-yalda.m4a",
+          "appleMusicUrl": "https://music.apple.com/us/album/yaldaye-man/6766403130?i=6766403131",
+          "artworkUrl": "./assets/covers/sg-yalda.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/0BpsrebRwKlYFkfILP8eir"
+        },
+        {
+          "id": "sg-havaset-bu",
+          "title": "حواست بو",
+          "titleEn": "Havaset Boo",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
+          "duration": "۰۵:۲۶",
+          "lyrics": "تک‌آهنگ (۲۰۲۶)",
+          "lyricsEn": "Standalone Single (2026)",
+          "sampleAudioUrl": "./assets/audio/sg-havaset-bu.m4a",
+          "artworkUrl": "./assets/covers/sg-havaset-bu.jpg",
+          "spotifyUrl": "https://open.spotify.com/track/5TyYyOBsciq609rywabRlR"
         }
       ]
     }
@@ -1290,7 +1832,7 @@ window.SG_DATA = {
       "kind": "آرشیو PDF لوگوها",
       "kindEn": "Logo Archive PDF",
       "imageUrl": "./assets/Hardo_Logo.png",
-      "portfolioUrl": "https://www.dropbox.com/scl/fi/cty0tx7dw1gb6313r73uq/Portfolio-Logos-Compressed.pdf?rlkey=1dc859tudoaq8pq7za1yj5xr9&st=wgjtwzfu&dl=0"
+      "portfolioUrl": "./assets/Portfolio-Logos-Compressed.pdf"
     },
     {
       "id": "des-covers-pdf",
@@ -1299,7 +1841,7 @@ window.SG_DATA = {
       "kind": "آرشیو PDF کاورآرت‌ها",
       "kindEn": "Cover Art Archive PDF",
       "imageUrl": "./assets/covers/your-blue-jacket.jpg",
-      "portfolioUrl": "https://www.dropbox.com/scl/fi/kg1dk13t5rxribglcs4xn/Portfolio_throw_covers.pdf?rlkey=rrie6vqtgabrugo03chpo96e3&st=02dxyn28&dl=0"
+      "portfolioUrl": "./assets/Portfolio_throw_covers.pdf"
     },
     {
       "id": "des-hardo",
@@ -1308,7 +1850,7 @@ window.SG_DATA = {
       "kind": "لوگو و هویت برند",
       "kindEn": "Brand Logo",
       "imageUrl": "./assets/Hardo_Logo.png",
-      "portfolioUrl": "https://www.dropbox.com/scl/fi/cty0tx7dw1gb6313r73uq/Portfolio-Logos-Compressed.pdf?rlkey=1dc859tudoaq8pq7za1yj5xr9&st=wgjtwzfu&dl=0"
+      "portfolioUrl": "./assets/Portfolio-Logos-Compressed.pdf"
     },
     {
       "id": "des-mantec",
@@ -1317,7 +1859,7 @@ window.SG_DATA = {
       "kind": "آیکون و هویت نرم‌افزار",
       "kindEn": "Software Emblem",
       "imageUrl": "./assets/Mantec_Logo.png",
-      "portfolioUrl": "https://www.dropbox.com/scl/fi/cty0tx7dw1gb6313r73uq/Portfolio-Logos-Compressed.pdf?rlkey=1dc859tudoaq8pq7za1yj5xr9&st=wgjtwzfu&dl=0"
+      "portfolioUrl": "./assets/Portfolio-Logos-Compressed.pdf"
     },
     {
       "id": "des-mrjudge",
@@ -1326,7 +1868,7 @@ window.SG_DATA = {
       "kind": "آیکون و هویت نرم‌افزار",
       "kindEn": "Software Emblem",
       "imageUrl": "./assets/Mr-Judge_Logo.png",
-      "portfolioUrl": "https://www.dropbox.com/scl/fi/cty0tx7dw1gb6313r73uq/Portfolio-Logos-Compressed.pdf?rlkey=1dc859tudoaq8pq7za1yj5xr9&st=wgjtwzfu&dl=0"
+      "portfolioUrl": "./assets/Portfolio-Logos-Compressed.pdf"
     },
     {
       "id": "des-icon",
@@ -1335,7 +1877,7 @@ window.SG_DATA = {
       "kind": "آیکون گرافیکی",
       "kindEn": "Iconography",
       "imageUrl": "./assets/Sobhan_Ganji_icon.png",
-      "portfolioUrl": "https://www.dropbox.com/scl/fi/cty0tx7dw1gb6313r73uq/Portfolio-Logos-Compressed.pdf?rlkey=1dc859tudoaq8pq7za1yj5xr9&st=wgjtwzfu&dl=0"
+      "portfolioUrl": "./assets/Portfolio-Logos-Compressed.pdf"
     },
     {
       "id": "des-sign",
@@ -1420,6 +1962,248 @@ window.SG_DATA = {
       "descriptionEn": "Full RTL/LTR support across up to 8 languages with email-backed credit recovery and dual local + international payment rails.",
       "deliverables": "۸ زبان زنده · پرداخت دوگانه · وب‌اپ ورسل",
       "deliverablesEn": "8 locales · Dual payment rails · Live Vercel deployment"
+    }
+  ],
+  "VAJHE_TASFIE_GLOSSARY": [
+    {
+      "word": "شب",
+      "compound": "شکوهمند بلاخیز"
+    },
+    {
+      "word": "روز",
+      "compound": "روشن ومپایرکِش زردمبو"
+    },
+    {
+      "word": "مادر",
+      "compound": "مهربان آرامش‌بخش دغدغه‌دار رو اعصاب[تر]"
+    },
+    {
+      "word": "زن",
+      "compound": "زایندهٔ نازنین"
+    },
+    {
+      "word": "مرد",
+      "compound": "مسئول راست‌کردن دودول"
+    },
+    {
+      "word": "خدا",
+      "compound": "خلق‌کنندهٔ دین‌آور از دیده پنهان"
+    },
+    {
+      "word": "آدم",
+      "compound": "آوارهٔ دول‌دار منت‌کش"
+    },
+    {
+      "word": "حوا",
+      "compound": "حشریِ وراج آدم‌فروش"
+    },
+    {
+      "word": "سنگ",
+      "compound": "سفتِ نخراشیدهٔ گنگ"
+    },
+    {
+      "word": "گدا",
+      "compound": "گردن‌کج‌کِن دروغگوی آویزون"
+    },
+    {
+      "word": "علم",
+      "compound": "عامل لامذهب‌کردن مردم"
+    },
+    {
+      "word": "معلم",
+      "compound": "مسئول عملیات لامذهب‌کردن مردم"
+    },
+    {
+      "word": "فلسفه",
+      "compound": "فکرافکِن لامذهب‌کِن سقراط‌کِش فهم‌آوِر هست و نیست‌محور"
+    },
+    {
+      "word": "سوتین",
+      "compound": "سینه‌نگه‌دار ورقلنبیدهٔ تحریک‌کنندهٔ یاری‌گر شرِت نرم"
+    },
+    {
+      "word": "نوح",
+      "compound": "نهصدسال واسه هدایت جون کندهٔ وسط طوفان گیر افتادهٔ حیات‌وحش‌دوست"
+    },
+    {
+      "word": "جنگ",
+      "compound": "جنایت نابخشودنی گله‌ای"
+    },
+    {
+      "word": "شعر",
+      "compound": "شاه‌پسند عاشق‌گداز ریتمیک"
+    },
+    {
+      "word": "پتو",
+      "compound": "پرزدار تاشوی وارفته"
+    },
+    {
+      "word": "ناف",
+      "compound": "نی‌نی غذا بدهٔ الیاف جمع‌کِن فرو رفته"
+    },
+    {
+      "word": "داف",
+      "compound": "دوست‌دختر آرمانی فاکرها"
+    },
+    {
+      "word": "مرگ",
+      "compound": "مبهِم روح از تن جدا کِن گریزناپذیر"
+    },
+    {
+      "word": "موش",
+      "compound": "موزی وبابیارِ شکست‌ناپذیر"
+    },
+    {
+      "word": "لب",
+      "compound": "لثه‌پوش بوسیدنی"
+    },
+    {
+      "word": "لپ",
+      "compound": "لثه‌پوش پفی"
+    },
+    {
+      "word": "گوز",
+      "compound": "گاز وقیح زورمند"
+    },
+    {
+      "word": "چس",
+      "compound": "چه گندبوی ساکت"
+    },
+    {
+      "word": "گیلاس",
+      "compound": "گرد یاقوتی لعابی آمادهٔ هضم سوراخ‌سر"
+    },
+    {
+      "word": "تخمه",
+      "compound": "تلق‌تولوق صدا بدهٔ خوش‌خوراک مهمانی‌پسند هم‌نشین‌ساز"
+    },
+    {
+      "word": "کون",
+      "compound": "کمری ورقلنبیدهٔ نرم"
+    },
+    {
+      "word": "کس",
+      "compound": "کمری سوراخ"
+    },
+    {
+      "word": "کیر",
+      "compound": "کمری یکهٔ راست‌شو"
+    },
+    {
+      "word": "سکس",
+      "compound": "سرگرم‌کنندهٔ کمری سپوزنده"
+    },
+    {
+      "word": "کرگدن",
+      "compound": "کوچولوی ریغوی گنده‌دماغ دوس‌داشتنی نوستالژیک"
+    },
+    {
+      "word": "درخت",
+      "compound": "دانه‌مند ریشه‌دار خوش‌قامت تک"
+    },
+    {
+      "word": "مشکی",
+      "compound": "مردپسندِ شیک‌کننده کاهندهٔ یغورگر"
+    },
+    {
+      "word": "امتحان",
+      "compound": "اضطراب‌آور مراقب‌دار تقلب‌لازم حق‌ضایع‌ساز استادشادکن نمره‌محور"
+    },
+    {
+      "word": "حشیش",
+      "compound": "حالی‌به‌حالی‌کن شکموپرور یهوبخندون شهوت‌افزا"
+    },
+    {
+      "word": "ودکا",
+      "compound": "واقعا تلخ درست‌شده از سیب‌زمینی کله‌داغ‌کن آب‌شکل"
+    },
+    {
+      "word": "ویسکی",
+      "compound": "واقعا خفن یخ لازم سلطنتی کله‌داغ‌کن یه کمش بس"
+    },
+    {
+      "word": "تریاک",
+      "compound": "تندرست‌ساز روح‌افزای یبوست‌آور اخلاق خوب‌نمای کمر سفت‌کن"
+    },
+    {
+      "word": "ساقی",
+      "compound": "سرویس‌دهندهٔ آبکی‌های قر و قمیش‌راه‌انداز یک از هزار خوب"
+    },
+    {
+      "word": "پاییز",
+      "compound": "پیاده‌روی توش‌حال بدهٔ آدم عاشق‌کن یه ذره هوا خوب یه ذره هوا بد زرت قمصور ساز"
+    },
+    {
+      "word": "بهار",
+      "compound": "با یه گل نیای هوا توش عالی آلرژی‌زای رویاننده"
+    },
+    {
+      "word": "ورزش",
+      "compound": "ورجه‌وورجه‌ای راحتی از بین‌بر زبل‌کن شاسکول باربیار"
+    },
+    {
+      "word": "کاسب",
+      "compound": "کثیرالخلاف افیون‌فروش سر ساعت نیای بی‌انصاف"
+    },
+    {
+      "word": "پستان",
+      "compound": "پرتقال‌سایز سکسی توی دست بیای آرامش‌بخش نرم"
+    },
+    {
+      "word": "پدر",
+      "compound": "پول‌بدهٔ دغدغه‌دار رو اعصاب‌تر"
+    },
+    {
+      "word": "سرباز",
+      "compound": "سلاح‌دار رده‌پایین بی‌موی آش‌خور زورکی"
+    },
+    {
+      "word": "کراک",
+      "compound": "کثافت ریخت‌افکن ارزون کرم‌انداز"
+    },
+    {
+      "word": "گرس",
+      "compound": "گردن‌شل‌کن رستگارساز سبز"
+    },
+    {
+      "word": "آب‌جو",
+      "compound": "آشامیدنی بدمزهٔ جسارت‌بخش واجدالکف"
+    },
+    {
+      "word": "عرق",
+      "compound": "عقل‌پرون رایج قدیمی"
+    },
+    {
+      "word": "آب",
+      "compound": "آشامیدنی بی‌صفت"
+    },
+    {
+      "word": "زرد",
+      "compound": "زن‌پسند رشک‌برانگیز درمان‌گر"
+    },
+    {
+      "word": "لی",
+      "compound": "لاشی‌پسند یائسه‌کن"
+    },
+    {
+      "word": "حجاب",
+      "compound": "حصرکنندهٔ جبری ایرانی/اسلامی بدفایده"
+    },
+    {
+      "word": "زمان",
+      "compound": "زود گذر مشکل از یاد بر اهمیت‌دار نسبی"
+    },
+    {
+      "word": "ازدواج",
+      "compound": "اولش زشت زشت‌تر بعدش دوست‌پرون واسه فرزندآوری فقط آزادی از بین ببر جوونی به باد ده"
+    },
+    {
+      "word": "ابراهیم",
+      "compound": "آلت‌بر بت‌شکن ریشوی اعصاب‌ندار همسر ول کن یکتاپرست مخالف"
+    },
+    {
+      "word": "عشق",
+      "compound": "علاقهٔ شدید قلب‌بلرزون"
     }
   ]
 };
