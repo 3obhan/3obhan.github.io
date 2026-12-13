@@ -506,9 +506,24 @@
       stepTrack(1);
     });
 
+    var brokenIds = {};
+    var failStreak = 0;
+    var shuffleBag = [];
+    var shuffleHistory = [];
+
+    audioEl.addEventListener('playing', function () { failStreak = 0; });
+
     audioEl.addEventListener('error', function () {
-      isPlaying = false;
-      render();
+      if (!audioEl.getAttribute('src')) return;
+      /* file missing / unreadable: remember it and skip to the next playable track */
+      if (activeTrackId) brokenIds[activeTrackId] = true;
+      failStreak++;
+      if (failStreak > playableTracks.length) {
+        isPlaying = false;
+        render();
+        return;
+      }
+      stepTrack(1);
     });
 
     function startCurrentTrackAudio() {
@@ -537,31 +552,57 @@
       isPlaying = false;
     }
 
+    function livePlayable() {
+      return playableTracks.filter(function (item) { return !brokenIds[item.track.id]; });
+    }
+
+    /* shuffle "bag": every playable track (from ALL albums) is played once before any repeats */
+    function pickShuffle(live) {
+      shuffleBag = shuffleBag.filter(function (it) { return !brokenIds[it.track.id]; });
+      if (!shuffleBag.length) {
+        shuffleBag = live.filter(function (it) { return it.track.id !== activeTrackId; });
+        if (!shuffleBag.length) shuffleBag = live.slice();
+        for (var i = shuffleBag.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = shuffleBag[i]; shuffleBag[i] = shuffleBag[j]; shuffleBag[j] = t;
+        }
+      }
+      return shuffleBag.pop();
+    }
+
     function stepTrack(dir) {
-      if (shuffleMode && playableTracks.length > 0) {
-        var pool = playableTracks.filter(function (item) { return item.track.id !== activeTrackId; });
-        var candidates = pool.length ? pool : playableTracks;
-        var pick = candidates[Math.floor(Math.random() * candidates.length)];
-        if (pick) {
-          selectedAlbumId = pick.album.id;
-          activeTrackId = pick.track.id;
+      var live = livePlayable();
+      if (!live.length) {
+        pauseAudio();
+        render();
+        return;
+      }
+      var pick = null;
+      if (shuffleMode) {
+        if (dir < 0 && shuffleHistory.length) {
+          var prevId = shuffleHistory.pop();
+          pick = live.find(function (it) { return it.track.id === prevId; }) || null;
+        }
+        if (!pick) {
+          pick = pickShuffle(live);
+          if (pick && dir > 0 && activeTrackId) {
+            shuffleHistory.push(activeTrackId);
+            if (shuffleHistory.length > 50) shuffleHistory.shift();
+          }
         }
       } else {
-        var alb = albums.find(function (a) { return a.id === selectedAlbumId; }) || albums[0];
-        var albPlayable = alb && alb.tracks ? alb.tracks.filter(function (t) { return Boolean(t.sampleAudioUrl); }) : [];
-        if (albPlayable.length > 0) {
-          var idx = alb.tracks.findIndex(function (t) { return t.id === activeTrackId; });
-          for (var offset = 1; offset <= alb.tracks.length; offset++) {
-            var nextIdx = (((idx === -1 ? 0 : idx) + dir * offset) % alb.tracks.length + alb.tracks.length) % alb.tracks.length;
-            if (alb.tracks[nextIdx].sampleAudioUrl) {
-              activeTrackId = alb.tracks[nextIdx].id;
-              break;
-            }
-          }
-        } else if (playableTracks.length > 0) {
-          selectedAlbumId = playableTracks[0].album.id;
-          activeTrackId = playableTracks[0].track.id;
+        /* in-order: walk the whole catalog (album after album), skipping tracks without audio */
+        var n = allTracks.length;
+        var cur = allTracks.findIndex(function (p) { return p.track.id === activeTrackId; });
+        if (cur < 0) cur = dir > 0 ? -1 : 0;
+        for (var k = 1; k <= n; k++) {
+          var cand = allTracks[(((cur + dir * k) % n) + n) % n];
+          if (cand.track.sampleAudioUrl && !brokenIds[cand.track.id]) { pick = cand; break; }
         }
+      }
+      if (pick) {
+        selectedAlbumId = pick.album.id;
+        activeTrackId = pick.track.id;
       }
       progressSec = 0;
       startCurrentTrackAudio();
@@ -578,7 +619,7 @@
           var alTitle = isFa ? al.title : al.titleEn || al.title;
           return (
             '<button type="button" class="album-tile' + selCls + '" data-album-id="' + esc(al.id) + '">' +
-            '<img src="' + esc(art) + '" alt="' + esc(alTitle) + '" class="album-tile-cover" />' +
+            '<img src="' + esc(art) + '" alt="' + esc(alTitle) + '" class="album-tile-cover" onerror="this.onerror=null;this.src=&quot;./assets/listen_page.jpg&quot;" />' +
             '<div style="font-size:12px;font-weight:800;color:#fff;">' + esc(alTitle) + '</div>' +
             '<div style="font-size:11px;color:#999;">' + fmtDigits(al.tracks.length, isFa) + (isFa ? ' ترک' : ' tracks') + '</div>' +
             '</button>'
@@ -724,7 +765,7 @@
               (tr.spotifyUrl
                 ? '<a href="' + esc(tr.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify" style="padding:4px 8px;font-size:10px;">Spotify ↗</a>'
                 : '') +
-              '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' + esc(fmtDigits(tr.duration || '3:20', isFa)) + '</span>' +
+              (tr.duration ? '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' + esc(fmtDigits(tr.duration, isFa)) + '</span>' : '') +
               '</div></div>'
             );
           })
@@ -764,7 +805,7 @@
 
           '<div class="now-playing-box">' +
           '<div class="np-row">' +
-          '<img src="' + esc(activeTrack.artworkUrl || activeAlbum.artworkUrl || './assets/listen_page.jpg') + '" alt="" class="np-cover" />' +
+          '<img src="' + esc(activeTrack.artworkUrl || activeAlbum.artworkUrl || './assets/listen_page.jpg') + '" alt="" class="np-cover" onerror="this.onerror=null;this.src=&quot;./assets/listen_page.jpg&quot;" />' +
           '<div style="min-width:0;flex:1;">' +
           '<div style="font-size:11px;font-weight:500;color:#aaa;">' + esc(isFa ? activeAlbum.title : activeAlbum.titleEn || activeAlbum.title) + ' · ' + esc(fmtDigits(isFa ? activeAlbum.year : activeAlbum.yearEn || activeAlbum.year, isFa)) + '</div>' +
           '<div style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? activeTrack.title : activeTrack.titleEn || activeTrack.title) + '</div>' +
