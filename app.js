@@ -1364,6 +1364,129 @@
     var selectedNoteId = notes[0] ? notes[0].id : '';
     var fontSizeClass = 'font-md';
 
+    /* ---- Kindle paging state (fixed-size screen, real column pagination) ---- */
+    var KINDLE_GAP = 56;
+    var pageIdx = 0;
+    var pageCount = 1;
+    var pageStep = 0;
+    var pageRtl = true;
+    var pendingPos = 'start';   /* 'start' | 'end' | fraction 0..1 : where to land after next layout */
+    var flashIn = false;
+    var flipTimer = null;
+    var flipPending = null;
+    var kIdx = 0;
+    var kCount = 1;
+    var kindleNav = null;
+    var suppressClickUntil = 0;
+    var kindleGlobalsBound = false;
+
+    function prefersReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function setKindlePage(n) {
+      var pg = root.querySelector('.kindle-pages');
+      if (!pg) return;
+      pageIdx = n;
+      pg.style.transform = 'translateX(' + ((pageRtl ? 1 : -1) * n * pageStep) + 'px)';
+      var isFaNow = getLang() === 'fa';
+      var pctAll = Math.min(100, Math.round(((kIdx + (n + 1) / Math.max(1, pageCount)) / Math.max(1, kCount)) * 100));
+      var st = root.querySelector('#sg-kindle-status');
+      var fill = root.querySelector('#sg-kindle-fill');
+      if (st) {
+        st.textContent = (isFaNow ? 'صفحه ' : 'Page ') + fmtDigits(n + 1, isFaNow) + (isFaNow ? ' از ' : ' of ') + fmtDigits(pageCount, isFaNow) + ' · ' + fmtPct(pctAll, isFaNow);
+      }
+      if (fill) fill.style.width = pctAll + '%';
+    }
+
+    function layoutKindle(keepPos) {
+      var vp = root.querySelector('.kindle-body');
+      var pg = root.querySelector('.kindle-pages');
+      if (!vp || !pg) return;
+      var frac = keepPos && pageCount ? (flipPending != null ? flipPending : pageIdx) / pageCount : null;
+      var cs = window.getComputedStyle(vp);
+      var w = vp.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      var h = vp.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+      if (w < 40 || h < 40) return;
+      pageRtl = pg.getAttribute('dir') === 'rtl';
+      pageStep = w + KINDLE_GAP;
+      pg.style.transform = 'none';
+      pg.style.width = w + 'px';
+      pg.style.height = h + 'px';
+      pg.style.columnWidth = w + 'px';
+      pg.style.columnGap = KINDLE_GAP + 'px';
+      var rng = document.createRange();
+      rng.selectNodeContents(pg);
+      var rr = rng.getBoundingClientRect();
+      var pr = pg.getBoundingClientRect();
+      var extent = pageRtl ? (pr.right - rr.left) : (rr.right - pr.left);
+      pageCount = Math.max(1, Math.ceil((extent - 2) / pageStep));
+      var pos = keepPos ? frac : pendingPos;
+      if (pos === 'end') pageIdx = pageCount - 1;
+      else if (typeof pos === 'number') pageIdx = Math.max(0, Math.min(pageCount - 1, Math.floor(pos * pageCount)));
+      else pageIdx = 0;
+      pendingPos = 'start';
+      setKindlePage(pageIdx);
+      if (flashIn) {
+        flashIn = false;
+        var scr = root.querySelector('.kindle-screen');
+        if (scr && !prefersReducedMotion()) {
+          scr.classList.remove('is-flash-in');
+          void scr.offsetWidth;
+          scr.classList.add('is-flash-in');
+        }
+      }
+    }
+
+    function flipKindleTo(n) {
+      var scr = root.querySelector('.kindle-screen');
+      if (!scr || prefersReducedMotion()) {
+        setKindlePage(n);
+        return;
+      }
+      flipPending = n;
+      clearTimeout(flipTimer);
+      scr.classList.remove('is-flashing');
+      void scr.offsetWidth;
+      scr.classList.add('is-flashing');
+      /* swap the page while the e-ink flash is at its darkest */
+      flipTimer = setTimeout(function () {
+        flipPending = null;
+        setKindlePage(n);
+      }, 85);
+    }
+
+    function turnKindlePage(dir) {
+      var cur = flipPending != null ? flipPending : pageIdx;
+      var target = cur + dir;
+      if (target >= 0 && target < pageCount) {
+        flipKindleTo(target);
+        return;
+      }
+      if (kindleNav) kindleNav.step(dir);
+    }
+
+    function bindKindleGlobals() {
+      if (kindleGlobalsBound) return;
+      kindleGlobalsBound = true;
+      document.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var d = 0;
+        if (e.key === 'ArrowRight') d = pageRtl ? -1 : 1;
+        else if (e.key === 'ArrowLeft') d = pageRtl ? 1 : -1;
+        if (!d || !root.querySelector('.kindle-pages')) return;
+        e.preventDefault();
+        turnKindlePage(d);
+      });
+      var rzTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(rzTimer);
+        rzTimer = setTimeout(function () { layoutKindle(true); }, 150);
+      });
+    }
+
     function getCounts() {
       var counts = { chekeh: 0, chameh: 0, chekameh: 0, chartakeh: 0, taraneh: 0 };
       POEMS.forEach(function (p) {
@@ -1529,9 +1652,13 @@
           .map(function (b, idx) {
             var sel = b.id === selectedBook.id ? ' is-selected' : '';
             var metaLine = isFa ? fmtDigits(b.description || ((b.type || '') + ' - ' + (b.year || '')), true) : 'Amazon';
+            var thumbHtml = b.coverUrl
+              ? '<img class="read-list-thumb" src="' + esc(b.coverUrl) + '" alt="" loading="lazy" draggable="false" />'
+              : '<span class="read-list-thumb read-list-thumb--empty" aria-hidden="true"></span>';
             return (
-              '<button type="button" class="read-list-item' + sel + '" data-book-id="' + esc(b.id) + '">' +
-              '<div>' +
+              '<button type="button" class="read-list-item read-list-item--book' + sel + '" data-book-id="' + esc(b.id) + '">' +
+              thumbHtml +
+              '<div style="min-width:0;flex:1;">' +
               '<div style="font-size:11px;color:#777;font-weight:400;" class="font-mono-tabular">' + fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + ' · ' + esc(metaLine) + '</div>' +
               '<div style="font-size:13px;font-weight:800;">' + esc(isFa ? b.title : b.titleEn || b.title) + '</div>' +
               '</div></button>'
@@ -1628,31 +1755,56 @@
 
       var kindleInnerHtml = '';
       var pct = 100;
+      var kindleTopTitle = '';
+      var kindleContentDir = subPage === 'books' ? (isFa ? 'rtl' : 'ltr') : 'rtl';
+      if (subPage === 'books') {
+        kIdx = activeBookIndex;
+        kCount = filteredBooks.length;
+        kindleTopTitle = isFa ? selectedBook.title : (selectedBook.titleEn || selectedBook.title);
+      } else if (subPage === 'notes') {
+        kIdx = activeNoteIndex;
+        kCount = notes.length;
+        kindleTopTitle = activeNote ? activeNote.title : '';
+      } else {
+        kIdx = activePoemIndex;
+        kCount = filteredPoems.length;
+        kindleTopTitle = activePoem ? activePoem.title : '';
+      }
+      kindleNav = {
+        step: function (dir) {
+          pendingPos = dir < 0 ? 'end' : 'start';
+          flashIn = true;
+          if (subPage === 'books') {
+            if (filteredBooks.length) {
+              var nb = filteredBooks[(activeBookIndex + dir + filteredBooks.length) % filteredBooks.length];
+              if (isFa) selectedBookId = nb.id;
+              else selectedEnBookId = nb.id;
+            }
+          } else if (subPage === 'notes' && notes.length) {
+            selectedNoteId = notes[(activeNoteIndex + dir + notes.length) % notes.length].id;
+          } else if (filteredPoems.length) {
+            selectedPoemId = filteredPoems[(activePoemIndex + dir + filteredPoems.length) % filteredPoems.length].id;
+          }
+          render();
+        },
+      };
       if (subPage === 'books') {
         pct = Math.round(((activeBookIndex + 1) / Math.max(1, filteredBooks.length)) * 100);
-        var bookSub = isFa
-          ? fmtDigits(selectedBook.description || ((selectedBook.type || '') + ' - ' + (selectedBook.year || '')), true)
-          : 'Available on Amazon';
+        var bookTitleTxt = isFa ? selectedBook.title : (selectedBook.titleEn || selectedBook.title);
+        var coverCls = selectedBook.coverUrl ? '' : ' no-cover';
         kindleInnerHtml =
-          '<div dir="' + (isFa ? 'rtl' : 'ltr') + '" style="border-bottom:1px solid #d9d0c0;padding-bottom:16px;margin-bottom:18px;">' +
-          '<div style="font-size:11px;font-weight:700;color:#575148;">' + esc(bookSub) + '</div>' +
-          '<h2 style="margin:8px 0 6px;font-size:21px;font-weight:800;">' + esc(isFa ? selectedBook.title : selectedBook.titleEn || selectedBook.title) + '</h2>' +
-          '<div style="font-size:12px;color:#575148;">' + (isFa ? 'نویسنده: سبحان گنجی' : 'Author: Sobhan Ganji') + '</div>' +
+          '<div class="kindle-cover-page' + coverCls + '">' +
+          (selectedBook.coverUrl
+            ? '<img class="kindle-cover-img" src="' + esc(selectedBook.coverUrl) + '" alt="' + esc(bookTitleTxt) + '" draggable="false" onerror="this.closest(\'.kindle-cover-page\').classList.add(\'cover-failed\')" />'
+            : '') +
+          '<div class="kindle-cover-fallback" dir="' + (isFa ? 'rtl' : 'ltr') + '">' +
+          '<div class="kcf-title">' + esc(bookTitleTxt) + '</div>' +
+          '<div class="kcf-author">' + (isFa ? 'سبحان گنجی' : 'Sobhan Ganji') + '</div>' +
+          '</div>' +
           '</div>' +
           (selectedBook.excerpt
-            ? '<blockquote dir="' + (isFa ? 'rtl' : 'ltr') + '" style="margin:0 0 16px;padding:14px;background:rgba(0,0,0,0.04);border-inline-start:3px solid #e7010e;white-space:pre-line;">' + esc(selectedBook.excerpt) + '</blockquote>'
-            : '') +
-          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-          (selectedBook.amazonUrl
-            ? '<a href="' + esc(selectedBook.amazonUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'مشاهده در آمازون ↗' : 'View on Amazon ↗') + '</a>'
-            : '') +
-          (selectedBook.appleBooksUrl
-            ? '<a href="' + esc(selectedBook.appleBooksUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'مشاهده در اپل بوکس ↗' : 'View on Apple Books ↗') + '</a>'
-            : '') +
-          (selectedBook.academiaUrl
-            ? '<a href="' + esc(selectedBook.academiaUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'مشاهده در اکادمیا ↗' : 'View on Academia.edu ↗') + '</a>'
-            : '') +
-          '</div>';
+            ? '<blockquote dir="' + (isFa ? 'rtl' : 'ltr') + '" style="margin:0;padding:14px;background:rgba(0,0,0,0.04);border-inline-start:3px solid #e7010e;white-space:pre-line;">' + esc(selectedBook.excerpt) + '</blockquote>'
+            : '');
       } else if (subPage === 'poems' && activePoem) {
         pct = filteredPoems.length ? Math.round(((activePoemIndex + 1) / filteredPoems.length) * 100) : 100;
         var coupletRows = groupCouplets(activePoem)
@@ -1710,20 +1862,26 @@
         sidebarHtml +
         '<div>' +
         '<div class="kindle-chassis">' +
-        '<div class="kindle-screen">' +
+        '<div class="kindle-screen' + (subPage === 'books' ? ' is-books' : '') + '">' +
         '<div class="kindle-topbar">' +
-        '<div style="display:flex;gap:6px;">' +
+        '<div class="kindle-topbar-title" dir="auto">' + esc(kindleTopTitle) + '</div>' +
+        '<div class="kindle-topbar-tools">' +
         '<button type="button" id="sg-font-sm" class="btn" style="padding:3px 9px;background:#e5dfd2;color:#171717;border-color:#c9c1b2;">A−</button>' +
         '<button type="button" id="sg-font-lg" class="btn" style="padding:3px 9px;background:#e5dfd2;color:#171717;border-color:#c9c1b2;">A+</button>' +
         '</div></div>' +
-        '<div class="kindle-body ' + fontSizeClass + '">' + kindleInnerHtml + '</div>' +
-        '<div>' +
-        '<div class="kindle-progress-bar"><div class="kindle-progress-fill" style="width:' + pct + '%;"></div></div>' +
+        '<div class="kindle-body ' + fontSizeClass + (subPage === 'books' ? ' is-cover' : '') + '">' +
+        '<div class="kindle-pages" dir="' + kindleContentDir + '">' + kindleInnerHtml + '</div>' +
+        '<button type="button" class="kindle-zone kindle-zone-left" data-zone="left" tabindex="-1" aria-label="' + (isFa ? 'ورق زدن' : 'Turn page') + '"></button>' +
+        '<button type="button" class="kindle-zone kindle-zone-right" data-zone="right" tabindex="-1" aria-label="' + (isFa ? 'ورق زدن' : 'Turn page') + '"></button>' +
+        '</div>' +
+        '<div class="kindle-progress-bar"><div class="kindle-progress-fill" id="sg-kindle-fill" style="width:' + pct + '%;"></div></div>' +
         '<div class="kindle-footer">' +
         '<button type="button" id="sg-kindle-prev" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? '‹ صفحه قبل' : '‹ Prev Page') + '</button>' +
-        '<span class="font-mono-tabular">' + fmtPct(pct, isFa) + '</span>' +
+        '<span id="sg-kindle-status" class="font-mono-tabular kindle-status"></span>' +
         '<button type="button" id="sg-kindle-next" class="btn" style="background:#e5dfd2;color:#171717;border-color:#c9c1b2;">' + (isFa ? 'صفحه بعد ›' : 'Next Page ›') + '</button>' +
-        '</div></div></div>' +
+        '</div>' +
+        '<div class="kindle-flash" aria-hidden="true"></div>' +
+        '</div>' +
         '<div class="kindle-chin">kindle · Sobhan Ganji Library</div>' +
         '</div></div></div></div></section>';
 
@@ -1736,41 +1894,56 @@
         });
       }
       document.getElementById('sg-font-sm').addEventListener('click', function () {
+        pendingPos = pageCount ? pageIdx / pageCount : 0;
         fontSizeClass = fontSizeClass === 'font-lg' ? 'font-md' : 'font-sm';
         render();
       });
       document.getElementById('sg-font-lg').addEventListener('click', function () {
+        pendingPos = pageCount ? pageIdx / pageCount : 0;
         fontSizeClass = fontSizeClass === 'font-sm' ? 'font-md' : 'font-lg';
         render();
       });
-      document.getElementById('sg-kindle-prev').addEventListener('click', function () {
-        if (subPage === 'books') {
-          var prevBook = filteredBooks[(activeBookIndex - 1 + filteredBooks.length) % filteredBooks.length];
-          if (prevBook) {
-            if (isFa) selectedBookId = prevBook.id;
-            else selectedEnBookId = prevBook.id;
-          }
-        } else if (subPage === 'notes' && notes.length) {
-          selectedNoteId = notes[(activeNoteIndex - 1 + notes.length) % notes.length].id;
-        } else if (filteredPoems.length) {
-          selectedPoemId = filteredPoems[(activePoemIndex - 1 + filteredPoems.length) % filteredPoems.length].id;
-        }
-        render();
+      document.getElementById('sg-kindle-prev').addEventListener('click', function () { turnKindlePage(-1); });
+      document.getElementById('sg-kindle-next').addEventListener('click', function () { turnKindlePage(1); });
+
+      /* tap the screen edges like a real Kindle */
+      root.querySelectorAll('.kindle-zone').forEach(function (z) {
+        z.addEventListener('click', function () {
+          if (Date.now() < suppressClickUntil) return;
+          var left = z.getAttribute('data-zone') === 'left';
+          turnKindlePage(left ? (pageRtl ? 1 : -1) : (pageRtl ? -1 : 1));
+        });
       });
-      document.getElementById('sg-kindle-next').addEventListener('click', function () {
-        if (subPage === 'books') {
-          var nextBook = filteredBooks[(activeBookIndex + 1) % filteredBooks.length];
-          if (nextBook) {
-            if (isFa) selectedBookId = nextBook.id;
-            else selectedEnBookId = nextBook.id;
+
+      /* swipe */
+      var kBody = root.querySelector('.kindle-body');
+      if (kBody) {
+        var sx = 0, sy = 0, sActive = false;
+        kBody.addEventListener('pointerdown', function (e) {
+          sActive = true; sx = e.clientX; sy = e.clientY;
+        });
+        kBody.addEventListener('pointerup', function (e) {
+          if (!sActive) return;
+          sActive = false;
+          var dx = e.clientX - sx, dy = e.clientY - sy;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            suppressClickUntil = Date.now() + 350;
+            var forward = pageRtl ? dx > 0 : dx < 0;
+            turnKindlePage(forward ? 1 : -1);
           }
-        } else if (subPage === 'notes' && notes.length) {
-          selectedNoteId = notes[(activeNoteIndex + 1) % notes.length].id;
-        } else if (filteredPoems.length) {
-          selectedPoemId = filteredPoems[(activePoemIndex + 1) % filteredPoems.length].id;
-        }
-        render();
-      });
+        });
+        kBody.addEventListener('pointercancel', function () { sActive = false; });
+      }
+
+      bindKindleGlobals();
+      clearTimeout(flipTimer);
+      flipPending = null;
+      layoutKindle(false);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          if (root.querySelector('.kindle-pages')) layoutKindle(true);
+        });
+      }
 
       var searchEl = document.getElementById('sg-poem-search');
       if (searchEl) {
