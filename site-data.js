@@ -9,9 +9,9 @@ window.SG_DATA = {
       "آهنگساز",
       "کارگردان فیلم کوتاه"
     ],
-    "summary": "سبحان گنجی (متولد ۱۷ اسفند ۱۳۶۴ در تهران) شاعر، نویسنده و آهنگساز ایرانی‌ست که کارگردانی فیلم‌های کوتاهی مثل چراغ ایرانی، چماق نارنجی (۲۰۰۹)، کشف استعداد یک بازنده برای مردن (۲۰۱۱) و ضلع کوچک مثلث (۲۰۱۲) را در کارنامه دارد. کتاب‌های او را می‌توان در سه دسته‌ی مجموعه شعر (مانند قوای جنسی پانصد گراز را دارم (۲۰۰۵)، با من گناه کن (۲۰۰۷) و لای پای پاندا (۲۰۲۳))، داستانی (مانند رمان فیسبوک (۲۰۱۰)، داستان بلند هیچکس تنها نیست (۲۰۱۱) و آن دراز (۲۰۱۲)) و مجموعه مقالات (مانند جادوی جعبه‌ای (۲۰۱۴)) جا داد. از آلبوم‌های موسیقی سبحان گنجی می‌توان از آلبوم‌های ژاکت آبیت (۲۰۲۲) و دور دوری (۲۰۲۵) نام برد.",
+    "summary": "سبحان گنجی (متولد ۱۷ اسفند ۱۳۶۴ در تهران) شاعر، نویسنده و آهنگساز ایرانی‌ست که کارگردانی فیلم‌های کوتاهی مثل چراغ ایرانی، چماق نارنجی (۲۰۰۹)، کشف استعداد یک بازنده برای مردن (۲۰۱۱) و ضلع کوچک مثلث (۲۰۱۲) را در کارنامه دارد. کتاب‌های او را می‌توان در سه دستهٔ مجموعه شعر (مانند قوای جنسی پانصد گراز را دارم (۲۰۰۵)، با من گناه کن (۲۰۰۷) و لای پای پاندا (۲۰۲۳))، داستانی (مانند رمان آ فاحشه‌ست؛ شما چطور؟ (۲۰۲۶)، داستان بلند هیچ کس تنها نیست (۲۰۱۱) و آن دراز (۲۰۱۲)) و مجموعه مقالات (مانند جادوی جعبه‌ای (۲۰۱۴)) جا داد. از آلبوم‌های موسیقی سبحان گنجی می‌توان از آلبوم‌های ژاکت آبیت (۲۰۲۲)، دور دوری (۲۰۲۵) و وقتی خوابی (۲۰۲۶) نام برد.",
     "summaryEn": "SOBHAN GANJI (BORN MARCH 8, 1986 IN TEHRAN) IS AN IRANIAN POET, WRITER, AND COMPOSER WHOSE SHORT FILM CREDITS INCLUDE IRANIAN LAMP, ORANGE BATON (2009), DISCOVERING A LOSER’S TALENT FOR DYING (2011), AND THE SMALL SIDE OF THE TRIANGLE (2012). HIS BOOKS SPAN POETRY COLLECTIONS (I POSSESS THE VIRILITY OF 500 BOARS, 2005; SIN WITH ME, 2007; BETWEEN THE PANDA’S LEGS, 2023), FICTION (FACEBOOK NOVEL, 2010; NO ONE IS ALONE, 2011; THAT LONG ONE, 2012), AND ESSAYS (WATAVASOW, 2014), ALONGSIDE STUDIO ALBUMS SUCH AS YOUR BLUE JACKET (2022) AND DORE DOORI (2025).",
-    "quote": "«این وب‌سایت آرشیو کامل آثار شنیدنی، دیدنی، خواندنی و ابزارهای انجام دادنی سبحان گنجی است.»",
+    "quote": "«این وب‌سایت آرشیو کامل آثار شنیدنی، دیدنی، خواندنی و ابزارهای کردنی سبحان گنجی است.»",
     "links": {
       "appleMusic": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "audiomackUrl": "https://audiomack.com/sobhanganji",
@@ -59,7 +59,7 @@ window.SG_DATA = {
       "id": "chekeh",
       "title": "چکه‌ها",
       "titleEn": "Chekeh (Micro-Poems)",
-      "subtitle": "شعرهای حیلی کوتاه",
+      "subtitle": "شعرهای خیلی کوتاه",
       "subtitleEn": "Minimalist fragments, epigrams, and distilled moments"
     },
     {
@@ -73,14 +73,14 @@ window.SG_DATA = {
       "id": "chekameh",
       "title": "چکامه‌ها",
       "titleEn": "Chekameh (Metrical Odes)",
-      "subtitle": "قالب‌های کلاسیک",
+      "subtitle": "غزل‌ها و دیگر قوالب کلاسیک",
       "subtitleEn": "Metrical odes, ghazals, stanzas, and structured forms"
     },
     {
       "id": "chartakeh",
       "title": "چارتکه‌ها",
       "titleEn": "Chartakeh (Quatrains)",
-      "subtitle": "مجموعه کامل دوبیتی‌ها و چهارپاره‌های موجز",
+      "subtitle": "چهار مصراعی‌ها",
       "subtitleEn": "Complete collection of four-line epigrams and couplets"
     },
     {
@@ -139,7 +139,7 @@ window.SG_DATA = {
     },
     {
       "id": "note-habit-vs-importance",
-      "title": "راه عادت و راه اهمیت",
+      "title": "راه عادت و راه اهمیت (دو چهرهٔ وابستگی)",
       "titleEn": "Habit vs. Importance: Two Faces of Attachment",
       "subtitle": "یادداشت فلسفی-اجتماعی",
       "subtitleEn": "Philosophical Note",
@@ -202,7 +202,7 @@ window.SG_DATA = {
     },
     {
       "id": "note-hamed-ahmadi",
-      "title": "کمی درباره‌ٔ قصیده‌ٔ سید حامد احمدی با ردیف گردن",
+      "title": "کمی درباره‌ی قصیده‌ی سید حامد احمدی با ردیف گردن",
       "titleEn": "On Seyyed Hamed Ahmadi’s Qasideh “Gardan”",
       "subtitle": "نقد شعر",
       "subtitleEn": "Poetry Critique",
@@ -266,7 +266,7 @@ window.SG_DATA = {
       "id": "book-5",
       "title": "لای پای پاندا",
       "titleEn": "لای پای پاندا",
-      "type": "گزیده شعر",
+      "type": "گزیده شعر از سال هشتاد تا ۱۴۰۱",
       "bookCategory": "poetry",
       "year": "۱۳۸۰ تا ۱۴۰۱",
       "description": "گزیده شعر از سال هشتاد تا ۱۴۰۱",
@@ -402,8 +402,8 @@ window.SG_DATA = {
     },
     {
       "id": "book-en-shes-hot",
-      "title": "She's Hot and Other Sentences",
-      "titleEn": "She's Hot and Other Sentences",
+      "title": "She's Hot and Other Quotes",
+      "titleEn": "She's Hot and Other Quotes",
       "type": "Amazon Book",
       "typeEn": "Available on Amazon",
       "year": "Amazon",
@@ -420,8 +420,8 @@ window.SG_DATA = {
       "releaseKind": "ep",
       "year": "مینی‌آلبوم · ۲۰۲۲",
       "yearEn": "EP · 2022",
-      "description": "مینی‌آلبوم منتشرشده در فوریه ۲۰۲۲ شامل ۴ قطعه: جوش شیرین، سرو، رخوت، شباشب.",
-      "descriptionEn": "Released Feb 22, 2022 — 4-track EP: JUSHE SHIRIN, SARV, REKHVAT, SHABAASHAB.",
+      "description": "مینی‌آلبوم منتشرشده در مارس ۲۰۲۲ شامل ۴ قطعه: جوش شیرین، سرو، رخوت، شباشب.",
+      "descriptionEn": "Released Mar 22, 2022 — 4-track EP: JUSHE SHIRIN, SARV, REKHVAT, SHABAASHAB.",
       "coverAccent": "from-amber-800 via-zinc-900 to-black",
       "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
       "spotifyUrl": "https://open.spotify.com/track/4WCmECDJONgAVk34CtVnD4",
