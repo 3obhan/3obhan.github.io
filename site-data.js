@@ -9,9 +9,9 @@ window.SG_DATA = {
       "آهنگساز",
       "کارگردان فیلم کوتاه"
     ],
-    "summary": "سبحان گنجی (متولد ۱۷ اسفند ۱۳۶۴ در تهران) شاعر، نویسنده و آهنگساز ایرانی‌ست که کارگردانی فیلم‌های کوتاهی مثل چراغ ایرانی، چماق نارنجی (۲۰۰۹)، کشف استعداد یک بازنده برای مردن (۲۰۱۱) و ضلع کوچک مثلث (۲۰۱۲) را در کارنامه دارد. کتاب‌های او را می‌توان در سه دسته‌ی مجموعه شعر (مانند قوای جنسی پانصد گراز را دارم (۲۰۰۵)، با من گناه کن (۲۰۰۷) و لای پای پاندا (۲۰۲۳))، داستانی (مانند رمان فیسبوک (۲۰۱۰)، داستان بلند هیچکس تنها نیست (۲۰۱۱) و آن دراز (۲۰۱۲)) و مجموعه مقالات (مانند وتواصو (۲۰۱۴)) جا داد. از آلبوم‌های موسیقی سبحان گنجی می‌توان از آلبوم‌های ژاکت آبی تو (۲۰۲۲) و دور دوری (۲۰۲۵) نام برد.",
+    "summary": "سبحان گنجی (متولد ۱۷ اسفند ۱۳۶۴ در تهران) شاعر، نویسنده و آهنگساز ایرانی‌ست که کارگردانی فیلم‌های کوتاهی مثل چراغ ایرانی، چماق نارنجی (۲۰۰۹)، کشف استعداد یک بازنده برای مردن (۲۰۱۱) و ضلع کوچک مثلث (۲۰۱۲) را در کارنامه دارد. کتاب‌های او را می‌توان در سه دسته‌ی مجموعه شعر (مانند قوای جنسی پانصد گراز را دارم (۲۰۰۵)، با من گناه کن (۲۰۰۷) و لای پای پاندا (۲۰۲۳))، داستانی (مانند رمان فیسبوک (۲۰۱۰)، داستان بلند هیچکس تنها نیست (۲۰۱۱) و آن دراز (۲۰۱۲)) و مجموعه مقالات (مانند جادوی جعبه‌ای (۲۰۱۴)) جا داد. از آلبوم‌های موسیقی سبحان گنجی می‌توان از آلبوم‌های ژاکت آبیت (۲۰۲۲) و دور دوری (۲۰۲۵) نام برد.",
     "summaryEn": "SOBHAN GANJI (BORN MARCH 8, 1986 IN TEHRAN) IS AN IRANIAN POET, WRITER, AND COMPOSER WHOSE SHORT FILM CREDITS INCLUDE IRANIAN LAMP, ORANGE BATON (2009), DISCOVERING A LOSER’S TALENT FOR DYING (2011), AND THE SMALL SIDE OF THE TRIANGLE (2012). HIS BOOKS SPAN POETRY COLLECTIONS (I POSSESS THE VIRILITY OF 500 BOARS, 2005; SIN WITH ME, 2007; BETWEEN THE PANDA’S LEGS, 2023), FICTION (FACEBOOK NOVEL, 2010; NO ONE IS ALONE, 2011; THAT LONG ONE, 2012), AND ESSAYS (WATAVASOW, 2014), ALONGSIDE STUDIO ALBUMS SUCH AS YOUR BLUE JACKET (2022) AND DORE DOORI (2025).",
-    "quote": "«این وب‌سایت آرشیو کامل آثار شنیدنی، دیدنی، خواندنی و ابزارهای کردنی سبحان گنجی است.»",
+    "quote": "«این وب‌سایت آرشیو کامل آثار شنیدنی، دیدنی، خواندنی و ابزارهای انجام دادنی سبحان گنجی است.»",
     "links": {
       "appleMusic": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "audiomackUrl": "https://audiomack.com/sobhanganji",
@@ -59,21 +59,21 @@ window.SG_DATA = {
       "id": "chekeh",
       "title": "چکه‌ها",
       "titleEn": "Chekeh (Micro-Poems)",
-      "subtitle": "شعرهای کوتاه، طرح‌واره‌ها و چکیده‌های لحظه‌ای",
+      "subtitle": "شعرهای حیلی کوتاه",
       "subtitleEn": "Minimalist fragments, epigrams, and distilled moments"
     },
     {
       "id": "chameh",
       "title": "چامه‌ها",
       "titleEn": "Chameh (Free Verse)",
-      "subtitle": "شعرهای سپید، آزاد و عاشقانه‌های بلند",
+      "subtitle": "شعرهای سپید و آزاد",
       "subtitleEn": "Free verse, contemporary lyrics, and long poems"
     },
     {
       "id": "chekameh",
       "title": "چکامه‌ها",
       "titleEn": "Chekameh (Metrical Odes)",
-      "subtitle": "غزل‌گونه‌ها، قصیده‌واره‌ها، چهارپاره‌ها و ترجیع‌بند",
+      "subtitle": "قالب‌های کلاسیک",
       "subtitleEn": "Metrical odes, ghazals, stanzas, and structured forms"
     },
     {
@@ -87,7 +87,7 @@ window.SG_DATA = {
       "id": "taraneh",
       "title": "ترانه‌ها",
       "titleEn": "Taraneh (Song Lyrics)",
-      "subtitle": "ترانه‌های آلبوم‌ها و تک‌آهنگ‌های سبحان گنجی",
+      "subtitle": "ترانه‌های اجرا شده",
       "subtitleEn": "Original lyrics from studio albums and standalone singles"
     }
   ],
@@ -139,7 +139,7 @@ window.SG_DATA = {
     },
     {
       "id": "note-habit-vs-importance",
-      "title": "راه عادت و راه اهمیت (دو چهرهٔ وابستگی)",
+      "title": "راه عادت و راه اهمیت",
       "titleEn": "Habit vs. Importance: Two Faces of Attachment",
       "subtitle": "یادداشت فلسفی-اجتماعی",
       "subtitleEn": "Philosophical Note",
@@ -202,7 +202,7 @@ window.SG_DATA = {
     },
     {
       "id": "note-hamed-ahmadi",
-      "title": "کمی درباره‌ی قصیده‌ی سید حامد احمدی با ردیف گردن",
+      "title": "کمی درباره‌ٔ قصیده‌ٔ سید حامد احمدی با ردیف گردن",
       "titleEn": "On Seyyed Hamed Ahmadi’s Qasideh “Gardan”",
       "subtitle": "نقد شعر",
       "subtitleEn": "Poetry Critique",
@@ -266,7 +266,7 @@ window.SG_DATA = {
       "id": "book-5",
       "title": "لای پای پاندا",
       "titleEn": "لای پای پاندا",
-      "type": "گزیده شعر از سال هشتاد تا ۱۴۰۱",
+      "type": "گزیده شعر",
       "bookCategory": "poetry",
       "year": "۱۳۸۰ تا ۱۴۰۱",
       "description": "گزیده شعر از سال هشتاد تا ۱۴۰۱",
@@ -284,6 +284,7 @@ window.SG_DATA = {
       "year": "۱۴۰۲",
       "description": "مجموعه چارتکه - ۱۴۰۲",
       "coverAccent": "from-teal-800 to-slate-950",
+      "coverUrl": "./assets/books/book-shomal.jpg",
       "appleBooksUrl": "https://books.apple.com/us/book/%D8%B4%D9%85%D8%A7%D9%84-%D8%A8%DB%8C-%D8%AA%D9%88-%D8%A8%D9%87-%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%D9%87-%D8%B4%D9%85%D8%A7%D9%84-%DA%A9%D9%85-%D8%A7%D8%B3%D8%AA/id6736578145",
       "typeEn": "مجموعه چارتکه"
     },
@@ -407,6 +408,7 @@ window.SG_DATA = {
       "typeEn": "Available on Amazon",
       "year": "Amazon",
       "coverAccent": "from-stone-800 to-black",
+      "coverUrl": "./assets/books/book-she.jpg",
       "amazonUrl": "https://www.amazon.com/stores/author/B0B4S5TVT1/allbooks"
     }
   ],
