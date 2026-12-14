@@ -2196,3 +2196,399 @@ img {
 }
 
 
+
+/* =====================================================================
+   VISUAL POLISH  (delete this whole block to go back to the old look)
+   Idea: the site is a printed poster — flat red, black ink, and a second
+   red plate printed slightly out of register. That "offset red plate" is
+   the one recurring signature; everything else stays quiet.
+   ===================================================================== */
+
+:root {
+  --plate-offset: 8px;
+  --plate-shadow: var(--plate-offset) var(--plate-offset) 0 var(--bg-red);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+body.lang-fa {
+  --plate-shadow: calc(var(--plate-offset) * -1) var(--plate-offset) 0 var(--bg-red);
+}
+
+@media (max-width: 640px) {
+  :root { --plate-offset: 5px; }
+}
+
+/* ---- paper grain over the whole site (static tile, no blend modes) ---- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background-image: url("./assets/grain.png");
+  background-size: 224px 224px;
+  opacity: 0.6;
+}
+
+/* ---- text rhythm ---- */
+.page-title,
+.hub-portal-title,
+.section-bar-title {
+  text-wrap: balance;
+}
+
+p,
+.hub-portal-desc {
+  text-wrap: pretty;
+}
+
+body.lang-fa .about-copy-fa,
+body.lang-fa .hub-portal-desc,
+body.lang-fa .page-banner-copy p {
+  line-height: 2;
+}
+
+.page-title {
+  letter-spacing: 0.01em;
+}
+
+/* ---- selection, focus, scrollbars ---- */
+::selection {
+  background: var(--bg-red);
+  color: #fff;
+}
+
+.site-header ::selection,
+.site-footer ::selection,
+.about-striped-stage ::selection {
+  background: #050505;
+  color: #fff;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #050505;
+}
+
+.read-list,
+.track-table {
+  scrollbar-width: thin;
+  scrollbar-color: #3b3b46 transparent;
+}
+
+/* ---- header: ink line + soft red depth ---- */
+.site-header {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 45%),
+    var(--bg-red);
+  box-shadow: 0 2px 0 #050505, 0 14px 30px -16px rgba(70, 0, 4, 0.7);
+}
+
+.nav-link {
+  position: relative;
+  border-bottom: 0;
+  padding-block: 6px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--ease-out);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.is-active {
+  border-bottom: 0;
+}
+
+.brand-mark {
+  transition: opacity 0.15s ease, transform 0.25s var(--ease-out);
+}
+
+.brand-mark:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* ---- home: one orchestrated moment — the portrait is "printed" in ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-img {
+    animation: sg-portrait-in 1.15s var(--ease-out) both;
+  }
+
+  .signature-img {
+    animation: sg-fade-in 1.2s ease 0.7s both;
+  }
+}
+
+@keyframes sg-portrait-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.07);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes sg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.portrait-frame {
+  box-shadow: 0 18px 40px -18px rgba(40, 0, 2, 0.9);
+}
+
+.red-top-depth {
+  height: clamp(46px, 6vw, 78px);
+}
+
+/* ---- accordion bars (home) ---- */
+.recessed-bar-link,
+.section-bar-btn,
+.section-bar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.recessed-bar-link:hover,
+.section-bar-btn:hover {
+  background: #000;
+}
+
+.recessed-bar-link .accordion-pm {
+  transition: transform 0.3s var(--ease-out), color 0.2s ease;
+}
+
+.recessed-bar-link:hover .accordion-pm {
+  color: var(--bg-red);
+}
+
+.recessed-bar-link[aria-expanded="true"] .accordion-pm {
+  transform: rotate(180deg);
+}
+
+.recessed-bar-link .section-bar-title,
+.recessed-bar-link .bar-title {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.recessed-bar-link:hover .section-bar-title,
+.recessed-bar-link:hover .bar-title {
+  transform: translateX(6px);
+}
+
+body.lang-fa .recessed-bar-link:hover .section-bar-title,
+body.lang-fa .recessed-bar-link:hover .bar-title {
+  transform: translateX(-6px);
+}
+
+/* ---- inner pages: banner glow + the offset red plate ---- */
+.page-banner {
+  background:
+    radial-gradient(760px 300px at 82% -30%, rgba(231, 1, 14, 0.28), transparent 70%),
+    linear-gradient(180deg, #0a0507 0%, #050505 100%);
+}
+
+body.lang-fa .page-banner {
+  background:
+    radial-gradient(760px 300px at 18% -30%, rgba(231, 1, 14, 0.28), transparent 70%),
+    linear-gradient(180deg, #0a0507 0%, #050505 100%);
+}
+
+.page-banner-frame {
+  border-color: #050505;
+  box-shadow: var(--plate-shadow);
+}
+
+.page-banner-img {
+  filter: grayscale(0.15) contrast(1.05);
+}
+
+.dark-stage,
+.cinema-stage,
+.brochure-stage {
+  background-image: radial-gradient(900px 420px at 50% 0%, rgba(231, 1, 14, 0.07), transparent 70%);
+}
+
+/* ---- buttons ---- */
+.btn {
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+    transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--bg-red);
+}
+
+body.lang-fa .btn:hover {
+  transform: translate(2px, -2px);
+  box-shadow: -3px 3px 0 var(--bg-red);
+}
+
+.btn:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-red:hover {
+  box-shadow: 3px 3px 0 #050505;
+}
+
+/* ---- cards: hover prints the red plate ---- */
+.album-tile,
+.hub-portal-card,
+.brief-media-tile,
+.brief-logo-card,
+.reel-card {
+  transition: border-color 0.15s ease, background 0.15s ease,
+    transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.album-tile:hover,
+.hub-portal-card:hover,
+.brief-media-tile:hover,
+.brief-logo-card:hover,
+.reel-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--bg-red);
+}
+
+body.lang-fa .album-tile:hover,
+body.lang-fa .hub-portal-card:hover,
+body.lang-fa .brief-media-tile:hover,
+body.lang-fa .brief-logo-card:hover,
+body.lang-fa .reel-card:hover {
+  transform: translate(3px, -3px);
+  box-shadow: -5px 5px 0 var(--bg-red);
+}
+
+.album-tile.is-selected,
+.reel-card.is-active {
+  box-shadow: 5px 5px 0 var(--bg-red);
+}
+
+body.lang-fa .album-tile.is-selected,
+body.lang-fa .reel-card.is-active {
+  box-shadow: -5px 5px 0 var(--bg-red);
+}
+
+.album-tile-cover {
+  border-color: #000;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.9);
+}
+
+.hub-portal-card:not(.hub-portal-card--light) {
+  background:
+    linear-gradient(160deg, rgba(231, 1, 14, 0.06) 0%, rgba(231, 1, 14, 0) 45%),
+    #0d0d11;
+}
+
+/* ---- lists & rows: a red spine on the active item ---- */
+.read-list-item,
+.track-row {
+  position: relative;
+  transition: background 0.15s ease;
+}
+
+.read-list-item.is-selected::before,
+.track-row.is-active::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--bg-red);
+}
+
+.track-row:hover {
+  background: #14141a;
+}
+
+.read-index-box,
+.track-table,
+.now-playing-box {
+  box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.9);
+}
+
+/* ---- stages for the iPod and the Kindle: a pool of light ---- */
+.kindle-stage {
+  background:
+    radial-gradient(560px 420px at 50% 38%, rgba(231, 1, 14, 0.16), transparent 72%),
+    #101012;
+}
+
+.kindle-chassis {
+  background: linear-gradient(160deg, #26262c 0%, #141418 55%, #0c0c0f 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.kindle-screen {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 30%),
+    var(--eink-paper);
+  box-shadow: inset 0 0 34px rgba(120, 100, 60, 0.12);
+}
+
+/* ---- footer ---- */
+.site-footer {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 90px),
+    var(--bg-red);
+  box-shadow: inset 0 3px 0 #050505;
+}
+
+.footer-links a,
+.footer-links button {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  padding-bottom: 3px;
+  transition: background-size 0.25s var(--ease-out), color 0.15s ease;
+}
+
+body.lang-fa .footer-links a,
+body.lang-fa .footer-links button {
+  background-position: 100% 100%;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+  background-size: 100% 2px;
+}
+
+/* the Kindle is a device, not a card: keep its buttons still */
+.kindle-screen .btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  .kindle-footer {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .kindle-footer .btn {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .kindle-status {
+    font-size: 10px;
+  }
+}
