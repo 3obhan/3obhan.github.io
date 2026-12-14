@@ -1264,12 +1264,95 @@ img {
   gap: 12px;
 }
 
-.album-tile {
-  background: #111114;
+.listen-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #1d1d24;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+}
+
+.listen-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.listen-catalog-below {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid #222229;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.listen-catalog-group-title {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1c1c22;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--bg-red);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.listen-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+}
+
+.listen-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.listen-spotlight-card {
+  background: #0e0e11;
   border: 1px solid #26262e;
-  padding: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: start;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.listen-spotlight-card:hover,
+.listen-spotlight-card.is-selected {
+  border-color: var(--bg-red);
+  background: #180d10;
+}
+
+.listen-spotlight-thumb {
+  width: 74px;
+  height: 74px;
+  object-fit: cover;
+  border: 1px solid #333;
+  flex-shrink: 0;
+  background: #141418;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-tile {
+  background: #0e0e11;
+  border: 1px solid #26262e;
+  padding: 12px;
   text-align: start;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
@@ -1279,12 +1362,38 @@ img {
   background: #180d10;
 }
 
-.album-tile-cover {
+.album-tile-cover-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  object-fit: cover;
-  margin-bottom: 8px;
   border: 1px solid #222;
+  background: #050507;
+  overflow: hidden;
+}
+
+.album-tile-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-tile-play {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 8px;
+  width: 30px;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.album-tile.is-selected .album-tile-play {
+  background: var(--bg-red);
 }
 
 .track-table {
@@ -1378,17 +1487,12 @@ img {
 /* ==================== READ: KINDLE E-INK READER ==================== */
 .split-grid-read {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 30px;
-}
-
-.split-grid-read > * {
-  min-width: 0;
 }
 
 @media (min-width: 960px) {
   .split-grid-read {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 1fr 1fr;
     align-items: start;
   }
 }
@@ -1433,11 +1537,31 @@ img {
   color: var(--ink-white);
 }
 
+.read-list-item--book {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+}
+
+.read-list-thumb {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #1a1a1f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.read-list-thumb--empty {
+  display: block;
+  border: 1px dashed #34343c;
+}
+
 .kindle-chassis {
   width: 100%;
   max-width: 430px;
   margin: 0 auto;
-  box-sizing: border-box;
   border: 10px solid #1d1d22;
   border-radius: 24px;
   background: #141418;
@@ -1451,7 +1575,6 @@ img {
   color: var(--eink-ink);
   border: 1px solid var(--eink-border);
   border-radius: 8px;
-  /* FIXED size: never depends on the text, the font size or the page */
   height: 640px;
   display: flex;
   flex-direction: column;
@@ -1507,7 +1630,6 @@ img {
   padding: 14px;
 }
 
-/* the pages are CSS columns: one column = one Kindle page (lines never get cut in half) */
 .kindle-pages {
   column-fill: auto;
   will-change: transform;
@@ -1598,7 +1720,6 @@ img {
   opacity: 0.8;
 }
 
-/* e-ink style page refresh */
 .kindle-flash {
   position: absolute;
   inset: 0;
@@ -1632,28 +1753,6 @@ img {
   .kindle-flash { display: none; }
 }
 
-.read-list-item--book {
-  justify-content: flex-start;
-  align-items: center;
-  gap: 12px;
-}
-
-.read-list-thumb {
-  flex: 0 0 auto;
-  width: 36px;
-  height: 56px;
-  object-fit: cover;
-  border-radius: 2px;
-  background: #1a1a1f;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.read-list-thumb--empty {
-  display: block;
-  border: 1px dashed #34343c;
-  box-shadow: none;
-}
-
 .kindle-body.font-sm { font-size: 13px; line-height: 1.95; }
 .kindle-body.font-md { font-size: 15px; line-height: 2.05; }
 .kindle-body.font-lg { font-size: 18px; line-height: 2.15; }
@@ -1672,31 +1771,21 @@ img {
 
 .kindle-footer {
   flex: 0 0 auto;
-  height: 56px;
+  height: 52px;
   box-sizing: border-box;
-  padding: 0 14px;
+  padding: 0 16px;
   border-top: 1px solid var(--eink-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   font-size: 12px;
   color: var(--eink-muted);
 }
 
-.kindle-footer .btn {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
 .kindle-status {
-  flex: 1 1 auto;
-  min-width: 0;
-  text-align: center;
-  font-size: 11px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 11px;
 }
 
 .kindle-progress-bar {
@@ -2195,15 +2284,9 @@ img {
   padding: 14px;
 }
 
-
-
 /* =====================================================================
-   VISUAL POLISH  (delete this whole block to go back to the old look)
-   Idea: the site is a printed poster — flat red, black ink, and a second
-   red plate printed slightly out of register. That "offset red plate" is
-   the one recurring signature; everything else stays quiet.
+   VISUAL POLISH
    ===================================================================== */
-
 :root {
   --plate-offset: 8px;
   --plate-shadow: var(--plate-offset) var(--plate-offset) 0 var(--bg-red);
@@ -2218,7 +2301,6 @@ body.lang-fa {
   :root { --plate-offset: 5px; }
 }
 
-/* ---- paper grain over the whole site (static tile, no blend modes) ---- */
 body::after {
   content: "";
   position: fixed;
@@ -2230,7 +2312,6 @@ body::after {
   opacity: 0.6;
 }
 
-/* ---- text rhythm ---- */
 .page-title,
 .hub-portal-title,
 .section-bar-title {
@@ -2252,7 +2333,6 @@ body.lang-fa .page-banner-copy p {
   letter-spacing: 0.01em;
 }
 
-/* ---- selection, focus, scrollbars ---- */
 ::selection {
   background: var(--bg-red);
   color: #fff;
@@ -2277,7 +2357,6 @@ body.lang-fa .page-banner-copy p {
   scrollbar-color: #3b3b46 transparent;
 }
 
-/* ---- header: ink line + soft red depth ---- */
 .site-header {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 45%),
@@ -2321,7 +2400,6 @@ body.lang-fa .page-banner-copy p {
   transform: translateY(-1px);
 }
 
-/* ---- home: one orchestrated moment — the portrait is "printed" in ---- */
 @media (prefers-reduced-motion: no-preference) {
   .portrait-img {
     animation: sg-portrait-in 1.15s var(--ease-out) both;
@@ -2356,7 +2434,6 @@ body.lang-fa .page-banner-copy p {
   height: clamp(46px, 6vw, 78px);
 }
 
-/* ---- accordion bars (home) ---- */
 .recessed-bar-link,
 .section-bar-btn,
 .section-bar {
@@ -2395,7 +2472,6 @@ body.lang-fa .recessed-bar-link:hover .bar-title {
   transform: translateX(-6px);
 }
 
-/* ---- inner pages: banner glow + the offset red plate ---- */
 .page-banner {
   background:
     radial-gradient(760px 300px at 82% -30%, rgba(231, 1, 14, 0.28), transparent 70%),
@@ -2423,7 +2499,6 @@ body.lang-fa .page-banner {
   background-image: radial-gradient(900px 420px at 50% 0%, rgba(231, 1, 14, 0.07), transparent 70%);
 }
 
-/* ---- buttons ---- */
 .btn {
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
     transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
@@ -2448,12 +2523,12 @@ body.lang-fa .btn:hover {
   box-shadow: 3px 3px 0 #050505;
 }
 
-/* ---- cards: hover prints the red plate ---- */
 .album-tile,
 .hub-portal-card,
 .brief-media-tile,
 .brief-logo-card,
-.reel-card {
+.reel-card,
+.listen-spotlight-card {
   transition: border-color 0.15s ease, background 0.15s ease,
     transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
@@ -2462,7 +2537,8 @@ body.lang-fa .btn:hover {
 .hub-portal-card:hover,
 .brief-media-tile:hover,
 .brief-logo-card:hover,
-.reel-card:hover {
+.reel-card:hover,
+.listen-spotlight-card:hover {
   transform: translate(-3px, -3px);
   box-shadow: 5px 5px 0 var(--bg-red);
 }
@@ -2471,18 +2547,21 @@ body.lang-fa .album-tile:hover,
 body.lang-fa .hub-portal-card:hover,
 body.lang-fa .brief-media-tile:hover,
 body.lang-fa .brief-logo-card:hover,
-body.lang-fa .reel-card:hover {
+body.lang-fa .reel-card:hover,
+body.lang-fa .listen-spotlight-card:hover {
   transform: translate(3px, -3px);
   box-shadow: -5px 5px 0 var(--bg-red);
 }
 
 .album-tile.is-selected,
-.reel-card.is-active {
+.reel-card.is-active,
+.listen-spotlight-card.is-selected {
   box-shadow: 5px 5px 0 var(--bg-red);
 }
 
 body.lang-fa .album-tile.is-selected,
-body.lang-fa .reel-card.is-active {
+body.lang-fa .reel-card.is-active,
+body.lang-fa .listen-spotlight-card.is-selected {
   box-shadow: -5px 5px 0 var(--bg-red);
 }
 
@@ -2497,7 +2576,6 @@ body.lang-fa .reel-card.is-active {
     #0d0d11;
 }
 
-/* ---- lists & rows: a red spine on the active item ---- */
 .read-list-item,
 .track-row {
   position: relative;
@@ -2524,7 +2602,6 @@ body.lang-fa .reel-card.is-active {
   box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.9);
 }
 
-/* ---- stages for the iPod and the Kindle: a pool of light ---- */
 .kindle-stage {
   background:
     radial-gradient(560px 420px at 50% 38%, rgba(231, 1, 14, 0.16), transparent 72%),
@@ -2543,7 +2620,6 @@ body.lang-fa .reel-card.is-active {
   box-shadow: inset 0 0 34px rgba(120, 100, 60, 0.12);
 }
 
-/* ---- footer ---- */
 .site-footer {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 90px),
@@ -2571,7 +2647,6 @@ body.lang-fa .footer-links button {
   background-size: 100% 2px;
 }
 
-/* the Kindle is a device, not a card: keep its buttons still */
 .kindle-screen .btn:hover {
   transform: none;
   box-shadow: none;
@@ -2592,3 +2667,5 @@ body.lang-fa .footer-links button {
     font-size: 10px;
   }
 }
+
+
