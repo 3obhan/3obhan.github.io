@@ -435,18 +435,25 @@
     render();
   }
 
-  /* ==================== LISTEN: HUB + DEDICATED MUSIC / PODCASTS SUB-PAGES ==================== */
+  /* ==================== LISTEN: UNIFIED DIRECT MUSIC & PODCAST PLAYER ==================== */
   function initListenPage() {
     var initMode = consumeUrlParams();
     var subPage = getSubPage(initMode, ['music', 'podcasts']);
     var root = document.getElementById('listen-root');
     var albums = DATA.STORE_ALBUMS || [];
     var podcasts = DATA.PODCASTS_DATA || [];
+    var primaryPodcast = podcasts[0] || null;
     var links = DATA.STUDIO_LINKS || {};
+
+    var activeMode = subPage === 'podcasts' ? 'podcasts' : 'music';
+    var catalogFilter = subPage === 'podcasts' ? 'podcasts' : 'all';
     var selectedAlbumId = albums[0] ? albums[0].id : '';
     var activeTrackId = albums[0] && albums[0].tracks[0] ? albums[0].tracks[0].id : '';
+    var selectedPodcastIdx = 0;
     var shuffleMode = true;
-    var showSpotifyEmbed = false;
+    var showSpotifyEmbed = subPage === 'podcasts';
+    var spotifyEmbedSrc = links.spotifyEmbedUrl || '';
+    var showLyrics = false;
     var isPlaying = false;
     var volume = 0.72;
     var progressSec = 0;
@@ -464,6 +471,31 @@
     var playableTracks = allTracks.filter(function (item) {
       return Boolean(item.track && item.track.sampleAudioUrl);
     });
+
+    function toSpotifyEmbedUrl(url) {
+      if (!url) return links.spotifyEmbedUrl || '';
+      var m = String(url).match(/open\.spotify\.com\/(track|album|playlist|episode|show)\/([a-zA-Z0-9]+)/);
+      if (m) {
+        return 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] + '?utm_source=generator&theme=0';
+      }
+      return links.spotifyEmbedUrl || '';
+    }
+
+    function openSpotifyForTrack(tr, alb) {
+      var targetUrl = (tr && tr.spotifyUrl) || (alb && alb.spotifyUrl) || links.spotifyUrl || '';
+      spotifyEmbedSrc = toSpotifyEmbedUrl(targetUrl);
+      showSpotifyEmbed = true;
+    }
+
+    function scrollStageIfNeeded() {
+      var stageEl = document.getElementById('sg-listen-stage');
+      if (stageEl) {
+        var rect = stageEl.getBoundingClientRect();
+        if (rect.top < 0 || rect.top > window.innerHeight * 0.45) {
+          stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
 
     function fmtTime(s) {
       if (!s || isNaN(s)) return '0:00';
@@ -515,7 +547,6 @@
 
     audioEl.addEventListener('error', function () {
       if (!audioEl.getAttribute('src')) return;
-      /* file missing / unreadable: remember it and skip to the next playable track */
       if (activeTrackId) brokenIds[activeTrackId] = true;
       failStreak++;
       if (failStreak > playableTracks.length) {
@@ -532,12 +563,15 @@
       if (!sampleUrl) {
         audioEl.pause();
         audioEl.removeAttribute('src');
+        audioEl.load();
         isPlaying = false;
         progressSec = 0;
         return;
       }
       if (audioEl.getAttribute('src') !== sampleUrl) {
+        audioEl.pause();
         audioEl.src = sampleUrl;
+        audioEl.load();
       }
       audioEl.volume = volume;
       isPlaying = true;
@@ -556,7 +590,6 @@
       return playableTracks.filter(function (item) { return !brokenIds[item.track.id]; });
     }
 
-    /* shuffle "bag": every playable track (from ALL albums) is played once before any repeats */
     function pickShuffle(live) {
       shuffleBag = shuffleBag.filter(function (it) { return !brokenIds[it.track.id]; });
       if (!shuffleBag.length) {
@@ -571,65 +604,98 @@
     }
 
     function stepTrack(dir) {
+      if (activeMode === 'podcasts' && primaryPodcast) {
+        var segTotal = primaryPodcast.segments.length || 3;
+        selectedPodcastIdx = (((selectedPodcastIdx + dir) % segTotal) + segTotal) % segTotal;
+        render();
+        return;
+      }
+
       var live = livePlayable();
       if (!live.length) {
         pauseAudio();
         render();
         return;
       }
-      var pick = null;
+
       if (shuffleMode) {
+        var nextPick = null;
         if (dir < 0 && shuffleHistory.length) {
-          var prevId = shuffleHistory.pop();
-          pick = live.find(function (it) { return it.track.id === prevId; }) || null;
-        }
-        if (!pick) {
-          pick = pickShuffle(live);
-          if (pick && dir > 0 && activeTrackId) {
-            shuffleHistory.push(activeTrackId);
-            if (shuffleHistory.length > 50) shuffleHistory.shift();
+          while (shuffleHistory.length) {
+            var prev = shuffleHistory.pop();
+            if (!brokenIds[prev.track.id]) { nextPick = prev; break; }
           }
         }
-      } else {
-        /* in-order: walk the whole catalog (album after album), skipping tracks without audio */
-        var n = allTracks.length;
-        var cur = allTracks.findIndex(function (p) { return p.track.id === activeTrackId; });
-        if (cur < 0) cur = dir > 0 ? -1 : 0;
-        for (var k = 1; k <= n; k++) {
-          var cand = allTracks[(((cur + dir * k) % n) + n) % n];
-          if (cand.track.sampleAudioUrl && !brokenIds[cand.track.id]) { pick = cand; break; }
+        if (!nextPick) {
+          var cur = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+          if (cur && dir > 0 && !brokenIds[cur.track.id]) shuffleHistory.push(cur);
+          nextPick = pickShuffle(live);
         }
-      }
-      if (pick) {
-        selectedAlbumId = pick.album.id;
-        activeTrackId = pick.track.id;
+        if (nextPick) {
+          selectedAlbumId = nextPick.album.id;
+          activeTrackId = nextPick.track.id;
+        }
+      } else {
+        var alb = albums.find(function (a) { return a.id === selectedAlbumId; }) || albums[0];
+        var albLive = alb && alb.tracks ? alb.tracks.filter(function (t) { return t.sampleAudioUrl && !brokenIds[t.id]; }) : [];
+        if (albLive.length > 0) {
+          var idx = alb.tracks.findIndex(function (t) { return t.id === activeTrackId; });
+          for (var offset = 1; offset <= alb.tracks.length; offset++) {
+            var nextIdx = (((idx === -1 ? 0 : idx) + dir * offset) % alb.tracks.length + alb.tracks.length) % alb.tracks.length;
+            var cand = alb.tracks[nextIdx];
+            if (cand.sampleAudioUrl && !brokenIds[cand.id]) {
+              activeTrackId = cand.id;
+              break;
+            }
+          }
+        } else if (alb && alb.tracks && alb.tracks.length) {
+          var curIdx = alb.tracks.findIndex(function (t) { return t.id === activeTrackId; });
+          var targetIdx = (((curIdx === -1 ? 0 : curIdx) + dir) % alb.tracks.length + alb.tracks.length) % alb.tracks.length;
+          var targetTr = alb.tracks[targetIdx];
+          activeTrackId = targetTr.id;
+          pauseAudio();
+          openSpotifyForTrack(targetTr, alb);
+          render();
+          return;
+        }
       }
       progressSec = 0;
       startCurrentTrackAudio();
       render();
     }
 
-    function renderGroup(labelFa, labelEn, items, isFa) {
+    function renderCatalogTiles(labelFa, labelEn, items, selectedAlbum, isFa) {
       if (!items.length) return '';
-      var selectedAlbum = albums.find(function (a) { return a.id === selectedAlbumId; }) || albums[0];
       var tiles = items
         .map(function (al) {
-          var selCls = al.id === selectedAlbum.id ? ' is-selected' : '';
+          var isSel = activeMode === 'music' && al.id === selectedAlbum.id;
           var art = al.artworkUrl || './assets/listen_page.jpg';
           var alTitle = isFa ? al.title : al.titleEn || al.title;
+          var playableCount = al.tracks.filter(function (t) { return Boolean(t.sampleAudioUrl); }).length;
+          var poetsSummary = al.poets && al.poets.length
+            ? (isFa ? 'شاعر: ' + al.poets.slice(0, 2).join('، ') + (al.poets.length > 2 ? ' و…' : '') : 'Poets: ' + al.poets.length)
+            : '';
           return (
-            '<button type="button" class="album-tile' + selCls + '" data-album-id="' + esc(al.id) + '">' +
-            '<img src="' + esc(art) + '" alt="' + esc(alTitle) + '" class="album-tile-cover" onerror="this.onerror=null;this.src=&quot;./assets/listen_page.jpg&quot;" />' +
-            '<div style="font-size:12px;font-weight:800;color:#fff;">' + esc(alTitle) + '</div>' +
-            '<div style="font-size:11px;color:#999;">' + fmtDigits(al.tracks.length, isFa) + (isFa ? ' ترک' : ' tracks') + '</div>' +
-            '</button>'
+            '<button type="button" class="album-tile' + (isSel ? ' is-selected' : '') + '" data-album-id="' + esc(al.id) + '">' +
+            '<div class="album-tile-cover-wrap">' +
+            '<img src="' + esc(art) + '" alt="' + esc(alTitle) + '" class="album-tile-cover" loading="lazy" />' +
+            '<span class="album-tile-play">' + (isSel && isPlaying ? '⏸' : '▶') + '</span>' +
+            '</div>' +
+            '<div style="min-width:0;">' +
+            '<div style="font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(alTitle) + '</div>' +
+            '<div class="font-mono-tabular" style="font-size:11px;color:#888;margin-top:2px;">' +
+            fmtDigits(al.tracks.length, isFa) + (isFa ? ' قطعه' : ' tracks') +
+            (playableCount > 0 ? ' · ' + fmtDigits(playableCount, isFa) + (isFa ? ' پخش مستقیم' : ' playable') : ' · ' + (isFa ? 'اسپاتیفای' : 'Spotify')) +
+            '</div>' +
+            (poetsSummary ? '<div style="font-size:11px;color:#999;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(poetsSummary) + '</div>' : '') +
+            '</div></button>'
           );
         })
         .join('');
       return (
-        '<div style="margin-bottom:14px;">' +
-        '<div style="font-size:11px;font-weight:800;color:#e7010e;margin-bottom:8px;">' + (isFa ? labelFa : labelEn) + '</div>' +
-        '<div class="album-grid-3">' + tiles + '</div>' +
+        '<div>' +
+        '<h4 class="listen-catalog-group-title">' + (isFa ? labelFa : labelEn) + '</h4>' +
+        '<div class="listen-bottom-grid">' + tiles + '</div>' +
         '</div>'
       );
     }
@@ -637,92 +703,144 @@
     function render() {
       var lang = getLang();
       var isFa = lang === 'fa';
-      var enterArrow = isFa ? '←' : '→';
-
-      if (!subPage) {
-        var portalCards = [
-          {
-            href: './listen-music.html',
-            kicker: isFa ? fmtDigits(albums.length, true) + ' انتشار' : albums.length + ' Releases',
-            title: isFa ? 'موسیقی' : 'Music',
-            desc: isFa
-              ? 'مجموعه کامل آلبوم‌ها، مینی‌آلبوم‌ها و تک‌آهنگ‌های سبحان گنجی همراه با پخش‌کننده مستقیم اپل آی‌پاد شافل.'
-              : 'Complete catalog of studio albums, EPs, and singles playable directly on the interactive Apple iPod Shuffle.',
-            cta: isFa ? 'ورود به صفحه موسیقی' : 'Open Music Page',
-          },
-          {
-            href: './listen-podcasts.html',
-            kicker: isFa ? 'پادکست‌های گفتاری' : 'Audio & Poetry Shows',
-            title: isFa ? 'پادکست‌ها' : 'Podcasts',
-            desc: isFa
-              ? 'برنامه‌های صوتی «صداستان»، «دکلمه» و تفسیر و خوانش آثار ادبی در فرمت پادکست رسمی.'
-              : 'Spoken-word series featuring Sedastan, Declameh recitations, and literary commentary shows.',
-            cta: isFa ? 'ورود به صفحه پادکست‌ها' : 'Open Podcasts Page',
-          },
-        ];
-
-        var portalHtml = portalCards
-          .map(function (c) {
-            return (
-              '<a href="' + c.href + '" class="hub-portal-card">' +
-              '<div>' +
-              '<div class="font-mono-tabular" style="font-size:11px;color:#888;margin-bottom:14px;">' + esc(c.kicker) + '</div>' +
-              '<h3 class="hub-portal-title">' + esc(c.title) + '</h3>' +
-              '<p class="hub-portal-desc" style="margin-top:12px;">' + esc(c.desc) + '</p>' +
-              '</div>' +
-              '<div class="hub-portal-foot">' +
-              '<span>' + esc(c.cta) + '</span>' +
-              '<span class="hub-portal-arrow" aria-hidden="true">' + enterArrow + '</span>' +
-              '</div></a>'
-            );
-          })
-          .join('');
-
-        root.innerHTML =
-          dedicatedBackStripHtml(isFa, 'listen', '') +
-          '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
-          '<div class="page-banner-copy">' +
-          '<div><p class="eyebrow">' + (isFa ? 'بخش شنیدنی · موسیقی و پادکست‌ها' : 'LISTEN · MUSIC & PODCASTS') + '</p>' +
-          '<h1 class="page-title">' + (isFa ? 'شنیدنی — موسیقی و پادکست‌ها' : 'MUSIC & PODCASTS') + '</h1></div>' +
-          '<p style="margin:0;font-size:13px;color:#a1a1aa;max-width:560px;line-height:1.75;">' +
-          (isFa
-            ? 'برای ورود به صفحه اختصاصی پخش‌کننده موسیقی یا پادکست‌ها، یکی از دو بخش زیر را انتخاب کنید.'
-            : 'Choose Music or Podcasts below to open its dedicated standalone listening page.') +
-          '</p>' +
-          '<div class="action-row">' +
-          '<a href="' + esc(links.audiomackUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Audiomack ↗</a>' +
-          '<a href="' + esc(links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
-          '<a href="' + esc(links.appleMusic || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Apple Music ↗</a>' +
-          '</div></div>' +
-          '<div class="page-banner-frame"><img src="./assets/listen_page.jpg" alt="Sobhan Ganji Studio" class="page-banner-img page-banner-img--listen" /></div>' +
-          '</div></div></section>' +
-          '<section class="hub-stage"><div class="container"><div class="hub-portal-grid-2">' +
-          portalHtml +
-          '</div></div></section>';
-        return;
-      }
-
       var selectedAlbum = albums.find(function (a) { return a.id === selectedAlbumId; }) || albums[0];
-      var foundPair = allTracks.find(function (p) { return p.track.id === activeTrackId; }) || allTracks[0];
-      var activeAlbum = foundPair ? foundPair.album : selectedAlbum;
-      var activeTrack = foundPair ? foundPair.track : selectedAlbum.tracks[0];
+      var foundPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+      var trackBelongsToSelected = Boolean(foundPair && foundPair.album.id === selectedAlbum.id);
+      var activeAlbum = trackBelongsToSelected || isPlaying ? (foundPair ? foundPair.album : selectedAlbum) : selectedAlbum;
+      var activeTrack = trackBelongsToSelected || isPlaying ? (foundPair ? foundPair.track : selectedAlbum.tracks[0]) : selectedAlbum.tracks[0];
 
       var eps = albums.filter(function (a) { return a.releaseKind === 'ep'; });
       var studioAlbums = albums.filter(function (a) { return a.releaseKind === 'album'; });
       var singles = albums.filter(function (a) { return a.releaseKind === 'single'; });
 
-      var stageHtml = '';
-      if (subPage === 'podcasts') {
-        var podCards = podcasts
+      var filterTabs = [
+        { id: 'all', labelFa: 'همه آثار', labelEn: 'All' },
+        { id: 'album', labelFa: 'آلبوم‌ها (' + fmtDigits(studioAlbums.length, true) + ')', labelEn: 'Albums (' + studioAlbums.length + ')' },
+        { id: 'ep', labelFa: 'مینی‌آلبوم‌ها (' + fmtDigits(eps.length, true) + ')', labelEn: 'EPs (' + eps.length + ')' },
+        { id: 'single', labelFa: 'تک‌ترک‌ها (' + fmtDigits((singles[0] ? singles[0].tracks.length : 25), true) + ')', labelEn: 'Singles (' + (singles[0] ? singles[0].tracks.length : 25) + ')' },
+        { id: 'podcasts', labelFa: 'پادکست‌ها', labelEn: 'Podcasts' },
+      ];
+
+      var filterBarHtml =
+        '<div class="listen-filter-bar">' +
+        '<div class="listen-filter-tabs">' +
+        filterTabs
+          .map(function (tab) {
+            var isTabActive = catalogFilter === tab.id;
+            return (
+              '<button type="button" class="btn ' + (isTabActive ? 'btn-red' : '') + '" data-listen-filter="' + tab.id + '">' +
+              esc(isFa ? tab.labelFa : tab.labelEn) +
+              '</button>'
+            );
+          })
+          .join('') +
+        '</div>' +
+        '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' +
+        (activeMode === 'podcasts'
+          ? (isFa ? fmtDigits((primaryPodcast && primaryPodcast.segments ? primaryPodcast.segments.length : 3), true) + ' برنامه پادکست' : '3 Podcast Shows')
+          : (isFa ? fmtDigits(allTracks.length, true) + ' قطعه · ' + fmtDigits(playableTracks.length, true) + ' پخش مستقیم' : allTracks.length + ' Tracks · ' + playableTracks.length + ' Playable')) +
+        '</span></div>';
+
+      var activePodSegName = primaryPodcast && primaryPodcast.segments
+        ? (isFa ? (primaryPodcast.segments[selectedPodcastIdx] || primaryPodcast.segments[0]) : ((primaryPodcast.segmentsEn && primaryPodcast.segmentsEn[selectedPodcastIdx]) || primaryPodcast.segments[0]))
+        : (isFa ? 'صداستان' : 'Sedastan');
+
+      var nowPlayingHtml = '';
+      if (activeMode === 'podcasts' && primaryPodcast) {
+        nowPlayingHtml =
+          '<div class="now-playing-box">' +
+          '<div class="np-row">' +
+          '<div class="np-cover" style="background:#e7010e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;">MIC</div>' +
+          '<div style="min-width:0;flex:1;">' +
+          '<div style="font-size:11px;font-weight:500;color:#aaa;">' + (isFa ? 'پادکست‌های سبحان گنجی' : 'Podcast Suite') + '</div>' +
+          '<div style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(activePodSegName) + '</div>' +
+          '<div style="font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? primaryPodcast.title : primaryPodcast.titleEn) + '</div>' +
+          '</div></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #222228;">' +
+          '<span style="font-size:11px;color:#999;">' + (isFa ? 'پخش از اسپاتیفای' : 'Stream via Spotify') + '</span>' +
+          '<a href="' + esc(primaryPodcast.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
+          '</div></div>';
+      } else {
+        nowPlayingHtml =
+          '<div class="now-playing-box">' +
+          '<div class="np-row">' +
+          '<img src="' + esc(activeTrack.artworkUrl || activeAlbum.artworkUrl || './assets/listen_page.jpg') + '" alt="" class="np-cover" />' +
+          '<div style="min-width:0;flex:1;">' +
+          '<div style="font-size:11px;font-weight:500;color:#aaa;">' + esc(isFa ? activeAlbum.title : activeAlbum.titleEn || activeAlbum.title) + ' · ' + esc(fmtDigits(isFa ? activeAlbum.year : activeAlbum.yearEn || activeAlbum.year, isFa)) + '</div>' +
+          '<div style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? activeTrack.title : activeTrack.titleEn || activeTrack.title) + '</div>' +
+          ((activeTrack.poet || activeTrack.poetEn)
+            ? '<div style="font-size:11px;color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? 'شعر: ' + (activeTrack.poet || '') : 'Poem: ' + (activeTrack.poetEn || activeTrack.poet || '')) + '</div>'
+            : '') +
+          '<div class="font-mono-tabular" id="sg-shuffle-time" style="font-size:11px;color:#888;">' +
+          (activeTrack.sampleAudioUrl ? fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa) : (isFa ? 'پخش کامل در اسپاتیفای' : 'Full stream via Spotify')) +
+          '</div>' +
+          '</div></div>' +
+          '<input type="range" id="sg-shuffle-scrub" class="scrubber" min="0" max="' + Math.max(1, durationSec) + '" value="' + (activeTrack.sampleAudioUrl ? progressSec : 0) + '" />' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<span class="font-mono-tabular" style="font-size:11px;color:#999;">' + (isFa ? 'صدا ' + fmtPct(volume * 100, true) : 'VOL ' + fmtPct(volume * 100, false)) + '</span>' +
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+          (activeTrack.lyrics
+            ? '<button type="button" id="sg-toggle-lyrics" class="btn" style="padding:4px 8px;font-size:11px;color:#e7010e;">' + (showLyrics ? (isFa ? 'بستن متن' : 'Hide Notes') : (isFa ? 'توضیح قطعه' : 'Notes')) + '</button>'
+            : '') +
+          (activeTrack.spotifyUrl
+            ? '<a href="' + esc(activeTrack.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify" style="padding:4px 8px;font-size:11px;">Spotify ↗</a>'
+            : '') +
+          (activeTrack.appleMusicUrl
+            ? '<a href="' + esc(activeTrack.appleMusicUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:4px 8px;font-size:11px;">Apple Music ↗</a>'
+            : '') +
+          '</div></div>' +
+          (showLyrics && activeTrack.lyrics
+            ? '<div style="padding:10px;background:#09090b;border:1px solid #242429;font-size:12px;color:#d4d4d8;line-height:1.75;white-space:pre-line;">' + esc(isFa ? activeTrack.lyrics : (activeTrack.lyricsEn || activeTrack.lyrics)) + '</div>'
+            : '') +
+          '</div>';
+      }
+
+      var leftHardwareColumnHtml =
+        '<div class="shuffle-column">' +
+        '<div class="shuffle-header">' +
+        '<span class="font-mono-tabular" style="color:#888;">APPLE IPOD SHUFFLE</span>' +
+        '<button type="button" id="sg-shuffle-mode" class="btn ' + (shuffleMode ? 'btn-red' : '') + '">' +
+        (shuffleMode ? (isFa ? 'پخش تصادفی روشن' : 'Shuffle On') : (isFa ? 'پخش ترتیبی' : 'In Order')) +
+        '</button></div>' +
+
+        '<div class="shuffle-hw-top">' +
+        '<div class="shuffle-jack"></div>' +
+        '<button type="button" id="sg-hw-switch" class="shuffle-mode-switch" title="Shuffle / In Order"><span class="shuffle-mode-nub ' + (shuffleMode ? 'is-on' : '') + '"></span></button>' +
+        '<div class="shuffle-led ' + (isPlaying ? 'is-playing' : '') + '"></div>' +
+        '</div>' +
+
+        '<div class="shuffle-body">' +
+        '<div class="shuffle-gloss"></div>' +
+        '<div class="shuffle-wheel">' +
+        '<button type="button" id="sg-vol-up" class="wheel-btn wheel-plus" aria-label="Volume Up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
+        '<button type="button" id="sg-vol-down" class="wheel-btn wheel-minus" aria-label="Volume Down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
+        '<button type="button" id="sg-prev-track" class="wheel-btn wheel-prev" aria-label="Previous"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>' +
+        '<button type="button" id="sg-next-track" class="wheel-btn wheel-next" aria-label="Next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>' +
+        '<button type="button" id="sg-play-toggle" class="wheel-center" aria-label="Play or Pause">' +
+        (isPlaying
+          ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>'
+          : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(1px)"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>') +
+        '</button>' +
+        '</div>' +
+        '<div class="shuffle-engraving">iPod shuffle · SG</div>' +
+        '</div>' +
+        '<div class="shuffle-clip"></div>' +
+        nowPlayingHtml +
+        '</div>';
+
+      var rightWorkspaceHtml = '';
+      if (activeMode === 'podcasts') {
+        rightWorkspaceHtml = podcasts
           .map(function (pod) {
             var segHtml = (pod.segments || [])
               .map(function (seg, idx) {
-                var segName = isFa ? seg : (pod.segmentsEn && pod.segmentsEn[idx]) || seg;
+                var segName = isFa ? seg : ((pod.segmentsEn && pod.segmentsEn[idx]) || seg);
+                var isSegSel = selectedPodcastIdx === idx;
                 return (
-                  '<div style="border:1px solid #26262e;background:#08080a;padding:18px;">' +
+                  '<button type="button" data-pod-seg="' + idx + '" style="border:1px solid ' + (isSegSel ? '#e7010e' : '#26262e') + ';background:' + (isSegSel ? '#180d10' : '#08080a') + ';padding:16px;text-align:start;cursor:pointer;">' +
                   '<div class="font-mono-tabular" style="font-size:11px;color:#888;font-weight:400;">' + fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + '</div>' +
-                  '<div style="font-size:18px;font-weight:800;color:#fff;margin-top:6px;">' + esc(segName) + '</div>' +
-                  '</div>'
+                  '<div style="font-size:17px;font-weight:800;color:#fff;margin-top:6px;">' + esc(segName) + '</div>' +
+                  '</button>'
                 );
               })
               .join('');
@@ -734,110 +852,82 @@
               '<h2 style="margin:4px 0 6px;font-size:24px;font-weight:800;color:#fff;">' + esc(isFa ? pod.title : pod.titleEn) + '</h2>' +
               '<p style="margin:0;font-size:13px;color:#b4b4bc;max-width:680px;line-height:1.7;">' + esc(isFa ? pod.description : pod.descriptionEn) + '</p>' +
               '</div>' +
-              '<a href="' + esc(pod.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'شنیدن در اسپاتیفای ↗' : 'Listen on Spotify ↗') + '</a>' +
+              '<a href="' + esc(pod.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">' + (isFa ? 'شنیدن در اسپاتیفای ↗' : 'Listen on Spotify ↗') + '</a>' +
               '</div>' +
-              '<div class="brochure-grid-3">' + segHtml + '</div>' +
-              '</div>'
+              '<div class="brochure-grid-3" style="margin-bottom:18px;">' + segHtml + '</div>' +
+              '<div style="border-top:1px solid #222228;padding-top:16px;display:flex;flex-direction:column;gap:12px;">' +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">' +
+              '<span style="color:#ccc;font-weight:700;">' + (isFa ? 'پخش‌کننده اسپاتیفای داخل همین صفحه' : 'Embedded Spotify Player') + '</span>' +
+              '<button type="button" id="sg-switch-to-music" class="btn" style="padding:6px 10px;font-size:11px;">' + (isFa ? 'بازگشت به فهرست آهنگ‌ها' : 'Switch to Music Tracks') + '</button>' +
+              '</div>' +
+              '<iframe title="Sobhan Ganji Podcasts on Spotify" style="border-radius:0;border:0;width:100%;height:152px;" src="' + esc(links.spotifyEmbedUrl) + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' +
+              '</div></div>'
             );
           })
           .join('');
-        stageHtml = '<section class="dark-stage"><div class="container">' + podCards + '</div></section>';
       } else {
         var tracksHtml = selectedAlbum.tracks
           .map(function (tr, i) {
             var isCur = tr.id === activeTrack.id;
             var hasAudio = Boolean(tr.sampleAudioUrl);
+            var poetLine = isFa ? (tr.poet || 'سبحان گنجی') : (tr.poetEn || tr.poet || 'Sobhan Ganji');
             return (
               '<div class="track-row' + (isCur ? ' is-active' : '') + '">' +
               '<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">' +
               '<button type="button" class="btn ' + (isCur && isPlaying ? 'btn-red' : '') + '" data-play-track="' + esc(tr.id) + '" style="' + (hasAudio ? '' : 'opacity:0.45;') + '">' +
               (isCur && isPlaying ? '⏸' : '▶') +
               '</button>' +
-              '<div>' +
+              '<div style="min-width:0;">' +
               '<div style="font-size:13px;font-weight:800;color:#fff;">' +
               '<span class="font-mono-tabular" style="color:#777;font-weight:400;margin-inline-end:6px;">' + fmtDigits(String(i + 1).padStart(2, '0'), isFa) + '</span>' +
               esc(isFa ? tr.title : tr.titleEn || tr.title) + '</div>' +
-              '<div style="font-size:11px;color:#888;">' + esc(isFa ? (tr.poet || '') : (tr.poetEn || tr.poet || '')) +
-              (hasAudio ? '' : ' <span class="font-mono-tabular" style="color:#666;">· ' + (isFa ? 'فایل صوتی موجود نیست' : 'No audio') + '</span>') +
+              '<div style="font-size:11px;color:#999;">' + esc(isFa ? 'شعر: ' + poetLine : 'Poem: ' + poetLine) +
+              (hasAudio ? '' : ' <span class="font-mono-tabular" style="color:#666;">· ' + (isFa ? 'اسپاتیفای' : 'Spotify') + '</span>') +
               '</div>' +
               '</div></div>' +
               '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">' +
               (tr.spotifyUrl
                 ? '<a href="' + esc(tr.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify" style="padding:4px 8px;font-size:10px;">Spotify ↗</a>'
                 : '') +
-              (tr.duration ? '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' + esc(fmtDigits(tr.duration, isFa)) + '</span>' : '') +
+              '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' + esc(fmtDigits(tr.duration || '3:20', isFa)) + '</span>' +
               '</div></div>'
             );
           })
           .join('');
 
-        stageHtml =
-          '<section class="dark-stage"><div class="container"><div class="split-grid-listen">' +
-          '<div class="shuffle-column">' +
-          '<div class="shuffle-header">' +
-          '<span class="font-mono-tabular" style="color:#888;">APPLE IPOD SHUFFLE</span>' +
-          '<button type="button" id="sg-shuffle-mode" class="btn ' + (shuffleMode ? 'btn-red' : '') + '">' +
-          (shuffleMode ? (isFa ? 'پخش تصادفی روشن' : 'Shuffle On') : (isFa ? 'پخش ترتیبی' : 'In Order')) +
-          '</button></div>' +
+        var hasPlayableInSelected = selectedAlbum.tracks.some(function (t) { return Boolean(t.sampleAudioUrl); });
+        var albumPoetsLine = selectedAlbum.poets && selectedAlbum.poets.length
+          ? (isFa ? 'شاعران: ' + selectedAlbum.poets.join('، ') : 'Poets: ' + selectedAlbum.poets.join(', '))
+          : '';
 
-          '<div class="shuffle-hw-top">' +
-          '<div class="shuffle-jack"></div>' +
-          '<button type="button" id="sg-hw-switch" class="shuffle-mode-switch" title="Shuffle / In Order"><span class="shuffle-mode-nub ' + (shuffleMode ? 'is-on' : '') + '"></span></button>' +
-          '<div class="shuffle-led ' + (isPlaying ? 'is-playing' : '') + '"></div>' +
-          '</div>' +
-
-          '<div class="shuffle-body">' +
-          '<div class="shuffle-gloss"></div>' +
-          '<div class="shuffle-wheel">' +
-          '<button type="button" id="sg-vol-up" class="wheel-btn wheel-plus" aria-label="Volume Up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
-          '<button type="button" id="sg-vol-down" class="wheel-btn wheel-minus" aria-label="Volume Down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
-          '<button type="button" id="sg-prev-track" class="wheel-btn wheel-prev" aria-label="Previous"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>' +
-          '<button type="button" id="sg-next-track" class="wheel-btn wheel-next" aria-label="Next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>' +
-          '<button type="button" id="sg-play-toggle" class="wheel-center" aria-label="Play or Pause">' +
-          (isPlaying
-            ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>'
-            : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(1px)"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>') +
-          '</button>' +
-          '</div>' +
-          '<div class="shuffle-engraving">iPod shuffle · SG</div>' +
-          '</div>' +
-          '<div class="shuffle-clip"></div>' +
-
-          '<div class="now-playing-box">' +
-          '<div class="np-row">' +
-          '<img src="' + esc(activeTrack.artworkUrl || activeAlbum.artworkUrl || './assets/listen_page.jpg') + '" alt="" class="np-cover" onerror="this.onerror=null;this.src=&quot;./assets/listen_page.jpg&quot;" />' +
-          '<div style="min-width:0;flex:1;">' +
-          '<div style="font-size:11px;font-weight:500;color:#aaa;">' + esc(isFa ? activeAlbum.title : activeAlbum.titleEn || activeAlbum.title) + ' · ' + esc(fmtDigits(isFa ? activeAlbum.year : activeAlbum.yearEn || activeAlbum.year, isFa)) + '</div>' +
-          '<div style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? activeTrack.title : activeTrack.titleEn || activeTrack.title) + '</div>' +
-          '<div class="font-mono-tabular" id="sg-shuffle-time" style="font-size:11px;color:#888;">' +
-          (activeTrack.sampleAudioUrl ? fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa) : (isFa ? 'فایل صوتی این قطعه هنوز اضافه نشده' : 'Audio file pending')) +
-          '</div>' +
-          '</div></div>' +
-          '<input type="range" id="sg-shuffle-scrub" class="scrubber" min="0" max="' + Math.max(1, durationSec) + '" value="' + progressSec + '" />' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-          '<span class="font-mono-tabular" style="font-size:11px;color:#999;">' + (isFa ? 'صدا ' + fmtPct(volume * 100, true) : 'VOL ' + fmtPct(volume * 100, false)) + '</span>' +
-          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-          (activeTrack.spotifyUrl
-            ? '<a href="' + esc(activeTrack.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>'
-            : '') +
-          (activeTrack.appleMusicUrl
-            ? '<a href="' + esc(activeTrack.appleMusicUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">Apple Music ↗</a>'
-            : '') +
-          '</div>' +
-          '</div></div></div>' +
-
+        rightWorkspaceHtml =
           '<div style="display:flex;flex-direction:column;gap:20px;">' +
-          renderGroup('مینی آلبوم‌ها (' + fmtDigits(eps.length, true) + ')', 'EPs (' + eps.length + ')', eps, isFa) +
-          renderGroup('آلبوم‌ها (' + fmtDigits(studioAlbums.length, true) + ')', 'Studio Albums (' + studioAlbums.length + ')', studioAlbums, isFa) +
-          renderGroup('تک‌ترک‌ها (' + fmtDigits(singles.length, true) + ')', 'Singles (' + singles.length + ')', singles, isFa) +
           '<div style="background:#111114;border:1px solid #26262e;padding:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">' +
-          '<div>' +
-          '<div style="font-size:18px;font-weight:800;color:#fff;">' + esc(isFa ? selectedAlbum.title : selectedAlbum.titleEn || selectedAlbum.title) + '</div>' +
+          '<div style="display:flex;align-items:flex-start;gap:14px;min-width:0;flex:1;">' +
+          (selectedAlbum.artworkUrl
+            ? '<img src="' + esc(selectedAlbum.artworkUrl) + '" alt="" style="width:72px;height:72px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />'
+            : '') +
+          '<div style="min-width:0;">' +
+          '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + esc(fmtDigits(isFa ? selectedAlbum.year : (selectedAlbum.yearEn || selectedAlbum.year), isFa)) + ' · ' + fmtDigits(selectedAlbum.tracks.length, isFa) + (isFa ? ' ترک' : ' tracks') + '</div>' +
+          '<div style="font-size:20px;font-weight:800;color:#fff;margin-top:2px;">' + esc(isFa ? selectedAlbum.title : selectedAlbum.titleEn || selectedAlbum.title) + '</div>' +
           '<div style="font-size:12px;color:#aaa;margin-top:4px;">' + esc(isFa ? selectedAlbum.description : selectedAlbum.descriptionEn || selectedAlbum.description) + '</div>' +
-          '</div>' +
-          '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">' +
-          (isFa ? 'پلی‌لیست اسپاتیفای ↗' : 'Spotify Playlist ↗') +
-          '</a></div>' +
+          (albumPoetsLine ? '<div style="font-size:11px;color:#ccc;margin-top:4px;">' + esc(albumPoetsLine) + '</div>' : '') +
+          '</div></div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0;">' +
+          (hasPlayableInSelected
+            ? '<button type="button" id="sg-play-selected-album" class="btn btn-red">' + (trackBelongsToSelected && isPlaying ? (isFa ? '⏸ توقف' : '⏸ Pause') : (isFa ? '▶ پخش آلبوم' : '▶ Play Release')) + '</button>'
+            : '<button type="button" id="sg-play-selected-spotify" class="btn btn-red">' + (isFa ? '▶ پخش در اسپاتیفای' : '▶ Play via Spotify') + '</button>') +
+          '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
+          '</div></div>' +
+          (showSpotifyEmbed
+            ? '<div style="border:1px solid #26262e;background:#0a0a0d;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">' +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">' +
+              '<span style="color:#ccc;font-weight:700;">' + esc(isFa ? 'پخش‌کننده اسپاتیفای — ' + activeTrack.title : 'Spotify Player — ' + (activeTrack.titleEn || activeTrack.title)) + '</span>' +
+              '<button type="button" id="sg-close-spotify" class="btn" style="padding:4px 8px;font-size:11px;">' + (isFa ? 'بستن' : 'Close') + '</button>' +
+              '</div>' +
+              '<iframe title="Spotify Player" style="border-radius:0;border:0;width:100%;height:152px;" src="' + esc(spotifyEmbedSrc || toSpotifyEmbedUrl(activeTrack.spotifyUrl || selectedAlbum.spotifyUrl)) + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' +
+              '</div>'
+            : '') +
           '<div class="track-table">' + tracksHtml + '</div>' +
           '<div style="border:1px solid #26262e;background:#0d0d10;padding:18px;display:flex;flex-direction:column;gap:14px;">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
@@ -845,78 +935,157 @@
           '<div style="font-size:15px;font-weight:800;color:#fff;">' + (isFa ? 'پخش مستقیم از سرور سایت (بدون نیاز به فیلترشکن)' : 'Direct Site Audio (No VPN Required)') + '</div>' +
           '<div style="font-size:12px;color:#999;margin-top:4px;">' +
           (isFa
-            ? 'تمامی ' + fmtDigits(playableTracks.length, true) + ' فایل صوتی و کاور آلبوم‌ها مستقیماً روی هاست همین وب‌سایت میزبانی می‌شوند تا داخل ایران بدون محدودیت پخش شوند.'
-            : 'All ' + playableTracks.length + ' audio files and covers stream directly from this host with zero blocked external CDNs.') +
+            ? 'تمامی ' + fmtDigits(playableTracks.length, true) + ' فایل صوتی و کاور آلبوم‌ها مستقیماً روی هاست همین وب‌سایت میزبانی می‌شوند.'
+            : 'All ' + playableTracks.length + ' audio files and covers stream directly from this host.') +
           '</div></div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
           '<button type="button" id="sg-toggle-spotify" class="btn">' +
           (showSpotifyEmbed ? (isFa ? 'بستن پلیر اسپاتیفای' : 'Hide Spotify Player') : (isFa ? 'نمایش پلیر اسپاتیفای' : 'Load Spotify Player')) +
           '</button>' +
-          '<a href="' + esc(links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
+          '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
           '</div></div>' +
-          (showSpotifyEmbed
-            ? '<iframe title="Sobhan Ganji Official Playlist on Spotify" style="border-radius:0;border:0;width:100%;height:152px;" src="' + esc(links.spotifyEmbedUrl) + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'
-            : '') +
-          '</div></div></div></div></section>';
+          '</div></div>';
       }
+
+      var bottomCatalogHtml = '<div class="listen-catalog-below">';
+      bottomCatalogHtml +=
+        '<div><p class="eyebrow" style="margin-bottom:4px;">' + (isFa ? 'کاتالوگ آثار و پادکست‌ها' : 'RELEASES & PODCASTS CATALOG') + '</p>' +
+        '<h3 style="margin:0;font-size:20px;font-weight:800;color:#fff;">' +
+        (isFa ? 'هر آلبوم، مینی‌آلبوم یا پادکست را انتخاب کنید تا در پلیر بالا پخش شود' : 'Select any release or podcast below to load and play above') +
+        '</h3></div>';
+
+      if (catalogFilter === 'all' || catalogFilter === 'album') {
+        bottomCatalogHtml += renderCatalogTiles('آلبوم‌ها (' + fmtDigits(studioAlbums.length, true) + ')', 'Studio Albums (' + studioAlbums.length + ')', studioAlbums, selectedAlbum, isFa);
+      }
+      if (catalogFilter === 'all' || catalogFilter === 'ep') {
+        bottomCatalogHtml += renderCatalogTiles('مینی‌آلبوم‌ها (' + fmtDigits(eps.length, true) + ')', 'EPs (' + eps.length + ')', eps, selectedAlbum, isFa);
+      }
+      if (catalogFilter === 'all' || catalogFilter === 'single' || catalogFilter === 'podcasts') {
+        bottomCatalogHtml += '<div><h4 class="listen-catalog-group-title">' + (isFa ? 'تک‌ترک‌ها و پادکست‌ها' : 'Singles & Podcasts') + '</h4>';
+        bottomCatalogHtml += '<div class="listen-spotlight-grid">';
+        if (catalogFilter === 'all' || catalogFilter === 'single') {
+          singles.forEach(function (sg) {
+            var isSel = activeMode === 'music' && sg.id === selectedAlbum.id;
+            bottomCatalogHtml +=
+              '<button type="button" class="listen-spotlight-card' + (isSel ? ' is-selected' : '') + '" data-album-id="' + esc(sg.id) + '">' +
+              '<img src="' + esc(sg.artworkUrl || './assets/listen_page.jpg') + '" alt="" class="listen-spotlight-thumb" />' +
+              '<div style="min-width:0;flex:1;">' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + fmtDigits(sg.tracks.length, isFa) + (isFa ? ' تک‌آهنگ' : ' singles') + '</div>' +
+              '<div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;">' + esc(isFa ? sg.title : sg.titleEn || sg.title) + '</div>' +
+              '<div style="font-size:12px;color:#999;margin-top:4px;">' + esc(isFa ? sg.description : sg.descriptionEn || sg.description) + '</div>' +
+              '</div></button>';
+          });
+        }
+        if ((catalogFilter === 'all' || catalogFilter === 'podcasts') && primaryPodcast) {
+          bottomCatalogHtml +=
+            '<button type="button" class="listen-spotlight-card' + (activeMode === 'podcasts' ? ' is-selected' : '') + '" data-select-podcasts="1">' +
+            '<div class="listen-spotlight-thumb" style="color:#e7010e;font-weight:900;font-size:18px;">MIC</div>' +
+            '<div style="min-width:0;flex:1;">' +
+            '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + fmtDigits((primaryPodcast.segments || []).length, isFa) + (isFa ? ' برنامه پادکست' : ' podcast shows') + '</div>' +
+            '<div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;">' + esc(isFa ? primaryPodcast.title : primaryPodcast.titleEn) + '</div>' +
+            '<div style="font-size:12px;color:#999;margin-top:4px;">' + esc(isFa ? primaryPodcast.description : primaryPodcast.descriptionEn) + '</div>' +
+            '</div></button>';
+        }
+        bottomCatalogHtml += '</div></div>';
+      }
+      bottomCatalogHtml += '</div>';
 
       root.innerHTML =
         dedicatedBackStripHtml(isFa, 'listen', subPage) +
         '<section class="page-banner"><div class="container">' +
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">' +
-        '<div><p class="eyebrow">' + (subPage === 'podcasts' ? (isFa ? 'شنیدنی · صفحه پادکست‌ها' : 'LISTEN · PODCASTS PAGE') : (isFa ? 'شنیدنی · صفحه موسیقی' : 'LISTEN · MUSIC PAGE')) + '</p>' +
-        '<h1 class="page-title">' + (subPage === 'podcasts' ? (isFa ? 'پادکست‌ها' : 'PODCASTS') : (isFa ? 'موسیقی' : 'MUSIC')) + '</h1></div>' +
+        '<div><p class="eyebrow">' + (isFa ? 'شنیدنی · پخش‌کننده آثار موسیقایی و پادکست‌ها' : 'LISTEN · MUSIC & PODCASTS PLAYER') + '</p>' +
+        '<h1 class="page-title">' + (isFa ? 'موسیقی، دکلمه‌ها و پادکست‌ها' : 'MUSIC, POETRY & PODCASTS') + '</h1></div>' +
         '<div class="action-row">' +
         '<a href="' + esc(links.audiomackUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Audiomack ↗</a>' +
         '<a href="' + esc(links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
         '<a href="' + esc(links.appleMusic || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Apple Music ↗</a>' +
         '</div></div></div></section>' +
-        stageHtml;
+        '<section class="dark-stage" id="sg-listen-stage"><div class="container">' +
+        filterBarHtml +
+        '<div class="split-grid-listen">' +
+        leftHardwareColumnHtml +
+        rightWorkspaceHtml +
+        '</div>' +
+        bottomCatalogHtml +
+        '</div></section>';
 
-      if (subPage === 'music') {
-        document.getElementById('sg-shuffle-mode').addEventListener('click', function () {
-          shuffleMode = !shuffleMode;
-          render();
-        });
-        document.getElementById('sg-hw-switch').addEventListener('click', function () {
-          shuffleMode = !shuffleMode;
-          render();
-        });
-        var toggleSpotifyBtn = document.getElementById('sg-toggle-spotify');
-        if (toggleSpotifyBtn) {
-          toggleSpotifyBtn.addEventListener('click', function () {
-            showSpotifyEmbed = !showSpotifyEmbed;
-            render();
-          });
-        }
-        document.getElementById('sg-play-toggle').addEventListener('click', function () {
-          if (isPlaying) {
+      // Bind unified player & catalog controls
+      root.querySelectorAll('[data-listen-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-listen-filter');
+          catalogFilter = f;
+          if (f === 'podcasts') {
+            activeMode = 'podcasts';
+            showSpotifyEmbed = true;
             pauseAudio();
           } else {
-            var pair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
-            if (!pair || !pair.track.sampleAudioUrl) {
-              if (playableTracks.length > 0) {
-                selectedAlbumId = playableTracks[0].album.id;
-                activeTrackId = playableTracks[0].track.id;
-              }
+            activeMode = 'music';
+            if (f === 'album' && studioAlbums[0] && selectedAlbum.releaseKind !== 'album') {
+              selectedAlbumId = studioAlbums[0].id;
+            } else if (f === 'ep' && eps[0] && selectedAlbum.releaseKind !== 'ep') {
+              selectedAlbumId = eps[0].id;
+            } else if (f === 'single' && singles[0] && selectedAlbum.releaseKind !== 'single') {
+              selectedAlbumId = singles[0].id;
             }
-            startCurrentTrackAudio();
           }
           render();
         });
-        document.getElementById('sg-prev-track').addEventListener('click', function () { stepTrack(-1); });
-        document.getElementById('sg-next-track').addEventListener('click', function () { stepTrack(1); });
-        document.getElementById('sg-vol-up').addEventListener('click', function () {
-          volume = Math.min(1, volume + 0.12);
-          audioEl.volume = volume;
+      });
+
+      document.getElementById('sg-shuffle-mode').addEventListener('click', function () {
+        shuffleMode = !shuffleMode;
+        render();
+      });
+      document.getElementById('sg-hw-switch').addEventListener('click', function () {
+        shuffleMode = !shuffleMode;
+        render();
+      });
+      document.getElementById('sg-play-toggle').addEventListener('click', function () {
+        if (activeMode === 'podcasts') {
+          showSpotifyEmbed = true;
           render();
-        });
-        document.getElementById('sg-vol-down').addEventListener('click', function () {
-          volume = Math.max(0.05, volume - 0.12);
-          audioEl.volume = volume;
+          return;
+        }
+        var curPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+        var albFirst = selectedAlbum.tracks.find(function (t) { return Boolean(t.sampleAudioUrl); });
+        if (!albFirst) {
+          var targetTr = (curPair && curPair.album.id === selectedAlbum.id ? curPair.track : selectedAlbum.tracks[0]);
+          if (targetTr) {
+            activeTrackId = targetTr.id;
+            pauseAudio();
+            openSpotifyForTrack(targetTr, selectedAlbum);
+          }
           render();
-        });
-        document.getElementById('sg-shuffle-scrub').addEventListener('input', function (e) {
+          return;
+        }
+        if (isPlaying && curPair && curPair.album.id === selectedAlbum.id) {
+          pauseAudio();
+        } else {
+          if (!curPair || !curPair.track.sampleAudioUrl || curPair.album.id !== selectedAlbum.id) {
+            activeTrackId = albFirst.id;
+            progressSec = 0;
+          }
+          startCurrentTrackAudio();
+        }
+        render();
+      });
+      document.getElementById('sg-prev-track').addEventListener('click', function () { stepTrack(-1); });
+      document.getElementById('sg-next-track').addEventListener('click', function () { stepTrack(1); });
+      document.getElementById('sg-vol-up').addEventListener('click', function () {
+        volume = Math.min(1, volume + 0.12);
+        audioEl.volume = volume;
+        render();
+      });
+      document.getElementById('sg-vol-down').addEventListener('click', function () {
+        volume = Math.max(0.05, volume - 0.12);
+        audioEl.volume = volume;
+        render();
+      });
+
+      var scrubEl = document.getElementById('sg-shuffle-scrub');
+      if (scrubEl) {
+        scrubEl.addEventListener('input', function (e) {
           progressSec = Number(e.target.value);
           if (audioEl.duration && !isNaN(audioEl.duration)) {
             audioEl.currentTime = progressSec;
@@ -925,31 +1094,153 @@
           var isFaNow = getLang() === 'fa';
           if (timeEl) timeEl.textContent = fmtDigits(fmtTime(progressSec), isFaNow) + ' / ' + fmtDigits(fmtTime(durationSec), isFaNow);
         });
-        root.querySelectorAll('[data-album-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            selectedAlbumId = btn.getAttribute('data-album-id');
-            render();
-          });
+      }
+
+      var toggleLyricsBtn = document.getElementById('sg-toggle-lyrics');
+      if (toggleLyricsBtn) {
+        toggleLyricsBtn.addEventListener('click', function () {
+          showLyrics = !showLyrics;
+          render();
         });
-        root.querySelectorAll('[data-play-track]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var tid = btn.getAttribute('data-play-track');
-            var clickedPair = allTracks.find(function (p) { return p.track.id === tid; });
+      }
+
+      var toggleSpotifyBtn = document.getElementById('sg-toggle-spotify');
+      if (toggleSpotifyBtn) {
+        toggleSpotifyBtn.addEventListener('click', function () {
+          if (!showSpotifyEmbed) {
+            var curPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+            openSpotifyForTrack(curPair ? curPair.track : selectedAlbum.tracks[0], selectedAlbum);
+          } else {
+            showSpotifyEmbed = false;
+          }
+          render();
+        });
+      }
+
+      var closeSpotifyBtn = document.getElementById('sg-close-spotify');
+      if (closeSpotifyBtn) {
+        closeSpotifyBtn.addEventListener('click', function () {
+          showSpotifyEmbed = false;
+          render();
+        });
+      }
+
+      var playSelectedBtn = document.getElementById('sg-play-selected-album');
+      if (playSelectedBtn) {
+        playSelectedBtn.addEventListener('click', function () {
+          var curPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+          if (isPlaying && curPair && curPair.album.id === selectedAlbum.id) {
+            pauseAudio();
+            render();
+            return;
+          }
+          var firstPlayable = selectedAlbum.tracks.find(function (t) { return Boolean(t.sampleAudioUrl); });
+          if (firstPlayable) {
+            activeTrackId = firstPlayable.id;
+            progressSec = 0;
+            startCurrentTrackAudio();
+            render();
+          }
+        });
+      }
+
+      var playSelectedSpotifyBtn = document.getElementById('sg-play-selected-spotify');
+      if (playSelectedSpotifyBtn) {
+        playSelectedSpotifyBtn.addEventListener('click', function () {
+          var firstTr = selectedAlbum.tracks[0];
+          if (firstTr) {
+            activeTrackId = firstTr.id;
+            pauseAudio();
+            openSpotifyForTrack(firstTr, selectedAlbum);
+            render();
+          }
+        });
+      }
+
+      var switchToMusicBtn = document.getElementById('sg-switch-to-music');
+      if (switchToMusicBtn) {
+        switchToMusicBtn.addEventListener('click', function () {
+          activeMode = 'music';
+          catalogFilter = 'all';
+          render();
+        });
+      }
+
+      root.querySelectorAll('[data-pod-seg]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedPodcastIdx = Number(btn.getAttribute('data-pod-seg')) || 0;
+          showSpotifyEmbed = true;
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-select-podcasts]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = 'podcasts';
+          catalogFilter = 'podcasts';
+          spotifyEmbedSrc = links.spotifyEmbedUrl || '';
+          showSpotifyEmbed = true;
+          pauseAudio();
+          render();
+          scrollStageIfNeeded();
+        });
+      });
+
+      root.querySelectorAll('[data-album-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var aid = btn.getAttribute('data-album-id');
+          var targetAlb = albums.find(function (a) { return a.id === aid; });
+          activeMode = 'music';
+          if (catalogFilter === 'podcasts') catalogFilter = 'all';
+          var curPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+          selectedAlbumId = aid;
+          if (targetAlb && targetAlb.tracks && targetAlb.tracks.length) {
+            var firstPlayable = targetAlb.tracks.find(function (t) { return Boolean(t.sampleAudioUrl); });
+            if (firstPlayable) {
+              if (curPair && curPair.album.id === aid && isPlaying) {
+                pauseAudio();
+              } else {
+                if (!curPair || curPair.album.id !== aid || !curPair.track.sampleAudioUrl) {
+                  activeTrackId = firstPlayable.id;
+                  progressSec = 0;
+                }
+                startCurrentTrackAudio();
+                spotifyEmbedSrc = toSpotifyEmbedUrl(firstPlayable.spotifyUrl || targetAlb.spotifyUrl);
+              }
+            } else {
+              activeTrackId = targetAlb.tracks[0].id;
+              progressSec = 0;
+              pauseAudio();
+              openSpotifyForTrack(targetAlb.tracks[0], targetAlb);
+            }
+          }
+          render();
+          scrollStageIfNeeded();
+        });
+      });
+
+      root.querySelectorAll('[data-play-track]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tid = btn.getAttribute('data-play-track');
+          var clickedPair = allTracks.find(function (p) { return p.track.id === tid; });
+          if (clickedPair && clickedPair.track.sampleAudioUrl) {
             if (activeTrackId === tid && isPlaying) {
               pauseAudio();
             } else {
               activeTrackId = tid;
               progressSec = 0;
-              if (clickedPair && clickedPair.track.sampleAudioUrl) {
-                startCurrentTrackAudio();
-              } else {
-                pauseAudio();
-              }
+              startCurrentTrackAudio();
+              spotifyEmbedSrc = toSpotifyEmbedUrl(clickedPair.track.spotifyUrl || clickedPair.album.spotifyUrl);
             }
-            render();
-          });
+          } else if (clickedPair) {
+            activeTrackId = tid;
+            progressSec = 0;
+            pauseAudio();
+            openSpotifyForTrack(clickedPair.track, clickedPair.album);
+          }
+          render();
         });
-      }
+      });
     }
 
     injectSharedChrome('listen', render);
@@ -1364,13 +1655,12 @@
     var selectedNoteId = notes[0] ? notes[0].id : '';
     var fontSizeClass = 'font-md';
 
-    /* ---- Kindle paging state (fixed-size screen, real column pagination) ---- */
     var KINDLE_GAP = 56;
     var pageIdx = 0;
     var pageCount = 1;
     var pageStep = 0;
     var pageRtl = true;
-    var pendingPos = 'start';   /* 'start' | 'end' | fraction 0..1 : where to land after next layout */
+    var pendingPos = 'start';
     var flashIn = false;
     var flipTimer = null;
     var flipPending = null;
@@ -1449,7 +1739,6 @@
       scr.classList.remove('is-flashing');
       void scr.offsetWidth;
       scr.classList.add('is-flashing');
-      /* swap the page while the e-ink flash is at its darkest */
       flipTimer = setTimeout(function () {
         flipPending = null;
         setKindlePage(n);
@@ -1761,33 +2050,45 @@
         kIdx = activeBookIndex;
         kCount = filteredBooks.length;
         kindleTopTitle = isFa ? selectedBook.title : (selectedBook.titleEn || selectedBook.title);
+        kindleNav = {
+          step: function (dir) {
+            if (!filteredBooks.length) return;
+            var nextBook = filteredBooks[(activeBookIndex + dir + filteredBooks.length) % filteredBooks.length];
+            if (isFa) selectedBookId = nextBook.id;
+            else selectedEnBookId = nextBook.id;
+            pendingPos = dir > 0 ? 'start' : 'end';
+            flashIn = true;
+            render();
+          }
+        };
       } else if (subPage === 'notes') {
         kIdx = activeNoteIndex;
         kCount = notes.length;
         kindleTopTitle = activeNote ? activeNote.title : '';
+        kindleNav = {
+          step: function (dir) {
+            if (!notes.length) return;
+            selectedNoteId = notes[(activeNoteIndex + dir + notes.length) % notes.length].id;
+            pendingPos = dir > 0 ? 'start' : 'end';
+            flashIn = true;
+            render();
+          }
+        };
       } else {
         kIdx = activePoemIndex;
         kCount = filteredPoems.length;
         kindleTopTitle = activePoem ? activePoem.title : '';
-      }
-      kindleNav = {
-        step: function (dir) {
-          pendingPos = dir < 0 ? 'end' : 'start';
-          flashIn = true;
-          if (subPage === 'books') {
-            if (filteredBooks.length) {
-              var nb = filteredBooks[(activeBookIndex + dir + filteredBooks.length) % filteredBooks.length];
-              if (isFa) selectedBookId = nb.id;
-              else selectedEnBookId = nb.id;
-            }
-          } else if (subPage === 'notes' && notes.length) {
-            selectedNoteId = notes[(activeNoteIndex + dir + notes.length) % notes.length].id;
-          } else if (filteredPoems.length) {
+        kindleNav = {
+          step: function (dir) {
+            if (!filteredPoems.length) return;
             selectedPoemId = filteredPoems[(activePoemIndex + dir + filteredPoems.length) % filteredPoems.length].id;
+            pendingPos = dir > 0 ? 'start' : 'end';
+            flashIn = true;
+            render();
           }
-          render();
-        },
-      };
+        };
+      }
+
       if (subPage === 'books') {
         pct = Math.round(((activeBookIndex + 1) / Math.max(1, filteredBooks.length)) * 100);
         var bookTitleTxt = isFa ? selectedBook.title : (selectedBook.titleEn || selectedBook.title);
@@ -1906,7 +2207,6 @@
       document.getElementById('sg-kindle-prev').addEventListener('click', function () { turnKindlePage(-1); });
       document.getElementById('sg-kindle-next').addEventListener('click', function () { turnKindlePage(1); });
 
-      /* tap the screen edges like a real Kindle */
       root.querySelectorAll('.kindle-zone').forEach(function (z) {
         z.addEventListener('click', function () {
           if (Date.now() < suppressClickUntil) return;
@@ -1915,7 +2215,6 @@
         });
       });
 
-      /* swipe */
       var kBody = root.querySelector('.kindle-body');
       if (kBody) {
         var sx = 0, sy = 0, sActive = false;
