@@ -501,6 +501,7 @@
     var podMuted = false;
     var podRate = 1;
     var podShowTgEmbed = false;
+    var podSearchQuery = '';
 
     var allTracks = [];
     albums.forEach(function (al) {
@@ -578,7 +579,10 @@
       podDurationSec = 0;
       podShowTgEmbed = false;
 
-      if (ep && ep.audioUrl) {
+      if (info && info.show && info.show.embedUrl) {
+        podAudioEl.removeAttribute('src');
+        podAudioEl.load();
+      } else if (ep && ep.audioUrl) {
         podAudioEl.src = assetUrl(ep.audioUrl);
         podAudioEl.playbackRate = podRate;
         podAudioEl.volume = podMuted ? 0 : podVolume;
@@ -646,6 +650,13 @@
     });
 
     podAudioEl.addEventListener('ended', function () {
+      var info = getActivePodEpisode();
+      if (info && info.index + 1 < info.episodes.length && info.episodes[info.index + 1].audioUrl) {
+        selectedPodEpByShow[info.show.id] = info.episodes[info.index + 1].id;
+        loadPodcastEpisodeAudio(true);
+        render();
+        return;
+      }
       podIsPlaying = false;
       podProgressSec = 0;
       render();
@@ -660,11 +671,14 @@
       }
     });
 
-    // Live CORS-safe RSS refresh for Sedastan (rss.app allows CORS)
+    // Incrementally merge newly published Anchor RSS episodes onto bundled Acast + Anchor archive
     (function syncSedastanRss() {
       var sedastan = podcasts.find(function (s) { return s.id === 'sedastan'; });
-      if (!sedastan || !sedastan.rssUrl || typeof window.fetch !== 'function' || typeof window.DOMParser === 'undefined') {
+      if (!sedastan || sedastan.embedUrl || !sedastan.rssUrl || typeof window.fetch !== 'function' || typeof window.DOMParser === 'undefined') {
         return;
+      }
+      function normTitle(s) {
+        return String(s || '').replace(/[\s\u200c\-–—:؛،.!؟?()«»"’']/g, '').toLowerCase();
       }
       window.fetch(sedastan.rssUrl).then(function (res) {
         if (!res.ok) throw new Error('RSS fetch failed');
@@ -675,58 +689,51 @@
         var nodes = Array.prototype.slice.call(doc.querySelectorAll('item'));
         if (!nodes.length) return;
 
-        var existingByLink = {};
+        var existingKeys = {};
         (sedastan.episodes || []).forEach(function (ep) {
-          existingByLink[ep.link || ep.id] = ep;
+          existingKeys[normTitle(ep.title) + '::' + String(ep.pubDate || '').slice(0, 7)] = true;
         });
 
-        var parsed = nodes.slice(0, 12).map(function (node, index) {
-          var linkNode = node.querySelector('link');
-          var link = linkNode && linkNode.textContent ? linkNode.textContent.trim() : '';
-          if (existingByLink[link]) return existingByLink[link];
-
+        var fresh = [];
+        nodes.slice(0, 15).forEach(function (node, index) {
           var titleNode = node.querySelector('title');
-          var descNode = node.querySelector('description');
-          var encNode = node.querySelector('enclosure');
+          var title = cleanRssHtml(titleNode ? titleNode.textContent : '');
+          if (!title) return;
+
           var pubNode = node.querySelector('pubDate');
-
-          var rawTitle = cleanRssHtml(titleNode ? titleNode.textContent : '');
-          var rawDesc = cleanRssHtml(descNode ? descNode.textContent : '');
-          var encUrl = encNode ? encNode.getAttribute('url') : '';
-          var descAudioMatch = (rawTitle + ' ' + rawDesc).match(/https?:\/\/[^\s]+\.(?:mp3|m4a|ogg)/i);
-          var tgMatch = link.match(/t\.me\/([a-zA-Z0-9_]+\/\d+)/);
-
           var isoDate = '';
           if (pubNode && pubNode.textContent) {
             var d = new Date(pubNode.textContent.trim());
             if (!isNaN(d.getTime())) isoDate = d.toISOString().slice(0, 10);
           }
 
-          var cleanTitle = rawTitle
-            .replace(/https?:\/\/\S+/g, '')
-            .replace(/@SedaSetan/gi, '')
-            .trim() || ('پست شماره ' + (index + 1));
+          var key = normTitle(title) + '::' + isoDate.slice(0, 7);
+          if (existingKeys[key]) return;
 
-          return {
-            id: 'sedastan-rss-' + index + '-' + (tgMatch ? tgMatch[1] : index),
-            title: cleanTitle.length > 88 ? cleanTitle.slice(0, 85) + '…' : cleanTitle,
-            description: rawDesc.replace(/@SedaSetan/gi, '').trim(),
+          var linkNode = node.querySelector('link');
+          var descNode = node.querySelector('description');
+          var encNode = node.querySelector('enclosure');
+          var durNodes = node.getElementsByTagName('itunes:duration');
+
+          fresh.push({
+            id: 'sedastan-live-' + (isoDate || index) + '-' + index,
+            title: title,
+            description: cleanRssHtml(descNode ? descNode.textContent : ''),
             pubDate: isoDate || undefined,
-            link: link,
-            audioUrl: encUrl || (descAudioMatch ? descAudioMatch[0] : undefined),
-            telegramPost: tgMatch ? tgMatch[1] : undefined
-          };
+            duration: durNodes && durNodes[0] ? String(durNodes[0].textContent || '').trim() : undefined,
+            link: linkNode && linkNode.textContent ? linkNode.textContent.trim() : '',
+            audioUrl: encNode ? encNode.getAttribute('url') : undefined
+          });
         });
 
-        if (parsed.length > 0) {
-          livePodEpisodesByShow.sedastan = parsed;
+        if (fresh.length > 0) {
+          livePodEpisodesByShow.sedastan = fresh.concat(sedastan.episodes || []);
           if (activeMode === 'podcasts') {
-            loadPodcastEpisodeAudio(false);
             render();
           }
         }
       }).catch(function () {
-        // Silent fallback to bundled RSS episodes
+        // Silent fallback to bundled Acast + Anchor archive
       });
     })();
 
@@ -958,12 +965,15 @@
       var showTabsHtml = podcasts.map(function (show, idx) {
         var isSel = show.id === activeShow.id;
         var showEps = getPodEpisodes(show);
+        var countOrEmbedLabel = show.embedUrl
+          ? (isFa ? 'فید زنده Acast' : 'Acast Live Feed')
+          : (fmtDigits(showEps.length, isFa) + (isFa ? ' اپیزود' : ' episodes'));
         return (
           '<button type="button" class="podcast-show-tab' + (isSel ? ' is-selected' : '') + '" data-pod-show="' + esc(show.id) + '">' +
           '<img src="' + esc(assetUrl(show.coverUrl)) + '" alt="' + esc(isFa ? show.title : show.titleEn) + '" referrerpolicy="no-referrer" class="podcast-show-cover" />' +
           '<div style="min-width:0;flex:1;">' +
           '<div class="font-mono-tabular" style="font-size:11px;color:#999;">' +
-          fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + ' · ' + fmtDigits(showEps.length, isFa) + (isFa ? ' اپیزود' : ' episodes') +
+          fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + ' · ' + countOrEmbedLabel +
           '</div>' +
           '<div style="font-size:16px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + esc(isFa ? show.title : show.titleEn) + '</div>' +
           '<div style="font-size:11px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + esc(isFa ? show.tagline : show.taglineEn) + '</div>' +
@@ -972,7 +982,10 @@
       }).join('');
 
       var deckBodyHtml = '';
-      if (activeEp) {
+      if (activeShow.embedUrl) {
+        deckBodyHtml =
+          '<iframe title="' + esc(isFa ? activeShow.title : activeShow.titleEn) + '" src="' + esc(activeShow.embedUrl) + '" frameborder="0" width="100%" height="630px" allow="autoplay; clipboard-write; encrypted-media" style="width:100%;height:630px;border:0;display:block;background:#0c0c10;" loading="lazy"></iframe>';
+      } else if (activeEp) {
         if (activeEp.youtubeId) {
           deckBodyHtml =
             '<div class="cinema-iframe-wrap" style="border:1px solid #24242b;">' +
@@ -1076,7 +1089,15 @@
           '</div>';
       }
 
-      var queueRowsHtml = activeEps.map(function (ep, idx) {
+      var qPod = podSearchQuery.trim().toLowerCase();
+      var visibleEps = qPod
+        ? activeEps.filter(function (ep) {
+            return (ep.title + ' ' + (ep.titleEn || '') + ' ' + (ep.description || '')).toLowerCase().indexOf(qPod) !== -1;
+          })
+        : activeEps;
+
+      var queueRowsHtml = visibleEps.map(function (ep) {
+        var idx = activeEps.findIndex(function (x) { return x.id === ep.id; });
         var isEpSel = activeEp && ep.id === activeEp.id;
         var kindLabel = ep.youtubeId
           ? (isFa ? 'ویدیو یوتیوب' : 'YouTube Video')
@@ -1098,6 +1119,30 @@
         );
       }).join('');
 
+      var rightBottomHtml = activeShow.embedUrl
+        ? '<div style="padding:18px;display:flex;flex-direction:column;gap:14px;">' +
+          '<div style="display:flex;align-items:flex-start;gap:14px;">' +
+          '<img src="' + esc(assetUrl(activeShow.coverUrl)) + '" alt="' + esc(isFa ? activeShow.title : activeShow.titleEn) + '" referrerpolicy="no-referrer" style="width:76px;height:76px;object-fit:cover;border:1px solid #2c2c34;flex-shrink:0;" />' +
+          '<div style="min-width:0;">' +
+          '<div class="font-mono-tabular" style="font-size:11px;font-weight:700;color:#e7010e;margin-bottom:4px;">' + (isFa ? 'پخش‌کننده زنده Acast' : 'ACAST LIVE EMBED') + '</div>' +
+          '<p style="margin:0;font-size:13px;color:#d4d4d8;line-height:1.7;">' + esc(isFa ? activeShow.tagline : activeShow.taglineEn) + '</p>' +
+          '</div></div>' +
+          '<div style="border:1px solid #222229;background:#09090c;padding:14px;font-size:12px;color:#a4a4ae;line-height:1.75;">' +
+          (isFa
+            ? 'تمامی اپیزودهای پادکست صداستان به‌ترتیب از جدیدترین به قدیمی‌ترین در پلیر مقابل قابل مرور و پخش مستقیم هستند.'
+            : 'All Sedastan podcast episodes are listed in reverse chronological order inside the embedded Acast player.') +
+          '</div></div>'
+        : '<div class="podcast-ep-list">' +
+          '<div style="padding:8px 14px;background:#09090c;border-bottom:1px solid #1c1c23;display:flex;justify-content:space-between;font-size:11px;color:#888;" class="font-mono-tabular">' +
+          '<span>' + (isFa ? 'فهرست پخش' : 'PLAYLIST') + '</span>' +
+          '<span>' + fmtDigits(podInfo.index + 1, isFa) + ' / ' + fmtDigits(activeEps.length, isFa) + '</span>' +
+          '</div>' +
+          (activeEps.length > 15
+            ? '<div style="padding:10px;background:#0a0a0e;border-bottom:1px solid #1c1c23;"><input type="search" id="sg-pod-search" value="' + esc(podSearchQuery) + '" placeholder="' + (isFa ? 'جستجو در اپیزودهای صداستان…' : 'Filter episodes…') + '" style="width:100%;padding:7px 10px;background:#121218;border:1px solid #2a2a34;color:#fff;font-size:12px;outline:none;" /></div>'
+            : '') +
+          queueRowsHtml +
+          '</div>';
+
       return (
         '<div id="sg-podcast-desk">' +
         '<div class="podcast-show-strip">' + showTabsHtml + '</div>' +
@@ -1109,7 +1154,7 @@
         '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#aaa;text-decoration:none;" class="font-mono-tabular">RSS ↗</a>' +
         '<button type="button" id="sg-switch-to-music" class="btn" style="padding:5px 10px;font-size:11px;">' + (isFa ? 'پلیر موسیقی' : 'Music Player') + '</button>' +
         '</div></div>' +
-        '<div class="podcast-deck-body">' + deckBodyHtml + '</div>' +
+        '<div class="podcast-deck-body"' + (activeShow.embedUrl ? ' style="padding:16px;background:#08080b;"' : '') + '>' + deckBodyHtml + '</div>' +
         '</div>' +
 
         '<div class="podcast-deck-card">' +
@@ -1118,9 +1163,10 @@
         '<p style="margin:0 0 12px;font-size:12px;color:#a4a4ae;line-height:1.7;">' + esc(isFa ? activeShow.description : activeShow.descriptionEn) + '</p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
         '<a href="' + esc(activeShow.channelUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;">' + esc(isFa ? activeShow.channelLabel : activeShow.channelLabelEn) + ' ↗</a>' +
-        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">RSS Feed ↗</a>' +
+        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (activeShow.id === 'sedastan' ? 'Anchor RSS ↗' : 'RSS Feed ↗') + '</a>' +
+        (activeShow.id === 'sedastan' ? '<a href="https://t.me/SedaSetan" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (isFa ? 'تلگرام @SedaSetan ↗' : 'Telegram @SedaSetan ↗') + '</a>' : '') +
         '</div></div>' +
-        '<div class="podcast-ep-list">' + queueRowsHtml + '</div>' +
+        rightBottomHtml +
         '</div>' +
         '</div></div>'
       );
@@ -1353,11 +1399,14 @@
           podcasts.forEach(function (pod) {
             var isSelPod = activeMode === 'podcasts' && pod.id === selectedPodShowId;
             var podEps = getPodEpisodes(pod);
+            var podMetaTxt = pod.embedUrl
+              ? (isFa ? 'فید زنده Acast · پادکست' : 'Acast Live Feed · Podcast')
+              : (fmtDigits(podEps.length, isFa) + (isFa ? ' اپیزود · پادکست' : ' episodes · Podcast'));
             bottomCatalogHtml +=
               '<button type="button" class="listen-spotlight-card' + (isSelPod ? ' is-selected' : '') + '" data-pod-show="' + esc(pod.id) + '">' +
               '<img src="' + esc(assetUrl(pod.coverUrl)) + '" alt="' + esc(isFa ? pod.title : pod.titleEn) + '" referrerpolicy="no-referrer" class="listen-spotlight-thumb" />' +
               '<div style="min-width:0;flex:1;">' +
-              '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + fmtDigits(podEps.length, isFa) + (isFa ? ' اپیزود · پادکست' : ' episodes · Podcast') + '</div>' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + podMetaTxt + '</div>' +
               '<div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;">' + esc(isFa ? pod.title : pod.titleEn) + '</div>' +
               '<div style="font-size:12px;color:#999;margin-top:4px;">' + esc(isFa ? pod.tagline : pod.taglineEn) + '</div>' +
               '</div></button>';
@@ -1556,12 +1605,29 @@
           activeMode = 'podcasts';
           if (selectedPodShowId !== sid) {
             selectedPodShowId = sid;
+            podSearchQuery = '';
             loadPodcastEpisodeAudio(false);
           }
           render();
           scrollStageIfNeeded(true);
         });
       });
+
+      var podSearchEl = document.getElementById('sg-pod-search');
+      if (podSearchEl) {
+        podSearchEl.addEventListener('input', function (e) {
+          podSearchQuery = e.target.value || '';
+          var cursorPos = podSearchEl.selectionStart;
+          render();
+          var nextInput = document.getElementById('sg-pod-search');
+          if (nextInput) {
+            nextInput.focus();
+            if (typeof cursorPos === 'number') {
+              nextInput.setSelectionRange(cursorPos, cursorPos);
+            }
+          }
+        });
+      }
 
       root.querySelectorAll('[data-pod-ep]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1689,7 +1755,7 @@
           if (!info || info.episodes.length <= 1) return;
           var nextIdx = (info.index - 1 + info.episodes.length) % info.episodes.length;
           selectedPodEpByShow[info.show.id] = info.episodes[nextIdx].id;
-          loadPodcastEpisodeAudio(false);
+          loadPodcastEpisodeAudio(podIsPlaying && Boolean(info.episodes[nextIdx].audioUrl));
           render();
         });
       }
@@ -1701,7 +1767,7 @@
           if (!info || info.episodes.length <= 1) return;
           var nextIdx = (info.index + 1) % info.episodes.length;
           selectedPodEpByShow[info.show.id] = info.episodes[nextIdx].id;
-          loadPodcastEpisodeAudio(false);
+          loadPodcastEpisodeAudio(podIsPlaying && Boolean(info.episodes[nextIdx].audioUrl));
           render();
         });
       }

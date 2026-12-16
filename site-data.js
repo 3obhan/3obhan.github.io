@@ -1753,117 +1753,943 @@ window.SG_DATA = {
       "id": "sedastan",
       "title": "صداستان",
       "titleEn": "Sedastan",
-      "tagline": "صداستان صدا را می‌ستاند · شعرخوانی، دکلمه و یادداشت‌های صوتی",
-      "taglineEn": "Spoken poetry, declamations & literary audio dispatches",
-      "description": "کانال و فید شنیداری صداستان شامل دکلمه‌های شعر کلاسیک و معاصر، گفتگوها و قطعات برگزیده از آرشیو تلگرام صداستان.",
-      "descriptionEn": "Sedastan audio feed featuring classical and contemporary Persian poetry recitations, commentaries, and selected recordings.",
-      "rssUrl": "https://rss.app/feeds/0yziiV0sVcGaVsGK.xml",
-      "channelUrl": "https://t.me/s/sedasetan",
-      "channelLabel": "کانال صداستان در تلگرام",
-      "channelLabelEn": "Sedastan on Telegram",
+      "tagline": "آرشیو کامل ۱۰۳ قسمتی (Acast + Anchor) · تلگرام @SedaSetan",
+      "taglineEn": "Complete 103-Episode Archive (Acast + Anchor) · @SedaSetan",
+      "description": "مجموعه کامل پادکست و گفتارهای صوتی صداستان (ترکیب آرشیو Acast و Anchor/Spotify) شامل شعرخوانی، نقد ادبی، طنز و گفتگوها؛ به‌همراه کانال تلگرام @SedaSetan.",
+      "descriptionEn": "Complete Sedastan podcast archive combining all episodes from Acast and Anchor (Spotify for Creators), featuring poetry readings, satire, literary critiques, and conversations.",
+      "rssUrl": "https://anchor.fm/s/fde1c00/podcast/rss",
+      "channelUrl": "https://shows.acast.com/sedasetan",
+      "channelLabel": "صفحه صداستان در Acast",
+      "channelLabelEn": "Sedastan on Acast",
       "coverUrl": "./assets/covers/podcast-sedastan.jpg",
-      "sourceType": "telegram-rss",
+      "sourceType": "podcast-rss",
       "episodes": [
         {
-          "id": "sedastan-1032",
-          "title": "در مدح رضا · قصیده قاآنی",
-          "titleEn": "In Praise of Reza · Qaani Qasideh",
-          "description": "دکلمه و فایل صوتی قصیده قاآنی از مخزن صوتی گنجور در کانال صداستان.",
-          "descriptionEn": "Recitation audio of Qaani’s classical qasideh archived on Sedastan.",
-          "pubDate": "2026-12-03",
-          "link": "https://t.me/sedasetan/1032",
-          "audioUrl": "https://i.ganjoor.net/ap/41264-sa-229.mp3",
-          "telegramPost": "sedasetan/1032"
+          "id": "sedastan-103",
+          "title": "کاوشی در طنز ایران",
+          "description": "التحقیق قی حقایق الدقیق فی عصر قامپیوتر اند منجلیق یا آنانکه مسخرگی پیشه کردند تا داد خود از کهتر و مهتر بستانند. کتاب کاوشی در طنز ایران که تقریبا مهمل بود رو صداستانی کردم کمی",
+          "pubDate": "2026-12-16",
+          "link": "https://shows.acast.com/sedasetan/episodes/6b2246e5362cc5ef764cd45a",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/6b2246e5362cc5ef764cd45a/media.mp3",
+          "duration": "31:21"
         },
         {
-          "id": "sedastan-1025",
-          "title": "حکایت شیر و موش · مثنوی ایرج میرزا",
-          "titleEn": "The Lion & the Mouse · Iraj Mirza",
-          "description": "خوانش و روایت مثنوی حکایت شیر و موش سرودهٔ ایرج میرزا.",
-          "descriptionEn": "Recitation of Iraj Mirza’s fable of the Lion and the Mouse.",
-          "pubDate": "2026-11-15",
-          "link": "https://t.me/sedasetan/1025",
-          "telegramPost": "sedasetan/1025"
+          "id": "sedastan-102",
+          "title": "بهترین شعر فارسی",
+          "description": "ای سرو بلند قامت دوست وه وه که شمایلت چه نیکوست...الخ سعدی علیه السلام",
+          "pubDate": "2025-10-28",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e3a583e",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/110321198/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-9-28%2F180f0515-8973-6bad-da4e-cf833bcdb9fb.mp3",
+          "duration": "24:55"
         },
         {
-          "id": "sedastan-1024",
-          "title": "دکلمه قصیده انوری · بقا به ذات تو باقی",
-          "titleEn": "Anvari Qasideh Declamation",
-          "description": "خوانش قصیده انوری: بقا به ذات تو باقی نه ذات تو به بقاست.",
-          "descriptionEn": "Spoken declamation and commentary on a qasideh by Anvari.",
-          "pubDate": "2026-11-13",
-          "link": "https://t.me/sedasetan/1024",
-          "telegramPost": "sedasetan/1024"
+          "id": "sedastan-101",
+          "title": "زهره و منوچهر",
+          "description": "شعر زهره و منوچهر ایرج میرزا با صدای سبحان گنجی",
+          "pubDate": "2025-08-18",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e36t79o",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/106912504/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-7-18%2F405868227-44100-2-8d563d720019c.m4a",
+          "duration": "59:10"
         },
         {
-          "id": "sedastan-1023",
-          "title": "قصیده انوری · اگر محول حال جهانیان نه قضاست",
-          "titleEn": "Anvari Qasideh · Fate and Will",
-          "description": "اگر محول حال جهانیان نه قضاست / چرا مجاری احوال برخلاف رضاست.",
-          "descriptionEn": "Classical Persian qasideh recitation by Anvari.",
-          "pubDate": "2026-11-10",
-          "link": "https://t.me/sedasetan/1023",
-          "telegramPost": "sedasetan/1023"
+          "id": "sedastan-100",
+          "title": "رپفا vs رپ آمریکا",
+          "description": "پیروی حرف هیدن راجع به درک و سامان ویلسون و طنازی برنامه فولش جدل نسبتا کوتاهی شکل دادیم. جای پادکست متکا و گیتار آزی آزبورن خالی",
+          "pubDate": "2025-08-05",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/vs-e36f3ks",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/106450012/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-7-5%2F9e9a6ca1-ab5c-f7f4-94a2-4a8f020f8679.mp3",
+          "duration": "23:38"
         },
         {
-          "id": "sedastan-1022",
-          "title": "چارپاره پاییز · فخرالدین مزارعی",
-          "titleEn": "Autumn Quatrains · Fakhraddin Mazarei",
-          "description": "چارپاره پاییز سرودهٔ فخرالدین مزارعی در کانال صداستان.",
-          "descriptionEn": "Recitation of Autumn charpareh poetry by Fakhraddin Mazarei.",
-          "pubDate": "2026-11-04",
-          "link": "https://t.me/sedasetan/1022",
-          "telegramPost": "sedasetan/1022"
+          "id": "sedastan-099",
+          "title": "هزل + تورک",
+          "description": "صداستان تقدیم میکند درباره فرم، ادبیات فارسی و ادب روسیه و شعر قآنی در جواب یا استقبال قصیده سوزنی سمرقندی هزل محض",
+          "pubDate": "2025-06-03",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e33nps0",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/103589184/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-5-3%2Fd6cf9e19-1837-d99b-7062-2a691a1607f5.mp3",
+          "duration": "16:45"
         },
         {
-          "id": "sedastan-1030",
-          "title": "درباره نقد قوه حکم کانت و موسیقی بدون کلام",
-          "titleEn": "Kant’s Critique of Judgment & Instrumental Music",
-          "description": "یادداشت تحلیلی دربارهٔ نقد قوهٔ حکم امانوئل کانت، کتاب جادوی جعبه‌ای و موسیقی بی‌کلام.",
-          "descriptionEn": "Commentary referencing Immanuel Kant’s Critique of Judgment and Sobhan Ganji’s Television Magic.",
-          "pubDate": "2026-11-23",
-          "link": "https://t.me/sedasetan/1030",
-          "telegramPost": "sedasetan/1030"
+          "id": "sedastan-098",
+          "title": "چرخند",
+          "description": "دکلمهٔ شعر چرخند بخند خندهٔ یعقوب لای خندهٔ تو بخند حضرت یوسف فدای خندهٔ تو بخند گیر نده باز من نمی‌خندم که. حیف نیست نیاید صدای خندهٔ تو؟ خدای گریهٔ من گریه می‌کند آن وقت چطور رحم ندارد خدای خندهٔ تو ببین! اگر تو نخندی برای عکس بهار چه سوژه‌ای بفرستم به جای خندهٔ تو بمان نرو بنشین صبر کن همین حالا... نه... بی‌خیال... برو... نه، هوای خندهٔ تو هوای بهمن پنجاه و هفت… تقریبا به انجماد رسیده دمای خندهٔ تو زمین ادامهٔ ایتالیای هیکل توست کجا فرار کند مالنای خندهٔ تو تمام دست‌فروشان شوش می‌دانند کجا تمام شده رد پای خندهٔ تو مراقب دهنت باش قاه قاه نخند گشاد هست لب تو سوای خندهٔ تو خو خوشگله! تو نرفتی؟ هنوز اینجایی؟ نگاه کن که دل من برای خندهٔ تو چقدر جوش زده صورتش... نزن عنتر! نزن علاج یبوست دوای خندهٔ تو نخند گرگِ زلیخا سرِ به چاه انداز نخند حضرت یعقوب لای خندهٔ تو |سبحان گنجی",
+          "pubDate": "2025-05-22",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e337sic",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/103067660/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-4-22%2F44db15ef-3afa-d4d2-d98f-6dbd238cdd90.mp3",
+          "duration": "3:13"
         },
         {
-          "id": "sedastan-1027",
-          "title": "اطلاعیه مسابقه مشاعقه (۱) پاییز ۱۴۰۵",
-          "titleEn": "Moshagheh Poetry Contest (Autumn)",
-          "description": "فراخوان تکمیل قطعهٔ ایرج میرزا با داوری سبحان گنجی و سید حامد احمدی و اجرای صوتی آثار برگزیده.",
-          "descriptionEn": "First seasonal poetry competition call judged by Sobhan Ganji and Seyed Hamed Ahmadi.",
-          "pubDate": "2026-11-16",
-          "link": "https://t.me/sedasetan/1027",
-          "telegramPost": "sedasetan/1027"
+          "id": "sedastan-097",
+          "title": "میخواد ازدواج کنه؟",
+          "description": "همیشه برام سوال بوده که چطوری تصمیم میگیرن انقد کلی و بدون مصداق بگن ازدواج",
+          "pubDate": "2025-05-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e334sqd",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/102969613/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-4-21%2Fae4127ad-0c70-d7e7-801b-129e8b20db72.mp3",
+          "duration": "1:47"
         },
         {
-          "id": "sedastan-1026",
-          "title": "مسابقه شاعری صداستان · بازنویسی شعر ایرج میرزا",
-          "titleEn": "Sedastan Poetry Challenge Intro",
-          "description": "معرفی مسابقه ماهانه شاعری صداستان پیرامون بازنویسی قطعهٔ ایرج میرزا.",
-          "descriptionEn": "Introduction to the Sedastan monthly poetry competition.",
-          "pubDate": "2026-11-15",
-          "link": "https://t.me/sedasetan/1026",
-          "telegramPost": "sedasetan/1026"
+          "id": "sedastan-096",
+          "title": "ام آی د اسهول؟",
+          "description": "پادکست صداستان: صداستانی از ردیت AITA reddit ماجرای دختر ٢۶ ساله‌ای که با دوس پسرش اریک به هم زده اما...",
+          "pubDate": "2025-05-03",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e3291hr",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/102056955/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-4-3%2Fbb2d8ddf-88c0-ff5f-3b95-8722a60b723d.mp3",
+          "duration": "9:36"
         },
         {
-          "id": "sedastan-1031",
-          "title": "اپلیکیشن «هر دو» در کافه‌بازار",
-          "titleEn": "Hardo Suite on Cafe Bazaar",
-          "description": "لینک مستقیم انتشار رسمی مجموعه «هر دو» در کافه‌بازار.",
-          "descriptionEn": "Official Cafe Bazaar release notice for Hardo.",
-          "pubDate": "2026-12-02",
-          "link": "https://t.me/sedasetan/1031",
-          "telegramPost": "sedasetan/1031"
+          "id": "sedastan-095",
+          "title": "گفتگو با فیلسوف زایش ستیز",
+          "description": "بسیاری این آقا رو بدبین‌ترین فیلسوف دنیا میدونن ولی به نظر من و مادربزرگم طرف خیلی هم واقع بین تشریف داره",
+          "pubDate": "2025-04-25",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e320jnh",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/101780657/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-3-25%2F437aefd5-4111-c9f2-029c-52f61cbef516.mp3",
+          "duration": "9:37"
         },
         {
-          "id": "sedastan-1021",
-          "title": "موسیقی جهان · گزیده آرشیو صداستان",
-          "titleEn": "World Music Selection",
-          "description": "معرفی و اشتراک قطعه موسیقی جهان در آرشیو صداستان.",
-          "descriptionEn": "World music selection shared on Sedastan.",
-          "pubDate": "2026-11-03",
-          "link": "https://t.me/sedasetan/1021",
-          "telegramPost": "sedasetan/1021"
+          "id": "sedastan-094",
+          "title": "خواستگاری از دختر بیل گیتس",
+          "description": "ماجرای دو استخدام و یک خواستگاری بامزه",
+          "pubDate": "2025-04-15",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e31j96u",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/101343902/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-3-15%2F398467138-44100-2-b1acdf131ac85.m4a",
+          "duration": "2:39"
+        },
+        {
+          "id": "sedastan-093",
+          "title": "من یک ترنسکشوالم",
+          "description": "شعر من یک ترنسکشوالم از هستی محمودوند در قالب ترانه و کمی از نقد بر آن نوشته شده",
+          "pubDate": "2025-04-13",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e31fns9",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/101227849/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-3-13%2F398332425-44100-2-0d5fef15b8b21.m4a",
+          "duration": "8:28"
+        },
+        {
+          "id": "sedastan-092",
+          "title": "خایه در خایه",
+          "description": "درباره و در ادامه توییت کامران محمدخانی",
+          "pubDate": "2025-04-08",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e319p18",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/101032424/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-3-8%2F398068220-44100-2-90b8cdaac5817.m4a",
+          "duration": "5:20"
+        },
+        {
+          "id": "sedastan-091",
+          "title": "جمله احمقانه سید حسن نصرالله",
+          "description": "یه خورده بعد از مرگ سید حسن نصرالله توی اتوبان یادگار شمال با بیلبوردی مسخره رو به رو شدم اینک شرح ما وقع",
+          "pubDate": "2025-04-08",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e318r4v",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/101001823/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-3-8%2F398029022-44100-2-66114ec4b00e5.m4a",
+          "duration": "3:35"
+        },
+        {
+          "id": "sedastan-090",
+          "title": "سریال عوارض جانبی",
+          "description": "صداستان و یک چندم قسمت اول سریال ادالت سوییم انیمیشن عوارض جانبی",
+          "pubDate": "2025-04-01",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e30unhq",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/100670458/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-3-1%2F397606688-44100-2-b929246a48357.m4a",
+          "duration": "6:42"
+        },
+        {
+          "id": "sedastan-089",
+          "title": "زبان، اندیشه و پیچیدگی",
+          "description": "صداستانی از جستار محمدمهدی ابراهیمی",
+          "pubDate": "2025-03-23",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e30hij0",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/100239392/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-2-23%2Ff4fbc00f-9b20-de8e-6480-a481954a7112.mp3",
+          "duration": "6:06"
+        },
+        {
+          "id": "sedastan-088",
+          "title": "یک عاشقانهٔ بلند لعنتی",
+          "description": "دکلمه شعر و صدای سبحان گنجی یک عاشقانه‌ی بلند لعنتی : آبیِ روسری‌ات اقیانوس لاکِ زردت خورشید دست کن در موهات این یک عاشقانهٔ بلند است که هجده سال طول کشیده تا نوشته شود دست کن در موهات هات... هیهات... هی! هات! این یک عاشقانهٔ بلند لعنتی‌ است که هجده سال تمام طول کشیده تا عرض شود پس تو حق نداری به خواسته‌هایم اعتراض کنی دست کن در موهات سردر باغ معلّق کپی از ابروهات دست کن در موهات راه من! ماه من! اللّه من! آه... آه... کم جنبه نباش بیشتر داشته باش دوستم؛ کوچولو! دست کم قد خودم بوبولو! این یک عاشقانهٔ پس تو حق نداری‌ست پس اگر دستم را بردارم از میان ران‌هات و بخواهم بروی در باران وسط اتوبان بیشتر خیس شوی و کمی اخم کنی تو فقط می‌گی چشم تو که جذاب‌ترین نقطه‌ی سیارهٔ پر آب زمین ناف توئه تو که هر کی بگه خوش‌منظره منظورش اطراف توئه تو که دستت که می‌ره لای موهات حس می‌کنم حالا حالاها همین‌طور می‌مانی پیر نخواهی شد نخواهی مرد مثل آن‌ها که مردند مثل ما که می‌میریم مثل قلبم که تندتر می‌زند بیشتر که می‌رود دستت سمت موهات تو که سکسی‌تری از سکس از تن‌ها دیدنی‌تری از آبشارها از عکس‌ها‌ تو که با دوربین باید زیر نظر بگیرمت تا هر وقت می‌خندی بخندم تا هر وقت می‌رقصی برقصم و ادبیات به آن ورم باشد و فارسی به این ورم و هر وقت دستت در موهات چرخید نچرخیدن دست به دست مملکت از یادم برود تا بتوانم به هیات ربات‌ ادارات دولتی در انتخابات آتی بشرکتم و به دست تو رای بدهم و رای‌ام را دور از سوراخ‌ مقوایی صندوق‌ها در شکاف مخملی تو زمزمه کنم و اگر به دور بعد کشید فرو×",
+          "pubDate": "2025-03-09",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2vtohc",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/99590124/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-2-9%2Fadaa93c1-b912-706d-a4aa-af19e32b7b15.mp3",
+          "duration": "3:22"
+        },
+        {
+          "id": "sedastan-087",
+          "title": "قالب جدید شعری چهارخش",
+          "description": "اخیرا حامد احمدی قالب تازه‌ای به شعر فارسی اضافه کرده. این صداستانی در معرفی این قالب تازه‌ست",
+          "pubDate": "2025-02-28",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2vhduj",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/99186067/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-28%2F395735194-44100-2-17692d9d680a1.m4a",
+          "duration": "5:28"
+        },
+        {
+          "id": "sedastan-086",
+          "title": "قلب مادر",
+          "description": "شعر ایرج میرزا باز/فارسی‌سرایی شعری آلمانی‌ست. اگر خواستید اختلالات روانی موانی سه شخصیت این قطعه‌ی احساسات‌برانگیز را بکوبید به مملکت خودمان تنها بند نکنید پلیز موزیک بکگراند تنظیم دودوک و سنتور محورانه‌ا‌ی‌ست مر اثر سترگ گروه بزرگ آناتما یعنی مهتاب پاریسی",
+          "pubDate": "2025-02-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2v5ptt",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/98805117/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-21%2F395261733-44100-2-869e5845163aa.m4a",
+          "duration": "3:38"
+        },
+        {
+          "id": "sedastan-085",
+          "title": "قرعه کشی زمان شاه",
+          "description": "از مادربزرگ راجع به قرعه کشی های کالاهای ایرانی صداستانی کردم",
+          "pubDate": "2025-02-02",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2uaif2",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/97912738/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-2%2Fcd3da1d9-291d-1376-eda6-0ac911f33c73.mp3",
+          "duration": "3:27"
+        },
+        {
+          "id": "sedastan-084",
+          "title": "جیغ بنفش دازاین",
+          "description": "از یک مجموعه فکاهی چاپ شده در شهریور ١٣٣۵ چند شعر طنز خوندم تا رسیدم به یکی که خطاب به شاعران نوسرا بود و باعث شد توضیحاتی بدم درباره وظیفه شاعر و اندیشمند و... هوشنگ ایرانی، هایدگر، خیام، شاملو، سید حامد احمدی و...",
+          "pubDate": "2025-01-16",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2tjm1a",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/97162730/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-0-16%2Fcdf22d30-0490-227f-c569-23fe02252adc.mp3",
+          "duration": "10:59"
+        },
+        {
+          "id": "sedastan-083",
+          "title": "از پروین",
+          "description": "پروین اعتصامی اگه فقط ٣۴ سال عمر نکرده بود هم باز باید بابت داشتن قدرتی در حد و حدود انوری برای ترکیب نظم و تشخص و دیالوگ براش کلاه از سر برداشت",
+          "pubDate": "2025-01-01",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2suarm",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/96463158/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-11-31%2Fd96c542f-5361-3924-f71e-753cab7a8507.mp3",
+          "duration": "9:04"
+        },
+        {
+          "id": "sedastan-082",
+          "title": "مهران خدری در تنهایی",
+          "description": "باخبر شدم مهران خدری که ازش قصیده ی عالی ایران‌نامه رو هم خونده بودیم اینجا دستگیر شده. خیلی زور داره اگه چون شعر نوشته دستگیرش کرده باشن. \"این روزگار بیمار گرگ نر است و انگار اصرار دارد انگار ماده‌غزال باشیم\"",
+          "pubDate": "2024-12-12",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2s8n9r",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/95755003/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-11-12%2F391463555-44100-2-1832b23cacb3b.m4a",
+          "duration": "2:27"
+        },
+        {
+          "id": "sedastan-081",
+          "title": "از شعر و دانیال مرتضوی",
+          "description": "بعد از توضیح و تبیین بیشتر نظرم درباره شعر نبودن متن‌های منثور به معرفی دانیال مرتضوی پرداختیم با خواندن اشعارش در صفحه تلگرامش",
+          "pubDate": "2024-12-01",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2rnbi6",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/95185926/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-11-1%2F0d7b3e6b-a08c-879e-1cf3-0e7cf0338e18.mp3",
+          "duration": "27:27"
+        },
+        {
+          "id": "sedastan-080",
+          "title": "دوئت مثبت ١٨ بداهه",
+          "description": "از شروط لازم برای هنرمندی بلکه هم اولین شرط هنرمند هر هنری شدن پررو بودنه",
+          "pubDate": "2024-11-08",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2qn5kl",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/94131285/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-10-8%2F564793f8-00d0-b62d-430d-3fa2ededa580.mp3",
+          "duration": "8:06"
+        },
+        {
+          "id": "sedastan-079",
+          "title": "دکتر حمیدی چه می‌گويد",
+          "description": "بازخوانی شعر ایران چه می‌گوید از مهدی حمیدی شیرازی و نگاهی به قصیده دوم مارس ضمن شرح توضیحاتی پیرامون مدرنیته و اثر مدرن",
+          "pubDate": "2024-10-28",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2q8tcf",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/93664079/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-9-28%2F977044f2-3f75-be98-e0ea-18b410d0a6c8.mp3",
+          "duration": "13:12"
+        },
+        {
+          "id": "sedastan-078",
+          "title": "اولین غزل پست مدرن",
+          "description": "مهدی حمیدی شیرازی شعر \"پشت رادیو \" رو ١٣٠٠ شمسی نوشته و علاوه بر ارزش فرمی بلحاظ تاریخی هم کار ارزشمندی به حساب میاد. به هر حال علاوه بر بازتاب پخش رادیویی مجلس اون موقع گزارش حقیقتا دقیق و نسبتا شاعرانه‌ای داده و نتیجه‌گیری خیلی خوبی کرده",
+          "pubDate": "2024-10-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2pvkon",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/93360343/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-9-21%2Fde04dddf-00a1-603d-9ecf-bffe9437ead8.mp3",
+          "duration": "2:22"
+        },
+        {
+          "id": "sedastan-077",
+          "title": "از صیغه تا خودارضایی",
+          "description": "این قسمت پادکست صداستان شامل سه بخش مجزاست که هر کدام جداگانه پیشتر در کانال تلگرام صداستان منتشر شده‌اند. نخست صحبت‌هایی از سپیده که مشغول تبلیغ کردن به قول خودش امر مقدس صیغه س بخش وسط صدا و ادای یه آدم خوش‌ذوقه که به اسم مهد کودک لاله پخش شده بوده و بخش آخر توصیه‌های نیمه طنز نصفه جد یه آقای خوش‌فکره",
+          "pubDate": "2024-10-11",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2phh7q",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/92897978/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-9-11%2F387927796-44100-2-301740ad248ad.m4a",
+          "duration": "5:14"
+        },
+        {
+          "id": "sedastan-076",
+          "title": "در ستایش فرهنگ هلاکویی",
+          "description": "جملات قصار از دکتر هلاکویی، جکسون براون، صادق هدایت و دیگران تعریف علمی عشق",
+          "pubDate": "2024-10-05",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2p8l35",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/92607013/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-9-5%2F164113ab-6896-006a-bf23-8d42dd1d8ed9.mp3",
+          "duration": "24:49"
+        },
+        {
+          "id": "sedastan-075",
+          "title": "شرط باخت باخت",
+          "description": "داستان کوتاهی از نازلی گلچهره حسینی",
+          "pubDate": "2024-10-01",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2omovo",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/92021176/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-8-22%2F1497c959-19c0-43d2-05f8-d5aeb1e878ad.mp3",
+          "duration": "21:48"
+        },
+        {
+          "id": "sedastan-074",
+          "title": "قضاوت در رستوران",
+          "description": "تو رستوران بودم و میز کناری که یه زن و مرد چهل ساله بودن عین تینیجرا داشتن لاس می‌زدن...",
+          "pubDate": "2024-08-10",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2n1okf",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/90284111/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-7-10%2Fb0e2876f-b6cb-f1f1-a957-c7186312c473.mp3",
+          "duration": "1:58"
+        },
+        {
+          "id": "sedastan-073",
+          "title": "مکالمه تلفنی با کیش",
+          "description": "جای خالی یار، بوی نای رفاقت، ادبیات، شعر، زندگی و بیشتر",
+          "pubDate": "2024-07-25",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2me265",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/89638533/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-6-25%2F7d64e760-e06b-f6d5-4b99-34b44ac85954.mp3",
+          "duration": "6:09"
+        },
+        {
+          "id": "sedastan-072",
+          "title": "نه فردوسیست نه طوسی",
+          "description": "نه مرغان غاز پنداران کم دقت... تاثیر مواجهه با مقایسه دو شاعر معاصر و کلاسیک. فردوسی و اخوان",
+          "pubDate": "2024-06-28",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2lec42",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/88600130/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-5-28%2F381936797-44100-1-17bfb73c89061.mp3",
+          "duration": "2:19"
+        },
+        {
+          "id": "sedastan-071",
+          "title": "درباره مینی سریال اریک",
+          "description": "یه کم روی موتور و بعدش درباره اریک حرفیدم بعدا مفصل تر می یوتوبم",
+          "pubDate": "2024-06-05",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2khcll",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/87650421/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-5-5%2F379810781-48000-1-680be52b55c01.m4a",
+          "duration": "5:24"
+        },
+        {
+          "id": "sedastan-070",
+          "title": "آیا پسرها از دخترها سواستفاده می‌کنند؟",
+          "description": "پستی از اینستاگرام خانوم مهشید ابارشی",
+          "pubDate": "2024-05-30",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2k9efo",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/87390136/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-4-30%2F379201523-48000-1-d42fd112ecf5f.mp3",
+          "duration": "2:54"
+        },
+        {
+          "id": "sedastan-069",
+          "title": "شعر روژین",
+          "description": "‎چطور تنگ‌دلی خواسته برای روژین؟ ‎چرا؟ شعور ندارد مگر خدای روژین؟ ‎نهاده باشد اگر خالقی به خلقی وقع ‎نهاده است خدای روژین برای روژین ‎حجاب دارد و دل را به جلوه آب کند ‎نعوذ بالله از جلوه‌ملوه‌های روژین ‎خداش هر که بنایم نهاد خیر دهاد ‎بنا نهاد مرا تا نهم بنای روژین ‎خدا به شخصه هلش می‌دهد به سمت بهشت ‎نماز هر که گزارد به اقتدای روژین ‎دو نیمه شب دارد در دو چشم و پیدا نیست ‎نه ابتدای روژین و نه انتهای روژین ‎به فارسی و به مهجوری‌اش عنایت داشت ‎گذاشت هر که بر او نام آشنای روژین ‎«رو»اش ممدّ حیات است و «ژین» مفرّح ذات ‎هوای نفس و نفس نیست جز هوای روژین ‎چگونه با دلی آرام و مطمئن می‌مرد ‎نمی‌شنید اگر هایده صدای روژین ‎خوشا به حال خوش هر که گوش بسپارد ‎به آه و واه روژین حین های و وای روژین ‎زمین ادامه‌ی ایتالیای چکمه‌ی اوست ‎ببین کجای جهان می‌شود کجای روژین ‎به گردن دهنم ماند بردن نامش ‎به دوش پای من افتاد تا که پای روژین ‎به بند تخت کشم تا سرین سفتش را ‎به باد بوسه بگیرم تن رهای روژین ‎چنین سرینی اگر این چنین روژینی داشت ‎چرا نکرده کسی پیش از این ثنای روژین ‎ردیف نیست ردیفی به جز روژین؛ حتی ‎نمی‌شود بگذاری روژان به جای روژین ‎اگر مهاجرتش جور با دعا شده کن ‎خدا دعای مرا قاطی دعای روژین ‎تورنتو تهران باشد کبک شمال شود ‎زمین همیشه بگردد به اقتضای روژین ‎دو آرزوست مرا که فقط یکیست محال ‎روژین سرین شود و من شوم فدای سرین ببخشید روژین× (سبحان گنجی)",
+          "pubDate": "2024-05-04",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2j8kge",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/86314958/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-4-4%2F376553537-44100-2-1d6c46c979cd5.m4a",
+          "duration": "2:52"
+        },
+        {
+          "id": "sedastan-068",
+          "title": "سوزنی در آتش",
+          "description": "صدا رو این سری از شعر جناب سوزنی ستاندم قصیده آتیشنی با این آغاز: منم منم زده در دل ز عشق یار آتش",
+          "pubDate": "2024-04-23",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2ioho1",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/85787841/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-3-23%2F375266069-44100-2-4eb7cedbd0458.mp3",
+          "duration": "6:49"
+        },
+        {
+          "id": "sedastan-067",
+          "title": "آهنگ بهمن دول - بهمنی هزار ماشالله",
+          "description": "گل آتیش رو توتون‌هاته... تاثیرات برند سیگار بهمن که با اسم‌های دیگری از جمله بهمن کوچیک و بهمن دولی و بهمن دودول و... هم شناخته می‌شه روی هنروران فارسی‌زبان باید به طور گسترده بررسی شه. فعلا برای مقدمه شما اینو داشته باشید",
+          "pubDate": "2024-04-22",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/--e2in7qd",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/85744909/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-3-22%2F375156936-44100-1-e5c888e8e2a0e.m4a",
+          "duration": "2:09"
+        },
+        {
+          "id": "sedastan-066",
+          "title": "ایران نامه",
+          "description": "مهران رو اشتباهی گفته‌م مهرداد. کشت جمهوری اسلامی ایران ما را... چه نامه‌ای نوشته میم خ در استقبال از الف الف به به",
+          "pubDate": "2024-04-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2ilou4",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/85696900/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-3-21%2F375033432-44100-1-2e7aab8ea3ab5.mp3",
+          "duration": "11:47"
+        },
+        {
+          "id": "sedastan-065",
+          "title": "شبیه چشم تو نیست",
+          "description": "‎چقدر چشم (الهی) شبیه چشم تو نیست ‎چه چشم‌های سیاهی شبیه چشم تو نیست ‎نمی‌شود که تو را دید و رد شد و ننشست ‎کدام لنگرگاهی شبیه چشم تو نیست؟ ‎بریده باد دماغ هر آدم گیجی ‎که بو نبرده گناهی شبیه چشم تو نیست ‎مدام بیشتر از قبل در تو غرق‌ترم ‎چه چاه و چاله و چاهی شبیه چشم تو نیست ‎نه مثل ناظم خط‌کش‌کُش است زل زدنت ‎نه امتحان شفاهی شبیه چشم تو نیست ‎شبیه چشم تو هر که کشید هر چه‌ نشد ‎کجای کاغذ کاهی شبیه چشم تو نیست ‎هنوز عاشق تو... نه... هنوز نه... نشدم ‎هنوز هیچ نگاهی شبیه چشم تو نیست ‎نخوان! نکش! ننویس! اعتنا نکن به خودت ‎بخواب! چشم تو گاهی شبیه چشم تو نیست *** ‎شعر و صدای سبحان گنجی",
+          "pubDate": "2024-04-18",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2ij5jr",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/85611579/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-3-18%2F374808087-44100-2-b85c457c9fb0c.mp3",
+          "duration": "1:49"
+        },
+        {
+          "id": "sedastan-064",
+          "title": "ای مرز پرگهر در دو نسخه",
+          "description": "شعر کوتاهی از سبحان گنجی متاثر از شعر بلندی از فروغ فرخزاد",
+          "pubDate": "2024-04-05",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2i1a4e",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/85026382/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-3-5%2F373353229-44100-1-4baa6c2c399f.mp3",
+          "duration": "8:24"
+        },
+        {
+          "id": "sedastan-063",
+          "title": "از مجید نفیسی",
+          "description": "شانسی به شاعری برخوردیم که گویا توی طلا در مس هم ذکر شعرش رفته",
+          "pubDate": "2024-04-02",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2ht3vh",
+          "audioUrl": "https://anchor.fm/s/fde1c00/podcast/play/84889009/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-3-2%2F373031398-44100-1-170212775a452.mp3",
+          "duration": "21:21"
+        },
+        {
+          "id": "sedastan-062",
+          "title": "تمایلات مریم جعفری آذرمانی و انتشارات مهری",
+          "description": "چند شعر از کتاب تمایلات خانوم جعفری خوندم و درباره مسئله نشر کتاب و چند چیز نسبتا مربوط دیگه هم حرف زدم",
+          "pubDate": "2024-03-03",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2gjbnq",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/576d1765-995c-4027-9496-e1f804199016/media.mp3",
+          "duration": "21:43"
+        },
+        {
+          "id": "sedastan-061",
+          "title": "از علی حسینی",
+          "description": "کمی از علی حسینی ملک آباد و کتاب شعر او و صفحه تلگرام آموزش عروض او",
+          "pubDate": "2024-02-14",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2fptik",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/b3c379e4-d489-4bdd-9c2b-c3ac3c96451c/media.mp3",
+          "duration": "14:37"
+        },
+        {
+          "id": "sedastan-060",
+          "title": "سوال عکس پنجاه سالگی",
+          "description": "از چند تا ادم ٢٠ تا ٣٠ ساله پرسیدم عکس ۵٠ سالگیشونو شرح بدن",
+          "pubDate": "2024-02-14",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2foqoc",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/9aca5312-303d-42e0-a9fe-50cf0ce30a47/media.mp3",
+          "duration": "2:53"
+        },
+        {
+          "id": "sedastan-059",
+          "title": "مصاحبه سبحان گنجی با امیر شهداد",
+          "description": "لایو ایسنتاگرام انتشارات ناکجا با نویسنده کتاب فیس‌بوک پیرامون رمانش",
+          "pubDate": "2024-01-23",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2erftg",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/160005bf-260e-420c-a21c-97563149a5eb/media.mp3",
+          "duration": "1:10:31"
+        },
+        {
+          "id": "sedastan-058",
+          "title": "اگر ز گور به جایی دری نباشد چه",
+          "description": "نقد سرپایی غزلی از حسین جنتی",
+          "pubDate": "2024-01-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2enfbs",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/d98ddadf-0a7a-4ff8-8076-0a125578e900/media.mp3",
+          "duration": "5:58"
+        },
+        {
+          "id": "sedastan-057",
+          "title": "ابتذال مرجعیت شیعه",
+          "description": "صداستانی از کتاب ابتذال مرجعیت شیعه با زیرعنوان استیضاح مرجعیت مقام رهبری نوشته‌ی شاگرد جناب حسینعلی منتظری، آقای محسن کدیور",
+          "pubDate": "2023-12-02",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2cn2bs",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/b582f0ab-1c31-47db-a27d-ca0c77f20cf1/media.mp3",
+          "duration": "1:11:28"
+        },
+        {
+          "id": "sedastan-056",
+          "title": "برای ایستاده‌میر",
+          "description": "قصیده‌ی سید حامد احمدی برای میرحسین موسوی. عکس مسیر باد و علی‌رغم روزگار...",
+          "pubDate": "2023-11-02",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2bcj36",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/0e38fb65-0ec0-4bce-a268-2700cad13369/media.mp3",
+          "duration": "12:46"
+        },
+        {
+          "id": "sedastan-055",
+          "title": "فراکیر",
+          "description": "ماجرای موزون اون جوون جون از کون در اومده و آلت تناسلی فهیمش",
+          "pubDate": "2023-10-24",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2avsg3",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/11ad0713-d713-4439-9e3e-b68be710a7c4/media.mp3",
+          "duration": "5:47"
+        },
+        {
+          "id": "sedastan-054",
+          "title": "فخرالدین مزارعی - بهترین شعرهای بهترین شاعرهای معاصر",
+          "description": "معرفی فخرالدین مزارعی توسط شعرهایش با شعرخوانی سید حامد احمدی",
+          "pubDate": "2023-09-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/--e29kaj0",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/9b4bf7b5-10db-4750-80ce-f1eb700d711b/media.mp3",
+          "duration": "59:09"
+        },
+        {
+          "id": "sedastan-053",
+          "title": "نتفلیکس نو دد تو می",
+          "description": "درباره شبکه‌ی محترم نتفلیکس به طور کلی و سریال Dead To Me به شکل اختصاصی",
+          "pubDate": "2023-09-20",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e29hoe7",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/b63fac00-454d-47ba-9d62-9437f843bf4f/media.mp3",
+          "duration": "6:09"
+        },
+        {
+          "id": "sedastan-052",
+          "title": "صداستانی‌های اواخر مرداد ١۴٠٢",
+          "description": "رمان کوتاه سایه لیلی، دفتر دانایی و داد و سینگل ترک مانیفست مرد پلاستیکی",
+          "pubDate": "2023-08-17",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e286tso",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/3a717e99-1e21-4dfd-b0dc-8818d1a4b2f9/media.mp3",
+          "duration": "2:35"
+        },
+        {
+          "id": "sedastan-051",
+          "title": "پیرامون دوباره‌نویسی رمان فیس‌بوک",
+          "description": "رمان پست‌مدرن فیس‌بوک را ٢٠١٠ نوشتم و ٢٠١٣ توسط انتشارات ناکجا در پاریس منتشر شد. ٢٠٢٣ بازنویسی‌اش کردم. تغییرات به حدی شد که نامی تازه بر آن نهم. آ فاحشه‌ست؛ شما چطور؟",
+          "pubDate": "2023-07-22",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e278ea9",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/726fdad0-3288-4226-bc69-ff4fad47fc95/media.mp3",
+          "duration": "15:25"
+        },
+        {
+          "id": "sedastan-050",
+          "title": "آیا شعر سپید شعر است؟",
+          "description": "در این شماره به بهانه‌ی کتاب ازازیل شاهین نجفی ضمن صداستانی از خود کتاب به سراغ پاسخ به یکی از سوال‌های مهم ادبیات رفته‌ام",
+          "pubDate": "2023-06-29",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e26b1ju",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/967b2846-eab8-4970-ba9a-def4bfdf7f06/media.mp3",
+          "duration": "54:59"
+        },
+        {
+          "id": "sedastan-049",
+          "title": "نمونه‌های هزل عبید",
+          "description": "به لطف حضرت استاد، شایر الادبا دکتر حسین کیا مشغول عبیدخوانی از نسخه خطی مجلس شورای ملی (لطائف و تادیب‌الانسوان) بودیم که حیف‌مان آمد دست کم این آخرشو در بند خاطره نکنیم",
+          "pubDate": "2023-06-13",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e25mhde",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/703df0c5-b842-4687-a711-adb4a1b17367/media.mp3",
+          "duration": "10:01"
+        },
+        {
+          "id": "sedastan-048",
+          "title": "چند شعر از مجموعه‌ی شباهت و تریلر آلبوم جدید خستگی",
+          "description": "مجموعه‌ی شباهت سال ١٣٨٩ در کتابناک منتشر شد. مینی آلبوم خستگی ١۶ خرداد ریلیز می‌شود",
+          "pubDate": "2023-05-19",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e24buur",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/f760a784-783b-4e0a-a594-035a3394c52c/media.mp3",
+          "duration": "11:40"
+        },
+        {
+          "id": "sedastan-047",
+          "title": "امتناع تفکر در فرهنگ دینی - قسمت اول",
+          "description": "کمی از نویسنده‌ی این کتاب معرکه و به واقع فلسفی، آرامش دوستدار. کمی از اندیشه‌ی خیام و کمتر از حافظ. به زودی ادامه‌ش رو اپلود میکنم",
+          "pubDate": "2023-05-04",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/--e23fon9",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/cea74113-fe6b-46fd-8977-e75fed3deae1/media.mp3",
+          "duration": "22:58"
+        },
+        {
+          "id": "sedastan-046",
+          "title": "ابتدای انتهای کیومرث پوراحمد",
+          "description": "چند صفحه نخست رمان کیومرث پوراحمد، همه ما شریک جرم هستیم که با نام مستعار حمید حامد در لندن در ١۴٠٠ انتشار یافته بود و پس از مرگ/قتل او نشر مهری نام واقعی نویسنده را فاش کرد",
+          "pubDate": "2023-04-26",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e231rkt",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/f3778f5b-6e77-4af7-890c-5ac328b85a87/media.mp3",
+          "duration": "25:27"
+        },
+        {
+          "id": "sedastan-045",
+          "title": "بکارت و شیخ الاسلام",
+          "description": "مثنوی طنز و انتقادی هادی خرسندی بطور کامل. الا ای شیخ جویای بکارت به لای پای دخترها چه کارت",
+          "pubDate": "2023-04-08",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e2215jl",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/a509f396-3866-4715-b3ce-42b9f89ade3d/media.mp3",
+          "duration": "8:21"
+        },
+        {
+          "id": "sedastan-044",
+          "title": "دکلمه‌ی شعر سترون",
+          "description": "چهارپاره‌ی دوم از کتاب لای پای پاندا گزیده شعرهای سبحان گنجیخاک دنیا سترون است؛ فقطرد شخم مرا ملخ زده استمثل یک برّه‌ی برنزه‌ شدهوسط گله‌ای که یخ زده استمثل یک وال خوش‌قواره‌ی خیسبین شن‌های داغ هرمزگانمثل لب‌های ریز هنگامهلای دندان تیز هرمزخاناحتمالا زیاد مسخره‌اممثل بوزینه‌های آرادانیا دروغ است بودنم خیلیمثل تمساح‌های آباداناحتمالا اضافی‌ام انگارمثل بعضی قصاید سعدییا عجیب و غریب و بی‌ربطممثل ابیات مضحک بعدیحکم: اعدام روی کنده‌ی سروجرم: کالبدشکافی کیوی.صلح یعنی چک و لگد خوردناز گزارش‌گر پرس‌تی‌وی... در همین حال و روز بودم کهبی حساب و کتاب برگشتیمثل این چند ساله‌ی داروینمثل آن چند ساله‌ی دشتیاز زمانی که می‌شناختمتآدم تخس بی خودی بودیهیچ فرقی نکرده هیچ کجاتبه خیالت پخی شدی؟ بودی!بعد صد سال آمدی چه کنی؟آمدی تا مرا نجات دهی؟ تا خطاهام را به روم آری؟ آمدی شرح واضحات دهی؟گفتی از این به بعد غصه نخورنوش‌ها هست از پس هر نیشاول هفته می‌رویم شمالآخر هفته هم جزیره‌ی کیشمات ماتم شمال و کیش کجاست؟ بر نمی‌آید از کسی کاریمثله‌ام کرده‌اند و می‌ترسمبعدها هم نیاد مختاریچند وقتی‌ست مطمئن شده‌امحرف مفت و حساب هر دو بد استآدمیزاد فکر و حرفش نیستآدمیزاد آنچه می‌کند است",
+          "pubDate": "2023-04-02",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e21k2rp",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/090179e3-c9ef-48a6-a27a-a34f4647354f/media.mp3",
+          "duration": "1:56"
+        },
+        {
+          "id": "sedastan-043",
+          "title": "امروز نیست بودیم؛ فردا محال باشيم",
+          "description": "غزل روال شعر و صدای سبحان گنجی",
+          "pubDate": "2023-03-28",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e219bqn",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/2da29924-7f42-4abc-826c-2b013c6facfa/media.mp3",
+          "duration": "1:17"
+        },
+        {
+          "id": "sedastan-042",
+          "title": "رپ بتل با هادی خرسندی",
+          "description": "اجراها یه تیک بود انتخاب شعر و بیت هم تقریبا مقدر شده",
+          "pubDate": "2023-03-18",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e20lsf9",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/63309446-0624-4642-b9c0-5d762c007ac5/media.mp3",
+          "duration": "4:28"
+        },
+        {
+          "id": "sedastan-041",
+          "title": "نمونه‌های دوتابیتی",
+          "description": "از کتاب لای پای پاندا آخرین مجموعه شعر سبحان گنجی (برای دانلود به رایگان در کتابخانه‌های اپل و گوگل موجود است. برای تهیه‌ی نسخه‌ی چاپی یا حمایت از نویسنده می‌توانید به آمازون یا لولو مراجعه کنید)",
+          "pubDate": "2023-03-16",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e20i15n",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/6a8ac767-ba1f-428e-8f15-362a67a23ad2/media.mp3",
+          "duration": "7:20"
+        },
+        {
+          "id": "sedastan-040",
+          "title": "چند غزل از سبحان گنجی",
+          "description": "‫برای من که سرم کارگاه مس‌کوبی‌ست‬‫صدای تو سند سردخانه‌ای چوبی‌ست‬‫ولی فقیه تن تازه‌ات نمی‌داند‬‫سپور پیر تنم عضو حزب خون‌روبی‌ست‬‫چه هیچ تو چه همه‌ چیز هر که غیر از تو‬‫بدی تمامِ به جز تو، تمام تو خوبی‌ست‬‫صلابت کف کفشت ضمانت صلح است‬‫و شال‌گردنت آویز حکم مکتوبی‌ست‬‫که قانعم کرده جز تو هیچ چیز جهان‬‫نمی‌تواند ثابت کند چه آشوبی‌ست‬‫کجای شب‌کده‌ی ما هواش مطلوب است‬‫که روزنامه نوشته هوای مطلوبی‌ست؟‬‫دلم گرفته نپرس از کجا نپرس از کی‬‫دلم گرفته. همین‬‫×××‬‫ناف لبت را کنده‌اند از بیخ با نه‬‫تاریخ همراه است با این ماجرا؛ نه؟‬‫می‌بینمت، می‌خواهمت، می‌بوسمت، می‬‫پرسم که آیا دوست داری باز... یا... نه؟‬‫با هم دوباره...؟ -نه! چرا؟ انگار... شاید‬‫شاید... شبیهِ... مثلِ... اصلا... خب... چرا نه؟‬‫حتی خدا را می‌شود راضی به من کرد‬‫حتی خدا را می‌شود اما تو را نه‬‫باید نوارِ قلب من را دیده باشی‬‫باید نوارِ قلب من را دید تا... نه‬‫با قلب من بازی بکن ای خوب... این قلب‬‫خیلی لری‌اش می‌شود مال شمانه‬‫دهلیز در دهلیز می‌خواهم لبت را‬‫رگ تا رگش را... قرمزی‌اش را... بیا نه‬‫را بین دست و سینه‌ات تقسیم کن؛ من‬‫من دوستت دارم. تو دشمن باش با نه‬‫×××‬‫ببر ببر ببرم. تا خودت ببر. مرسی‬‫فرو کن‌ام به خودت کلّه تا کمر. مرسی‬‫و قلّه‌های تنت را به فتح راضی کن‬‫و راضی‌ام کن از این فتح پر خطر. مرسی‬‫از این که بی تو به جایی نمی‌رسم ممنون‬‫از این که با تو به تو می‌کنم سفر مرسی‬‫تمام کودکی‌ات را شروع کن با من‬‫دوباره بچّه شو و بی هوا بپر. مرسی‬‫شبیه‌تر به خودم می‌شوم تو که باشی‬‫مرا شبیه خودت کن. شبیه‌تر. مرسی‬‫نخواب این همه حیف است چشم وحشی تو‬‫که رام پلک تو باشد مژه‌دمر! مرسی‬‫و وقت آینه‌ات را تلف نکن لطفا‬‫تلف نکن یعنی که نده هدر. مرسی‬‫×××‬‫چشم تو شاهکار اساطیر رومی است؟‬‫یا کار دست آینه‌سازان بومی است؟‬‫امکان ندارد این که فقط یک خدا تو را...‬‫تعداد خالقان تن تو نجومی است‬‫چون عقل شرح محشری‌ات را نمی‌دهد‬‫هر عاقلی که عاشق تو شد هیومی است‬‫هر شب تن برهنه‌ات از قبل بهتر است‬‫جنس تن برهنه‌ات انگار مومی است‬‫انگشت‌های ما که حریفت نمی‌شوند‬‫بازیِّ تیم دست ظریفت هجومی است‬‫این روزها همه به تو وصل‌اند؛ تو چطور؟‬‫ابریشمی‌ست شمع لبت یا...‬‫[هی غر نزن که لیلی و شیرین نمی‌شوم‬‫عشق است؛ عشق؛ من چه کنم خب؟ عمومی است]‬‫×××‬‫با لطف به پای ثابت غم، خرما‬‫بگذار کنار میم ِماتم خرما‬‫این‌طور نخواه هر چه را با هر چه‬‫این‌طور نشو که هم خدا هم خرما‬‫سوغاتی چشم تو: عسل. قم: سوهان‬‫زنجان: چاقو. نجف: کفن. بم: خرما‬‫آبانِ لبت جعبه‌ی پُر خرمالو‬‫مردادِ لبم کارتنِ کم‌ خرما‬‫تصویرِ درختِ لُخت، دستی عریان‬‫سردرگمیِ حضرت مریم، خرما‬‫بر خاتم انبیا محمّد صلوات‬‫بر محور چسبناک عالم... -خرما!؟‬‫مرسی. من از این میوه بدم می‌آید‬‫میوه نه... همین... چیز... بگو... خَـ..م؟! خرما‬‫مرحوم همیشه پایه‌ی شادی بود‬‫هرچند به پای ثابت غم، خرما…‬‫×××‬‫بغل گرفته زمین را گلوله، سگ، یانگوم‬‫احاطه کرده زمان را اصولِ سگ-یانگوم‬‫تبر نزن که بیفتد ستاره‌ام بدبخت!‬‫تشر نزن که بخندم به دولِ سگ یانگوم!‬‫هزار متری قانون به عرض سگ باروت‬‫هزار ضلعی انسان به طول سگ یانگوم‬‫[- می‌شه منو ببرین کافی‌شاپ خان‌دایی؟‬‫- به شرط عمه‌کوچیکه‌ت قبوله] سگ، یانگوم:‬‫یکی به قدرتِ شمشیرِ بچه‌یانگوم، سگ‬‫یکی به قدمتِ زنجیرِ توله‌سگ، یانگوم‬‫موجهید به جرمِ قبول زن به زنا‬‫موظفید به حکم قبول سگ... یانگوم!؟‬‫چرا؟ همه‌ش دو سه ساعت نشد که ول کردم‬‫تو را و چسبیدی به چوچول سگ؟! یانگوم،‬‫گلوله، سگ، اینترنت، موبایل، ناخن‌گیر‬‫و غیره‬‫×××‬",
+          "pubDate": "2023-03-13",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e20b6gv",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/0a917f5e-e479-49fc-a665-13714aadc768/media.mp3",
+          "duration": "9:33"
+        },
+        {
+          "id": "sedastan-039",
+          "title": "برای ناجیه غلامی",
+          "description": "شعر و صدای سبحان گنجی‎برای ناجیه غلامی‎نمی‌شود اخبار تمام شبکه‌ها را بدهند تو بگویی ‎با همین گونه‌های نیمه سرخ شده ‎که ضبط شده‌ات را زنده‌تر می‌کند ‎از تمام برنامه‌های زنده‌ی دیگر‎؟‎از رنگ‌ها بنفش زیباترت می‌کند ‎و از حرف‌ها‎شین‎؛‎نمی‌شود یک بار ‎بنفش و شیک و خمار ‎به دوربین نگاه کنی ‎و بخوانی‎شب است و شاهد و شمع و شراب و شیرینی‎؟‎ها؟‎نمی‌شود؟‎نه؟ ‎نه سیل‎نه اعدام‎نه هیچ خبر دیگری‎هیچ‌کدام اگر تو بگویی‌شان دردآور نیست",
+          "pubDate": "2023-03-08",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e201n2v",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/60132aab-9cc7-4d36-9b43-293874c67b1e/media.mp3",
+          "duration": "0:49"
+        },
+        {
+          "id": "sedastan-038",
+          "title": "مقدمه‌ای بر دوتابیتی",
+          "description": "‎‫من راه اگر به حق نبرم جلق می‌زنم‬‫صابون خوب اگر نخرم جلق می‌زنم‬‫با دست‌های کم‌هنرم کار می‌کنم‬‫با دست‌های پرهنرم جلق می‌زنم×‬‎‫شبیه رخش اگر دیر می‌رسم گاهی‬‎‫مرا ببخش اگر دیر می‌رسم گاهی‬‎‫ملاک زندگی‌ام پیک برتر است بگو‬‎‫به بخش پخش اگر دیر می‌رسم گاهی×‬‎‫هر وقت که پشت میز شطرنجی پارک‬‎‫سرباز نگاه تو اسیرم شده است،‬‎‫لب‌های من و دست تو و گردن تو‬‎‫لب‌های تو و گفتن دیرم شده است×‬‎‫هوا هوای لواط است زودتر برگرد‬‎‫چقدر صبر کنم تا ببینمت نامرد؟‬‎‫کلکسیون زده‌ام با قصیده‌های فراق‬‎‫که بیت بیت مرا دولتت مصادره کرد×‬‎‫اِنَّ‌الحُسَین... ورد زبان شد نیامدی‬‎‫حتی یزید نافله‌خوان شد نیامدی‬‎‫دیگر برای آمدنت چند تا دروغ؟‬‎‫صحرای کربلا اُبُدان شد نیامدی×‬‎‫دل هر چه کهنه باز به دل ختم می‌شود‬‎‫گیسوی گیر کرده به تل ختم می‌شود‬‎‫ما هر دو کشته مرده‌ی سکسیم پس چرا‬‎‫هر بار حرف‌مان به هگل ختم می‌شود×‬‎‫برای اینکه بدانی چقدر غمگینم‬‎‫نگاه کن که چه مدت تو را نمی‌بینم‬‎‫(تمام شاعری‌ام بیت قبل بود ای دوست‬‎‫ببین چطور به آن بیت خوب می‌رینم!)×‬‎‫ردّ گه مانده روی ایرانم‬‎‫کیر خر رفته توی ایرانم‬‎‫دیگر ایران‌تان* به تخمم نیست‬‎‫*این هووی ببوی ایرانم×‬‎‫دوباره عشق دوباره کمی حقیر شدن‬‎‫دوباره ساعت سه باز ترس دیر شدن‬‎‫دوباره حدس دوباره گمان دوباره خیال‬‎‫دوباره آخر سر عاشقانه کیر شدن×‬‎‫سنگ سیاه کعبه‌ی من سنگ فندک است‬‎‫اصلا سرود ملی‌ام آهنگ فندک است‬‎‫فندک که هست زندگی‌ام رنگ زندگی‌ست‬‎‫بنزین که هست خودکشی‌ام لنگ فندک است×‬‎‫چه وقت‌ها که هدر کرده‌ام به نام زمان‬‎‫چه روزها که رساندم به شب به کام زمان‬‎‫و اشتیاق من انگار بیشتر شده است‬‎‫برای دیدنت از دیدن امام زمان×‬‎‫مسیر کنده‌ی بیل‌ام؛ زمخت و زبر و یغور‬‎‫حصیر بر تن فیل‌ام؛ زمخت و زبر و یغور ‬‎‫به شخصه عاشق هم‌جنس‌خواه‌های زن‌ام‬‎‫ولی کلفت‌سبیل‌ام؛ زمخت و زبر و یغور×‬‎‫از این ایران آش و لاش سیرم‬‎‫از این دنیای بی پاداش سیرم‬‎‫زبان فارسی را موش خورده‬‎‫من از اما اگر ای کاش سیرم×‬‎‫برای تنهایی‌ها نماز را دارم‬‎‫برای مزّه‌ی دیزی پیاز را دارم‬‎‫برای اینکه برای کسی پدر بشوم‬‎‫قوای جنسی پانصد گراز را دارم×‬‎‫اگر که زلزله آمد به بم به تخم چپم‬‎‫اگر نشد خبری باز هم به تخم چپم‬‎‫نه اینکه فرقی باشد میان چپ با راست‬‎‫اسیر وزن شدم لاجرم به تخم چپم×‬‎‫از مزّه و رنگ سس بدم می‌آید‬‎‫از بردن اسمِ کس بدم می‌آید‬‎‫کس کس کس کس کس کس کس کس کس کس‬‎‫درضمن از آندلس بدم می‌آید×‬‎‫موزونی‌ات زبانزد دکتر مظاهری‌ست‬‎‫شوریدگی‌ت اسوه‌ی شهرام ناظری‌ست‬‎‫شب‌ها به خانه‌تان که می‌آییم نیستی‬‎‫این کارهات سوژه‌ی عباس قادری‌ست×‬‎‫ذغال و سیخ و سس و باد هست؛ بال کم است‬‎‫شمال بی تو به اندازه‌ی شمال کم است‬‎‫تو مثلِ... مثلِ... تو مثلِ... چقدر خوبی تو ‬‎‫تو را شبیه چه چیزی کنم؟ مثال کم است×‬‎‫دوباره قیچیِ مرگ ارّه شد رفیق بیا‬‎‫دوباره گرگ شرف برّه شد رفیق بیا‬‎‫نه اینکه قافیه تنگ است؛ راست می‌گویم‬‎‫دلم برای تو یک ذرّه شد رفیق بیا×‬‎‫صبور می‌شوم از شوق این که می‌آیی‬‎‫جسور می‌شوم از شوق این که می‌آیی‬‎‫بیا ببین که چه برقی زده‌ست منطقه‌تان‬‎‫سپور می‌شوم از شوق این که می‌آیی×‬‎‫چهار ماه که با اضطراب خوابم برد‬‎‫سه ماه هم که به لطف شراب خوابم برد‬‎‫دو ماه هم که به عشق تو زندگی کردم‬‎‫و با مساعدت قرص خواب خوابم برد×‬‎‫مریخ میخِ تیر و زمین محو ماه بود‬‎‫حال خدای عزّ و جل افتضاح بود‬‎‫زل زد به جبرئیل... و با احترام گفت‬‎‫حق با تو بود... خلقت‌شان اشتباه بود×‬‎‫شناسنامه‌ی من برگ ازدواج ندارد‬‎‫درخت کاج به پروانه احتیاج ندارد‬‎‫(غزل نمی‌کنم این بیت خوب را که بدانی‬‎‫اگر بمیرم عجز غزل علاج ندارد)×‬",
+          "pubDate": "2023-03-06",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1vth7a",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/e303543a-e67e-4edb-a4a3-f3b8e6856803/media.mp3",
+          "duration": "46:36"
+        },
+        {
+          "id": "sedastan-037",
+          "title": "جنگ و جلق",
+          "description": "لحظات ابتدایی شکل‌گیری یک هنر شنیداری",
+          "pubDate": "2023-02-23",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1vdgni",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/73b67468-ba21-474f-a6b5-37dac64b01e0/media.mp3",
+          "duration": "6:17"
+        },
+        {
+          "id": "sedastan-036",
+          "title": "سیاوش قمیشی-گوگوش-سندی-داریوش-شهرام شب‌پره-ابی-فریدون فروغی حتی کویتی‌پور و دیگر خوانندگان خوانی",
+          "description": "متارنه یک جورهایی مدل‌ منطقی‌تر و امروزی‌تر مشاعره است که احتمالا برای طیف گسترده‌تری از مردم جذابیت دارد. صداستانی از یک سفر درون شهری با یه سری از بچه باحالای تهران",
+          "pubDate": "2023-02-22",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/--------e1vbcnp",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/6cc736eb-cd78-4b7d-95df-7c9379ecbce4/media.mp3",
+          "duration": "22:43"
+        },
+        {
+          "id": "sedastan-035",
+          "title": "از اسماعیل خوئی به عبدالکریم سروش",
+          "description": "‫سروش ِ اهرمنا! که ت مغالطت کار است: هزار گونه دروغ ات نهان به گفتار است! تو را شریف گمانیده بودم، آه، ار نه ز همسخن شدن ام با تو یاوه گو عار است. تو نیز از جنم ِ شیخی، ار چه ات هرگز به دوش بر نه عبا و به سر نه دستار است…الخ‬‫و‬‫\"عمری ست بر کناره ی دریا نشسته ام: تا آبِ رفته باز رسانم به جوی خویش.\" عبدالکریم سروش: از رهبرانِ\"انقلابِ فرهنگی\"در فرمانفرمایی ی آخوندی ای رفته با گذشتِ زمان آبروی تو! آن آبِ رفته باز نیاید به جوی تو‬‫ دنبالِ دشمن این سوی وآن سو عبث مگرد: ای خودستا! توبوده ای و بس عدوی تو...الخ‬",
+          "pubDate": "2023-02-20",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1v9a7a",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/15c0f430-540f-44af-9994-c707b25f9aeb/media.mp3",
+          "duration": "15:21"
+        },
+        {
+          "id": "sedastan-034",
+          "title": "صداستان (Trailer)",
+          "description": "اپیزود «صداستان (Trailer)» از مجموعه پادکست صداستان",
+          "pubDate": "2023-02-08",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1uldhn",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/35cc362e-1218-4fc9-8881-fe9bbf6ca597/media.mp3",
+          "duration": "0:59"
+        },
+        {
+          "id": "sedastan-033",
+          "title": "خرما خوانی، منتقد پرانی",
+          "description": "نقل خاطره شعرخوانی با علی اسداللهی عزیز و غزل خرما. شعر و صدای سبحان گنجی.با لطف به پای ثابت غم، خرمابگذار کنار میم ِماتم خرمااین‌طور نخواه هر چه را با هر چهاین‌طور نشو که هم خدا هم خرماسوغاتی چشم تو: عسل. قم: سوهانزنجان: چاقو. نجف: کفن. بم: خرماآبانِ لبت جعبه‌ی پُر خرمالومردادِ لبم کارتنِ کم‌ خرماتصویرِ درختِ لُخت، دستی عریانسردرگمیِ حضرت مریم، خرمابر خاتم انبیا محمّد صلواتبر محور چسبناک عالم... -خرما!؟مرسی. من از این میوه بدم می‌آیدمیوه نه... همین... چیز... بگو... خَـ..م؟! خرمامرحوم همیشه پایه‌ی شادی بودهرچند به پای ثابت غم، خرما...×",
+          "pubDate": "2023-02-08",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1uld6q",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/6a7c897f-2d4d-465e-826c-5d96a767d682/media.mp3",
+          "duration": "6:18"
+        },
+        {
+          "id": "sedastan-032",
+          "title": "غزل عمومی - شعر و صدای سبحان گنجی",
+          "description": "چشم تو شاهکار اساطیر رومی است؟یا کار دست آینه‌سازان بومی است؟امکان ندارد این که فقط یک خدا تو را...تعداد خالقان تن تو نجومی استچون عقل شرح محشری‌ات را نمی‌دهدهر عاقلی که عاشق تو شد هیومی استهر شب تن برهنه‌ات از قبل بهتر استجنس تن برهنه‌ات انگار مومی استانگشت‌های ما که حریفت نمی‌شوندبازیِّ تیم دست ظریفت هجومی استاین روزها همه به تو وصل‌اند؛ تو چطور؟ابریشمی‌ست شمع لبت یا...[هی غر نزن که لیلی و شیرین نمی‌شومعشق است؛ عشق؛ من چه کنم خب؟ عمومی است}",
+          "pubDate": "2023-02-06",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/--e1uilsn",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/151262bb-57d3-466e-9cc8-37dc5bb83877/media.mp3",
+          "duration": "1:33"
+        },
+        {
+          "id": "sedastan-031",
+          "title": "درباره من وکالت میدهم",
+          "description": "درباره‌ی موافقت و مخالفت پیرامون کمپین تازه به راه افتاده من وکالت میدهم حول و حوش آقای رضا پهلوی. و اندکی خواهید شنید از آلبوم در دست احداث تماما الکترونیکم",
+          "pubDate": "2023-01-23",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1tshbn",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/40c8908f-f8da-4707-9dc3-ceb76ad8e29f/media.mp3",
+          "duration": "4:41"
+        },
+        {
+          "id": "sedastan-030",
+          "title": "پیرامون داف، ابی، رپ، زبان و...و...و...",
+          "description": "صداستانی‌های این اپیزود از سلسله جستارهای شهریار خسروی با هشتگ رپ بازی در کانال تلگرامش صورت پذیرفته",
+          "pubDate": "2023-01-19",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1tnsps",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/1d0c0641-6305-488e-98f4-03bb94e7675c/media.mp3",
+          "duration": "29:53"
+        },
+        {
+          "id": "sedastan-029",
+          "title": "کلاه کلمنتیس",
+          "description": "داستان کوتاه کلاه کلمنتیس یا نامه‌های گمشده نوشته میلان کوندرا از بهترین‌های جهان ادبیات",
+          "pubDate": "2023-01-15",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1sv8fa",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/0e23d150-ef39-4323-a3e1-045c5271ebf3/media.mp3",
+          "duration": "48:19"
+        },
+        {
+          "id": "sedastan-028",
+          "title": "حرافی‌های هایکویی",
+          "description": "دارم رو ترانه‌ی هایکو سروده‌ی‌ محمد فرزاد اهنگ میذارم. یه کم درباره ش داد سخن داده م اندکی هم هایکو خونده م و خیلی هم غر مر زده م",
+          "pubDate": "2022-12-31",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1su2i1",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/3f8dd96d-0a70-4b08-904d-266cacfee5f5/media.mp3",
+          "duration": "57:09"
+        },
+        {
+          "id": "sedastan-027",
+          "title": "آرزوی محال",
+          "description": "های آزادی ای دروغ بزرگ! چهارپاره از مظاهر مصفا خوانش سبحان گنجی",
+          "pubDate": "2022-12-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1si2i6",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/7206017c-aff5-4aa3-9018-8c5a283b843e/media.mp3",
+          "duration": "7:27"
+        },
+        {
+          "id": "sedastan-026",
+          "title": "سحام نیوز خطاب به خامنه‌ای",
+          "description": "اولش فکر میکردم جالبتر باشه اما خب",
+          "pubDate": "2022-12-16",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1sc6mi",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/f662771a-baf8-4bb8-a55e-7d3367f3435f/media.mp3",
+          "duration": "7:22"
+        },
+        {
+          "id": "sedastan-025",
+          "title": "رم کرده به یک چخ چخ رمه‌تان (شعری از خدیو رفعتی)",
+          "description": "‎از بین آثاری که اغلب خالقین‌شون در روزگار فراغت بال و آسودگی خیال‌ هم همچین تخم دوزرده‌ای تولید نمی‌کردن چه برسه به وضعیت فعلی، با یه کار خوب مواجه شدم‌ حیفم اومد تنهایی بخونمش",
+          "pubDate": "2022-12-07",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1rtjcb",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/148878bc-b4e3-46b0-93ec-fec997dcc792/media.mp3",
+          "duration": "2:33"
+        },
+        {
+          "id": "sedastan-024",
+          "title": "موسیقی شعر و رپ فارسی - قسمت اول و دوم",
+          "description": "صداستانی کتاب موسیقی شعر دکتر شفیعی کدکنی بهمراه بررسی قافیه و... رپ فارس",
+          "pubDate": "2022-09-05",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/--e1ncv6c",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/6c739c96-7ea5-4a0c-80ce-704c9436f152/media.mp3",
+          "duration": "1:07:44"
+        },
+        {
+          "id": "sedastan-023",
+          "title": "عیسی نوک ممه‌ای",
+          "description": "داستانی از نیک هورنبی",
+          "pubDate": "2022-08-08",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1m7m8d",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/fbd78167-25bc-4bfe-94d7-762886f5088f/media.mp3",
+          "duration": "41:18"
+        },
+        {
+          "id": "sedastan-022",
+          "title": "جلق می‌زن که جلق خوش باشد",
+          "description": "وقت آن شد که عزم کار کنیم رسم الحاد آشکار کنیم خوانش کامل ترجیع‌بند عبید زاکانی",
+          "pubDate": "2022-07-22",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1lhvco",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/82100e18-d96a-4e69-8699-183e46d88183/media.mp3",
+          "duration": "5:41"
+        },
+        {
+          "id": "sedastan-021",
+          "title": "سه شیاد",
+          "description": "تورق کتاب سه شیاد: موسی مسیح مخمد. و اندکی درباره ی خودکشی",
+          "pubDate": "2022-06-30",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1kkuf3",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/b5dcfdf7-6f2b-464b-a985-6f7f80884b7a/media.mp3",
+          "duration": "20:57"
+        },
+        {
+          "id": "sedastan-020",
+          "title": "از داوود نعمتی",
+          "description": "شعرها و خاطراتی از داوود نعمتی شاعر توانای تکابی",
+          "pubDate": "2022-06-07",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1jl15k",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/2ea21b25-3328-4a23-b365-b81ad85006cd/media.mp3",
+          "duration": "26:19"
+        },
+        {
+          "id": "sedastan-019",
+          "title": "مصاحبه‌های کوتاه با مردان کریه",
+          "description": "مقایسه دو ترجمه از مجموعه داستان دیوید فاستر والاس",
+          "pubDate": "2022-05-24",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1iv7l6",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/852631be-8573-4682-a16f-76ed7d88f865/media.mp3",
+          "duration": "16:57"
+        },
+        {
+          "id": "sedastan-018",
+          "title": "زهره و منوچهر",
+          "description": "مثنوی بلند و شیرین ایرج میرزا",
+          "pubDate": "2022-04-28",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1hq51k",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/de4b6dd9-8b3d-4df8-85e1-3ff762b02512/media.mp3",
+          "duration": "57:53"
+        },
+        {
+          "id": "sedastan-017",
+          "title": "قطعه شعر طنز از قآنی",
+          "description": "گفتگوی پیرمرد و کودک لال و گنگ",
+          "pubDate": "2022-04-07",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1grd0c",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/f424a5b4-0da5-4db4-8cf6-f95f1ea27091/media.mp3",
+          "duration": "1:41"
+        },
+        {
+          "id": "sedastan-016",
+          "title": "سقوط و بیشتر از سقوط",
+          "description": "صداستانی از داستان کوتاه سقوط نوشته‌ی خورشید رشاد",
+          "pubDate": "2022-03-31",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1ghofv",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/d60b6fe3-9fbb-4928-8d45-91f58779999e/media.mp3",
+          "duration": "47:55"
+        },
+        {
+          "id": "sedastan-015",
+          "title": "قرائتی تازه از موسی و شبان مولوی",
+          "description": "شعر موسی و شبان ورژن هادی خرسندی",
+          "pubDate": "2022-03-18",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1fttjl",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/47030ae9-5b65-4bd2-b21a-17a98804bb6f/media.mp3",
+          "duration": "6:21"
+        },
+        {
+          "id": "sedastan-014",
+          "title": "عشق در نگاه اول",
+          "description": "(هر دو بر این باورند که حسی ناگهانی آن‌ها را به هم پیوند داده (شعری از شیمبورسکا با صداستانی ایمان پوررضا",
+          "pubDate": "2022-03-04",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1f8ggr",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/803b8a76-004b-4ee0-a9c5-a6bcc1b50015/media.mp3",
+          "duration": "2:43"
+        },
+        {
+          "id": "sedastan-013",
+          "title": "ریشه‌یابی کس‌شعر",
+          "description": "خانومی برایم نوشته بود مگر قشنگ‌ترین چیز برای شما مردها کس نیست؟ [...] به خاطر کس تن به هر جاکش‌بازی‌ای در می‌دهید [...] چرا [...] می‌گذاریدش کنار شعر تا بشود کسشعر؟ داستان کوتاه ریشه‌یابی کس‌شعر یک چنین آغازی دارد. و بی‌تردید از بهترین‌های او و ادبیات معاصر فارسی‌ست",
+          "pubDate": "2022-02-26",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1euhg9",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/5d03d4a9-112c-4a06-b8dc-7a5e0e995680/media.mp3",
+          "duration": "13:45"
+        },
+        {
+          "id": "sedastan-012",
+          "title": "وریا مظهر خوانی",
+          "description": "یک شعر و دو داستان کوتاه از وریا مظهر. به آرامی ذوب شدن قندیل‌های یخ و از صفر",
+          "pubDate": "2022-02-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1em3mt",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/cc199c17-e004-4583-a06a-26777dd82067/media.mp3",
+          "duration": "19:28"
+        },
+        {
+          "id": "sedastan-011",
+          "title": "بازخوانی زندگی وحشت‌آور آقای هدایت جبرپور در تشییع‌جنازه‌اش",
+          "description": "یکی از بهترین داستان کوتاه‌هایی که خوانده‌ام، برنده‌ی جایزه ادبی بهرام صادقی",
+          "pubDate": "2022-02-09",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1e4q2c",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/44faffa1-fda4-40b5-9716-4805d7423cd2/media.mp3",
+          "duration": "24:29"
+        },
+        {
+          "id": "sedastan-010",
+          "title": "جوک ادود",
+          "description": "صداستان ادود. کسان شوخی مدیر داروخانه، مشتری، مجید",
+          "pubDate": "2021-12-31",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1cc3nf",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/bf936852-8b3d-4796-94af-2d32862dc84a/media.mp3",
+          "duration": "1:00"
+        },
+        {
+          "id": "sedastan-009",
+          "title": "سیگار می‌کشی؟",
+          "description": "داستان کوتاه از فارس باقری",
+          "pubDate": "2021-12-21",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1c0j8d",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/e93d235a-e094-4631-8bcb-e957606c8f25/media.mp3",
+          "duration": "4:03"
+        },
+        {
+          "id": "sedastan-008",
+          "title": "جوک گوریل و شهر و درخت",
+          "description": "لطیفه‌ی تماس تلفنی شهروند گوریل دیده مبنی بر حضور گوریل بر شاخه‌های درخت پیش روش",
+          "pubDate": "2021-12-18",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1bt4hd",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/3cf17b77-3b7e-4887-b81c-5cafac4acc09/media.mp3",
+          "duration": "2:09"
+        },
+        {
+          "id": "sedastan-007",
+          "title": "جستارهایی در باب عشق",
+          "description": "فصل سوم کتاب جستارهایی در باب عشق آلن دوباتن بعلاوه شعری عاشقانه از نزار قبانی",
+          "pubDate": "2021-12-11",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1biblm",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/5aa39a92-c5b4-40ba-a3bd-44a590c7bfe5/media.mp3",
+          "duration": "22:05"
+        },
+        {
+          "id": "sedastan-006",
+          "title": "قفل طلا",
+          "description": "چهارپاره‌ای عاشقانه از دکتر حمیدی شیرازی‌ سال‌ها می‌رود که روز و شبم جز به روی تو دیده‌بانی نیست زنده‌ام بی تو وین تو می‌دانی که مرا بی تو زندگانی نیست",
+          "pubDate": "2021-12-03",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1b6251",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/21f0551f-6132-4c70-81f6-793c87394bad/media.mp3",
+          "duration": "6:36"
+        },
+        {
+          "id": "sedastan-005",
+          "title": "ماجرای من و امام رضا",
+          "description": "داستان کوتاه از اکبر سردوزامی",
+          "pubDate": "2021-12-03",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1b60fh",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/b1e9da02-cf0b-4360-8325-d2808e65c517/media.mp3",
+          "duration": "3:32"
+        },
+        {
+          "id": "sedastan-004",
+          "title": "من آن خدات را گاییدم برادر",
+          "description": "من آن خدات را گاییدم برادر. داستان کوتاه اکبر سردوزامی از کتاب اینگونه بوده‌ایم",
+          "pubDate": "2020-10-28",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-elmgpv",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/ecc444e2-9f31-4d2b-81a8-24474143b1ba/media.mp3",
+          "duration": "3:58"
+        },
+        {
+          "id": "sedastan-003",
+          "title": "شعر ساعت سه از علی عبدالرضایی",
+          "description": "از کتاب پس خدا وجود داره با صدای سبحان گنجی",
+          "pubDate": "2019-11-02",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e8hgpu",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/9fc19a4c-3071-e84b-cfeb-74f00629d87d/media.mp3",
+          "duration": "3:35"
+        },
+        {
+          "id": "sedastan-002",
+          "title": "حکایتی و قطعه‌ای و جوکی",
+          "description": "حکایت آن شیخ که کنیزکان زیبا رو داشت. قطعه‌ی حیله از ایرج میرزا و جوک شیخ در بستر احتضار",
+          "pubDate": "2019-11-01",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e8gem2",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/ae4adc26-7544-0ab3-2cfa-28e11de6bee3/media.mp3",
+          "duration": "12:56"
+        },
+        {
+          "id": "sedastan-001",
+          "title": "ترانس",
+          "description": "صداستان می‌پیشکشد: داستان کوتاه ترانس نوشته و خوانش نادر گنجی",
+          "pubDate": "2019-10-26",
+          "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e8al07",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/0db4caae-345a-5610-02b7-a806be8fb6b0/media.mp3",
+          "duration": "12:12"
         }
       ]
     },
@@ -1943,27 +2769,126 @@ window.SG_DATA = {
       "id": "motakka",
       "title": "متکا",
       "titleEn": "Motakka",
-      "tagline": "کتاب / شعر / مقاله‌خوانی · رابطه‌مندی · جدل",
-      "taglineEn": "Books, poetry & essay readings · Relationships · Polemics",
-      "description": "پادکست گفتاری و تحلیلی متکا با موضوع کتاب‌خوانی، شعرخوانی، مقالات زیبایی‌شناسی و جدل‌های فکری.",
-      "descriptionEn": "Motakka podcast by Sobhan Ganji covering poetry readings, book excerpts, relationship reflections, and philosophical debates.",
-      "rssUrl": "https://www.podserve.fm/series/rss/2606/motakka.rss",
-      "channelUrl": "https://www.podserve.fm/listen/motakka-WiD3t0uz/",
-      "channelLabel": "صفحه پادکست متکا در Podserve",
-      "channelLabelEn": "Motakka on Podserve",
+      "tagline": "پلی‌لیست ۱۰ قسمته · کتاب، شعر و مناظره",
+      "taglineEn": "10-Episode Playlist · Books, Poetry & Debate",
+      "description": "پادکست متکا از نخستین پادکست‌های فارسی‌زبان که ضمن معرفی کتاب و خواندن مقاله و شعر، در هر شماره درباره یک دغدغه فرهنگی یا اجتماعی مناظره برگزار کرده است.",
+      "descriptionEn": "Motakka, one of the pioneering Persian-language podcasts by Sobhan Ganji featuring book introductions, poetry recitations, essay readings, and cultural or social debates.",
+      "rssUrl": "https://feeds.acast.com/public/shows/658690a86584e20016e752c3",
+      "channelUrl": "https://radiotub.com/podcasts/station/3085651",
+      "channelLabel": "صفحه پادکست متکا در RadioTub",
+      "channelLabelEn": "Motakka on RadioTub",
       "coverUrl": "./assets/covers/podcast-motakka.jpg",
       "sourceType": "podcast-rss",
       "episodes": [
         {
-          "id": "motakka-26636",
-          "title": "شماره ۵ — غزل امیر کریم‌زاده، جدل جراحی زیبایی، کتاب «اما آیا این هنر است؟»",
-          "titleEn": "Number 5 — Amir Karimzadeh Ghazal, Cosmetic Surgery Debate & \"But Is It Art?\"",
-          "description": "غزل امیر کریم‌زاده، جدل جراحی زیبایی، بررسی کتاب «اما آیا این هنر است؟» اثر سینتیا فرلند.",
-          "descriptionEn": "Recitation of Amir Karimzadeh’s ghazal, debate on cosmetic surgery, and reading from Cynthia Freeland’s But Is It Art?.",
-          "pubDate": "2021-03-23",
-          "duration": "43:23",
-          "link": "https://www.podserve.fm/series/website/motakka,2606/26636",
-          "audioUrl": "https://www.podserve.fm/episodes/26636/number-5.mp3"
+          "id": "motakka-01",
+          "title": "شماره اول — روابط دختر و پسر در ایران، یوسا و شیمبورسکا",
+          "titleEn": "Episode 1 — Relationships in Iran, Vargas Llosa & Szymborska",
+          "description": "در نخستین شماره پادکست متکا امیر به چرایی بیمارگونگی روابط دختر و پسر در ایران پرداخته، حسین از کتاب «چرا ادبیات» یوسا خوانده، نیما و سبحان درباره شبکه من و تو جدل کرده‌اند و ایمان شعری از شیمبورسکا را دکلمه نموده.",
+          "descriptionEn": "Amir examines relationship dynamics in Iran, Hossein reads from Mario Vargas Llosa, Nima and Sobhan debate Manoto TV, and Iman recites Wisława Szymborska.",
+          "pubDate": "2023-12-23",
+          "duration": "35:57",
+          "link": "https://shows.acast.com/motaka/episodes/6586928eecedc1001628ff12",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/6586928eecedc1001628ff12/media.mp3"
+        },
+        {
+          "id": "motakka-02",
+          "title": "شماره ۲ — در ستایش بطالت، کیارستمی و آوازهای زیرزمین",
+          "titleEn": "Episode 2 — In Praise of Idleness, Kiarostami & Underground Songs",
+          "description": "حسین «در ستایش بطالت» از محمد قائد را خوانده. امیر و ایمان درباره سینمای عباس کیارستمی مناظره کرده‌اند. سبحان شعر «یک تکه ابر» خودش را دکلمه کرده و امیر کتاب «آوازهای زیرزمین» نوشته ابراهیم نبوی را معرفی کرده از گوگوش، فرهاد مهراد، داریوش، ابی، شهرام شب‌پره و محسن نامجو می‌گوید.",
+          "descriptionEn": "Hossein reads Mohammad Ghaed, Amir and Iman debate Abbas Kiarostami’s cinema, Sobhan recites \"A Piece of Cloud\", and Amir presents Ebrahim Nabavi’s Underground Songs.",
+          "pubDate": "2023-12-23",
+          "duration": "24:18",
+          "link": "https://shows.acast.com/motaka/episodes/658697f41f90d4001674079d",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/658697f41f90d4001674079d/media.mp3"
+        },
+        {
+          "id": "motakka-03",
+          "title": "شماره ۳ — اسماعیل شاهرودی، سهراب سپهری و مناظره",
+          "titleEn": "Episode 3 — Esmaeil Shahroudi, Sohrab Sepehri & Debate",
+          "description": "حسین شعر «تخم شراب» سروده اسماعیل شاهرودی را دکلمه کرده. حسن و سبحان درباره سکس پیش از ازدواج مناظره می‌کنند و تخمه می‌شکنند. ایمان درباره شهوت و اندوه شعر سهراب سپهری می‌گوید از قول دکتر بهروز ژاله.",
+          "descriptionEn": "Hossein recites Esmaeil Shahroudi, Hasan and Sobhan hold a candid social debate, and Iman discusses desire and melancholy in Sohrab Sepehri’s poetry.",
+          "pubDate": "2023-12-23",
+          "duration": "27:28",
+          "link": "https://shows.acast.com/motaka/episodes/6586bdc6fa5a340016b1e0b8",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/6586bdc6fa5a340016b1e0b8/media.mp3"
+        },
+        {
+          "id": "motakka-04",
+          "title": "شماره ۴ — برای ناجیه غلامی، قوانین رانندگی و مرده‌های متحرک",
+          "titleEn": "Episode 4 — For Najiyeh Gholami, Traffic Laws & The Walking Dead",
+          "description": "ایمان شعر «برای ناجیه غلامی» سبحان را می‌خواند. حسین و ایمان درباره رعایت قوانین رانندگی مناظره می‌کنند و نیما راجع به سریال مرده‌های متحرک حرف می‌زند.",
+          "descriptionEn": "Iman reads Sobhan’s poem \"For Najiyeh Gholami\", Hossein and Iman debate following traffic laws, and Nima reviews The Walking Dead.",
+          "pubDate": "2023-12-23",
+          "duration": "16:17",
+          "link": "https://shows.acast.com/motaka/episodes/6586f2faff08ae0016844e28",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/6586f2faff08ae0016844e28/media.mp3"
+        },
+        {
+          "id": "motakka-sup-01",
+          "title": "ضمیمه پادکست متکا — پشتی شماره اول (مصطفی ملکیان)",
+          "titleEn": "Supplement 1 (Poshti No. 1) — Mostafa Malekian on Marriage",
+          "description": "آیا نهاد ازدواج اخلاقی‌ست؟ حرف‌های مصطفی ملکیان.",
+          "descriptionEn": "Is the institution of marriage ethical? Excerpts from Mostafa Malekian.",
+          "pubDate": "2023-12-23",
+          "duration": "7:57",
+          "link": "https://shows.acast.com/motaka/episodes/6586f49180bf190016f20aeb",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/6586f49180bf190016f20aeb/media.mp3"
+        },
+        {
+          "id": "motakka-05",
+          "title": "شماره ۵ — غزل امیر، جدل جراحی زیبایی و «اما آیا این هنر است؟»",
+          "titleEn": "Episode 5 — Amir’s Ghazal, Cosmetic Surgery & \"But Is It Art?\"",
+          "description": "امیر غزلی از خودش («چین‌های روی دامنت را دوست دارم») را دکلمه کرده. بچه‌ها درباره خوبی و بدی جراحی زیبایی بحث می‌کنند و ایمان کتاب «اما آیا این هنر است؟» را معرفی می‌کند.",
+          "descriptionEn": "Amir recites his ghazal, the hosts debate the ethics of cosmetic surgery, and Iman introduces Cynthia Freeland’s But Is It Art?.",
+          "pubDate": "2023-12-23",
+          "duration": "43:25",
+          "link": "https://shows.acast.com/motaka/episodes/alhv",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/6586f5f530f90e001635aa0d/media.mp3"
+        },
+        {
+          "id": "motakka-06",
+          "title": "شماره ۶ — غزل سگ-یانگوم، نظرسنجی سن اشتباه و آلن دوباتن",
+          "titleEn": "Episode 6 — Dog-Jang Geum Ghazal & Alain de Botton",
+          "description": "سبحان غزل «سگ-یانگوم» خودش را خوانده («بغل گرفته زمین را گلوله، سگ، یانگوم»). نظرسنجی درباره سن اشتباه مهم زندگی. ایمان کتاب آلن دوباتن را معرفی کرده و امیر قسمت‌هایی از آن را خوانده.",
+          "descriptionEn": "Sobhan recites his \"Dog-Jang Geum\" ghazal, a poll on life’s defining mistakes, and Alain de Botton readings by Iman and Amir.",
+          "pubDate": "2023-12-23",
+          "duration": "5:01",
+          "link": "https://shows.acast.com/motaka/episodes/6586f76a45e241001685d63b",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/6586f76a45e241001685d63b/media.mp3"
+        },
+        {
+          "id": "motakka-07",
+          "title": "شماره ۷ — دکلمه «همین روزها» و نگاهی به شاه عباس میلانی",
+          "titleEn": "Episode 7 — \"These Days\" Recitation & Milani’s The Shah",
+          "description": "ایمان شعر بلند «همین روزها» را دکلمه می‌کند و از متالیکا، خانه میرداماد، طوطی قیطریه، رقص بندری، فریدون فرخزاد، شاملو، نیما، حافظ، اخوان و فروغ می‌گوید. حسین بخشی از کتاب «نگاهی به شاه» عباس میلانی را می‌خواند.",
+          "descriptionEn": "Iman recites the long poem \"These Days\" weaving modern cultural memory, followed by Hossein reading from Abbas Milani’s The Shah.",
+          "pubDate": "2023-12-23",
+          "duration": "7:55",
+          "link": "https://shows.acast.com/motaka/episodes/6586fb76e0430d00162f32d5",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/6586fb76e0430d00162f32d5/media.mp3"
+        },
+        {
+          "id": "motakka-08",
+          "title": "شماره آخر — غزل سعدی، لقمان لیقوان و اولین یادداشت کتاب جمعه",
+          "titleEn": "Final Episode — Saadi Ghazal, Loghman Lighvan & Ketab-e Jomeh",
+          "description": "لقمان غزلی از سعدی را خوانده. سبحان لقمان لیقوان را معرفی کرده. چند جمله از مناظره‌های پادکست متکا و در نهایت حسین اولین یادداشت کتاب جمعه را می‌خواند.",
+          "descriptionEn": "Loghman recites Saadi, Sobhan introduces Loghman Lighvan, highlights from Motakka debates, and Hossein reads the opening editorial of Ketab-e Jomeh.",
+          "pubDate": "2023-12-23",
+          "duration": "11:12",
+          "link": "https://shows.acast.com/motaka/episodes/658701fab17f790017242980",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/658701fab17f790017242980/media.mp3"
+        },
+        {
+          "id": "motakka-sup-02",
+          "title": "ضمیمه پادکست متکا — پشتی شماره ۲ (درباره زناشویی)",
+          "titleEn": "Supplement 2 (Poshti No. 2) — On Marriage",
+          "description": "زناشویی تلاشی‌ست مشترک برای به دست آوردن نیمی از خوشبختی زمان مجردی.",
+          "descriptionEn": "A short closing reflection on marriage and singlehood.",
+          "pubDate": "2023-12-23",
+          "duration": "8:22",
+          "link": "https://shows.acast.com/motaka/episodes/658702b91f90d40016800e6d",
+          "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/658702b91f90d40016800e6d/media.mp3"
         }
       ]
     }
