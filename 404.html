@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — SOBHAN GANJI</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261212" />
-  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=20261212" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=20261212" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261212" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261215" sizes="96x96" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261215" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261215" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261215" />
+  <meta name="apple-mobile-web-app-title" content="Sobhan Ganji" />
+  <link rel="manifest" href="/site.webmanifest" />
   <script>
     (function () {
       var rawPath = window.location.pathname || '/';
@@ -21,38 +23,40 @@
         path = path.slice(3) || '/';
       }
 
-      if (path === '/' || path === '') {
-        target = '/index.html';
-      } else if (path.indexOf('/read/poetry') === 0 || path.indexOf('/read/poems') === 0) {
-        target = '/read-poems.html';
-      } else if (path.indexOf('/read/notes') === 0) {
-        target = '/read-notes.html';
-      } else if (path.indexOf('/read/books') === 0) {
-        target = '/read-books.html';
-      } else if (path.indexOf('/read') === 0) {
-        target = '/read.html';
-      } else if (path.indexOf('/listen/recitation') === 0 || path.indexOf('/listen/sedastan') === 0 || path.indexOf('/listen/podcasts') === 0) {
-        target = '/listen-podcasts.html';
-      } else if (path.indexOf('/listen/music') === 0) {
-        target = '/listen-music.html';
-      } else if (path.indexOf('/listen') === 0) {
-        target = '/listen.html';
-      } else if (path.indexOf('/watch/music-videos') === 0 || path.indexOf('/watch/videos') === 0) {
-        target = '/watch-videos.html';
-      } else if (path.indexOf('/watch/design') === 0) {
-        target = '/watch-designs.html';
-      } else if (path.indexOf('/watch/films') === 0) {
-        target = '/watch-films.html';
-      } else if (path.indexOf('/watch') === 0) {
-        target = '/watch.html';
-      } else if (path.indexOf('/do/mantec') === 0) {
-        target = '/do-mantec.html';
-      } else if (path.indexOf('/do/mr-judge') === 0) {
-        target = '/do-mr-judge.html';
-      } else if (path.indexOf('/do/vajhe-tasfie') === 0) {
-        target = '/do-vajhe-tasfie.html';
-      } else if (path.indexOf('/do') === 0) {
-        target = '/do.html';
+      if (path === '/index.html') {
+        target = '/';
+      } else if (path === '/read/poetry' || path === '/read/poems' || path === '/read-poems.html') {
+        target = '/read/poems/';
+      } else if (path === '/read/notes' || path === '/read-notes.html') {
+        target = '/read/notes/';
+      } else if (path === '/read/books' || path === '/read-books.html') {
+        target = '/read/books/';
+      } else if (path === '/read' || path === '/read.html') {
+        target = '/read/';
+      } else if (path === '/listen/recitation' || path === '/listen/sedastan' || path === '/listen/podcasts' || path === '/listen-podcasts.html') {
+        target = '/listen/podcasts/';
+      } else if (path === '/listen/music' || path === '/listen-music.html') {
+        target = '/listen/music/';
+      } else if (path === '/listen' || path === '/listen.html') {
+        target = '/listen/';
+      } else if (path === '/watch/music-videos' || path === '/watch/videos' || path === '/watch-videos.html') {
+        target = '/watch/videos/';
+      } else if (path === '/watch/design' || path === '/watch/designs' || path === '/watch-designs.html') {
+        target = '/watch/designs/';
+      } else if (path === '/watch/films' || path === '/watch-films.html') {
+        target = '/watch/films/';
+      } else if (path === '/watch' || path === '/watch.html') {
+        target = '/watch/';
+      } else if (path === '/do/mantec' || path === '/do-mantec.html') {
+        target = '/do/mantec/';
+      } else if (path === '/do/mr-judge' || path === '/do-mr-judge.html') {
+        target = '/do/mr-judge/';
+      } else if (path === '/do/vajhe-tasfie' || path === '/do-vajhe-tasfie.html') {
+        target = '/do/vajhe-tasfie/';
+      } else if (path === '/do' || path === '/do.html') {
+        target = '/do/';
+      } else if (lang) {
+        target = '/';
       }
 
       if (target) {

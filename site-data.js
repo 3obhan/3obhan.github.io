@@ -505,8 +505,8 @@ window.SG_DATA = {
           "id": "ep3-sag",
           "title": "مث سگ",
           "titleEn": "Doggish",
-          "poet": "کاور · سبحان گنجی",
-          "poetEn": "Cover · Sobhan Ganji",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۲:۳۴",
           "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
           "lyricsEn": "From the EP A Few Covers For New Lovers",
@@ -518,8 +518,8 @@ window.SG_DATA = {
           "id": "ep3-gand",
           "title": "گند پارسی",
           "titleEn": "Persian Infection",
-          "poet": "کاور · سبحان گنجی",
-          "poetEn": "Cover · Sobhan Ganji",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۴:۴۱",
           "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
           "lyricsEn": "From the EP A Few Covers For New Lovers",
@@ -531,8 +531,8 @@ window.SG_DATA = {
           "id": "ep3-ashegh",
           "title": "عاشقت شدن (دوباره عشق تو)",
           "titleEn": "Your Love Again",
-          "poet": "کاور · سبحان گنجی",
-          "poetEn": "Cover · Sobhan Ganji",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۲:۱۵",
           "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
           "lyricsEn": "From the EP A Few Covers For New Lovers",
@@ -544,8 +544,8 @@ window.SG_DATA = {
           "id": "ep3-nakhor",
           "title": "نخور دیگه گه",
           "titleEn": "No More Shit",
-          "poet": "کاور · سبحان گنجی",
-          "poetEn": "Cover · Sobhan Ganji",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۱:۴۶",
           "lyrics": "از مینی‌آلبوم چند تا کار کاور واسه یه سری لاور",
           "lyricsEn": "From the EP A Few Covers For New Lovers",
@@ -581,6 +581,7 @@ window.SG_DATA = {
           "duration": "۰۲:۳۴",
           "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "From the EP Menmene (2022) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/ep2-manmaneh.mp3",
           "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
           "spotifyUrl": "https://open.spotify.com/track/5wx8MYS4bE4nfQHDbhgOVl"
         },
@@ -593,6 +594,7 @@ window.SG_DATA = {
           "duration": "۰۳:۲۵",
           "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "From the EP Menmene (2022) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/ep2-dashtesoon.mp3",
           "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
           "spotifyUrl": "https://open.spotify.com/track/2WkWCqxvfgSM0ZlF116TH3"
         },
@@ -605,6 +607,7 @@ window.SG_DATA = {
           "duration": "۰۴:۲۶",
           "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "From the EP Menmene (2022) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/ep2-speak.mp3",
           "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
           "spotifyUrl": "https://open.spotify.com/track/2t5jBHp3Yc7tGnaqQFFVP6"
         },
@@ -617,6 +620,7 @@ window.SG_DATA = {
           "duration": "۰۲:۲۱",
           "lyrics": "از مینی‌آلبوم منمنه (۲۰۲۲) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "From the EP Menmene (2022) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/ep2-ghamaroo.mp3",
           "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6slVN0IzQBPH7hFO5VGtoC"
         }
@@ -648,6 +652,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۵",
           "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
           "lyricsEn": "From the EP Exhaustion (2023)",
+          "sampleAudioUrl": "./assets/audio/ex-cuba.m4a",
           "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6N1dpuF2fxvMmKWo8GmOio"
         },
@@ -660,6 +665,7 @@ window.SG_DATA = {
           "duration": "۰۵:۰۵",
           "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
           "lyricsEn": "From the EP Exhaustion (2023)",
+          "sampleAudioUrl": "./assets/audio/ex-motmaen.m4a",
           "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6sufSg15ir0aLxYcO0kQsV"
         },
@@ -672,6 +678,7 @@ window.SG_DATA = {
           "duration": "۰۵:۱۹",
           "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
           "lyricsEn": "From the EP Exhaustion (2023)",
+          "sampleAudioUrl": "./assets/audio/ex-maskh.m4a",
           "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
           "spotifyUrl": "https://open.spotify.com/track/5DomtOAO4hVFnXy5B5lufT"
         },
@@ -684,6 +691,7 @@ window.SG_DATA = {
           "duration": "۰۲:۴۰",
           "lyrics": "از مینی‌آلبوم فرسودگی (۲۰۲۳)",
           "lyricsEn": "From the EP Exhaustion (2023)",
+          "sampleAudioUrl": "./assets/audio/ex-khasteam.m4a",
           "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
           "spotifyUrl": "https://open.spotify.com/track/0ML6JXglqkVWOlDcUNloOq"
         }
@@ -715,6 +723,7 @@ window.SG_DATA = {
           "duration": "۰۲:۲۹",
           "lyrics": "از مینی‌آلبوم مونه کشت (۲۰۲۳) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "From the EP Mone Kosht (2023) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/mk-ganaveh.m4a",
           "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6YpROSaysAhk4wG8ReYnFs"
         },
@@ -727,6 +736,7 @@ window.SG_DATA = {
           "duration": "۰۴:۴۷",
           "lyrics": "از مینی‌آلبوم مونه کشت (۲۰۲۳) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "From the EP Mone Kosht (2023) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/mk-mone.m4a",
           "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
           "spotifyUrl": "https://open.spotify.com/track/47gT7hSmoE3uxVYONpdyrD"
         },
@@ -739,6 +749,7 @@ window.SG_DATA = {
           "duration": "۰۳:۵۲",
           "lyrics": "از مینی‌آلبوم مونه کشت (۲۰۲۳) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "From the EP Mone Kosht (2023) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/mk-kho.m4a",
           "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
           "spotifyUrl": "https://open.spotify.com/track/01A3Trk1LEoQiNhlkZ5j9G"
         },
@@ -751,6 +762,7 @@ window.SG_DATA = {
           "duration": "۰۴:۰۸",
           "lyrics": "از مینی‌آلبوم مونه کشت (۲۰۲۳) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "From the EP Mone Kosht (2023) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/mk-usteyso.m4a",
           "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
           "spotifyUrl": "https://open.spotify.com/track/36TCfPUSEfSEYc41EijpWY"
         }
@@ -987,7 +999,7 @@ window.SG_DATA = {
       "releaseKind": "album",
       "year": "آلبوم · ۲۰۲۳",
       "yearEn": "Album · 2023",
-      "description": "آلبوم منتشرشده در مارس ۲۰۲۳ شامل ۹ قطعه: تاریخچه‌ی عاشقانه‌ی همه‌ی مردها، گیتار برقی رفیقم، برق می‌رود، اولی، پاشین، جازی برای کشورم، شیمبورسکا، یک عاشقانه‌ی کوتاه خاورمیانه‌ای، زنبیل و سکسکه.",
+      "description": "آلبوم منتشرشده در مارس ۲۰۲۳ شامل ۹ قطعه: آل منز رمنتیک هیستوری، مای فرندرز الکتریک گیتار، برق می‌رود، اولی، پاشین، ا چز فور مای کانتری، شیمبورسکا، ا شورت میدل استرن رومنس، زنبیل و سکسکه.",
       "descriptionEn": "Calligraphic Drafts (Mar 20, 2023) — 9 studio tracks.",
       "coverAccent": "from-zinc-800 via-stone-900 to-black",
       "artworkUrl": "./assets/covers/cherknevis.jpg",
@@ -999,25 +1011,27 @@ window.SG_DATA = {
       "tracks": [
         {
           "id": "ck-tarikhche",
-          "title": "تاریخچه‌ی عاشقانه‌ی همه‌ی مردها",
+          "title": "آل منز رمنتیک هیستوری",
           "titleEn": "All Men's Romantic History",
           "poet": "سبحان گنجی",
           "poetEn": "Sobhan Ganji",
           "duration": "۰۱:۲۲",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-tarikhche.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/4padLD9KdIICxkZo9DmGjN"
         },
         {
           "id": "ck-gitar",
-          "title": "گیتار برقی رفیقم",
+          "title": "مای فرندرز الکتریک گیتار",
           "titleEn": "My Friend's Electric Guitar",
           "poet": "سبحان گنجی",
           "poetEn": "Sobhan Ganji",
           "duration": "۰۲:۲۰",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-gitar.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/0nKkV60BVyZeagG2fTOi0b"
         },
@@ -1030,6 +1044,7 @@ window.SG_DATA = {
           "duration": "۰۳:۰۱",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-bargh.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/4B0zEJsZ4fJqd5HMFdI1rv"
         },
@@ -1042,6 +1057,7 @@ window.SG_DATA = {
           "duration": "۰۱:۴۹",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-avali.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/08KYzmPwXDJWt8PnuUJ2CT"
         },
@@ -1054,18 +1070,20 @@ window.SG_DATA = {
           "duration": "۰۲:۱۴",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-pashin.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/7sLma3kJUYRlOqFZIQOVA3"
         },
         {
           "id": "ck-jazz",
-          "title": "جازی برای کشورم",
+          "title": "ا چز فور مای کانتری",
           "titleEn": "A Jazz for My Country",
           "poet": "سبحان گنجی",
           "poetEn": "Sobhan Ganji",
           "duration": "۰۲:۲۶",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-jazz.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/0G03irZlqLvJ1IwoHJtREF"
         },
@@ -1078,18 +1096,20 @@ window.SG_DATA = {
           "duration": "۰۲:۰۲",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-szymborska.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/5pZHhXYfDISgujbQZTaRPw"
         },
         {
           "id": "ck-middleeast",
-          "title": "یک عاشقانه‌ی کوتاه خاورمیانه‌ای",
+          "title": "ا شورت میدل استرن رومنس",
           "titleEn": "A Short Middle Eastern Romance",
           "poet": "سبحان گنجی",
           "poetEn": "Sobhan Ganji",
           "duration": "۰۱:۳۷",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-middleeast.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/5l9CHN8WWuX9g6Uwz8nppN"
         },
@@ -1102,6 +1122,7 @@ window.SG_DATA = {
           "duration": "۰۲:۴۷",
           "lyrics": "از آلبوم چرکنویس‌های خوش‌نویسی شده",
           "lyricsEn": "From Calligraphic Drafts",
+          "sampleAudioUrl": "./assets/audio/ck-zanbil.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
           "spotifyUrl": "https://open.spotify.com/track/1QVWymSl10PLfK2CkFCfIr"
         }
@@ -1123,7 +1144,7 @@ window.SG_DATA = {
       "poets": [
         "فرج‌الله کمالی",
         "هادی خرسندی",
-        "پگاه صیفی‌کار",
+        "پگاه صیفی‌گار",
         "سید حامد احمدی",
         "ایرج میرزا",
         "فخرالدین مزارعی"
@@ -1159,10 +1180,10 @@ window.SG_DATA = {
           "id": "dd-toashegh",
           "title": "تو عاشق کی بودی قبل از من",
           "titleEn": "To Asheghe Ki Budi Ghabl Az Man",
-          "poet": "پگاه صیفی‌کار",
+          "poet": "پگاه صیفی‌گار",
           "poetEn": "Pegah Seyfikar",
           "duration": "۰۴:۱۲",
-          "lyrics": "تو عاشق کی بودی قبل از من؟ — سرودهٔ پگاه صیفی‌کار.",
+          "lyrics": "تو عاشق کی بودی قبل از من؟ — سرودهٔ پگاه صیفی‌گار.",
           "lyricsEn": "Who did you love before me? — Poem by Pegah Seyfikar.",
           "sampleAudioUrl": "./assets/audio/dd-toashegh.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
@@ -1177,6 +1198,7 @@ window.SG_DATA = {
           "duration": "۰۳:۳۵",
           "lyrics": "قصه‌ها — از آلبوم دور دوری (۲۰۲۴)، سرودهٔ سید حامد احمدی.",
           "lyricsEn": "Ghesseha — From Dore Doori (2024), poem by Seyed Hamed Ahmadi.",
+          "sampleAudioUrl": "./assets/audio/dd-ghesseha.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
           "spotifyUrl": "https://open.spotify.com/track/5yS6txRXbVBEZG3ri38xJm"
         },
@@ -1184,10 +1206,10 @@ window.SG_DATA = {
           "id": "dd-hanoozam",
           "title": "هنوزم",
           "titleEn": "Hanoozam",
-          "poet": "پگاه صیفی‌کار",
+          "poet": "پگاه صیفی‌گار",
           "poetEn": "Pegah Seyfikar",
           "duration": "۰۴:۵۰",
-          "lyrics": "هنوزم — سرودهٔ پگاه صیفی‌کار.",
+          "lyrics": "هنوزم — سرودهٔ پگاه صیفی‌گار.",
           "lyricsEn": "Hanoozam — Poem by Pegah Seyfikar.",
           "sampleAudioUrl": "./assets/audio/dd-hanoozam.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
@@ -1224,10 +1246,10 @@ window.SG_DATA = {
           "title": "قنددان",
           "titleEn": "Ghanddan",
           "poet": "فخرالدین مزارعی",
-          "poetEn": "Fakhruddin Mazarei",
+          "poetEn": "Fakhredin Mazarei",
           "duration": "۰۲:۱۱",
           "lyrics": "قنددان — از آلبوم دور دوری، سرودهٔ فخرالدین مزارعی.",
-          "lyricsEn": "Ghanddan — From Dore Doori, poem by Fakhruddin Mazarei.",
+          "lyricsEn": "Ghanddan — From Dore Doori, poem by Fakhredin Mazarei.",
           "sampleAudioUrl": "./assets/audio/dd-ghanddan.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
           "spotifyUrl": "https://open.spotify.com/track/5109OAAc31G1paa4qzpSaz"
@@ -1241,7 +1263,7 @@ window.SG_DATA = {
       "releaseKind": "album",
       "year": "آلبوم · ۲۰۲۵",
       "yearEn": "Album · 2025",
-      "description": "آلبوم وقتی خوابی (ژانویه ۲۰۲۵) شامل ۹ قطعه: آدم تا بچه‌س، وقتی خوابی، بیفت، نسبتاً، داریم، شیخ و دلال، تکون نده، بلالا، ای میکس.",
+      "description": "آلبوم وقتی خوابی (ژانویه ۲۰۲۵) شامل ۹ قطعه: آدم تا بچه‌س، وقتی خوابی، بیفت، نسبتاً، داریم، شیخ و دلال، تکون نده، بوالعلا، ای میخ.",
       "descriptionEn": "Vaghti Khabi (Jan 25, 2025) — 9 studio tracks.",
       "coverAccent": "from-indigo-950 via-zinc-900 to-black",
       "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
@@ -1249,9 +1271,10 @@ window.SG_DATA = {
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
         "سبحان گنجی",
+        "امیرحسین یوسفی",
         "ایرج میرزا",
         "هادی خرسندی",
-        "امیرحسین یوسفی"
+        "عبدالرضا موسوی"
       ],
       "tracks": [
         {
@@ -1263,6 +1286,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۸",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "sampleAudioUrl": "./assets/audio/vk-adamtah.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3HCc2qDf6s6OeKEUNCdQX1"
         },
@@ -1275,6 +1299,7 @@ window.SG_DATA = {
           "duration": "۰۳:۰۶",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "sampleAudioUrl": "./assets/audio/vk-vaghtikhabi.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/2Ag9BkiAN8DdkcErYutzvF"
         },
@@ -1287,6 +1312,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۸",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "sampleAudioUrl": "./assets/audio/vk-bioft.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/1RpTXcc5qdLK0ZSt3cJCzm"
         },
@@ -1299,6 +1325,7 @@ window.SG_DATA = {
           "duration": "۰۳:۲۶",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
           "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "sampleAudioUrl": "./assets/audio/vk-nesbatan.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6jIEOFa42opxor8EcnVK5p"
         },
@@ -1311,6 +1338,7 @@ window.SG_DATA = {
           "duration": "۰۳:۰۰",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵) — سرودهٔ ایرج میرزا",
           "lyricsEn": "From the album Vaghti Khabi (2025) — Poem by Iraj Mirza",
+          "sampleAudioUrl": "./assets/audio/vk-daarim.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3hbD8I6jiSJ5R4YrqHN7MI"
         },
@@ -1336,30 +1364,33 @@ window.SG_DATA = {
           "duration": "۰۲:۲۲",
           "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵) — سرودهٔ هادی خرسندی",
           "lyricsEn": "From the album Vaghti Khabi (2025) — Poem by Hadi Khorsandi",
+          "sampleAudioUrl": "./assets/audio/vk-tekun.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/1ZtKVV1ccqikbYaJVRa5Q3"
         },
         {
           "id": "vk-bolala",
-          "title": "بلالا",
+          "title": "بوالعلا",
           "titleEn": "Bolala",
-          "poet": "سبحان گنجی",
-          "poetEn": "Sobhan Ganji",
+          "poet": "ایرج میرزا",
+          "poetEn": "Iraj Mirza",
           "duration": "۰۳:۳۱",
-          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
-          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵) — سرودهٔ ایرج میرزا",
+          "lyricsEn": "From the album Vaghti Khabi (2025) — Poem by Iraj Mirza",
+          "sampleAudioUrl": "./assets/audio/vk-bolala.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6wup60VHhrfOoVmNADyMsO"
         },
         {
           "id": "vk-eymix",
-          "title": "ای میکس",
+          "title": "ای میخ",
           "titleEn": "Ey Mix",
-          "poet": "سبحان گنجی",
-          "poetEn": "Sobhan Ganji",
+          "poet": "عبدالرضا موسوی",
+          "poetEn": "Abdoreza Mousavi",
           "duration": "۰۴:۱۰",
-          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵)",
-          "lyricsEn": "From the album Vaghti Khabi (2025)",
+          "lyrics": "از آلبوم وقتی خوابی (۲۰۲۵) — سرودهٔ عبدالرضا موسوی",
+          "lyricsEn": "From the album Vaghti Khabi (2025) — Poem by Abdoreza Mousavi",
+          "sampleAudioUrl": "./assets/audio/vk-eymix.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3a2328fY7FYsktXUgENx9W"
         }
@@ -1380,11 +1411,10 @@ window.SG_DATA = {
       "appleMusicUrl": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "poets": [
         "سبحان گنجی",
+        "محمد فرزاد",
         "سید حامد احمدی",
         "فرج‌الله کمالی",
-        "اطهر مقصودی",
-        "شولکس",
-        "سیاوش کامکار"
+        "حسین شنبه‌زاده"
       ],
       "tracks": [
         {
@@ -1402,13 +1432,14 @@ window.SG_DATA = {
         },
         {
           "id": "sg-thepast",
-          "title": "گذشته (د پست)",
+          "title": "د پست",
           "titleEn": "The Past",
           "poet": "سبحان گنجی",
           "poetEn": "Sobhan Ganji",
           "duration": "۰۱:۳۹",
           "lyrics": "تک‌آهنگ (۲۰۲۲)",
           "lyricsEn": "Standalone Single (2022)",
+          "sampleAudioUrl": "./assets/audio/sg-thepast.mp3",
           "artworkUrl": "./assets/covers/sg-thepast.jpg",
           "spotifyUrl": "https://open.spotify.com/track/658Qdl6PdTW9hdMcRdeHVE"
         },
@@ -1421,6 +1452,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۸",
           "lyrics": "تک‌آهنگ (۲۰۲۲)",
           "lyricsEn": "Standalone Single (2022)",
+          "sampleAudioUrl": "./assets/audio/sg-colt22.mp3",
           "artworkUrl": "./assets/covers/sg-colt22.jpg",
           "spotifyUrl": "https://open.spotify.com/track/0stTSUqFwzQhQsvHHwazrh"
         },
@@ -1454,11 +1486,12 @@ window.SG_DATA = {
           "id": "sg-pirouz",
           "title": "پیروز",
           "titleEn": "Pirooz",
-          "poet": "سبحان گنجی، اطهر مقصودی",
-          "poetEn": "Sobhan Ganji, Athar Maghsoudi",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۳:۰۰",
           "lyrics": "تک‌آهنگ (۲۰۲۲)",
           "lyricsEn": "Standalone Single (2022)",
+          "sampleAudioUrl": "./assets/audio/sg-pirouz.mp3",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6H9ltgg0Ws4rt77aM141AM"
         },
@@ -1479,11 +1512,11 @@ window.SG_DATA = {
           "id": "sg-haiku",
           "title": "هایکو",
           "titleEn": "Haiku",
-          "poet": "سبحان گنجی",
-          "poetEn": "Sobhan Ganji",
+          "poet": "محمد فرزاد",
+          "poetEn": "Mohammad Farzad",
           "duration": "۰۴:۳۰",
-          "lyrics": "تک‌آهنگ (۲۰۲۳)",
-          "lyricsEn": "Standalone Single (2023)",
+          "lyrics": "تک‌آهنگ (۲۰۲۳) — سرودهٔ محمد فرزاد",
+          "lyricsEn": "Standalone Single (2023) — Poem by Mohammad Farzad",
           "sampleAudioUrl": "./assets/audio/sg-haiku.m4a",
           "artworkUrl": "./assets/covers/sg-haiku.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3J3UvoLw5cYhLplWQ07RY7"
@@ -1503,7 +1536,7 @@ window.SG_DATA = {
         },
         {
           "id": "sg-nastypolicy",
-          "title": "نستی پالیسی (سیاست کثیف)",
+          "title": "نستی پالیسی",
           "titleEn": "Nasty Policy",
           "poet": "سبحان گنجی",
           "poetEn": "Sobhan Ganji",
@@ -1530,13 +1563,14 @@ window.SG_DATA = {
         },
         {
           "id": "sg-plasticman",
-          "title": "مانیفست مرد پلاستیکی",
+          "title": "مانیفست آدمک پلاستیکی",
           "titleEn": "Plastic Man Manifesto",
-          "poet": "سبحان گنجی",
-          "poetEn": "Sobhan Ganji",
+          "poet": "محمد فرزاد",
+          "poetEn": "Mohammad Farzad",
           "duration": "۰۴:۵۴",
-          "lyrics": "تک‌آهنگ (۲۰۲۳)",
-          "lyricsEn": "Standalone Single (2023)",
+          "lyrics": "تک‌آهنگ (۲۰۲۳) — سرودهٔ محمد فرزاد",
+          "lyricsEn": "Standalone Single (2023) — Poem by Mohammad Farzad",
+          "sampleAudioUrl": "./assets/audio/sg-plasticman.m4a",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
           "spotifyUrl": "https://open.spotify.com/track/2iz4ZJojEWiwBVkYTnrP1i"
         },
@@ -1562,6 +1596,7 @@ window.SG_DATA = {
           "duration": "۰۳:۱۷",
           "lyrics": "تک‌آهنگ (۲۰۲۴)",
           "lyricsEn": "Standalone Single (2024)",
+          "sampleAudioUrl": "./assets/audio/sg-khodaro.m4a",
           "artworkUrl": "./assets/covers/sg-khodaro.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3GHM4T91nbJiCV991cEZje"
         },
@@ -1574,6 +1609,7 @@ window.SG_DATA = {
           "duration": "۰۶:۰۴",
           "lyrics": "تک‌آهنگ (۲۰۲۴)",
           "lyricsEn": "Standalone Single (2024)",
+          "sampleAudioUrl": "./assets/audio/sg-halambade.m4a",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
           "spotifyUrl": "https://open.spotify.com/track/0taszSOIEahe5bt1FllD2W"
         },
@@ -1586,6 +1622,7 @@ window.SG_DATA = {
           "duration": "۰۲:۰۸",
           "lyrics": "تک‌آهنگ (۲۰۲۴)",
           "lyricsEn": "Standalone Single (2024)",
+          "sampleAudioUrl": "./assets/audio/sg-ya.m4a",
           "artworkUrl": "./assets/covers/sg-ya.jpg",
           "spotifyUrl": "https://open.spotify.com/track/4zcMqr02OlyOqmH52jwIsP"
         },
@@ -1612,6 +1649,7 @@ window.SG_DATA = {
           "duration": "۰۳:۳۴",
           "lyrics": "تک‌آهنگ (۲۰۲۵)",
           "lyricsEn": "Standalone Single (2025)",
+          "sampleAudioUrl": "./assets/audio/sg-rabeteha.m4a",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
           "spotifyUrl": "https://open.spotify.com/track/14IjECxOvFAST4ekBL6oI8"
         },
@@ -1637,6 +1675,7 @@ window.SG_DATA = {
           "duration": "۰۲:۵۰",
           "lyrics": "تک‌آهنگ (۲۰۲۵) — سرودهٔ سید حامد احمدی",
           "lyricsEn": "Standalone Single (2025) — Poem by Seyed Hamed Ahmadi",
+          "sampleAudioUrl": "./assets/audio/sg-ghesseha-single.m4a",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
           "spotifyUrl": "https://open.spotify.com/track/0m4bLDUVy8pBJt9oMPin5v"
         },
@@ -1644,11 +1683,12 @@ window.SG_DATA = {
           "id": "sg-emsal",
           "title": "امسال",
           "titleEn": "Emsal",
-          "poet": "شولکس، سیاوش کامکار، سبحان گنجی",
-          "poetEn": "Sholex, Siavash Kamkar, Sobhan Ganji",
+          "poet": "سبحان گنجی",
+          "poetEn": "Sobhan Ganji",
           "duration": "۰۲:۴۱",
           "lyrics": "تک‌آهنگ مشترک (۲۰۲۵)",
           "lyricsEn": "Collaborative Single (2025)",
+          "sampleAudioUrl": "./assets/audio/sg-emsal.m4a",
           "artworkUrl": "./assets/covers/sg-emsal.jpg",
           "spotifyUrl": "https://open.spotify.com/track/3ogUevCplwygdEOtYlS3Zj"
         },
@@ -1661,6 +1701,7 @@ window.SG_DATA = {
           "duration": "۰۲:۱۴",
           "lyrics": "تک‌آهنگ (۲۰۲۵) — سرودهٔ فرج‌الله کمالی",
           "lyricsEn": "Standalone Single (2025) — Poem by Farajollah Kamali",
+          "sampleAudioUrl": "./assets/audio/sg-heni.m4a",
           "artworkUrl": "./assets/covers/sg-heni.jpg",
           "spotifyUrl": "https://open.spotify.com/track/1JfR9KnqOhFlqB6FS0hOFX"
         },
@@ -1681,11 +1722,11 @@ window.SG_DATA = {
           "id": "sg-yalda",
           "title": "یلدای من",
           "titleEn": "Yaldaye Man",
-          "poet": "سبحان گنجی",
-          "poetEn": "Sobhan Ganji",
+          "poet": "حسین شنبه‌زاده",
+          "poetEn": "Hossein Shanbezade",
           "duration": "۰۳:۳۹",
-          "lyrics": "طولانی‌ترین شب و رازهایی که در گیسوی شب جاریست.",
-          "lyricsEn": "The longest night and secrets woven into the darkness.",
+          "lyrics": "طولانی‌ترین شب و رازهایی که در گیسوی شب جاریست — سرودهٔ حسین شنبه‌زاده.",
+          "lyricsEn": "The longest night and secrets woven into the darkness — Poem by Hossein Shanbezade.",
           "sampleAudioUrl": "./assets/audio/sg-yalda.m4a",
           "appleMusicUrl": "https://music.apple.com/us/album/yaldaye-man/6766403130?i=6766403131",
           "artworkUrl": "./assets/covers/sg-yalda.jpg",
@@ -1709,22 +1750,222 @@ window.SG_DATA = {
   ],
   "PODCASTS_DATA": [
     {
-      "id": "podcast-suite",
-      "title": "صداستان / متکا / کس‌چونه",
-      "titleEn": "Sedastan / Motaka / Koschooneh",
-      "segments": [
-        "صداستان",
-        "متکا",
-        "کس‌چونه"
-      ],
-      "segmentsEn": [
-        "Sedastan (Audio Stories)",
-        "Motaka (Pillow Talks)",
-        "Koschooneh (Unfiltered Chatter)"
-      ],
-      "description": "سه‌گانه پادکست‌ها و برنامه‌های صوتی سبحان گنجی در روایت داستان‌های شنیداری، گفتگوهای شبانه و طنز بی‌پرده.",
-      "descriptionEn": "Sobhan Ganji’s three-part podcast suite spanning spoken fiction (Sedastan), late-night monologues (Motaka), and unfiltered commentary (Koschooneh).",
-      "spotifyUrl": "https://open.spotify.com/playlist/37i9dQZF1DZ06evO1KHRs0?si=Tahj04CyT9q9T5dBykknjw&utm_source=copy-link&pi=q6epN-KFQYOEk"
+      "id": "sedastan",
+      "title": "صداستان",
+      "titleEn": "Sedastan",
+      "tagline": "صداستان صدا را می‌ستاند · شعرخوانی، دکلمه و یادداشت‌های صوتی",
+      "taglineEn": "Spoken poetry, declamations & literary audio dispatches",
+      "description": "کانال و فید شنیداری صداستان شامل دکلمه‌های شعر کلاسیک و معاصر، گفتگوها و قطعات برگزیده از آرشیو تلگرام صداستان.",
+      "descriptionEn": "Sedastan audio feed featuring classical and contemporary Persian poetry recitations, commentaries, and selected recordings.",
+      "rssUrl": "https://rss.app/feeds/0yziiV0sVcGaVsGK.xml",
+      "channelUrl": "https://t.me/s/sedasetan",
+      "channelLabel": "کانال صداستان در تلگرام",
+      "channelLabelEn": "Sedastan on Telegram",
+      "coverUrl": "./assets/covers/podcast-sedastan.jpg",
+      "sourceType": "telegram-rss",
+      "episodes": [
+        {
+          "id": "sedastan-1032",
+          "title": "در مدح رضا · قصیده قاآنی",
+          "titleEn": "In Praise of Reza · Qaani Qasideh",
+          "description": "دکلمه و فایل صوتی قصیده قاآنی از مخزن صوتی گنجور در کانال صداستان.",
+          "descriptionEn": "Recitation audio of Qaani’s classical qasideh archived on Sedastan.",
+          "pubDate": "2026-12-03",
+          "link": "https://t.me/sedasetan/1032",
+          "audioUrl": "https://i.ganjoor.net/ap/41264-sa-229.mp3",
+          "telegramPost": "sedasetan/1032"
+        },
+        {
+          "id": "sedastan-1025",
+          "title": "حکایت شیر و موش · مثنوی ایرج میرزا",
+          "titleEn": "The Lion & the Mouse · Iraj Mirza",
+          "description": "خوانش و روایت مثنوی حکایت شیر و موش سرودهٔ ایرج میرزا.",
+          "descriptionEn": "Recitation of Iraj Mirza’s fable of the Lion and the Mouse.",
+          "pubDate": "2026-11-15",
+          "link": "https://t.me/sedasetan/1025",
+          "telegramPost": "sedasetan/1025"
+        },
+        {
+          "id": "sedastan-1024",
+          "title": "دکلمه قصیده انوری · بقا به ذات تو باقی",
+          "titleEn": "Anvari Qasideh Declamation",
+          "description": "خوانش قصیده انوری: بقا به ذات تو باقی نه ذات تو به بقاست.",
+          "descriptionEn": "Spoken declamation and commentary on a qasideh by Anvari.",
+          "pubDate": "2026-11-13",
+          "link": "https://t.me/sedasetan/1024",
+          "telegramPost": "sedasetan/1024"
+        },
+        {
+          "id": "sedastan-1023",
+          "title": "قصیده انوری · اگر محول حال جهانیان نه قضاست",
+          "titleEn": "Anvari Qasideh · Fate and Will",
+          "description": "اگر محول حال جهانیان نه قضاست / چرا مجاری احوال برخلاف رضاست.",
+          "descriptionEn": "Classical Persian qasideh recitation by Anvari.",
+          "pubDate": "2026-11-10",
+          "link": "https://t.me/sedasetan/1023",
+          "telegramPost": "sedasetan/1023"
+        },
+        {
+          "id": "sedastan-1022",
+          "title": "چارپاره پاییز · فخرالدین مزارعی",
+          "titleEn": "Autumn Quatrains · Fakhraddin Mazarei",
+          "description": "چارپاره پاییز سرودهٔ فخرالدین مزارعی در کانال صداستان.",
+          "descriptionEn": "Recitation of Autumn charpareh poetry by Fakhraddin Mazarei.",
+          "pubDate": "2026-11-04",
+          "link": "https://t.me/sedasetan/1022",
+          "telegramPost": "sedasetan/1022"
+        },
+        {
+          "id": "sedastan-1030",
+          "title": "درباره نقد قوه حکم کانت و موسیقی بدون کلام",
+          "titleEn": "Kant’s Critique of Judgment & Instrumental Music",
+          "description": "یادداشت تحلیلی دربارهٔ نقد قوهٔ حکم امانوئل کانت، کتاب جادوی جعبه‌ای و موسیقی بی‌کلام.",
+          "descriptionEn": "Commentary referencing Immanuel Kant’s Critique of Judgment and Sobhan Ganji’s Television Magic.",
+          "pubDate": "2026-11-23",
+          "link": "https://t.me/sedasetan/1030",
+          "telegramPost": "sedasetan/1030"
+        },
+        {
+          "id": "sedastan-1027",
+          "title": "اطلاعیه مسابقه مشاعقه (۱) پاییز ۱۴۰۵",
+          "titleEn": "Moshagheh Poetry Contest (Autumn)",
+          "description": "فراخوان تکمیل قطعهٔ ایرج میرزا با داوری سبحان گنجی و سید حامد احمدی و اجرای صوتی آثار برگزیده.",
+          "descriptionEn": "First seasonal poetry competition call judged by Sobhan Ganji and Seyed Hamed Ahmadi.",
+          "pubDate": "2026-11-16",
+          "link": "https://t.me/sedasetan/1027",
+          "telegramPost": "sedasetan/1027"
+        },
+        {
+          "id": "sedastan-1026",
+          "title": "مسابقه شاعری صداستان · بازنویسی شعر ایرج میرزا",
+          "titleEn": "Sedastan Poetry Challenge Intro",
+          "description": "معرفی مسابقه ماهانه شاعری صداستان پیرامون بازنویسی قطعهٔ ایرج میرزا.",
+          "descriptionEn": "Introduction to the Sedastan monthly poetry competition.",
+          "pubDate": "2026-11-15",
+          "link": "https://t.me/sedasetan/1026",
+          "telegramPost": "sedasetan/1026"
+        },
+        {
+          "id": "sedastan-1031",
+          "title": "اپلیکیشن «هر دو» در کافه‌بازار",
+          "titleEn": "Hardo Suite on Cafe Bazaar",
+          "description": "لینک مستقیم انتشار رسمی مجموعه «هر دو» در کافه‌بازار.",
+          "descriptionEn": "Official Cafe Bazaar release notice for Hardo.",
+          "pubDate": "2026-12-02",
+          "link": "https://t.me/sedasetan/1031",
+          "telegramPost": "sedasetan/1031"
+        },
+        {
+          "id": "sedastan-1021",
+          "title": "موسیقی جهان · گزیده آرشیو صداستان",
+          "titleEn": "World Music Selection",
+          "description": "معرفی و اشتراک قطعه موسیقی جهان در آرشیو صداستان.",
+          "descriptionEn": "World music selection shared on Sedastan.",
+          "pubDate": "2026-11-03",
+          "link": "https://t.me/sedasetan/1021",
+          "telegramPost": "sedasetan/1021"
+        }
+      ]
+    },
+    {
+      "id": "taranehbazi",
+      "title": "ترانه‌بازی",
+      "titleEn": "Taranehbazi",
+      "tagline": "مروری بر متن ترانه آهنگ‌هایی که دوستشان داریم",
+      "taglineEn": "Lyrical dissections of memorable Persian pop songs",
+      "description": "بررسی انتقادی، طنزآمیز و ساختارمند متن ترانه‌های ماندگار موسیقی پاپ ایرانی با اجرای سبحان گنجی.",
+      "descriptionEn": "Sobhan Ganji’s close reading and playful critique of the lyrics behind classic and nostalgic Persian pop songs.",
+      "rssUrl": "https://fetchrss.com/feed/1xdPgy6NZ7nu1xdPg28X835H.rss",
+      "channelUrl": "https://www.youtube.com/playlist?list=PL3_MUB3FQySHUNw-O1kxCZLdzgVbxLpmh",
+      "channelLabel": "پلی‌لیست ترانه‌بازی در یوتیوب",
+      "channelLabelEn": "Taranehbazi on YouTube",
+      "coverUrl": "./assets/covers/podcast-taranehbazi.jpg",
+      "sourceType": "youtube-rss",
+      "episodes": [
+        {
+          "id": "tb-_yXGdep06u8",
+          "title": "ترانه‌بازی — تو نی نی چشات خیسه، یاور همیشه مومن",
+          "titleEn": "Taranehbazi — Yavar-e Hamisheh Momen",
+          "description": "بررسی متن ترانهٔ «یاور همیشه مؤمن» و روایت تصویرسازی‌ها در ترانه.",
+          "descriptionEn": "Lyrical breakdown of Yavar-e Hamisheh Momen.",
+          "pubDate": "2024-02-06",
+          "link": "https://www.youtube.com/watch?v=_yXGdep06u8",
+          "youtubeId": "_yXGdep06u8",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/_yXGdep06u8/hqdefault.jpg"
+        },
+        {
+          "id": "tb-c-vJwDNABT8",
+          "title": "ترانه‌بازی — گل و تگرگ سیاوش قمیشی",
+          "titleEn": "Taranehbazi — Gol o Tagarg (Siavash Ghomayshi)",
+          "description": "مروری بر متن و ساختار استعاره‌های قطعه «گل و تگرگ» سیاوش قمیشی.",
+          "descriptionEn": "Reviewing lyrics and metaphors of Siavash Ghomayshi’s Gol o Tagarg.",
+          "pubDate": "2024-01-27",
+          "link": "https://www.youtube.com/watch?v=c-vJwDNABT8",
+          "youtubeId": "c-vJwDNABT8",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/c-vJwDNABT8/hqdefault.jpg"
+        },
+        {
+          "id": "tb-pzu5p8eYIxY",
+          "title": "ترانه‌بازی — نمی دونی مگه دختر",
+          "titleEn": "Taranehbazi — Nemidooni Mage Dokhtar",
+          "description": "نگاهی به سطرهای ترانه «نمی‌دونی مگه دختر» در مجموعه ترانه‌بازی.",
+          "descriptionEn": "Episode examining Nemidooni Mage Dokhtar lyrics.",
+          "pubDate": "2024-01-25",
+          "link": "https://www.youtube.com/watch?v=pzu5p8eYIxY",
+          "youtubeId": "pzu5p8eYIxY",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/pzu5p8eYIxY/hqdefault.jpg"
+        },
+        {
+          "id": "tb-LylCU4yGF1M",
+          "title": "ترانه‌بازی — من و داریوش و کوجی زادوری",
+          "titleEn": "Taranehbazi — Dariush & Koji Zadori",
+          "description": "گفتار و مروری بر متن و تصویر ترانه‌های داریوش و کارگردانی کوجی زادوری.",
+          "descriptionEn": "Lyrical and visual review of Dariush collaborations with Koji Zadori.",
+          "pubDate": "2024-01-17",
+          "link": "https://www.youtube.com/watch?v=LylCU4yGF1M",
+          "youtubeId": "LylCU4yGF1M",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/LylCU4yGF1M/hqdefault.jpg"
+        },
+        {
+          "id": "tb-5lVdScvPRsg",
+          "title": "ترانه‌بازی — با سیاوش قمیشی بگم بگم راه نندازی؟",
+          "titleEn": "Taranehbazi — Siavash Ghomayshi Analysis",
+          "description": "خوانش و واکاوی ترانه و لحن گفتاری در آثار سیاوش قمیشی.",
+          "descriptionEn": "Lyrical commentary on Siavash Ghomayshi.",
+          "pubDate": "2024-01-16",
+          "link": "https://www.youtube.com/watch?v=5lVdScvPRsg",
+          "youtubeId": "5lVdScvPRsg",
+          "thumbnailUrl": "https://i2.ytimg.com/vi/5lVdScvPRsg/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "id": "motakka",
+      "title": "متکا",
+      "titleEn": "Motakka",
+      "tagline": "کتاب / شعر / مقاله‌خوانی · رابطه‌مندی · جدل",
+      "taglineEn": "Books, poetry & essay readings · Relationships · Polemics",
+      "description": "پادکست گفتاری و تحلیلی متکا با موضوع کتاب‌خوانی، شعرخوانی، مقالات زیبایی‌شناسی و جدل‌های فکری.",
+      "descriptionEn": "Motakka podcast by Sobhan Ganji covering poetry readings, book excerpts, relationship reflections, and philosophical debates.",
+      "rssUrl": "https://www.podserve.fm/series/rss/2606/motakka.rss",
+      "channelUrl": "https://www.podserve.fm/listen/motakka-WiD3t0uz/",
+      "channelLabel": "صفحه پادکست متکا در Podserve",
+      "channelLabelEn": "Motakka on Podserve",
+      "coverUrl": "./assets/covers/podcast-motakka.jpg",
+      "sourceType": "podcast-rss",
+      "episodes": [
+        {
+          "id": "motakka-26636",
+          "title": "شماره ۵ — غزل امیر کریم‌زاده، جدل جراحی زیبایی، کتاب «اما آیا این هنر است؟»",
+          "titleEn": "Number 5 — Amir Karimzadeh Ghazal, Cosmetic Surgery Debate & \"But Is It Art?\"",
+          "description": "غزل امیر کریم‌زاده، جدل جراحی زیبایی، بررسی کتاب «اما آیا این هنر است؟» اثر سینتیا فرلند.",
+          "descriptionEn": "Recitation of Amir Karimzadeh’s ghazal, debate on cosmetic surgery, and reading from Cynthia Freeland’s But Is It Art?.",
+          "pubDate": "2021-03-23",
+          "duration": "43:23",
+          "link": "https://www.podserve.fm/series/website/motakka,2606/26636",
+          "audioUrl": "https://www.podserve.fm/episodes/26636/number-5.mp3"
+        }
+      ]
     }
   ],
   "STORE_FILMS": [

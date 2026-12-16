@@ -4,6 +4,24 @@
   var LANG_KEY = 'sg_lang_v1';
   var DATA = window.SG_DATA || {};
   var POEMS = window.SG_POEMS || [];
+  var ROOT = (document.body && document.body.getAttribute('data-root')) || '.';
+
+  function pageUrl(relPath) {
+    var clean = String(relPath || '').replace(/^\.\//, '').replace(/^\/+/, '');
+    if (!clean || clean === 'index.html') {
+      return ROOT === '.' ? './' : ROOT + '/';
+    }
+    return ROOT + '/' + clean;
+  }
+
+  function assetUrl(u) {
+    var s = String(u || '');
+    if (!s) return s;
+    if (/^(https?:|data:|blob:|\/\/)/i.test(s)) return s;
+    if (s.indexOf('./') === 0) return ROOT + s.slice(1);
+    if (s.charAt(0) === '/') return ROOT + s;
+    return ROOT + '/' + s;
+  }
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -119,10 +137,10 @@
         : '<span class="brand-black">SOBHAN</span><span class="brand-white">GANJI</span>';
 
       var links = [
-        { key: 'listen', href: './listen.html', en: 'LISTEN', fa: 'شنیدنی' },
-        { key: 'watch', href: './watch.html', en: 'WATCH', fa: 'دیدنی' },
-        { key: 'read', href: './read.html', en: 'READ', fa: 'خواندنی' },
-        { key: 'do', href: './do.html', en: 'DO', fa: 'کردنی' },
+        { key: 'listen', href: pageUrl('listen/'), en: 'LISTEN', fa: 'شنیدنی' },
+        { key: 'watch', href: pageUrl('watch/'), en: 'WATCH', fa: 'دیدنی' },
+        { key: 'read', href: pageUrl('read/'), en: 'READ', fa: 'خواندنی' },
+        { key: 'do', href: pageUrl('do/'), en: 'DO', fa: 'کردنی' },
       ];
 
       var navHtml = links
@@ -139,7 +157,7 @@
       headerSlot.innerHTML =
         '<header class="site-header">' +
         '<div class="nav-inner">' +
-        '<a class="brand-mark" href="./index.html" aria-label="Home / About">' + brandHtml + '</a>' +
+        '<a class="brand-mark" href="' + pageUrl('') + '" aria-label="Home / About">' + brandHtml + '</a>' +
         '<nav class="nav-links" aria-label="' + (isFa ? 'بخش‌های سایت' : 'Site sections') + '">' +
         navHtml +
         '</nav>' +
@@ -189,7 +207,7 @@
         '</span>' +
         '<a class="enamad-badge" referrerPolicy="origin" target="_blank" rel="noopener noreferrer" href="' +
         esc(linksData.enamadUrl || 'https://trustseal.enamad.ir/') + '" aria-label="eNamad">' +
-        '<img referrerpolicy="origin" src="./assets/enamad.png" alt="eNamad Trust Seal" />' +
+        '<img referrerpolicy="origin" src="' + esc(assetUrl('./assets/enamad.png')) + '" alt="eNamad Trust Seal" />' +
         '</a></div></div></footer>';
 
       var privBtn = document.getElementById('sg-privacy-btn');
@@ -230,11 +248,11 @@
 
   function dedicatedBackStripHtml(isFa, sectionKey, subKey) {
     var secMeta = {
-      listen: { href: './listen.html', fa: 'شنیدنی', en: 'LISTEN' },
-      watch: { href: './watch.html', fa: 'دیدنی', en: 'WATCH' },
-      read: { href: './read.html', fa: 'خواندنی', en: 'READ' },
-      do: { href: './do.html', fa: 'کردنی', en: 'DO' },
-    }[sectionKey] || { href: './index.html', fa: 'اصلی', en: 'HOME' };
+      listen: { href: pageUrl('listen/'), fa: 'شنیدنی', en: 'LISTEN' },
+      watch: { href: pageUrl('watch/'), fa: 'دیدنی', en: 'WATCH' },
+      read: { href: pageUrl('read/'), fa: 'خواندنی', en: 'READ' },
+      do: { href: pageUrl('do/'), fa: 'کردنی', en: 'DO' },
+    }[sectionKey] || { href: pageUrl(''), fa: 'اصلی', en: 'HOME' };
 
     var subLabelMap = {
       music: { fa: 'موسیقی', en: 'MUSIC' },
@@ -256,10 +274,10 @@
         (isFa ? '→ بازگشت به بخش ' + secMeta.fa : '← Back to ' + secMeta.en) +
         '</a>' +
         '<span style="color:#444;">/</span>' +
-        '<a href="./index.html" class="dedicated-back-link" style="color:#888888;">' +
+        '<a href="' + pageUrl('') + '" class="dedicated-back-link" style="color:#888888;">' +
         (isFa ? 'صفحه اصلی' : 'Home') +
         '</a></div>'
-      : '<a href="./index.html" class="dedicated-back-link">' +
+      : '<a href="' + pageUrl('') + '" class="dedicated-back-link">' +
         (isFa ? '→ بازگشت به صفحه اصلی' : '← Back to Home Page') +
         '</a>';
 
@@ -298,40 +316,47 @@
 
       var briefMap = {
         do: {
-          href: './do.html',
-          img: './assets/do_page.jpg',
+          href: pageUrl('do/'),
+          img: assetUrl('./assets/do_page.jpg'),
           focus: '50% 52%',
           alt: isFa ? 'بخش کردنی' : 'DO Section',
-          parts: isFa
-            ? ['منطک', 'آقای دادگر', 'وجه تصفیه']
-            : ['Mantec', 'Mr Judge', 'Vajhe Tasfie'],
+          parts: [
+            { href: pageUrl('do/mantec/'), label: isFa ? 'منطک' : 'Mantec' },
+            { href: pageUrl('do/mr-judge/'), label: isFa ? 'آقای دادگر' : 'Mr Judge' },
+            { href: pageUrl('do/vajhe-tasfie/'), label: isFa ? 'وجه تصفیه' : 'Vajhe Tasfie' },
+          ],
         },
         listen: {
-          href: './listen.html',
-          img: './assets/listen_page.jpg',
+          href: pageUrl('listen/'),
+          img: assetUrl('./assets/listen_page.jpg'),
           focus: '78% 15%',
           alt: isFa ? 'بخش شنیدنی' : 'LISTEN Section',
-          parts: isFa
-            ? ['موسیقی', 'پادکست‌ها']
-            : ['Music', 'Podcasts'],
+          parts: [
+            { href: pageUrl('listen/music/'), label: isFa ? 'موسیقی' : 'Music' },
+            { href: pageUrl('listen/podcasts/'), label: isFa ? 'پادکست‌ها' : 'Podcasts' },
+          ],
         },
         read: {
-          href: './read.html',
-          img: './assets/read_page.jpg',
+          href: pageUrl('read/'),
+          img: assetUrl('./assets/read_page.jpg'),
           focus: '50% 38%',
           alt: isFa ? 'بخش خواندنی' : 'READ Section',
-          parts: isFa
-            ? ['کتاب‌ها', 'شعرها', 'یادداشت‌ها']
-            : ['Books', 'Poetry', 'Notes'],
+          parts: [
+            { href: pageUrl('read/books/'), label: isFa ? 'کتاب‌ها' : 'Books' },
+            { href: pageUrl('read/poems/'), label: isFa ? 'شعرها' : 'Poetry' },
+            { href: pageUrl('read/notes/'), label: isFa ? 'یادداشت‌ها' : 'Notes' },
+          ],
         },
         watch: {
-          href: './watch.html',
-          img: './assets/watch_page.jpg',
+          href: pageUrl('watch/'),
+          img: assetUrl('./assets/watch_page.jpg'),
           focus: '76% 18%',
           alt: isFa ? 'بخش دیدنی' : 'WATCH Section',
-          parts: isFa
-            ? ['فیلم‌ها', 'ویدیوها', 'طراحی‌ها']
-            : ['Films', 'Videos', 'Designs'],
+          parts: [
+            { href: pageUrl('watch/films/'), label: isFa ? 'فیلم‌ها' : 'Films' },
+            { href: pageUrl('watch/videos/'), label: isFa ? 'ویدیوها' : 'Videos' },
+            { href: pageUrl('watch/designs/'), label: isFa ? 'طراحی‌ها' : 'Designs' },
+          ],
         },
       };
 
@@ -341,19 +366,21 @@
       var partsHtml = cfg.parts
         .map(function (part, idx) {
           var sep = idx > 0 ? '<span class="brief-profile-sep" aria-hidden="true">/</span>' : '';
-          return sep + '<span class="brief-profile-part">' + esc(part) + '</span>';
+          return sep + '<a href="' + esc(part.href) + '" class="brief-profile-part">' + esc(part.label) + '</a>';
         })
         .join('');
 
       return (
         '<div class="accordion-brief-panel"><div class="brief-profile-wrap">' +
-        '<a href="' + esc(cfg.href) + '" class="brief-profile-card">' +
+        '<div class="brief-profile-card">' +
+        '<a href="' + esc(cfg.href) + '" class="brief-profile-cover-link" aria-label="' + esc(cfg.alt) + '">' +
         '<img src="' + esc(cfg.img) + '" alt="' + esc(cfg.alt) + '" style="object-position:' + esc(cfg.focus) + ';" />' +
+        '</a>' +
         '<div class="brief-profile-scrim" aria-hidden="true"></div>' +
         '<div class="brief-profile-overlay">' +
         '<div class="brief-profile-parts">' + partsHtml + '</div>' +
-        '<span class="brief-profile-arrow" aria-hidden="true">' + arrowChar + '</span>' +
-        '</div></a></div></div>'
+        '<a href="' + esc(cfg.href) + '" class="brief-profile-arrow" aria-label="' + esc(cfg.alt) + '">' + arrowChar + '</a>' +
+        '</div></div></div></div>'
       );
     }
 
@@ -393,7 +420,7 @@
       root.innerHTML =
         '<section class="portrait-stage">' +
         '<div class="portrait-frame"><div class="portrait-inner">' +
-        '<img src="./assets/about_page.jpg" alt="' + (isFa ? 'پرتره سبحان گنجی' : 'Sobhan Ganji portrait by the window') + '" class="portrait-img" onerror="this.src=\'./assets/Sobhan_Ganji_pic.jpg\'" />' +
+        '<img src="' + esc(assetUrl('./assets/about_page.jpg')) + '" alt="' + (isFa ? 'پرتره سبحان گنجی' : 'Sobhan Ganji portrait by the window') + '" class="portrait-img" />' +
         '</div></div>' +
         '<div class="red-top-depth" aria-hidden="true"></div>' +
         '</section>' +
@@ -406,12 +433,12 @@
         '</section>' +
 
         (openState.about
-          ? '<div class="signature-band"><img src="./assets/signature.png" alt="' + (isFa ? 'امضای سبحان گنجی' : 'Sobhan Ganji signature') + '" class="signature-img" /></div>'
+          ? '<div class="signature-band"><img src="' + esc(assetUrl('./assets/signature.png')) + '" alt="' + (isFa ? 'امضای سبحان گنجی' : 'Sobhan Ganji signature') + '" class="signature-img" /></div>'
           : '') +
 
         '<section class="shelf-bay-wrapper">' +
         '<div class="shelf-relief-wrap shelf-relief-wrap--top">' +
-        '<img src="./assets/shelf.jpg" alt="" aria-hidden="true" class="shelf-relief-img" />' +
+        '<img src="' + esc(assetUrl('./assets/shelf.jpg')) + '" alt="" aria-hidden="true" class="shelf-relief-img" />' +
         '</div>' +
 
         '<div class="recessed-bars-bay">' +
@@ -419,7 +446,7 @@
         '</div>' +
 
         '<div class="shelf-relief-wrap shelf-relief-wrap--bottom" aria-hidden="true">' +
-        '<img src="./assets/shelf.jpg" alt="" class="shelf-relief-img shelf-relief-img--flipped" />' +
+        '<img src="' + esc(assetUrl('./assets/shelf.jpg')) + '" alt="" class="shelf-relief-img shelf-relief-img--flipped" />' +
         '</div>' +
         '</section>';
 
@@ -435,23 +462,21 @@
     render();
   }
 
-  /* ==================== LISTEN: UNIFIED DIRECT MUSIC & PODCAST PLAYER ==================== */
+  /* ==================== LISTEN: MUSIC SHUFFLE PLAYER & DEDICATED PODCAST DESK ==================== */
   function initListenPage() {
     var initMode = consumeUrlParams();
     var subPage = getSubPage(initMode, ['music', 'podcasts']);
     var root = document.getElementById('listen-root');
     var albums = DATA.STORE_ALBUMS || [];
     var podcasts = DATA.PODCASTS_DATA || [];
-    var primaryPodcast = podcasts[0] || null;
     var links = DATA.STUDIO_LINKS || {};
 
     var activeMode = subPage === 'podcasts' ? 'podcasts' : 'music';
     var catalogFilter = subPage === 'podcasts' ? 'podcasts' : 'all';
     var selectedAlbumId = albums[0] ? albums[0].id : '';
     var activeTrackId = albums[0] && albums[0].tracks[0] ? albums[0].tracks[0].id : '';
-    var selectedPodcastIdx = 0;
     var shuffleMode = true;
-    var showSpotifyEmbed = subPage === 'podcasts';
+    var showSpotifyEmbed = false;
     var spotifyEmbedSrc = links.spotifyEmbedUrl || '';
     var showLyrics = false;
     var isPlaying = false;
@@ -460,6 +485,22 @@
     var durationSec = 30;
     var audioEl = new Audio();
     audioEl.preload = 'metadata';
+
+    // Dedicated Podcast Desk state (separate from Music iPod Shuffle)
+    var selectedPodShowId = podcasts[0] ? podcasts[0].id : 'sedastan';
+    var selectedPodEpByShow = {};
+    var livePodEpisodesByShow = {};
+    var podAudioEl = new Audio();
+    podAudioEl.preload = 'metadata';
+    var podIsPlaying = false;
+    var podIsLoading = false;
+    var podAudioError = false;
+    var podProgressSec = 0;
+    var podDurationSec = 0;
+    var podVolume = 0.85;
+    var podMuted = false;
+    var podRate = 1;
+    var podShowTgEmbed = false;
 
     var allTracks = [];
     albums.forEach(function (al) {
@@ -471,6 +512,226 @@
     var playableTracks = allTracks.filter(function (item) {
       return Boolean(item.track && item.track.sampleAudioUrl);
     });
+
+    function cleanRssHtml(raw) {
+      return String(raw || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/p>/gi, '\n')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\n{2,}/g, '\n')
+        .trim();
+    }
+
+    function fmtTime(s) {
+      if (!s || isNaN(s) || !isFinite(s)) return '0:00';
+      var total = Math.max(0, Math.floor(s));
+      var h = Math.floor(total / 3600);
+      var m = Math.floor((total % 3600) / 60);
+      var r = total % 60;
+      if (h > 0) {
+        return h + ':' + (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+      }
+      return m + ':' + (r < 10 ? '0' : '') + r;
+    }
+
+    function getPodShow() {
+      return podcasts.find(function (s) { return s.id === selectedPodShowId; }) || podcasts[0] || null;
+    }
+
+    function getPodEpisodes(show) {
+      if (!show) return [];
+      var live = livePodEpisodesByShow[show.id];
+      return live && live.length ? live : (show.episodes || []);
+    }
+
+    function getActivePodEpisode() {
+      var show = getPodShow();
+      if (!show) return null;
+      var eps = getPodEpisodes(show);
+      var epId = selectedPodEpByShow[show.id] || (eps[0] ? eps[0].id : '');
+      var idx = eps.findIndex(function (e) { return e.id === epId; });
+      if (idx < 0) idx = 0;
+      return { show: show, episodes: eps, index: idx, episode: eps[idx] || null };
+    }
+
+    function pausePodcastAudio() {
+      podAudioEl.pause();
+      podIsPlaying = false;
+      podIsLoading = false;
+    }
+
+    function loadPodcastEpisodeAudio(autoPlay) {
+      var info = getActivePodEpisode();
+      var ep = info && info.episode;
+      podAudioEl.pause();
+      podIsPlaying = false;
+      podIsLoading = false;
+      podAudioError = false;
+      podProgressSec = 0;
+      podDurationSec = 0;
+      podShowTgEmbed = false;
+
+      if (ep && ep.audioUrl) {
+        podAudioEl.src = assetUrl(ep.audioUrl);
+        podAudioEl.playbackRate = podRate;
+        podAudioEl.volume = podMuted ? 0 : podVolume;
+        podAudioEl.load();
+        if (autoPlay) {
+          pauseAudio();
+          podIsLoading = true;
+          podAudioEl.play().then(function () {
+            podIsPlaying = true;
+            podIsLoading = false;
+            render();
+          }).catch(function () {
+            podIsPlaying = false;
+            podIsLoading = false;
+            podAudioError = true;
+            render();
+          });
+        }
+      } else {
+        podAudioEl.removeAttribute('src');
+        podAudioEl.load();
+      }
+    }
+
+    function updatePodScrubberDom() {
+      var isFa = getLang() === 'fa';
+      var fillEl = document.getElementById('sg-pod-bar-fill');
+      var curEl = document.getElementById('sg-pod-cur');
+      var durEl = document.getElementById('sg-pod-dur');
+      if (fillEl) {
+        var pct = podDurationSec > 0 ? Math.min(100, (podProgressSec / podDurationSec) * 100) : 0;
+        fillEl.style.width = pct + '%';
+      }
+      if (curEl) {
+        curEl.textContent = fmtDigits(fmtTime(podProgressSec), isFa);
+      }
+      if (durEl && podDurationSec > 0) {
+        durEl.textContent = fmtDigits(fmtTime(podDurationSec), isFa);
+      }
+    }
+
+    podAudioEl.addEventListener('loadedmetadata', function () {
+      if (podAudioEl.duration && !isNaN(podAudioEl.duration)) {
+        podDurationSec = Math.floor(podAudioEl.duration);
+        updatePodScrubberDom();
+      }
+    });
+
+    podAudioEl.addEventListener('timeupdate', function () {
+      if (podAudioEl.duration && !isNaN(podAudioEl.duration)) {
+        podDurationSec = Math.floor(podAudioEl.duration);
+      }
+      podProgressSec = Math.floor(podAudioEl.currentTime || 0);
+      updatePodScrubberDom();
+    });
+
+    podAudioEl.addEventListener('playing', function () {
+      podIsLoading = false;
+      podIsPlaying = true;
+      podAudioError = false;
+    });
+
+    podAudioEl.addEventListener('pause', function () {
+      podIsPlaying = false;
+    });
+
+    podAudioEl.addEventListener('ended', function () {
+      podIsPlaying = false;
+      podProgressSec = 0;
+      render();
+    });
+
+    podAudioEl.addEventListener('error', function () {
+      if (podAudioEl.getAttribute('src')) {
+        podIsLoading = false;
+        podIsPlaying = false;
+        podAudioError = true;
+        render();
+      }
+    });
+
+    // Live CORS-safe RSS refresh for Sedastan (rss.app allows CORS)
+    (function syncSedastanRss() {
+      var sedastan = podcasts.find(function (s) { return s.id === 'sedastan'; });
+      if (!sedastan || !sedastan.rssUrl || typeof window.fetch !== 'function' || typeof window.DOMParser === 'undefined') {
+        return;
+      }
+      window.fetch(sedastan.rssUrl).then(function (res) {
+        if (!res.ok) throw new Error('RSS fetch failed');
+        return res.text();
+      }).then(function (xmlText) {
+        if (!xmlText || xmlText.indexOf('<item') === -1) return;
+        var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        var nodes = Array.prototype.slice.call(doc.querySelectorAll('item'));
+        if (!nodes.length) return;
+
+        var existingByLink = {};
+        (sedastan.episodes || []).forEach(function (ep) {
+          existingByLink[ep.link || ep.id] = ep;
+        });
+
+        var parsed = nodes.slice(0, 12).map(function (node, index) {
+          var linkNode = node.querySelector('link');
+          var link = linkNode && linkNode.textContent ? linkNode.textContent.trim() : '';
+          if (existingByLink[link]) return existingByLink[link];
+
+          var titleNode = node.querySelector('title');
+          var descNode = node.querySelector('description');
+          var encNode = node.querySelector('enclosure');
+          var pubNode = node.querySelector('pubDate');
+
+          var rawTitle = cleanRssHtml(titleNode ? titleNode.textContent : '');
+          var rawDesc = cleanRssHtml(descNode ? descNode.textContent : '');
+          var encUrl = encNode ? encNode.getAttribute('url') : '';
+          var descAudioMatch = (rawTitle + ' ' + rawDesc).match(/https?:\/\/[^\s]+\.(?:mp3|m4a|ogg)/i);
+          var tgMatch = link.match(/t\.me\/([a-zA-Z0-9_]+\/\d+)/);
+
+          var isoDate = '';
+          if (pubNode && pubNode.textContent) {
+            var d = new Date(pubNode.textContent.trim());
+            if (!isNaN(d.getTime())) isoDate = d.toISOString().slice(0, 10);
+          }
+
+          var cleanTitle = rawTitle
+            .replace(/https?:\/\/\S+/g, '')
+            .replace(/@SedaSetan/gi, '')
+            .trim() || ('پست شماره ' + (index + 1));
+
+          return {
+            id: 'sedastan-rss-' + index + '-' + (tgMatch ? tgMatch[1] : index),
+            title: cleanTitle.length > 88 ? cleanTitle.slice(0, 85) + '…' : cleanTitle,
+            description: rawDesc.replace(/@SedaSetan/gi, '').trim(),
+            pubDate: isoDate || undefined,
+            link: link,
+            audioUrl: encUrl || (descAudioMatch ? descAudioMatch[0] : undefined),
+            telegramPost: tgMatch ? tgMatch[1] : undefined
+          };
+        });
+
+        if (parsed.length > 0) {
+          livePodEpisodesByShow.sedastan = parsed;
+          if (activeMode === 'podcasts') {
+            loadPodcastEpisodeAudio(false);
+            render();
+          }
+        }
+      }).catch(function () {
+        // Silent fallback to bundled RSS episodes
+      });
+    })();
+
+    // Initialize audio source for initial podcast episode if entering on podcasts mode
+    loadPodcastEpisodeAudio(false);
 
     function toSpotifyEmbedUrl(url) {
       if (!url) return links.spotifyEmbedUrl || '';
@@ -487,21 +748,14 @@
       showSpotifyEmbed = true;
     }
 
-    function scrollStageIfNeeded() {
+    function scrollStageIfNeeded(alwaysScroll) {
       var stageEl = document.getElementById('sg-listen-stage');
       if (stageEl) {
         var rect = stageEl.getBoundingClientRect();
-        if (rect.top < 0 || rect.top > window.innerHeight * 0.45) {
+        if (alwaysScroll || rect.top < 76 || rect.top > window.innerHeight * 0.4) {
           stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
-    }
-
-    function fmtTime(s) {
-      if (!s || isNaN(s)) return '0:00';
-      var m = Math.floor(s / 60);
-      var r = Math.floor(s % 60);
-      return m + ':' + (r < 10 ? '0' : '') + r;
     }
 
     function updateScrubberDom() {
@@ -558,8 +812,9 @@
     });
 
     function startCurrentTrackAudio() {
+      pausePodcastAudio();
       var pair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
-      var sampleUrl = pair && pair.track && pair.track.sampleAudioUrl;
+      var sampleUrl = assetUrl(pair && pair.track && pair.track.sampleAudioUrl);
       if (!sampleUrl) {
         audioEl.pause();
         audioEl.removeAttribute('src');
@@ -604,13 +859,6 @@
     }
 
     function stepTrack(dir) {
-      if (activeMode === 'podcasts' && primaryPodcast) {
-        var segTotal = primaryPodcast.segments.length || 3;
-        selectedPodcastIdx = (((selectedPodcastIdx + dir) % segTotal) + segTotal) % segTotal;
-        render();
-        return;
-      }
-
       var live = livePlayable();
       if (!live.length) {
         pauseAudio();
@@ -669,7 +917,7 @@
       var tiles = items
         .map(function (al) {
           var isSel = activeMode === 'music' && al.id === selectedAlbum.id;
-          var art = al.artworkUrl || './assets/listen_page.jpg';
+          var art = assetUrl(al.artworkUrl || './assets/listen_page.jpg');
           var alTitle = isFa ? al.title : al.titleEn || al.title;
           var playableCount = al.tracks.filter(function (t) { return Boolean(t.sampleAudioUrl); }).length;
           var poetsSummary = al.poets && al.poets.length
@@ -700,6 +948,184 @@
       );
     }
 
+    function renderPodcastDeskHtml(isFa) {
+      var podInfo = getActivePodEpisode();
+      if (!podInfo || !podInfo.show) return '';
+      var activeShow = podInfo.show;
+      var activeEps = podInfo.episodes;
+      var activeEp = podInfo.episode;
+
+      var showTabsHtml = podcasts.map(function (show, idx) {
+        var isSel = show.id === activeShow.id;
+        var showEps = getPodEpisodes(show);
+        return (
+          '<button type="button" class="podcast-show-tab' + (isSel ? ' is-selected' : '') + '" data-pod-show="' + esc(show.id) + '">' +
+          '<img src="' + esc(assetUrl(show.coverUrl)) + '" alt="' + esc(isFa ? show.title : show.titleEn) + '" referrerpolicy="no-referrer" class="podcast-show-cover" />' +
+          '<div style="min-width:0;flex:1;">' +
+          '<div class="font-mono-tabular" style="font-size:11px;color:#999;">' +
+          fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + ' · ' + fmtDigits(showEps.length, isFa) + (isFa ? ' اپیزود' : ' episodes') +
+          '</div>' +
+          '<div style="font-size:16px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + esc(isFa ? show.title : show.titleEn) + '</div>' +
+          '<div style="font-size:11px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + esc(isFa ? show.tagline : show.taglineEn) + '</div>' +
+          '</div></button>'
+        );
+      }).join('');
+
+      var deckBodyHtml = '';
+      if (activeEp) {
+        if (activeEp.youtubeId) {
+          deckBodyHtml =
+            '<div class="cinema-iframe-wrap" style="border:1px solid #24242b;">' +
+            '<iframe title="' + esc(activeEp.title) + '" class="cinema-iframe" src="https://www.youtube.com/embed/' + esc(activeEp.youtubeId) + '?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
+            '</div>' +
+            '<div>' +
+            '<div class="font-mono-tabular" style="font-size:12px;color:#999;margin-bottom:6px;">' +
+            esc(isFa ? activeShow.title : activeShow.titleEn) +
+            (activeEp.pubDate ? ' · ' + esc(fmtDigits(activeEp.pubDate, isFa)) : '') +
+            ' · YouTube Episode</div>' +
+            '<h3 style="margin:0 0 8px;font-size:20px;font-weight:900;color:#fff;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
+            ((activeEp.description || activeEp.descriptionEn)
+              ? '<p style="margin:0;font-size:13px;color:#b4b4bc;line-height:1.75;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
+              : '') +
+            '</div>';
+        } else if (activeEp.audioUrl) {
+          var durVal = podDurationSec > 0 ? fmtTime(podDurationSec) : (activeEp.duration || '—');
+          var progressPct = podDurationSec > 0 ? Math.min(100, (podProgressSec / podDurationSec) * 100) : 0;
+          deckBodyHtml =
+            '<div style="display:flex;align-items:flex-start;gap:16px;">' +
+            '<img src="' + esc(assetUrl(activeEp.thumbnailUrl || activeShow.coverUrl)) + '" alt="' + esc(activeShow.title) + '" referrerpolicy="no-referrer" style="width:88px;height:88px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />' +
+            '<div style="min-width:0;flex:1;">' +
+            '<div class="font-mono-tabular" style="font-size:12px;color:#999;margin-bottom:4px;">' +
+            esc(isFa ? activeShow.title : activeShow.titleEn) +
+            (activeEp.pubDate ? ' · ' + esc(fmtDigits(activeEp.pubDate, isFa)) : '') +
+            ' · ' + esc(fmtDigits(durVal, isFa)) +
+            '</div>' +
+            '<h3 style="margin:0 0 6px;font-size:20px;font-weight:900;color:#fff;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
+            ((activeEp.description || activeEp.descriptionEn)
+              ? '<p style="margin:0;font-size:13px;color:#b4b4bc;line-height:1.7;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
+              : '') +
+            '</div></div>' +
+
+            '<div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">' +
+            '<div id="sg-pod-scrub" dir="ltr" role="slider" tabindex="0" style="height:10px;background:#202028;cursor:pointer;position:relative;overflow:hidden;">' +
+            '<div id="sg-pod-bar-fill" style="height:100%;background:#e7010e;width:' + progressPct + '%;transition:width 0.1s linear;"></div>' +
+            '</div>' +
+            '<div class="font-mono-tabular" style="display:flex;justify-content:space-between;font-size:12px;color:#888;">' +
+            '<span id="sg-pod-cur">' + fmtDigits(fmtTime(podProgressSec), isFa) + '</span>' +
+            '<span id="sg-pod-dur">' + fmtDigits(durVal, isFa) + '</span>' +
+            '</div></div>' +
+
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
+            '<button type="button" id="sg-pod-play" class="btn btn-red" style="height:42px;padding:0 18px;">' +
+            (podIsLoading ? (isFa ? 'در حال بارگذاری…' : 'Loading…') : (podIsPlaying ? (isFa ? '⏸ توقف' : '⏸ Pause') : (isFa ? '▶ پخش اپیزود' : '▶ Play Episode'))) +
+            '</button>' +
+            '<button type="button" id="sg-pod-rw" class="btn font-mono-tabular" style="height:42px;">↺ ' + fmtDigits('15', isFa) + 's</button>' +
+            '<button type="button" id="sg-pod-ff" class="btn font-mono-tabular" style="height:42px;">↻ ' + fmtDigits('30', isFa) + 's</button>' +
+            '<button type="button" id="sg-pod-rate" class="btn font-mono-tabular" style="height:42px;">' + fmtDigits(podRate, isFa) + '×</button>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<button type="button" id="sg-pod-mute" class="btn" style="padding:6px 10px;">' + (podMuted || podVolume === 0 ? '🔇' : '🔊') + '</button>' +
+            '<input type="range" id="sg-pod-vol" dir="ltr" min="0" max="1" step="0.05" value="' + (podMuted ? 0 : podVolume) + '" class="scrubber" style="width:82px;" />' +
+            '</div></div>' +
+
+            (podAudioError
+              ? '<div style="border:1px solid #3a2024;background:#160b0d;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px;">' +
+                '<span style="color:#e4b4ba;">' + (isFa ? 'فایل صوتی این اپیزود روی سرور مبدا در دسترس نیست؛ می‌توانید از صفحه اصلی بشنوید.' : 'Remote stream temporarily unavailable on host; open source episode page directly.') + '</span>' +
+                (activeEp.link ? '<a href="' + esc(activeEp.link) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;">' + (isFa ? 'شنیدن در مبدا ↗' : 'Open Source ↗') + '</a>' : '') +
+                '</div>'
+              : '') +
+
+            (activeEp.telegramPost
+              ? '<div><button type="button" id="sg-pod-tg-toggle" style="background:none;border:none;color:#e7010e;font-size:12px;font-weight:700;cursor:pointer;padding:0;">' +
+                (podShowTgEmbed ? (isFa ? 'بستن کارت تلگرام صداستان' : 'Hide Telegram Card') : (isFa ? 'نمایش پست اصلی در تلگرام صداستان' : 'Show Telegram Post')) +
+                '</button>' +
+                (podShowTgEmbed
+                  ? '<div style="margin-top:10px;border:1px solid #222229;background:#08080a;overflow:hidden;"><iframe title="' + esc(activeEp.title) + '" src="https://t.me/' + esc(activeEp.telegramPost) + '?embed=1&dark=1" style="width:100%;min-height:260px;border:0;" loading="lazy"></iframe></div>'
+                  : '') +
+                '</div>'
+              : '');
+        } else {
+          deckBodyHtml =
+            '<div style="display:flex;align-items:flex-start;gap:16px;">' +
+            '<img src="' + esc(assetUrl(activeShow.coverUrl)) + '" alt="' + esc(activeShow.title) + '" referrerpolicy="no-referrer" style="width:76px;height:76px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />' +
+            '<div style="min-width:0;flex:1;">' +
+            '<div class="font-mono-tabular" style="font-size:12px;color:#999;margin-bottom:4px;">' +
+            esc(isFa ? activeShow.title : activeShow.titleEn) +
+            (activeEp.pubDate ? ' · ' + esc(fmtDigits(activeEp.pubDate, isFa)) : '') +
+            '</div>' +
+            '<h3 style="margin:0 0 8px;font-size:20px;font-weight:900;color:#fff;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
+            ((activeEp.description || activeEp.descriptionEn)
+              ? '<p style="margin:0;font-size:13px;color:#c4c4cc;line-height:1.8;white-space:pre-line;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
+              : '') +
+            '</div></div>' +
+            (activeEp.telegramPost
+              ? '<div style="border:1px solid #24242b;background:#08080b;overflow:hidden;"><iframe title="' + esc(activeEp.title) + '" src="https://t.me/' + esc(activeEp.telegramPost) + '?embed=1&dark=1" style="width:100%;min-height:300px;border:0;" loading="lazy"></iframe></div>'
+              : '');
+        }
+
+        deckBodyHtml +=
+          '<div style="padding-top:16px;border-top:1px solid #1e1e26;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div style="display:flex;gap:8px;">' +
+          '<button type="button" id="sg-pod-prev" class="btn" ' + (activeEps.length <= 1 ? 'disabled style="opacity:0.4;"' : '') + '>' + (isFa ? '→ اپیزود قبلی' : '← Previous') + '</button>' +
+          '<button type="button" id="sg-pod-next" class="btn" ' + (activeEps.length <= 1 ? 'disabled style="opacity:0.4;"' : '') + '>' + (isFa ? 'اپیزود بعدی ←' : 'Next →') + '</button>' +
+          '</div>' +
+          (activeEp.link
+            ? '<a href="' + esc(activeEp.link) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'باز کردن در منبع اصلی ↗' : 'Open Episode ↗') + '</a>'
+            : '') +
+          '</div>';
+      }
+
+      var queueRowsHtml = activeEps.map(function (ep, idx) {
+        var isEpSel = activeEp && ep.id === activeEp.id;
+        var kindLabel = ep.youtubeId
+          ? (isFa ? 'ویدیو یوتیوب' : 'YouTube Video')
+          : ep.audioUrl
+          ? (isFa ? 'فایل صوتی' : 'Audio')
+          : (isFa ? 'پست صداستان' : 'Sedastan Post');
+        return (
+          '<button type="button" class="podcast-ep-row' + (isEpSel ? ' is-selected' : '') + '" data-pod-ep="' + esc(ep.id) + '">' +
+          (ep.thumbnailUrl
+            ? '<img src="' + esc(assetUrl(ep.thumbnailUrl)) + '" alt="' + esc(ep.title) + '" referrerpolicy="no-referrer" class="podcast-ep-thumb" />'
+            : '<span class="podcast-ep-index font-mono-tabular">' + (isEpSel && ep.audioUrl ? '▶' : fmtDigits(String(idx + 1).padStart(2, '0'), isFa)) + '</span>') +
+          '<div style="min-width:0;flex:1;">' +
+          '<div style="font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? ep.title : ep.titleEn || ep.title) + '</div>' +
+          '<div class="font-mono-tabular" style="font-size:11px;color:#888;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+          kindLabel +
+          (ep.pubDate ? ' · ' + fmtDigits(ep.pubDate, isFa) : '') +
+          (ep.duration ? ' · ' + fmtDigits(ep.duration, isFa) : '') +
+          '</div></div></button>'
+        );
+      }).join('');
+
+      return (
+        '<div id="sg-podcast-desk">' +
+        '<div class="podcast-show-strip">' + showTabsHtml + '</div>' +
+        '<div class="podcast-desk-grid">' +
+        '<div class="podcast-deck-card">' +
+        '<div class="podcast-deck-head">' +
+        '<span style="font-size:12px;font-weight:900;color:#e7010e;">' + esc(isFa ? 'پخش‌کننده پادکست · ' + activeShow.title : 'PODCAST DECK · ' + activeShow.titleEn) + '</span>' +
+        '<div style="display:flex;align-items:center;gap:12px;font-size:12px;">' +
+        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#aaa;text-decoration:none;" class="font-mono-tabular">RSS ↗</a>' +
+        '<button type="button" id="sg-switch-to-music" class="btn" style="padding:5px 10px;font-size:11px;">' + (isFa ? 'پلیر موسیقی' : 'Music Player') + '</button>' +
+        '</div></div>' +
+        '<div class="podcast-deck-body">' + deckBodyHtml + '</div>' +
+        '</div>' +
+
+        '<div class="podcast-deck-card">' +
+        '<div style="padding:18px;border-bottom:1px solid #222229;">' +
+        '<h4 style="margin:0 0 6px;font-size:18px;font-weight:900;color:#fff;">' + esc(isFa ? activeShow.title : activeShow.titleEn) + '</h4>' +
+        '<p style="margin:0 0 12px;font-size:12px;color:#a4a4ae;line-height:1.7;">' + esc(isFa ? activeShow.description : activeShow.descriptionEn) + '</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+        '<a href="' + esc(activeShow.channelUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;">' + esc(isFa ? activeShow.channelLabel : activeShow.channelLabelEn) + ' ↗</a>' +
+        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">RSS Feed ↗</a>' +
+        '</div></div>' +
+        '<div class="podcast-ep-list">' + queueRowsHtml + '</div>' +
+        '</div>' +
+        '</div></div>'
+      );
+    }
+
     function render() {
       var lang = getLang();
       var isFa = lang === 'fa';
@@ -718,7 +1144,7 @@
         { id: 'album', labelFa: 'آلبوم‌ها (' + fmtDigits(studioAlbums.length, true) + ')', labelEn: 'Albums (' + studioAlbums.length + ')' },
         { id: 'ep', labelFa: 'مینی‌آلبوم‌ها (' + fmtDigits(eps.length, true) + ')', labelEn: 'EPs (' + eps.length + ')' },
         { id: 'single', labelFa: 'تک‌ترک‌ها (' + fmtDigits((singles[0] ? singles[0].tracks.length : 25), true) + ')', labelEn: 'Singles (' + (singles[0] ? singles[0].tracks.length : 25) + ')' },
-        { id: 'podcasts', labelFa: 'پادکست‌ها', labelEn: 'Podcasts' },
+        { id: 'podcasts', labelFa: 'پادکست‌ها (' + fmtDigits(podcasts.length, true) + ')', labelEn: 'Podcasts (' + podcasts.length + ')' },
       ];
 
       var filterBarHtml =
@@ -737,34 +1163,18 @@
         '</div>' +
         '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' +
         (activeMode === 'podcasts'
-          ? (isFa ? fmtDigits((primaryPodcast && primaryPodcast.segments ? primaryPodcast.segments.length : 3), true) + ' برنامه پادکست' : '3 Podcast Shows')
+          ? (isFa ? fmtDigits(podcasts.length, true) + ' پادکست فعال' : podcasts.length + ' Podcast Shows')
           : (isFa ? fmtDigits(allTracks.length, true) + ' قطعه · ' + fmtDigits(playableTracks.length, true) + ' پخش مستقیم' : allTracks.length + ' Tracks · ' + playableTracks.length + ' Playable')) +
         '</span></div>';
 
-      var activePodSegName = primaryPodcast && primaryPodcast.segments
-        ? (isFa ? (primaryPodcast.segments[selectedPodcastIdx] || primaryPodcast.segments[0]) : ((primaryPodcast.segmentsEn && primaryPodcast.segmentsEn[selectedPodcastIdx]) || primaryPodcast.segments[0]))
-        : (isFa ? 'صداستان' : 'Sedastan');
-
-      var nowPlayingHtml = '';
-      if (activeMode === 'podcasts' && primaryPodcast) {
-        nowPlayingHtml =
-          '<div class="now-playing-box">' +
-          '<div class="np-row">' +
-          '<div class="np-cover" style="background:#e7010e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;">MIC</div>' +
-          '<div style="min-width:0;flex:1;">' +
-          '<div style="font-size:11px;font-weight:500;color:#aaa;">' + (isFa ? 'پادکست‌های سبحان گنجی' : 'Podcast Suite') + '</div>' +
-          '<div style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(activePodSegName) + '</div>' +
-          '<div style="font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? primaryPodcast.title : primaryPodcast.titleEn) + '</div>' +
-          '</div></div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #222228;">' +
-          '<span style="font-size:11px;color:#999;">' + (isFa ? 'پخش از اسپاتیفای' : 'Stream via Spotify') + '</span>' +
-          '<a href="' + esc(primaryPodcast.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
-          '</div></div>';
+      var mainStageHtml = '';
+      if (activeMode === 'podcasts') {
+        mainStageHtml = renderPodcastDeskHtml(isFa);
       } else {
-        nowPlayingHtml =
+        var nowPlayingHtml =
           '<div class="now-playing-box">' +
           '<div class="np-row">' +
-          '<img src="' + esc(activeTrack.artworkUrl || activeAlbum.artworkUrl || './assets/listen_page.jpg') + '" alt="" class="np-cover" />' +
+          '<img src="' + esc(assetUrl(activeTrack.artworkUrl || activeAlbum.artworkUrl || './assets/listen_page.jpg')) + '" alt="" class="np-cover" />' +
           '<div style="min-width:0;flex:1;">' +
           '<div style="font-size:11px;font-weight:500;color:#aaa;">' + esc(isFa ? activeAlbum.title : activeAlbum.titleEn || activeAlbum.title) + ' · ' + esc(fmtDigits(isFa ? activeAlbum.year : activeAlbum.yearEn || activeAlbum.year, isFa)) + '</div>' +
           '<div style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? activeTrack.title : activeTrack.titleEn || activeTrack.title) + '</div>' +
@@ -793,86 +1203,47 @@
             ? '<div style="padding:10px;background:#09090b;border:1px solid #242429;font-size:12px;color:#d4d4d8;line-height:1.75;white-space:pre-line;">' + esc(isFa ? activeTrack.lyrics : (activeTrack.lyricsEn || activeTrack.lyrics)) + '</div>'
             : '') +
           '</div>';
-      }
 
-      var leftHardwareColumnHtml =
-        '<div class="shuffle-column">' +
-        '<div class="shuffle-header">' +
-        '<span class="font-mono-tabular" style="color:#888;">APPLE IPOD SHUFFLE</span>' +
-        '<button type="button" id="sg-shuffle-mode" class="btn ' + (shuffleMode ? 'btn-red' : '') + '">' +
-        (shuffleMode ? (isFa ? 'پخش تصادفی روشن' : 'Shuffle On') : (isFa ? 'پخش ترتیبی' : 'In Order')) +
-        '</button></div>' +
+        var leftHardwareColumnHtml =
+          '<div class="shuffle-column">' +
+          '<div class="shuffle-header">' +
+          '<span class="font-mono-tabular" style="color:#888;">APPLE IPOD SHUFFLE</span>' +
+          '<button type="button" id="sg-shuffle-mode" class="btn ' + (shuffleMode ? 'btn-red' : '') + '">' +
+          (shuffleMode ? (isFa ? 'پخش تصادفی روشن' : 'Shuffle On') : (isFa ? 'پخش ترتیبی' : 'In Order')) +
+          '</button></div>' +
 
-        '<div class="shuffle-hw-top">' +
-        '<div class="shuffle-jack"></div>' +
-        '<button type="button" id="sg-hw-switch" class="shuffle-mode-switch" title="Shuffle / In Order"><span class="shuffle-mode-nub ' + (shuffleMode ? 'is-on' : '') + '"></span></button>' +
-        '<div class="shuffle-led ' + (isPlaying ? 'is-playing' : '') + '"></div>' +
-        '</div>' +
+          '<div class="shuffle-hw-top">' +
+          '<div class="shuffle-jack"></div>' +
+          '<button type="button" id="sg-hw-switch" class="shuffle-mode-switch" title="Shuffle / In Order"><span class="shuffle-mode-nub ' + (shuffleMode ? 'is-on' : '') + '"></span></button>' +
+          '<div class="shuffle-led ' + (isPlaying ? 'is-playing' : '') + '"></div>' +
+          '</div>' +
 
-        '<div class="shuffle-body">' +
-        '<div class="shuffle-gloss"></div>' +
-        '<div class="shuffle-wheel">' +
-        '<button type="button" id="sg-vol-up" class="wheel-btn wheel-plus" aria-label="Volume Up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
-        '<button type="button" id="sg-vol-down" class="wheel-btn wheel-minus" aria-label="Volume Down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
-        '<button type="button" id="sg-prev-track" class="wheel-btn wheel-prev" aria-label="Previous"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>' +
-        '<button type="button" id="sg-next-track" class="wheel-btn wheel-next" aria-label="Next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>' +
-        '<button type="button" id="sg-play-toggle" class="wheel-center" aria-label="Play or Pause">' +
-        (isPlaying
-          ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>'
-          : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(1px)"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>') +
-        '</button>' +
-        '</div>' +
-        '<div class="shuffle-engraving">iPod shuffle · SG</div>' +
-        '</div>' +
-        '<div class="shuffle-clip"></div>' +
-        nowPlayingHtml +
-        '</div>';
+          '<div class="shuffle-body">' +
+          '<div class="shuffle-gloss"></div>' +
+          '<div class="shuffle-wheel">' +
+          '<button type="button" id="sg-vol-up" class="wheel-btn wheel-plus" aria-label="Volume Up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
+          '<button type="button" id="sg-vol-down" class="wheel-btn wheel-minus" aria-label="Volume Down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>' +
+          '<button type="button" id="sg-prev-track" class="wheel-btn wheel-prev" aria-label="Previous"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>' +
+          '<button type="button" id="sg-next-track" class="wheel-btn wheel-next" aria-label="Next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>' +
+          '<button type="button" id="sg-play-toggle" class="wheel-center" aria-label="Play or Pause">' +
+          (isPlaying
+            ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>'
+            : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(1px)"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>') +
+          '</button>' +
+          '</div>' +
+          '<div class="shuffle-engraving">iPod shuffle · SG</div>' +
+          '</div>' +
+          '<div class="shuffle-clip"></div>' +
+          nowPlayingHtml +
+          '</div>';
 
-      var rightWorkspaceHtml = '';
-      if (activeMode === 'podcasts') {
-        rightWorkspaceHtml = podcasts
-          .map(function (pod) {
-            var segHtml = (pod.segments || [])
-              .map(function (seg, idx) {
-                var segName = isFa ? seg : ((pod.segmentsEn && pod.segmentsEn[idx]) || seg);
-                var isSegSel = selectedPodcastIdx === idx;
-                return (
-                  '<button type="button" data-pod-seg="' + idx + '" style="border:1px solid ' + (isSegSel ? '#e7010e' : '#26262e') + ';background:' + (isSegSel ? '#180d10' : '#08080a') + ';padding:16px;text-align:start;cursor:pointer;">' +
-                  '<div class="font-mono-tabular" style="font-size:11px;color:#888;font-weight:400;">' + fmtDigits(String(idx + 1).padStart(2, '0'), isFa) + '</div>' +
-                  '<div style="font-size:17px;font-weight:800;color:#fff;margin-top:6px;">' + esc(segName) + '</div>' +
-                  '</button>'
-                );
-              })
-              .join('');
-            return (
-              '<div class="brochure-card">' +
-              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid #222;padding-bottom:16px;margin-bottom:18px;">' +
-              '<div>' +
-              '<div class="eyebrow">' + (isFa ? 'پادکست‌های سبحان گنجی' : 'PODCAST SUITE') + '</div>' +
-              '<h2 style="margin:4px 0 6px;font-size:24px;font-weight:800;color:#fff;">' + esc(isFa ? pod.title : pod.titleEn) + '</h2>' +
-              '<p style="margin:0;font-size:13px;color:#b4b4bc;max-width:680px;line-height:1.7;">' + esc(isFa ? pod.description : pod.descriptionEn) + '</p>' +
-              '</div>' +
-              '<a href="' + esc(pod.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">' + (isFa ? 'شنیدن در اسپاتیفای ↗' : 'Listen on Spotify ↗') + '</a>' +
-              '</div>' +
-              '<div class="brochure-grid-3" style="margin-bottom:18px;">' + segHtml + '</div>' +
-              '<div style="border-top:1px solid #222228;padding-top:16px;display:flex;flex-direction:column;gap:12px;">' +
-              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">' +
-              '<span style="color:#ccc;font-weight:700;">' + (isFa ? 'پخش‌کننده اسپاتیفای داخل همین صفحه' : 'Embedded Spotify Player') + '</span>' +
-              '<button type="button" id="sg-switch-to-music" class="btn" style="padding:6px 10px;font-size:11px;">' + (isFa ? 'بازگشت به فهرست آهنگ‌ها' : 'Switch to Music Tracks') + '</button>' +
-              '</div>' +
-              '<iframe title="Sobhan Ganji Podcasts on Spotify" style="border-radius:0;border:0;width:100%;height:152px;" src="' + esc(links.spotifyEmbedUrl) + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' +
-              '</div></div>'
-            );
-          })
-          .join('');
-      } else {
         var tracksHtml = selectedAlbum.tracks
           .map(function (tr, i) {
             var isCur = tr.id === activeTrack.id;
             var hasAudio = Boolean(tr.sampleAudioUrl);
             var poetLine = isFa ? (tr.poet || 'سبحان گنجی') : (tr.poetEn || tr.poet || 'Sobhan Ganji');
             return (
-              '<div class="track-row' + (isCur ? ' is-active' : '') + '">' +
+              '<div class="track-row' + (isCur ? ' is-active' : '') + '" data-track-row="' + esc(tr.id) + '" role="button" tabindex="0">' +
               '<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">' +
               '<button type="button" class="btn ' + (isCur && isPlaying ? 'btn-red' : '') + '" data-play-track="' + esc(tr.id) + '" style="' + (hasAudio ? '' : 'opacity:0.45;') + '">' +
               (isCur && isPlaying ? '⏸' : '▶') +
@@ -887,7 +1258,7 @@
               '</div></div>' +
               '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">' +
               (tr.spotifyUrl
-                ? '<a href="' + esc(tr.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify" style="padding:4px 8px;font-size:10px;">Spotify ↗</a>'
+                ? '<a href="' + esc(tr.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" data-external-link="1" class="btn btn-spotify" style="padding:4px 8px;font-size:10px;">Spotify ↗</a>'
                 : '') +
               '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' + esc(fmtDigits(tr.duration || '3:20', isFa)) + '</span>' +
               '</div></div>'
@@ -900,12 +1271,12 @@
           ? (isFa ? 'شاعران: ' + selectedAlbum.poets.join('، ') : 'Poets: ' + selectedAlbum.poets.join(', '))
           : '';
 
-        rightWorkspaceHtml =
+        var rightWorkspaceHtml =
           '<div style="display:flex;flex-direction:column;gap:20px;">' +
           '<div style="background:#111114;border:1px solid #26262e;padding:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">' +
           '<div style="display:flex;align-items:flex-start;gap:14px;min-width:0;flex:1;">' +
           (selectedAlbum.artworkUrl
-            ? '<img src="' + esc(selectedAlbum.artworkUrl) + '" alt="" style="width:72px;height:72px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />'
+            ? '<img src="' + esc(assetUrl(selectedAlbum.artworkUrl)) + '" alt="" style="width:72px;height:72px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />'
             : '') +
           '<div style="min-width:0;">' +
           '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + esc(fmtDigits(isFa ? selectedAlbum.year : (selectedAlbum.yearEn || selectedAlbum.year), isFa)) + ' · ' + fmtDigits(selectedAlbum.tracks.length, isFa) + (isFa ? ' ترک' : ' tracks') + '</div>' +
@@ -945,6 +1316,8 @@
           '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
           '</div></div>' +
           '</div></div>';
+
+        mainStageHtml = '<div class="split-grid-listen">' + leftHardwareColumnHtml + rightWorkspaceHtml + '</div>';
       }
 
       var bottomCatalogHtml = '<div class="listen-catalog-below">';
@@ -968,7 +1341,7 @@
             var isSel = activeMode === 'music' && sg.id === selectedAlbum.id;
             bottomCatalogHtml +=
               '<button type="button" class="listen-spotlight-card' + (isSel ? ' is-selected' : '') + '" data-album-id="' + esc(sg.id) + '">' +
-              '<img src="' + esc(sg.artworkUrl || './assets/listen_page.jpg') + '" alt="" class="listen-spotlight-thumb" />' +
+              '<img src="' + esc(assetUrl(sg.artworkUrl || './assets/listen_page.jpg')) + '" alt="" class="listen-spotlight-thumb" />' +
               '<div style="min-width:0;flex:1;">' +
               '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + fmtDigits(sg.tracks.length, isFa) + (isFa ? ' تک‌آهنگ' : ' singles') + '</div>' +
               '<div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;">' + esc(isFa ? sg.title : sg.titleEn || sg.title) + '</div>' +
@@ -976,15 +1349,19 @@
               '</div></button>';
           });
         }
-        if ((catalogFilter === 'all' || catalogFilter === 'podcasts') && primaryPodcast) {
-          bottomCatalogHtml +=
-            '<button type="button" class="listen-spotlight-card' + (activeMode === 'podcasts' ? ' is-selected' : '') + '" data-select-podcasts="1">' +
-            '<div class="listen-spotlight-thumb" style="color:#e7010e;font-weight:900;font-size:18px;">MIC</div>' +
-            '<div style="min-width:0;flex:1;">' +
-            '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + fmtDigits((primaryPodcast.segments || []).length, isFa) + (isFa ? ' برنامه پادکست' : ' podcast shows') + '</div>' +
-            '<div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;">' + esc(isFa ? primaryPodcast.title : primaryPodcast.titleEn) + '</div>' +
-            '<div style="font-size:12px;color:#999;margin-top:4px;">' + esc(isFa ? primaryPodcast.description : primaryPodcast.descriptionEn) + '</div>' +
-            '</div></button>';
+        if (catalogFilter === 'all' || catalogFilter === 'podcasts') {
+          podcasts.forEach(function (pod) {
+            var isSelPod = activeMode === 'podcasts' && pod.id === selectedPodShowId;
+            var podEps = getPodEpisodes(pod);
+            bottomCatalogHtml +=
+              '<button type="button" class="listen-spotlight-card' + (isSelPod ? ' is-selected' : '') + '" data-pod-show="' + esc(pod.id) + '">' +
+              '<img src="' + esc(assetUrl(pod.coverUrl)) + '" alt="' + esc(isFa ? pod.title : pod.titleEn) + '" referrerpolicy="no-referrer" class="listen-spotlight-thumb" />' +
+              '<div style="min-width:0;flex:1;">' +
+              '<div class="font-mono-tabular" style="font-size:11px;color:#888;">' + fmtDigits(podEps.length, isFa) + (isFa ? ' اپیزود · پادکست' : ' episodes · Podcast') + '</div>' +
+              '<div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;">' + esc(isFa ? pod.title : pod.titleEn) + '</div>' +
+              '<div style="font-size:12px;color:#999;margin-top:4px;">' + esc(isFa ? pod.tagline : pod.taglineEn) + '</div>' +
+              '</div></button>';
+          });
         }
         bottomCatalogHtml += '</div></div>';
       }
@@ -1003,24 +1380,21 @@
         '</div></div></div></section>' +
         '<section class="dark-stage" id="sg-listen-stage"><div class="container">' +
         filterBarHtml +
-        '<div class="split-grid-listen">' +
-        leftHardwareColumnHtml +
-        rightWorkspaceHtml +
-        '</div>' +
+        mainStageHtml +
         bottomCatalogHtml +
         '</div></section>';
 
-      // Bind unified player & catalog controls
+      // Bind top category filter tabs
       root.querySelectorAll('[data-listen-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var f = btn.getAttribute('data-listen-filter');
           catalogFilter = f;
           if (f === 'podcasts') {
             activeMode = 'podcasts';
-            showSpotifyEmbed = true;
             pauseAudio();
           } else {
             activeMode = 'music';
+            pausePodcastAudio();
             if (f === 'album' && studioAlbums[0] && selectedAlbum.releaseKind !== 'album') {
               selectedAlbumId = studioAlbums[0].id;
             } else if (f === 'ep' && eps[0] && selectedAlbum.releaseKind !== 'ep') {
@@ -1033,55 +1407,62 @@
         });
       });
 
-      document.getElementById('sg-shuffle-mode').addEventListener('click', function () {
-        shuffleMode = !shuffleMode;
-        render();
-      });
-      document.getElementById('sg-hw-switch').addEventListener('click', function () {
-        shuffleMode = !shuffleMode;
-        render();
-      });
-      document.getElementById('sg-play-toggle').addEventListener('click', function () {
-        if (activeMode === 'podcasts') {
-          showSpotifyEmbed = true;
-          render();
-          return;
-        }
-        var curPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
-        var albFirst = selectedAlbum.tracks.find(function (t) { return Boolean(t.sampleAudioUrl); });
-        if (!albFirst) {
-          var targetTr = (curPair && curPair.album.id === selectedAlbum.id ? curPair.track : selectedAlbum.tracks[0]);
-          if (targetTr) {
-            activeTrackId = targetTr.id;
+      // Bind Music Shuffle Player controls (when activeMode === 'music')
+      var shuffleBtn = document.getElementById('sg-shuffle-mode');
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener('click', function () { shuffleMode = !shuffleMode; render(); });
+      }
+      var hwSwitchBtn = document.getElementById('sg-hw-switch');
+      if (hwSwitchBtn) {
+        hwSwitchBtn.addEventListener('click', function () { shuffleMode = !shuffleMode; render(); });
+      }
+      var playToggleBtn = document.getElementById('sg-play-toggle');
+      if (playToggleBtn) {
+        playToggleBtn.addEventListener('click', function () {
+          var curPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
+          var albFirst = selectedAlbum.tracks.find(function (t) { return Boolean(t.sampleAudioUrl); });
+          if (!albFirst) {
+            var targetTr = (curPair && curPair.album.id === selectedAlbum.id ? curPair.track : selectedAlbum.tracks[0]);
+            if (targetTr) {
+              activeTrackId = targetTr.id;
+              pauseAudio();
+              openSpotifyForTrack(targetTr, selectedAlbum);
+            }
+            render();
+            return;
+          }
+          if (isPlaying && curPair && curPair.album.id === selectedAlbum.id) {
             pauseAudio();
-            openSpotifyForTrack(targetTr, selectedAlbum);
+          } else {
+            if (!curPair || !curPair.track.sampleAudioUrl || curPair.album.id !== selectedAlbum.id) {
+              activeTrackId = albFirst.id;
+              progressSec = 0;
+            }
+            startCurrentTrackAudio();
           }
           render();
-          return;
-        }
-        if (isPlaying && curPair && curPair.album.id === selectedAlbum.id) {
-          pauseAudio();
-        } else {
-          if (!curPair || !curPair.track.sampleAudioUrl || curPair.album.id !== selectedAlbum.id) {
-            activeTrackId = albFirst.id;
-            progressSec = 0;
-          }
-          startCurrentTrackAudio();
-        }
-        render();
-      });
-      document.getElementById('sg-prev-track').addEventListener('click', function () { stepTrack(-1); });
-      document.getElementById('sg-next-track').addEventListener('click', function () { stepTrack(1); });
-      document.getElementById('sg-vol-up').addEventListener('click', function () {
-        volume = Math.min(1, volume + 0.12);
-        audioEl.volume = volume;
-        render();
-      });
-      document.getElementById('sg-vol-down').addEventListener('click', function () {
-        volume = Math.max(0.05, volume - 0.12);
-        audioEl.volume = volume;
-        render();
-      });
+        });
+      }
+      var prevTrackBtn = document.getElementById('sg-prev-track');
+      if (prevTrackBtn) prevTrackBtn.addEventListener('click', function () { stepTrack(-1); });
+      var nextTrackBtn = document.getElementById('sg-next-track');
+      if (nextTrackBtn) nextTrackBtn.addEventListener('click', function () { stepTrack(1); });
+      var volUpBtn = document.getElementById('sg-vol-up');
+      if (volUpBtn) {
+        volUpBtn.addEventListener('click', function () {
+          volume = Math.min(1, volume + 0.12);
+          audioEl.volume = volume;
+          render();
+        });
+      }
+      var volDownBtn = document.getElementById('sg-vol-down');
+      if (volDownBtn) {
+        volDownBtn.addEventListener('click', function () {
+          volume = Math.max(0.05, volume - 0.12);
+          audioEl.volume = volume;
+          render();
+        });
+      }
 
       var scrubEl = document.getElementById('sg-shuffle-scrub');
       if (scrubEl) {
@@ -1157,39 +1538,180 @@
         });
       }
 
+      // Bind Podcast Desk controls
       var switchToMusicBtn = document.getElementById('sg-switch-to-music');
       if (switchToMusicBtn) {
         switchToMusicBtn.addEventListener('click', function () {
+          pausePodcastAudio();
           activeMode = 'music';
           catalogFilter = 'all';
           render();
         });
       }
 
-      root.querySelectorAll('[data-pod-seg]').forEach(function (btn) {
+      root.querySelectorAll('[data-pod-show]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          selectedPodcastIdx = Number(btn.getAttribute('data-pod-seg')) || 0;
-          showSpotifyEmbed = true;
-          render();
-        });
-      });
-
-      root.querySelectorAll('[data-select-podcasts]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeMode = 'podcasts';
-          catalogFilter = 'podcasts';
-          spotifyEmbedSrc = links.spotifyEmbedUrl || '';
-          showSpotifyEmbed = true;
+          var sid = btn.getAttribute('data-pod-show');
           pauseAudio();
+          activeMode = 'podcasts';
+          if (selectedPodShowId !== sid) {
+            selectedPodShowId = sid;
+            loadPodcastEpisodeAudio(false);
+          }
           render();
-          scrollStageIfNeeded();
+          scrollStageIfNeeded(true);
         });
       });
 
+      root.querySelectorAll('[data-pod-ep]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var eid = btn.getAttribute('data-pod-ep');
+          var show = getPodShow();
+          if (!show) return;
+          var eps = getPodEpisodes(show);
+          var picked = eps.find(function (x) { return x.id === eid; });
+          selectedPodEpByShow[show.id] = eid;
+          loadPodcastEpisodeAudio(Boolean(picked && picked.audioUrl));
+          render();
+          scrollStageIfNeeded(false);
+        });
+      });
+
+      var podPlayBtn = document.getElementById('sg-pod-play');
+      if (podPlayBtn) {
+        podPlayBtn.addEventListener('click', function () {
+          var info = getActivePodEpisode();
+          var ep = info && info.episode;
+          if (!ep || !ep.audioUrl) return;
+          pauseAudio();
+          if (!podAudioEl.paused) {
+            podAudioEl.pause();
+            podIsPlaying = false;
+            render();
+          } else {
+            podAudioError = false;
+            podIsLoading = true;
+            var podAudioSrc = assetUrl(ep.audioUrl);
+            if (podAudioEl.getAttribute('src') !== podAudioSrc) {
+              podAudioEl.src = podAudioSrc;
+              podAudioEl.load();
+            }
+            podAudioEl.playbackRate = podRate;
+            podAudioEl.volume = podMuted ? 0 : podVolume;
+            render();
+            podAudioEl.play().then(function () {
+              podIsPlaying = true;
+              podIsLoading = false;
+              render();
+            }).catch(function () {
+              podIsPlaying = false;
+              podIsLoading = false;
+              podAudioError = true;
+              render();
+            });
+          }
+        });
+      }
+
+      var podRwBtn = document.getElementById('sg-pod-rw');
+      if (podRwBtn) {
+        podRwBtn.addEventListener('click', function () {
+          if (!podAudioEl.duration) return;
+          podAudioEl.currentTime = Math.max(0, podAudioEl.currentTime - 15);
+          podProgressSec = Math.floor(podAudioEl.currentTime);
+          updatePodScrubberDom();
+        });
+      }
+
+      var podFfBtn = document.getElementById('sg-pod-ff');
+      if (podFfBtn) {
+        podFfBtn.addEventListener('click', function () {
+          if (!podAudioEl.duration) return;
+          podAudioEl.currentTime = Math.min(podAudioEl.duration, podAudioEl.currentTime + 30);
+          podProgressSec = Math.floor(podAudioEl.currentTime);
+          updatePodScrubberDom();
+        });
+      }
+
+      var podRateBtn = document.getElementById('sg-pod-rate');
+      if (podRateBtn) {
+        podRateBtn.addEventListener('click', function () {
+          var rates = [1, 1.25, 1.5, 2];
+          var idx = rates.indexOf(podRate);
+          podRate = rates[(idx + 1) % rates.length];
+          podAudioEl.playbackRate = podRate;
+          render();
+        });
+      }
+
+      var podMuteBtn = document.getElementById('sg-pod-mute');
+      if (podMuteBtn) {
+        podMuteBtn.addEventListener('click', function () {
+          podMuted = !podMuted;
+          podAudioEl.volume = podMuted ? 0 : podVolume;
+          render();
+        });
+      }
+
+      var podVolEl = document.getElementById('sg-pod-vol');
+      if (podVolEl) {
+        podVolEl.addEventListener('input', function (e) {
+          podMuted = false;
+          podVolume = Number(e.target.value);
+          podAudioEl.volume = podVolume;
+        });
+      }
+
+      var podScrubEl = document.getElementById('sg-pod-scrub');
+      if (podScrubEl) {
+        podScrubEl.addEventListener('click', function (e) {
+          if (!podAudioEl.duration) return;
+          var rect = podScrubEl.getBoundingClientRect();
+          var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          podAudioEl.currentTime = ratio * podAudioEl.duration;
+          podProgressSec = Math.floor(podAudioEl.currentTime);
+          updatePodScrubberDom();
+        });
+      }
+
+      var podTgToggleBtn = document.getElementById('sg-pod-tg-toggle');
+      if (podTgToggleBtn) {
+        podTgToggleBtn.addEventListener('click', function () {
+          podShowTgEmbed = !podShowTgEmbed;
+          render();
+        });
+      }
+
+      var podPrevBtn = document.getElementById('sg-pod-prev');
+      if (podPrevBtn) {
+        podPrevBtn.addEventListener('click', function () {
+          var info = getActivePodEpisode();
+          if (!info || info.episodes.length <= 1) return;
+          var nextIdx = (info.index - 1 + info.episodes.length) % info.episodes.length;
+          selectedPodEpByShow[info.show.id] = info.episodes[nextIdx].id;
+          loadPodcastEpisodeAudio(false);
+          render();
+        });
+      }
+
+      var podNextBtn = document.getElementById('sg-pod-next');
+      if (podNextBtn) {
+        podNextBtn.addEventListener('click', function () {
+          var info = getActivePodEpisode();
+          if (!info || info.episodes.length <= 1) return;
+          var nextIdx = (info.index + 1) % info.episodes.length;
+          selectedPodEpByShow[info.show.id] = info.episodes[nextIdx].id;
+          loadPodcastEpisodeAudio(false);
+          render();
+        });
+      }
+
+      // Bind Catalog album tiles & track rows
       root.querySelectorAll('[data-album-id]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var aid = btn.getAttribute('data-album-id');
           var targetAlb = albums.find(function (a) { return a.id === aid; });
+          pausePodcastAudio();
           activeMode = 'music';
           if (catalogFilter === 'podcasts') catalogFilter = 'all';
           var curPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
@@ -1197,13 +1719,13 @@
           if (targetAlb && targetAlb.tracks && targetAlb.tracks.length) {
             var firstPlayable = targetAlb.tracks.find(function (t) { return Boolean(t.sampleAudioUrl); });
             if (firstPlayable) {
-              if (curPair && curPair.album.id === aid && isPlaying) {
-                pauseAudio();
-              } else {
-                if (!curPair || curPair.album.id !== aid || !curPair.track.sampleAudioUrl) {
-                  activeTrackId = firstPlayable.id;
-                  progressSec = 0;
+              if (curPair && curPair.album.id === aid && curPair.track.sampleAudioUrl) {
+                if (!isPlaying) {
+                  startCurrentTrackAudio();
                 }
+              } else {
+                activeTrackId = firstPlayable.id;
+                progressSec = 0;
                 startCurrentTrackAudio();
                 spotifyEmbedSrc = toSpotifyEmbedUrl(firstPlayable.spotifyUrl || targetAlb.spotifyUrl);
               }
@@ -1215,30 +1737,51 @@
             }
           }
           render();
-          scrollStageIfNeeded();
+          scrollStageIfNeeded(true);
+        });
+      });
+
+      function activateTrackFromList(tid, allowToggleIfActive) {
+        pausePodcastAudio();
+        var clickedPair = allTracks.find(function (p) { return p.track.id === tid; });
+        if (clickedPair && clickedPair.track.sampleAudioUrl) {
+          if (activeTrackId === tid && isPlaying) {
+            if (allowToggleIfActive) pauseAudio();
+          } else if (activeTrackId === tid && !isPlaying) {
+            startCurrentTrackAudio();
+          } else {
+            activeTrackId = tid;
+            progressSec = 0;
+            startCurrentTrackAudio();
+            spotifyEmbedSrc = toSpotifyEmbedUrl(clickedPair.track.spotifyUrl || clickedPair.album.spotifyUrl);
+          }
+        } else if (clickedPair) {
+          activeTrackId = tid;
+          progressSec = 0;
+          pauseAudio();
+          openSpotifyForTrack(clickedPair.track, clickedPair.album);
+        }
+        render();
+        scrollStageIfNeeded(false);
+      }
+
+      root.querySelectorAll('[data-track-row]').forEach(function (row) {
+        row.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('a[data-external-link]')) return;
+          activateTrackFromList(row.getAttribute('data-track-row'), false);
+        });
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateTrackFromList(row.getAttribute('data-track-row'), false);
+          }
         });
       });
 
       root.querySelectorAll('[data-play-track]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var tid = btn.getAttribute('data-play-track');
-          var clickedPair = allTracks.find(function (p) { return p.track.id === tid; });
-          if (clickedPair && clickedPair.track.sampleAudioUrl) {
-            if (activeTrackId === tid && isPlaying) {
-              pauseAudio();
-            } else {
-              activeTrackId = tid;
-              progressSec = 0;
-              startCurrentTrackAudio();
-              spotifyEmbedSrc = toSpotifyEmbedUrl(clickedPair.track.spotifyUrl || clickedPair.album.spotifyUrl);
-            }
-          } else if (clickedPair) {
-            activeTrackId = tid;
-            progressSec = 0;
-            pauseAudio();
-            openSpotifyForTrack(clickedPair.track, clickedPair.album);
-          }
-          render();
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          activateTrackFromList(btn.getAttribute('data-play-track'), true);
         });
       });
     }
@@ -1272,13 +1815,13 @@
         key: 'logos',
         titleFa: 'پورتفولیو لوگوها و نشان‌ها',
         titleEn: 'Logos & Identity Portfolio',
-        pages: makePages('./assets/portfolio-logos/page-', 7)
+        pages: makePages(assetUrl('./assets/portfolio-logos/page-'), 7)
       },
       {
         key: 'covers',
         titleFa: 'پورتفولیو کاورآرت‌ها و طراحی جلد',
         titleEn: 'Cover Art & Graphic Portfolio',
-        pages: makePages('./assets/portfolio-covers/page-', 12)
+        pages: makePages(assetUrl('./assets/portfolio-covers/page-'), 12)
       }
     ];
 
@@ -1294,7 +1837,7 @@
       if (!subPage) {
         var watchPortals = [
           {
-            href: './watch-films.html',
+            href: pageUrl('watch/films/'),
             kicker: isFa ? fmtDigits(films.length, true) + ' فیلم کوتاه' : films.length + ' Short Films',
             title: isFa ? 'فیلم‌ها' : 'Films',
             desc: isFa
@@ -1303,7 +1846,7 @@
             cta: isFa ? 'ورود به صفحه فیلم‌ها' : 'Open Films Page',
           },
           {
-            href: './watch-videos.html',
+            href: pageUrl('watch/videos/'),
             kicker: isFa ? fmtDigits(playlists.length, true) + ' فهرست پخش' : playlists.length + ' Playlists',
             title: isFa ? 'ویدیوها' : 'Videos',
             desc: isFa
@@ -1312,7 +1855,7 @@
             cta: isFa ? 'ورود به صفحه ویدیوها' : 'Open Videos Page',
           },
           {
-            href: './watch-designs.html',
+            href: pageUrl('watch/designs/'),
             kicker: isFa ? 'لوگوها، آیکون‌ها و کاورآرت‌ها' : 'Portfolios & Identity',
             title: isFa ? 'طراحی‌ها' : 'Designs',
             desc: isFa
@@ -1353,7 +1896,7 @@
           '<div class="action-row">' +
           '<a href="' + esc(links.youtubePlaylist || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">YouTube ↗</a>' +
           '</div></div>' +
-          '<div class="page-banner-frame"><img src="./assets/watch_page.jpg" alt="Sobhan Ganji Cinema" class="page-banner-img page-banner-img--watch" /></div>' +
+          '<div class="page-banner-frame"><img src="' + esc(assetUrl('./assets/watch_page.jpg')) + '" alt="Sobhan Ganji Cinema" class="page-banner-img page-banner-img--watch" /></div>' +
           '</div></div></section>' +
           '<section class="hub-stage"><div class="container"><div class="hub-portal-grid-3">' +
           watchPortalHtml +
@@ -1389,7 +1932,7 @@
             return (
               '<div class="reel-card" style="padding:0;overflow:hidden;">' +
               '<div style="aspect-ratio:4/3;background:#141418;display:flex;align-items:center;justify-content:center;padding:20px;border-bottom:1px solid #222229;">' +
-              '<img src="' + esc(d.imageUrl) + '" alt="' + esc(isFa ? d.title : d.titleEn) + '" style="max-width:100%;max-height:100%;object-fit:contain;" />' +
+              '<img src="' + esc(assetUrl(d.imageUrl)) + '" alt="' + esc(isFa ? d.title : d.titleEn) + '" style="max-width:100%;max-height:100%;object-fit:contain;" />' +
               '</div>' +
               '<div style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
               '<div style="min-width:0;">' +
@@ -1832,7 +2375,7 @@
       if (!subPage) {
         var readPortals = [
           {
-            href: './read-books.html',
+            href: pageUrl('read/books/'),
             kicker: isFa ? fmtDigits(books.length, true) + ' کتاب' : enBooks.length + ' Amazon Books',
             title: isFa ? 'کتاب‌ها' : 'Books',
             desc: isFa
@@ -1841,7 +2384,7 @@
             cta: isFa ? 'ورود به صفحه کتاب‌ها' : 'Open Books Page',
           },
           {
-            href: './read-poems.html',
+            href: pageUrl('read/poems/'),
             kicker: isFa ? fmtDigits(POEMS.length, true) + ' شعر' : POEMS.length + ' Persian Poems',
             title: isFa ? 'شعرها' : 'Poetry Archive',
             desc: isFa
@@ -1850,7 +2393,7 @@
             cta: isFa ? 'ورود به صفحه شعرها' : 'Open Poetry Page',
           },
           {
-            href: './read-notes.html',
+            href: pageUrl('read/notes/'),
             kicker: isFa ? fmtDigits(notes.length, true) + ' یادداشت' : notes.length + ' Persian Essays',
             title: isFa ? 'یادداشت‌ها' : 'Notes & Essays',
             desc: isFa
@@ -1892,7 +2435,7 @@
             ? '<div class="action-row"><button type="button" id="sg-switch-fa-read" class="btn">Switch to Persian (FA) →</button></div>'
             : '') +
           '</div>' +
-          '<div class="page-banner-frame"><img src="./assets/read_page.jpg" alt="Sobhan Ganji Kindle Reader" class="page-banner-img page-banner-img--read" /></div>' +
+          '<div class="page-banner-frame"><img src="' + esc(assetUrl('./assets/read_page.jpg')) + '" alt="Sobhan Ganji Kindle Reader" class="page-banner-img page-banner-img--read" /></div>' +
           '</div></div></section>' +
           '<section class="hub-stage"><div class="container"><div class="hub-portal-grid-3">' +
           readPortalHtml +
@@ -1942,7 +2485,7 @@
             var sel = b.id === selectedBook.id ? ' is-selected' : '';
             var metaLine = isFa ? fmtDigits(b.description || ((b.type || '') + ' - ' + (b.year || '')), true) : 'Amazon';
             var thumbHtml = b.coverUrl
-              ? '<img class="read-list-thumb" src="' + esc(b.coverUrl) + '" alt="" loading="lazy" draggable="false" />'
+              ? '<img class="read-list-thumb" src="' + esc(assetUrl(b.coverUrl)) + '" alt="" loading="lazy" draggable="false" />'
               : '<span class="read-list-thumb read-list-thumb--empty" aria-hidden="true"></span>';
             return (
               '<button type="button" class="read-list-item read-list-item--book' + sel + '" data-book-id="' + esc(b.id) + '">' +
@@ -2096,7 +2639,7 @@
         kindleInnerHtml =
           '<div class="kindle-cover-page' + coverCls + '">' +
           (selectedBook.coverUrl
-            ? '<img class="kindle-cover-img" src="' + esc(selectedBook.coverUrl) + '" alt="' + esc(bookTitleTxt) + '" draggable="false" onerror="this.closest(\'.kindle-cover-page\').classList.add(\'cover-failed\')" />'
+            ? '<img class="kindle-cover-img" src="' + esc(assetUrl(selectedBook.coverUrl)) + '" alt="' + esc(bookTitleTxt) + '" draggable="false" onerror="this.closest(\'.kindle-cover-page\').classList.add(\'cover-failed\')" />'
             : '') +
           '<div class="kindle-cover-fallback" dir="' + (isFa ? 'rtl' : 'ltr') + '">' +
           '<div class="kcf-title">' + esc(bookTitleTxt) + '</div>' +
@@ -2346,8 +2889,8 @@
       if (!subPage) {
         var doCards = [
           {
-            href: './do-mantec.html',
-            logo: './assets/Mantec_Logo.png',
+            href: pageUrl('do/mantec/'),
+            logo: assetUrl('./assets/Mantec_Logo.png'),
             logoBg: '#f7f7f5',
             kicker: isFa ? 'ابزار ۰۱ · هر دو' : 'Tool 01 · Hardo',
             title: isFa ? mantecApp.name : mantecApp.nameEn,
@@ -2355,8 +2898,8 @@
             cta: isFa ? 'ورود به صفحه منطک' : 'Open Mantec Page',
           },
           {
-            href: './do-mr-judge.html',
-            logo: './assets/Mr-Judge_Logo.png',
+            href: pageUrl('do/mr-judge/'),
+            logo: assetUrl('./assets/Mr-Judge_Logo.png'),
             logoBg: '#f7f7f5',
             kicker: isFa ? 'ابزار ۰۲ · هر دو' : 'Tool 02 · Hardo',
             title: isFa ? mrJudgeApp.name : mrJudgeApp.nameEn,
@@ -2364,8 +2907,8 @@
             cta: isFa ? 'ورود به صفحه آقای دادگر' : 'Open Mr Judge Page',
           },
           {
-            href: './do-vajhe-tasfie.html',
-            logo: './assets/Vajhe_Tasfie_Logo.jpg',
+            href: pageUrl('do/vajhe-tasfie/'),
+            logo: assetUrl('./assets/Vajhe_Tasfie_Logo.jpg'),
             logoBg: '#fef100',
             kicker: isFa ? 'صفحه ۰۳ · فیسبوک' : 'Page 03 · Archive',
             title: isFa ? 'وجه تصفیه' : 'Vajhe Tasfie',
@@ -2415,7 +2958,7 @@
           '<section class="page-banner"><div class="container"><div class="page-banner-inner">' +
           '<div class="page-banner-copy">' +
           '<div style="display:flex;align-items:center;gap:14px;">' +
-          '<img src="./assets/Hardo_Logo.png" alt="Hardo Logo" style="width:52px;height:52px;object-fit:contain;background:#fff;padding:6px;border:1px solid #333;flex-shrink:0;" />' +
+          '<img src="' + esc(assetUrl('./assets/Hardo_Logo.png')) + '" alt="Hardo Logo" style="width:52px;height:52px;object-fit:contain;background:#fff;padding:6px;border:1px solid #333;flex-shrink:0;" />' +
           '<div><p class="eyebrow">' + (isFa ? 'بخش کردنی · معرفی محصولات و پروژه‌ها' : 'DO · HARDO PRODUCTS & PROJECTS') + '</p>' +
           '<h1 class="page-title">' + (isFa ? 'شرکت «هر دو» و وجه تصفیه' : 'HARDO & VAJHE TASFIE') + '</h1></div></div>' +
           '<div class="action-row">' +
@@ -2423,7 +2966,7 @@
           '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'سایت آقای دادگر (ورسل) ↗' : 'Mr Judge on Vercel ↗') + '</a>' +
           '<a href="' + esc(vajheUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'وجه تصفیه (فیسبوک) ↗' : 'Vajhe Tasfie (Facebook) ↗') + '</a>' +
           '</div></div>' +
-          '<div class="page-banner-frame"><img src="./assets/do_page.jpg" alt="Hardo Company Brochure" class="page-banner-img page-banner-img--do" /></div>' +
+          '<div class="page-banner-frame"><img src="' + esc(assetUrl('./assets/do_page.jpg')) + '" alt="Hardo Company Brochure" class="page-banner-img page-banner-img--do" /></div>' +
           '</div></div></section>' +
           '<section class="hub-stage--light"><div class="container">' +
           '<div class="hub-portal-grid-3">' + doPortalHtml + '</div>' +
@@ -2469,7 +3012,7 @@
           '<div class="brochure-card" id="brochure-mantec">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
           '<div style="display:flex;align-items:center;gap:14px;">' +
-          '<div class="app-logo-box"><img src="./assets/Mantec_Logo.png" alt="Mantec Logo" /></div>' +
+          '<div class="app-logo-box"><img src="' + esc(assetUrl('./assets/Mantec_Logo.png')) + '" alt="Mantec Logo" /></div>' +
           '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۱ · تحلیلگر عقل محض' : 'Tool 01 · Fallacy Analyzer') + '</div>' +
           '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mantecApp.name : mantecApp.nameEn) + '</h2>' +
           '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mantecApp.tagline : mantecApp.taglineEn) + '</p>' +
@@ -2488,7 +3031,7 @@
           '<div class="brochure-card" id="brochure-mrjudge">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
           '<div style="display:flex;align-items:center;gap:14px;">' +
-          '<div class="app-logo-box"><img src="./assets/Mr-Judge_Logo.png" alt="Mr Judge Logo" /></div>' +
+          '<div class="app-logo-box"><img src="' + esc(assetUrl('./assets/Mr-Judge_Logo.png')) + '" alt="Mr Judge Logo" /></div>' +
           '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۲ · دیوان داوری منطقی-ریاضی' : 'Tool 02 · Mathematical Arbitrator') + '</div>' +
           '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mrJudgeApp.name : mrJudgeApp.nameEn) + '</h2>' +
           '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mrJudgeApp.tagline : mrJudgeApp.taglineEn) + '</p>' +
@@ -2507,7 +3050,7 @@
           '<div class="brochure-card" id="brochure-vajhetasfie">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">' +
           '<div style="display:flex;align-items:center;gap:14px;">' +
-          '<div class="app-logo-box" style="background:#fef100;padding:0;overflow:hidden;"><img src="./assets/Vajhe_Tasfie_Logo.jpg" alt="Vajhe Tasfie Logo" style="width:100%;height:100%;object-fit:cover;" /></div>' +
+          '<div class="app-logo-box" style="background:#fef100;padding:0;overflow:hidden;"><img src="' + esc(assetUrl('./assets/Vajhe_Tasfie_Logo.jpg')) + '" alt="Vajhe Tasfie Logo" style="width:100%;height:100%;object-fit:cover;" /></div>' +
           '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'صفحه ۰۳ · صفحه فیسبوک' : 'Page 03 · Facebook Page') + '</div>' +
           '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + (isFa ? 'وجه تصفیه' : 'Vajhe Tasfie') + '</h2>' +
           '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + (isFa ? 'صفحه رسمی «وجه تصفیه» در فیسبوک' : 'Official “Vajhe Tasfie” Page on Facebook') + '</p>' +
