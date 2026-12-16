@@ -671,69 +671,83 @@
       }
     });
 
-    // Incrementally merge newly published Anchor RSS episodes onto bundled Acast + Anchor archive
-    (function syncSedastanRss() {
-      var sedastan = podcasts.find(function (s) { return s.id === 'sedastan'; });
-      if (!sedastan || sedastan.embedUrl || !sedastan.rssUrl || typeof window.fetch !== 'function' || typeof window.DOMParser === 'undefined') {
+    // Incrementally merge newly published Anchor RSS episodes onto bundled podcast archives
+    (function syncAnchorPodcastsRss() {
+      if (typeof window.fetch !== 'function' || typeof window.DOMParser === 'undefined') {
         return;
       }
       function normTitle(s) {
         return String(s || '').replace(/[\s\u200c\-–—:؛،.!؟?()«»"’']/g, '').toLowerCase();
       }
-      window.fetch(sedastan.rssUrl).then(function (res) {
-        if (!res.ok) throw new Error('RSS fetch failed');
-        return res.text();
-      }).then(function (xmlText) {
-        if (!xmlText || xmlText.indexOf('<item') === -1) return;
-        var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-        var nodes = Array.prototype.slice.call(doc.querySelectorAll('item'));
-        if (!nodes.length) return;
-
-        var existingKeys = {};
-        (sedastan.episodes || []).forEach(function (ep) {
-          existingKeys[normTitle(ep.title) + '::' + String(ep.pubDate || '').slice(0, 7)] = true;
-        });
-
-        var fresh = [];
-        nodes.slice(0, 15).forEach(function (node, index) {
-          var titleNode = node.querySelector('title');
-          var title = cleanRssHtml(titleNode ? titleNode.textContent : '');
-          if (!title) return;
-
-          var pubNode = node.querySelector('pubDate');
-          var isoDate = '';
-          if (pubNode && pubNode.textContent) {
-            var d = new Date(pubNode.textContent.trim());
-            if (!isNaN(d.getTime())) isoDate = d.toISOString().slice(0, 10);
-          }
-
-          var key = normTitle(title) + '::' + isoDate.slice(0, 7);
-          if (existingKeys[key]) return;
-
-          var linkNode = node.querySelector('link');
-          var descNode = node.querySelector('description');
-          var encNode = node.querySelector('enclosure');
-          var durNodes = node.getElementsByTagName('itunes:duration');
-
-          fresh.push({
-            id: 'sedastan-live-' + (isoDate || index) + '-' + index,
-            title: title,
-            description: cleanRssHtml(descNode ? descNode.textContent : ''),
-            pubDate: isoDate || undefined,
-            duration: durNodes && durNodes[0] ? String(durNodes[0].textContent || '').trim() : undefined,
-            link: linkNode && linkNode.textContent ? linkNode.textContent.trim() : '',
-            audioUrl: encNode ? encNode.getAttribute('url') : undefined
-          });
-        });
-
-        if (fresh.length > 0) {
-          livePodEpisodesByShow.sedastan = fresh.concat(sedastan.episodes || []);
-          if (activeMode === 'podcasts') {
-            render();
-          }
+      podcasts.forEach(function (show) {
+        if (!show || show.embedUrl || !show.rssUrl || show.rssUrl.indexOf('anchor.fm/') === -1) {
+          return;
         }
-      }).catch(function () {
-        // Silent fallback to bundled Acast + Anchor archive
+        window.fetch(show.rssUrl).then(function (res) {
+          if (!res.ok) throw new Error('RSS fetch failed');
+          return res.text();
+        }).then(function (xmlText) {
+          if (!xmlText || xmlText.indexOf('<item') === -1) return;
+          var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+          var nodes = Array.prototype.slice.call(doc.querySelectorAll('item'));
+          if (!nodes.length) return;
+
+          var existingLinks = {};
+          var existingTitles = [];
+          (show.episodes || []).forEach(function (ep) {
+            if (ep.link) existingLinks[ep.link] = true;
+            existingTitles.push({
+              t: normTitle(ep.title),
+              ym: String(ep.pubDate || '').slice(0, 7)
+            });
+          });
+
+          var fresh = [];
+          nodes.slice(0, 15).forEach(function (node, index) {
+            var titleNode = node.querySelector('title');
+            var title = cleanRssHtml(titleNode ? titleNode.textContent : '');
+            if (!title) return;
+
+            var linkNode = node.querySelector('link');
+            var link = linkNode && linkNode.textContent ? linkNode.textContent.trim() : '';
+            var pubNode = node.querySelector('pubDate');
+            var isoDate = '';
+            if (pubNode && pubNode.textContent) {
+              var d = new Date(pubNode.textContent.trim());
+              if (!isNaN(d.getTime())) isoDate = d.toISOString().slice(0, 10);
+            }
+
+            var nt = normTitle(title);
+            var ym = isoDate.slice(0, 7);
+            var isDup = Boolean(link && existingLinks[link]) || existingTitles.some(function (e) {
+              return e.ym === ym && (e.t === nt || (e.t.length >= nt.length && e.t.slice(e.t.length - nt.length) === nt));
+            });
+            if (isDup) return;
+
+            var descNode = node.querySelector('description');
+            var encNode = node.querySelector('enclosure');
+            var durNodes = node.getElementsByTagName('itunes:duration');
+
+            fresh.push({
+              id: show.id + '-live-' + (isoDate || index) + '-' + index,
+              title: title,
+              description: cleanRssHtml(descNode ? descNode.textContent : ''),
+              pubDate: isoDate || undefined,
+              duration: durNodes && durNodes[0] ? String(durNodes[0].textContent || '').trim() : undefined,
+              link: link,
+              audioUrl: encNode ? encNode.getAttribute('url') : undefined
+            });
+          });
+
+          if (fresh.length > 0) {
+            livePodEpisodesByShow[show.id] = fresh.concat(show.episodes || []);
+            if (activeMode === 'podcasts') {
+              render();
+            }
+          }
+        }).catch(function () {
+          // Silent fallback to bundled archive
+        });
       });
     })();
 
