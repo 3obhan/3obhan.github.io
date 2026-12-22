@@ -103,6 +103,198 @@
     return mode;
   }
 
+  /* ==================== UNIVERSAL DEEP-LINK SHARE HELPERS ==================== */
+  var SHARE_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>';
+  var CHECK_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+  var sgToastTimer = null;
+
+  function getQueryParams() {
+    var out = {};
+    try {
+      if (typeof URLSearchParams === 'undefined') return out;
+      var sp = new URLSearchParams(window.location.search);
+      sp.forEach(function (v, k) {
+        if (v) out[k] = v;
+      });
+    } catch (e) {
+      // ignore
+    }
+    return out;
+  }
+
+  function buildShareUrl(relFolder, params) {
+    try {
+      var rel = pageUrl(relFolder || '');
+      var resolved = new URL(rel, window.location.href);
+      resolved.search = '';
+      resolved.hash = '';
+      if (params) {
+        Object.keys(params).forEach(function (k) {
+          var v = params[k];
+          if (v !== undefined && v !== null && String(v) !== '') {
+            resolved.searchParams.set(k, String(v));
+          }
+        });
+      }
+      return resolved.toString();
+    } catch (e) {
+      return window.location.href;
+    }
+  }
+
+  function syncShareQuery(params) {
+    try {
+      if (!window.history || !window.history.replaceState || typeof URLSearchParams === 'undefined') return;
+      var sp = new URLSearchParams();
+      if (params) {
+        Object.keys(params).forEach(function (k) {
+          var v = params[k];
+          if (v !== undefined && v !== null && String(v) !== '') {
+            sp.set(k, String(v));
+          }
+        });
+      }
+      var qs = sp.toString();
+      var nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+      var curUrl = window.location.pathname + window.location.search + window.location.hash;
+      if (nextUrl !== curUrl) {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  function shareButtonHtml(opts) {
+    var o = opts || {};
+    var isFa = Boolean(o.isFa);
+    var iconOnly = Boolean(o.iconOnly);
+    var label = o.label || (isFa ? 'اشتراک‌گذاری' : 'Share');
+    var cls = 'sg-share-btn';
+    if (o.variant === 'subtle') cls += ' sg-share-btn--subtle';
+    else if (o.variant === 'icon') cls += ' sg-share-btn--icon';
+    else if (o.variant === 'kindle') cls += ' sg-share-btn--kindle';
+    var urlAttr = o.current ? ' data-share-current="1"' : ' data-share-url="' + esc(o.url || '') + '"';
+    var titleAttr = o.title ? ' data-share-title="' + esc(o.title) + '"' : '';
+    var labelAttr = ' data-share-label="' + esc(label) + '"';
+    var copiedLabel = isFa ? 'کپی شد' : 'Copied';
+    return (
+      '<button type="button" class="' + cls + '"' + urlAttr + titleAttr + labelAttr +
+      ' data-share-copied="' + esc(copiedLabel) + '"' +
+      ' data-share-icon-only="' + (iconOnly ? '1' : '0') + '"' +
+      ' title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+      SHARE_ICON_SVG +
+      (iconOnly ? '' : '<span>' + esc(label) + '</span>') +
+      '</button>'
+    );
+  }
+
+  function showShareToast(msg) {
+    var el = document.getElementById('sg-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'sg-toast';
+      el.className = 'sg-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('is-open');
+    if (sgToastTimer) clearTimeout(sgToastTimer);
+    sgToastTimer = setTimeout(function () {
+      el.classList.remove('is-open');
+    }, 2000);
+  }
+
+  function fallbackCopyText(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markButtonCopied(btnEl) {
+    if (!btnEl) return;
+    var copiedText = btnEl.getAttribute('data-share-copied') || (getLang() === 'fa' ? 'کپی شد' : 'Copied');
+    var iconOnly = btnEl.getAttribute('data-share-icon-only') === '1';
+    var origLabel = btnEl.getAttribute('data-share-label') || (getLang() === 'fa' ? 'اشتراک‌گذاری' : 'Share');
+    btnEl.classList.add('is-copied');
+    btnEl.innerHTML = CHECK_ICON_SVG + (iconOnly ? '' : '<span>' + esc(copiedText) + '</span>');
+    if (btnEl._sgResetTimer) clearTimeout(btnEl._sgResetTimer);
+    btnEl._sgResetTimer = setTimeout(function () {
+      btnEl.classList.remove('is-copied');
+      btnEl.innerHTML = SHARE_ICON_SVG + (iconOnly ? '' : '<span>' + esc(origLabel) + '</span>');
+    }, 2000);
+  }
+
+  function performShare(url, title, btnEl) {
+    var isFa = getLang() === 'fa';
+    var targetUrl = String(url || window.location.href);
+    var toastMsg = isFa ? 'لینک کپی شد!' : 'Link copied!';
+
+    var isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (isCoarse && navigator && typeof navigator.share === 'function') {
+      navigator.share({ title: title || document.title, url: targetUrl }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(targetUrl).then(function () {
+            markButtonCopied(btnEl);
+            showShareToast(toastMsg);
+          }).catch(function () {
+            if (fallbackCopyText(targetUrl)) {
+              markButtonCopied(btnEl);
+              showShareToast(toastMsg);
+            }
+          });
+        } else if (fallbackCopyText(targetUrl)) {
+          markButtonCopied(btnEl);
+          showShareToast(toastMsg);
+        }
+      });
+      return;
+    }
+
+    if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(targetUrl).then(function () {
+        markButtonCopied(btnEl);
+        showShareToast(toastMsg);
+      }).catch(function () {
+        if (fallbackCopyText(targetUrl)) {
+          markButtonCopied(btnEl);
+          showShareToast(toastMsg);
+        }
+      });
+    } else if (fallbackCopyText(targetUrl)) {
+      markButtonCopied(btnEl);
+      showShareToast(toastMsg);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-share-url],[data-share-current]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var targetUrl = btn.hasAttribute('data-share-current')
+      ? window.location.href
+      : btn.getAttribute('data-share-url');
+    var title = btn.getAttribute('data-share-title') || document.title;
+    performShare(targetUrl, title, btn);
+  }, true);
+
   function openLegalModal(type) {
     var modal = document.getElementById('sg-legal-modal');
     var titleEl = document.getElementById('sg-legal-title');
@@ -289,9 +481,17 @@
       '<div class="dedicated-back-strip">' +
       '<div class="dedicated-back-inner">' +
       navLeft +
+      '<div style="display:flex;align-items:center;gap:12px;">' +
       '<span class="font-mono-tabular" style="color:#888888;text-transform:uppercase;">' +
       esc(rightLabel) +
       '</span>' +
+      shareButtonHtml({
+        current: true,
+        isFa: isFa,
+        variant: 'subtle',
+        label: isFa ? 'اشتراک‌گذاری صفحه' : 'Share'
+      }) +
+      '</div>' +
       '</div></div>'
     );
   }
@@ -465,21 +665,41 @@
   /* ==================== LISTEN: MUSIC SHUFFLE PLAYER & DEDICATED PODCAST DESK ==================== */
   function initListenPage() {
     var initMode = consumeUrlParams();
+    var qParams = getQueryParams();
     var subPage = getSubPage(initMode, ['music', 'podcasts']);
+    if (!subPage && (qParams.show || qParams.ep)) subPage = 'podcasts';
+    else if (!subPage && (qParams.album || qParams.track)) subPage = 'music';
     var root = document.getElementById('listen-root');
     var albums = DATA.STORE_ALBUMS || [];
     var podcasts = DATA.PODCASTS_DATA || [];
     var links = DATA.STUDIO_LINKS || {};
 
+    var initialAlbumId = albums[0] ? albums[0].id : '';
+    var initialTrackId = albums[0] && albums[0].tracks[0] ? albums[0].tracks[0].id : '';
+    if (qParams.album && albums.some(function (a) { return a.id === qParams.album; })) {
+      initialAlbumId = qParams.album;
+      var qAlbObj = albums.find(function (a) { return a.id === qParams.album; });
+      if (qAlbObj && qAlbObj.tracks && qAlbObj.tracks[0]) initialTrackId = qAlbObj.tracks[0].id;
+    }
+    if (qParams.track) {
+      var foundTrAlb = albums.find(function (a) {
+        return (a.tracks || []).some(function (t) { return t.id === qParams.track; });
+      });
+      if (foundTrAlb) {
+        initialAlbumId = foundTrAlb.id;
+        initialTrackId = qParams.track;
+      }
+    }
+
     var activeMode = subPage === 'podcasts' ? 'podcasts' : 'music';
     var catalogFilter = subPage === 'podcasts' ? 'podcasts' : 'all';
-    var selectedAlbumId = albums[0] ? albums[0].id : '';
-    var activeTrackId = albums[0] && albums[0].tracks[0] ? albums[0].tracks[0].id : '';
+    var selectedAlbumId = initialAlbumId;
+    var activeTrackId = initialTrackId;
     var shuffleMode = true;
     var showSpotifyEmbed = false;
     var spotifyEmbedSrc = links.spotifyEmbedUrl || '';
     var showYoutubeEmbed = true;
-    var ytTrackId = null;
+    var ytTrackId = qParams.track || null;
     var ytAutoplay = false;
     var showLyrics = false;
     var isPlaying = false;
@@ -490,8 +710,16 @@
     audioEl.preload = 'metadata';
 
     // Dedicated Podcast Desk state (separate from Music iPod Shuffle)
-    var selectedPodShowId = podcasts[0] ? podcasts[0].id : 'sedastan';
+    var initialPodShowId = podcasts[0] ? podcasts[0].id : 'sedastan';
+    if (qParams.show && podcasts.some(function (s) { return s.id === qParams.show; })) {
+      initialPodShowId = qParams.show;
+    }
+    var selectedPodShowId = initialPodShowId;
     var selectedPodEpByShow = {};
+    var pendingPodDeepLink = qParams.ep ? { showId: qParams.show || initialPodShowId, epId: qParams.ep } : null;
+    if (qParams.ep) {
+      selectedPodEpByShow[initialPodShowId] = qParams.ep;
+    }
     var livePodEpisodesByShow = {};
     var podAudioEl = new Audio();
     podAudioEl.preload = 'metadata';
@@ -744,6 +972,12 @@
 
           if (fresh.length > 0) {
             livePodEpisodesByShow[show.id] = fresh.concat(show.episodes || []);
+            if (pendingPodDeepLink && (!pendingPodDeepLink.showId || pendingPodDeepLink.showId === show.id)) {
+              if (fresh.some(function (f) { return f.id === pendingPodDeepLink.epId; })) {
+                selectedPodEpByShow[show.id] = pendingPodDeepLink.epId;
+                pendingPodDeepLink = null;
+              }
+            }
             if (activeMode === 'podcasts') {
               render();
             }
@@ -756,7 +990,7 @@
 
     function syncGanjoorApi(show) {
       if (!show || !show.rssUrl || show.rssUrl.indexOf('api.ganjoor.net') === -1) return;
-      window.fetch(show.rssUrl).then(function (res) {
+      window.fetch(show.rssUrl, { cache: 'no-store' }).then(function (res) {
         if (!res.ok) throw new Error('Ganjoor API failed');
         return res.json();
       }).then(function (items) {
@@ -790,7 +1024,16 @@
           });
         });
         if (fresh.length > 0) {
+          fresh.sort(function (a, b) {
+            return String(b.pubDate || '').localeCompare(String(a.pubDate || ''));
+          });
           livePodEpisodesByShow[show.id] = fresh.concat(show.episodes || []);
+          if (pendingPodDeepLink && (!pendingPodDeepLink.showId || pendingPodDeepLink.showId === show.id)) {
+            if (fresh.some(function (f) { return f.id === pendingPodDeepLink.epId; })) {
+              selectedPodEpByShow[show.id] = pendingPodDeepLink.epId;
+              pendingPodDeepLink = null;
+            }
+          }
           if (activeMode === 'podcasts') render();
         }
       }).catch(function () {
@@ -1192,9 +1435,17 @@
           '<button type="button" id="sg-pod-prev" class="btn" ' + (activeEps.length <= 1 ? 'disabled style="opacity:0.4;"' : '') + '>' + (isFa ? '→ اپیزود قبلی' : '← Previous') + '</button>' +
           '<button type="button" id="sg-pod-next" class="btn" ' + (activeEps.length <= 1 ? 'disabled style="opacity:0.4;"' : '') + '>' + (isFa ? 'اپیزود بعدی ←' : 'Next →') + '</button>' +
           '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
+          shareButtonHtml({
+            url: buildShareUrl('listen/podcasts/', { show: activeShow.id, ep: activeEp.id }),
+            title: (isFa ? activeShow.title : activeShow.titleEn) + ' — ' + (isFa ? activeEp.title : activeEp.titleEn || activeEp.title),
+            isFa: isFa,
+            label: isFa ? 'اشتراک‌گذاری اپیزود' : 'Share Episode'
+          }) +
           (activeEp.link
             ? '<a href="' + esc(activeEp.link) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'باز کردن در منبع اصلی ↗' : 'Open Episode ↗') + '</a>'
             : '') +
+          '</div>' +
           '</div>';
       }
 
@@ -1214,7 +1465,7 @@
           ? (isFa ? 'فایل صوتی' : 'Audio')
           : (isFa ? 'پست صداستان' : 'SedaSetan Post');
         return (
-          '<button type="button" class="podcast-ep-row' + (isEpSel ? ' is-selected' : '') + '" data-pod-ep="' + esc(ep.id) + '">' +
+          '<div role="button" tabindex="0" class="podcast-ep-row' + (isEpSel ? ' is-selected' : '') + '" data-pod-ep="' + esc(ep.id) + '">' +
           (ep.thumbnailUrl
             ? '<img src="' + esc(assetUrl(ep.thumbnailUrl)) + '" alt="' + esc(ep.title) + '" referrerpolicy="no-referrer" class="podcast-ep-thumb" />'
             : '<span class="podcast-ep-index font-mono-tabular">' + (isEpSel && ep.audioUrl ? '▶' : fmtDigits(String(idx + 1).padStart(2, '0'), isFa)) + '</span>') +
@@ -1224,7 +1475,16 @@
           kindLabel +
           (ep.pubDate ? ' · ' + fmtDigits(ep.pubDate, isFa) : '') +
           (ep.duration ? ' · ' + fmtDigits(ep.duration, isFa) : '') +
-          '</div></div></button>'
+          '</div></div>' +
+          shareButtonHtml({
+            url: buildShareUrl('listen/podcasts/', { show: activeShow.id, ep: ep.id }),
+            title: (isFa ? activeShow.title : activeShow.titleEn) + ' — ' + (isFa ? ep.title : ep.titleEn || ep.title),
+            isFa: isFa,
+            label: isFa ? 'اشتراک‌گذاری اپیزود' : 'Share Episode',
+            iconOnly: true,
+            variant: 'icon'
+          }) +
+          '</div>'
         );
       }).join('');
 
@@ -1260,6 +1520,17 @@
         '<div class="podcast-deck-head">' +
         '<span style="font-size:12px;font-weight:900;color:#e7010e;">' + esc(isFa ? 'پخش‌کننده پادکست · ' + activeShow.title : 'PODCAST DECK · ' + activeShow.titleEn) + '</span>' +
         '<div style="display:flex;align-items:center;gap:12px;font-size:12px;">' +
+        shareButtonHtml({
+          url: activeShow.embedUrl || !activeEp
+            ? buildShareUrl('listen/podcasts/', { show: activeShow.id })
+            : buildShareUrl('listen/podcasts/', { show: activeShow.id, ep: activeEp.id }),
+          title: activeEp && !activeShow.embedUrl
+            ? (isFa ? activeShow.title : activeShow.titleEn) + ' — ' + (isFa ? activeEp.title : activeEp.titleEn || activeEp.title)
+            : (isFa ? activeShow.title : activeShow.titleEn),
+          isFa: isFa,
+          variant: 'subtle',
+          label: activeShow.embedUrl ? (isFa ? 'اشتراک‌گذاری پادکست' : 'Share Show') : (isFa ? 'اشتراک‌گذاری اپیزود' : 'Share Episode')
+        }) +
         '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#aaa;text-decoration:none;" class="font-mono-tabular">' + (activeShow.id === 'ganjoor' ? 'API ↗' : 'RSS ↗') + '</a>' +
         '<button type="button" id="sg-switch-to-music" class="btn" style="padding:5px 10px;font-size:11px;">' + (isFa ? 'پلیر موسیقی' : 'Music Player') + '</button>' +
         '</div></div>' +
@@ -1274,6 +1545,12 @@
         '<a href="' + esc(activeShow.channelUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;">' + esc(isFa ? activeShow.channelLabel : activeShow.channelLabelEn) + ' ↗</a>' +
         '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (activeShow.id === 'sedastan' ? 'Anchor RSS ↗' : activeShow.id === 'ganjoor' ? 'Ganjoor API ↗' : 'RSS Feed ↗') + '</a>' +
         (activeShow.id === 'sedastan' ? '<a href="https://t.me/SedaSetan" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (isFa ? 'تلگرام @SedaSetan ↗' : 'Telegram @SedaSetan ↗') + '</a>' : '') +
+        shareButtonHtml({
+          url: buildShareUrl('listen/podcasts/', { show: activeShow.id }),
+          title: isFa ? activeShow.title : activeShow.titleEn,
+          isFa: isFa,
+          label: isFa ? 'اشتراک‌گذاری پادکست' : 'Share Show'
+        }) +
         '</div></div>' +
         rightBottomHtml +
         '</div>' +
@@ -1324,8 +1601,17 @@
 
       var mainStageHtml = '';
       if (activeMode === 'podcasts') {
+        var podSyncInfo = getActivePodEpisode();
+        if (podSyncInfo && podSyncInfo.show) {
+          if (podSyncInfo.show.embedUrl || !podSyncInfo.episode) {
+            syncShareQuery({ show: podSyncInfo.show.id });
+          } else {
+            syncShareQuery({ show: podSyncInfo.show.id, ep: podSyncInfo.episode.id });
+          }
+        }
         mainStageHtml = renderPodcastDeskHtml(isFa);
       } else {
+        syncShareQuery({ album: selectedAlbum.id, track: activeTrack ? activeTrack.id : undefined });
         var ytInfo = getActiveYoutubeInfo(selectedAlbum, activeTrack);
         var nowPlayingHtml =
           '<div class="now-playing-box">' +
@@ -1357,6 +1643,14 @@
           (activeTrack.appleMusicUrl
             ? '<a href="' + esc(activeTrack.appleMusicUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:4px 8px;font-size:11px;">Apple Music ↗</a>'
             : '') +
+          shareButtonHtml({
+            url: buildShareUrl('listen/music/', { album: activeAlbum.id, track: activeTrack.id }),
+            title: (isFa ? activeAlbum.title : activeAlbum.titleEn || activeAlbum.title) + ' — ' + (isFa ? activeTrack.title : activeTrack.titleEn || activeTrack.title),
+            isFa: isFa,
+            label: isFa ? 'اشتراک‌گذاری قطعه' : 'Share Track',
+            iconOnly: true,
+            variant: 'icon'
+          }) +
           '</div></div>' +
           (showLyrics && activeTrack.lyrics
             ? '<div style="padding:10px;background:#09090b;border:1px solid #242429;font-size:12px;color:#d4d4d8;line-height:1.75;white-space:pre-line;">' + esc(isFa ? activeTrack.lyrics : (activeTrack.lyricsEn || activeTrack.lyrics)) + '</div>'
@@ -1424,6 +1718,14 @@
                 ? '<a href="' + esc(tr.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" data-external-link="1" class="btn btn-spotify" style="padding:4px 8px;font-size:10px;">Spotify ↗</a>'
                 : '') +
               '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' + esc(fmtDigits(tr.duration || '3:20', isFa)) + '</span>' +
+              shareButtonHtml({
+                url: buildShareUrl('listen/music/', { album: selectedAlbum.id, track: tr.id }),
+                title: (isFa ? selectedAlbum.title : selectedAlbum.titleEn || selectedAlbum.title) + ' — ' + (isFa ? tr.title : tr.titleEn || tr.title),
+                isFa: isFa,
+                label: isFa ? 'اشتراک‌گذاری قطعه' : 'Share Track',
+                iconOnly: true,
+                variant: 'icon'
+              }) +
               '</div></div>'
             );
           })
@@ -1456,6 +1758,12 @@
             ? '<button type="button" id="sg-play-selected-youtube" class="btn" style="background:#1c080a;border-color:rgba(255,0,0,0.7);color:#fff;">▶ ' + (isFa ? 'پخش کامل در یوتیوب' : 'Play Full on YouTube') + '</button>'
             : '') +
           '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
+          shareButtonHtml({
+            url: buildShareUrl('listen/music/', { album: selectedAlbum.id }),
+            title: isFa ? selectedAlbum.title : selectedAlbum.titleEn || selectedAlbum.title,
+            isFa: isFa,
+            label: isFa ? 'اشتراک‌گذاری آلبوم' : 'Share'
+          }) +
           '</div></div>' +
           (showYoutubeEmbed && ytInfo.embedUrl
             ? '<div style="border:1px solid #26262e;background:#08080b;padding:14px 16px;display:flex;flex-direction:column;gap:12px;">' +
@@ -1810,7 +2118,7 @@
       }
 
       root.querySelectorAll('[data-pod-ep]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        var selectPodEpFn = function () {
           var eid = btn.getAttribute('data-pod-ep');
           var show = getPodShow();
           if (!show) return;
@@ -1820,6 +2128,17 @@
           loadPodcastEpisodeAudio(Boolean(picked && picked.audioUrl));
           render();
           scrollStageIfNeeded(false);
+        };
+        btn.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('[data-share-url]')) return;
+          selectPodEpFn();
+        });
+        btn.addEventListener('keydown', function (e) {
+          if (e.target && e.target.closest && e.target.closest('[data-share-url]')) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectPodEpFn();
+          }
         });
       });
 
@@ -2026,7 +2345,7 @@
 
       root.querySelectorAll('[data-track-row]').forEach(function (row) {
         row.addEventListener('click', function (e) {
-          if (e.target && e.target.closest && e.target.closest('a[data-external-link],button[data-yt-track]')) return;
+          if (e.target && e.target.closest && e.target.closest('a[data-external-link],button[data-yt-track],[data-share-url]')) return;
           activateTrackFromList(row.getAttribute('data-track-row'), false);
         });
         row.addEventListener('keydown', function (e) {
@@ -2071,7 +2390,10 @@
     var playlists = DATA.VIDEO_PLAYLISTS_DATA || [];
     var designs = DATA.DESIGN_WORKS_DATA || [];
     var links = DATA.STUDIO_LINKS || {};
-    var activeFilmId = films[0] ? films[0].id : '';
+    var qWatch = getQueryParams();
+    var activeFilmId = (qWatch.film && films.some(function (f) { return f.id === qWatch.film; }))
+      ? qWatch.film
+      : (films[0] ? films[0].id : '');
 
     var makePages = function (prefix, count) {
       var arr = [];
@@ -2097,7 +2419,11 @@
       }
     ];
 
-    var pageIdxMap = { logos: 0, covers: 0 };
+    var initPgNum = qWatch.page ? Math.max(0, Number(qWatch.page) - 1) : 0;
+    var pageIdxMap = {
+      logos: (qWatch.portfolio === 'logos' && !isNaN(initPgNum)) ? Math.min(6, initPgNum) : 0,
+      covers: (qWatch.portfolio === 'covers' && !isNaN(initPgNum)) ? Math.min(11, initPgNum) : 0
+    };
     var viewModeMap = { logos: 'book', covers: 'book' };
     var lightbox = null;
 
@@ -2189,8 +2515,14 @@
               '<h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#fff;">' + esc(isFa ? pl.title : pl.titleEn) + '</h3>' +
               '<p style="margin:0;font-size:13px;line-height:1.7;color:#aaa;">' + esc(isFa ? pl.description : pl.descriptionEn) + '</p>' +
               '</div>' +
+              '<div class="action-row">' +
               '<a href="' + esc(pl.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'مشاهده در یوتیوب ↗' : 'Watch on YouTube ↗') + '</a>' +
-              '</div>'
+              shareButtonHtml({
+                url: buildShareUrl('watch/videos/', { playlist: pl.id }),
+                title: isFa ? pl.title : pl.titleEn,
+                isFa: isFa
+              }) +
+              '</div></div>'
             );
           })
           .join('');
@@ -2210,7 +2542,15 @@
               '<div style="min-width:0;">' +
               '<div style="font-size:11px;font-weight:800;color:#e7010e;margin-bottom:4px;">' + esc(isFa ? d.kind : d.kindEn) + '</div>' +
               '<h3 style="margin:0;font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? d.title : d.titleEn) + '</h3>' +
-              '</div></div></div>'
+              '</div>' +
+              shareButtonHtml({
+                url: buildShareUrl('watch/designs/', { design: d.id }),
+                title: isFa ? d.title : d.titleEn,
+                isFa: isFa,
+                iconOnly: true,
+                variant: 'subtle'
+              }) +
+              '</div></div>'
             );
           })
           .join('');
@@ -2273,6 +2613,12 @@
                   '<button type="button" class="btn" style="padding:6px 10px;font-size:11px;" data-pf-step="' + pf.key + '" data-pf-dir="1">' + (isFa ? 'بعدی' : 'Next') + '</button>' +
                   '<button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11px;" data-pf-zoom="' + pf.key + '" data-pf-page="' + idx + '">' + (isFa ? 'بزرگ‌نمایی' : 'Zoom') + '</button>'
                 : '') +
+              shareButtonHtml({
+                url: buildShareUrl('watch/designs/', { portfolio: pf.key, page: idx + 1 }),
+                title: labelText + ' - ' + (idx + 1),
+                isFa: isFa,
+                label: isFa ? 'اشتراک‌گذاری صفحه' : 'Share'
+              }) +
               '</div></div>' +
               viewerBody +
               '</div>'
@@ -2330,6 +2676,12 @@
           (activeFilm.youtubeUrl
             ? '<a href="' + esc(activeFilm.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'تماشا در یوتیوب رسمی ↗' : 'Watch on YouTube ↗') + '</a>'
             : '') +
+          shareButtonHtml({
+            url: buildShareUrl('watch/films/', { film: activeFilm.id }),
+            title: isFa ? activeFilm.title : activeFilm.titleEn || activeFilm.title,
+            isFa: isFa,
+            label: isFa ? 'اشتراک‌گذاری لینک فیلم' : 'Share Film Link'
+          }) +
           '</div></div></div>' +
           '<div class="reel-grid">' + reelsHtml + '</div>' +
           '</div></section>';
@@ -2350,6 +2702,12 @@
             '<div style="display:flex;align-items:center;gap:8px;">' +
             '<button type="button" class="btn" style="padding:6px 12px;" id="sg-lb-prev">' + (isFa ? 'قبلی' : 'Prev') + '</button>' +
             '<button type="button" class="btn" style="padding:6px 12px;" id="sg-lb-next">' + (isFa ? 'بعدی' : 'Next') + '</button>' +
+            shareButtonHtml({
+              url: buildShareUrl('watch/designs/', { portfolio: lbPf.key, page: lightbox.page + 1 }),
+              title: (isFa ? lbPf.titleFa : lbPf.titleEn) + ' - ' + (lightbox.page + 1),
+              isFa: isFa,
+              label: isFa ? 'اشتراک‌گذاری' : 'Share'
+            }) +
             '<button type="button" class="btn btn-red" style="padding:6px 12px;" id="sg-lb-close">' + (isFa ? 'بستن ×' : 'Close ×') + '</button>' +
             '</div></div>' +
             '<div class="portfolio-lightbox-body">' +
@@ -2364,6 +2722,12 @@
         designs: { eyebrow: isFa ? 'دیدنی · صفحه طراحی‌ها' : 'WATCH · DESIGNS PAGE', title: isFa ? 'طراحی‌ها' : 'DESIGNS' },
       };
       var curSubBanner = subBannerMap[subPage];
+
+      if (subPage === 'films' && activeFilm) {
+        syncShareQuery({ film: activeFilm.id });
+      } else if (subPage === 'designs' && lightbox) {
+        syncShareQuery({ portfolio: lightbox.key, page: lightbox.page + 1 });
+      }
 
       root.innerHTML =
         dedicatedBackStripHtml(isFa, 'watch', subPage) +
@@ -2455,6 +2819,7 @@
   /* ==================== READ: HUB + DEDICATED BOOKS / POEMS / NOTES PAGES (NARROW SINGLE-PAGE KINDLE) ==================== */
   function initReadPage() {
     var initMode = consumeUrlParams();
+    var qRead = getQueryParams();
     var subPage = getSubPage(initMode, ['books', 'poems', 'notes']);
     var root = document.getElementById('read-root');
     var books = DATA.STORE_BOOKS || [];
@@ -2462,12 +2827,15 @@
     var notes = DATA.NOTES_DATA || [];
     var categories = DATA.POETRY_CATEGORIES || [];
     var bookCatFilter = 'all';
-    var selectedBookId = books[0] ? books[0].id : '';
-    var selectedEnBookId = enBooks[0] ? enBooks[0].id : '';
-    var selectedCat = 'chekeh';
+    var selectedBookId = (qRead.book && books.some(function (b) { return b.id === qRead.book; })) ? qRead.book : (books[0] ? books[0].id : '');
+    var selectedEnBookId = (qRead.book && enBooks.some(function (b) { return b.id === qRead.book; })) ? qRead.book : (enBooks[0] ? enBooks[0].id : '');
+    var initPoemObj = qRead.poem ? POEMS.find(function (p) { return p.id === qRead.poem; }) : null;
+    var selectedCat = initPoemObj
+      ? initPoemObj.category
+      : (qRead.cat && categories.some(function (c) { return c.id === qRead.cat; }) ? qRead.cat : 'chekeh');
     var searchQ = '';
-    var selectedPoemId = POEMS[0] ? POEMS[0].id : '';
-    var selectedNoteId = notes[0] ? notes[0].id : '';
+    var selectedPoemId = initPoemObj ? initPoemObj.id : (POEMS[0] ? POEMS[0].id : '');
+    var selectedNoteId = (qRead.note && notes.some(function (n) { return n.id === qRead.note; })) ? qRead.note : (notes[0] ? notes[0].id : '');
     var fontSizeClass = 'font-md';
 
     var KINDLE_GAP = 56;
@@ -2782,6 +3150,12 @@
               (selectedBook.academiaUrl
                 ? '<a href="' + esc(selectedBook.academiaUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">Academia.edu ↗</a>'
                 : '') +
+              shareButtonHtml({
+                url: buildShareUrl('read/books/', { book: selectedBook.id, lang: lang }),
+                title: isFa ? selectedBook.title : selectedBook.titleEn || selectedBook.title,
+                isFa: isFa,
+                label: isFa ? 'اشتراک‌گذاری کتاب' : 'Share Book'
+              }) +
               '</div>'
             : '';
 
@@ -2963,6 +3337,22 @@
       };
       var curReadSub = readSubHeaderMap[subPage];
 
+      var readShareUrl = subPage === 'books'
+        ? buildShareUrl('read/books/', { book: selectedBook.id, lang: lang })
+        : (subPage === 'poems' && activePoem)
+        ? buildShareUrl('read/poems/', { cat: selectedCat, poem: activePoem.id })
+        : (subPage === 'notes' && activeNote)
+        ? buildShareUrl('read/notes/', { note: activeNote.id })
+        : buildShareUrl('read/' + subPage + '/', {});
+
+      if (subPage === 'books' && selectedBook.id) {
+        syncShareQuery({ book: selectedBook.id, lang: lang });
+      } else if (subPage === 'poems' && activePoem) {
+        syncShareQuery({ cat: selectedCat, poem: activePoem.id });
+      } else if (subPage === 'notes' && activeNote) {
+        syncShareQuery({ note: activeNote.id });
+      }
+
       root.innerHTML =
         dedicatedBackStripHtml(isFa, 'read', subPage) +
         '<section class="page-banner"><div class="container">' +
@@ -2982,6 +3372,13 @@
         '<div class="kindle-topbar">' +
         '<div class="kindle-topbar-title" dir="auto">' + esc(kindleTopTitle) + '</div>' +
         '<div class="kindle-topbar-tools">' +
+        shareButtonHtml({
+          url: readShareUrl,
+          title: kindleTopTitle,
+          isFa: isFa,
+          variant: 'kindle',
+          label: isFa ? 'اشتراک' : 'Share'
+        }) +
         '<button type="button" id="sg-font-sm" class="btn" style="padding:3px 9px;background:#e5dfd2;color:#171717;border-color:#c9c1b2;">A−</button>' +
         '<button type="button" id="sg-font-lg" class="btn" style="padding:3px 9px;background:#e5dfd2;color:#171717;border-color:#c9c1b2;">A+</button>' +
         '</div></div>' +
@@ -3356,6 +3753,12 @@
         '<div><p class="eyebrow">' + curDoBanner.eyebrow + '</p>' +
         '<h1 class="page-title">' + esc(curDoBanner.title) + '</h1></div>' +
         '<div class="action-row">' +
+        shareButtonHtml({
+          url: buildShareUrl('do/' + subPage + '/', {}),
+          title: curDoBanner.title,
+          isFa: isFa,
+          label: isFa ? 'اشتراک‌گذاری صفحه' : 'Share Page'
+        }) +
         '<a href="' + esc(curDoBanner.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + esc(curDoBanner.cta) + '</a>' +
         '</div></div></div></section>' +
         '<section class="brochure-stage"><div class="container">' +
