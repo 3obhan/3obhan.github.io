@@ -130,7 +130,6 @@ img {
 
 .brand-white {
   color: var(--ink-white);
-  margin-inline-start: 0.20em;
 }
 
 .nav-links {
@@ -2850,6 +2849,120 @@ body.lang-fa .footer-links button {
   .kindle-status {
     font-size: 10px;
   }
+}
+
+/* ==================== UNIVERSAL SHARE BUTTON & TOAST ==================== */
+.sg-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #333;
+  background: #0e0e12;
+  color: #ddd;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.sg-share-btn:hover {
+  border-color: #e7010e;
+  color: #fff;
+}
+
+.sg-share-btn.is-copied {
+  border-color: #e7010e;
+  background: #e7010e;
+  color: #fff;
+}
+
+.sg-share-btn--subtle {
+  background: transparent;
+  border-color: #2c2c34;
+  color: #aaa;
+  padding: 4px 9px;
+}
+
+.sg-share-btn--subtle:hover {
+  border-color: #e7010e;
+  color: #fff;
+}
+
+.sg-share-btn--subtle.is-copied {
+  background: rgba(231, 1, 14, 0.18);
+  border-color: #e7010e;
+  color: #ff6b72;
+}
+
+.sg-share-btn--icon {
+  background: transparent;
+  border: 0;
+  color: #888;
+  padding: 6px;
+}
+
+.sg-share-btn--icon:hover {
+  color: #fff;
+}
+
+.sg-share-btn--icon.is-copied {
+  background: transparent;
+  border: 0;
+  color: #e7010e;
+}
+
+.sg-share-btn--kindle {
+  background: #e5dfd2;
+  border-color: #c9c1b2;
+  color: #171717;
+  padding: 4px 9px;
+}
+
+.sg-share-btn--kindle:hover {
+  border-color: #171717;
+  color: #050505;
+}
+
+.sg-share-btn--kindle.is-copied {
+  background: #e7010e;
+  border-color: #e7010e;
+  color: #fff;
+}
+
+.sg-share-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.sg-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 16px);
+  background: #0b0b0e;
+  border: 1px solid #e7010e;
+  color: #fff;
+  padding: 10px 18px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+}
+
+.sg-toast.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 
