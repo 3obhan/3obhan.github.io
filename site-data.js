@@ -2976,7 +2976,7 @@ window.SG_DATA = {
     },
     {
       "id": "ganjoor",
-      "title": "آوای گنجور (خوانش‌های سبحان گنجی)",
+      "title": "آوای گنجور",
       "titleEn": "Ganjoor · Sobhan Ganji Recitations",
       "tagline": "۱۳۹ خوانش رسمی از ایرج میرزا، قاآنی، سوزنی سمرقندی، انوری و…",
       "taglineEn": "139 Official Recitations of Classic Persian Poetry on Ganjoor",
