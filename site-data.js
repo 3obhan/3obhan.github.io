@@ -26,7 +26,8 @@ window.SG_DATA = {
       "youtubePlaylistId": "PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1",
       "youtubePrimaryVideoId": "AkU3_JLjzQ8",
       "logosPdfUrl": "./assets/Portfolio-Logos-Compressed.pdf",
-      "coversPdfUrl": "./assets/Portfolio_throw_covers.pdf"
+      "coversPdfUrl": "./assets/Portfolio_throw_covers.pdf",
+      "youtubeReleases": "https://www.youtube.com/@SobhanGanji/releases"
     }
   },
   "STUDIO_LINKS": {
@@ -52,7 +53,8 @@ window.SG_DATA = {
     "mrJudgeUrl": "https://mr-judge.vercel.app",
     "vajheTasfieUrl": "https://www.facebook.com/vajhetasfie/",
     "enamadUrl": "https://trustseal.enamad.ir/?id=8566264&Code=gCLOEWK33cfGubUjO6U4eYeX0HSO8Bj9",
-    "enamadLogo": "./assets/enamad.png"
+    "enamadLogo": "./assets/enamad.png",
+    "youtubeReleases": "https://www.youtube.com/@SobhanGanji/releases"
   },
   "POETRY_CATEGORIES": [
     {
@@ -441,7 +443,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP JUSHE SHIRIN (2022)",
           "sampleAudioUrl": "./assets/audio/ep1-joush.m4a",
           "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/4WCmECDJONgAVk34CtVnD4"
+          "spotifyUrl": "https://open.spotify.com/track/4WCmECDJONgAVk34CtVnD4",
+          "youtubeVideoId": "EWUEwDkM4nE"
         },
         {
           "id": "ep1-sarv",
@@ -454,7 +457,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP JUSHE SHIRIN (2022)",
           "sampleAudioUrl": "./assets/audio/ep1-sarv.m4a",
           "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/2JCjMtj3T63nYgmZhg2Y39"
+          "spotifyUrl": "https://open.spotify.com/track/2JCjMtj3T63nYgmZhg2Y39",
+          "youtubeVideoId": "3C6Jel8Cu5o"
         },
         {
           "id": "ep1-rekhat",
@@ -467,7 +471,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP JUSHE SHIRIN (2022)",
           "sampleAudioUrl": "./assets/audio/ep1-rekhat.m4a",
           "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3rddKXgIaRmXVyWvPiNuLB"
+          "spotifyUrl": "https://open.spotify.com/track/3rddKXgIaRmXVyWvPiNuLB",
+          "youtubeVideoId": "Lxbmf1bJr7o"
         },
         {
           "id": "ep1-shabashab",
@@ -480,9 +485,11 @@ window.SG_DATA = {
           "lyricsEn": "From the EP JUSHE SHIRIN (2022)",
           "sampleAudioUrl": "./assets/audio/ep1-shabashab.m4a",
           "artworkUrl": "./assets/covers/ep-joush-shirin.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0WIUFXfMXaEIts3KBR0F4C"
+          "spotifyUrl": "https://open.spotify.com/track/0WIUFXfMXaEIts3KBR0F4C",
+          "youtubeVideoId": "3kxI_d15SXY"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_k0wT6_AFMl-XnRiM-v7Vmid8aSzWttv04"
     },
     {
       "id": "ep-covers-lover",
@@ -512,7 +519,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP A Few Covers For New Lovers",
           "sampleAudioUrl": "./assets/audio/ep3-sag.m4a",
           "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0quEf6ZbY2kXu4IJciK5Ot"
+          "spotifyUrl": "https://open.spotify.com/track/0quEf6ZbY2kXu4IJciK5Ot",
+          "youtubeVideoId": "97NbaLEU3dM"
         },
         {
           "id": "ep3-gand",
@@ -525,7 +533,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP A Few Covers For New Lovers",
           "sampleAudioUrl": "./assets/audio/ep3-gand.m4a",
           "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/500920cwdo2MVrPZF0CjCN"
+          "spotifyUrl": "https://open.spotify.com/track/500920cwdo2MVrPZF0CjCN",
+          "youtubeVideoId": "pBUvaAioPK0"
         },
         {
           "id": "ep3-ashegh",
@@ -538,7 +547,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP A Few Covers For New Lovers",
           "sampleAudioUrl": "./assets/audio/ep3-ashegh.m4a",
           "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/62QAqmfF2okasjZXFZHGaU"
+          "spotifyUrl": "https://open.spotify.com/track/62QAqmfF2okasjZXFZHGaU",
+          "youtubeVideoId": "HhJzaomo8vU"
         },
         {
           "id": "ep3-nakhor",
@@ -551,9 +561,11 @@ window.SG_DATA = {
           "lyricsEn": "From the EP A Few Covers For New Lovers",
           "sampleAudioUrl": "./assets/audio/ep3-nakhor.m4a",
           "artworkUrl": "./assets/covers/ep-covers-lover.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/7zPSeMCWDgvC5jZVRp9WyU"
+          "spotifyUrl": "https://open.spotify.com/track/7zPSeMCWDgvC5jZVRp9WyU",
+          "youtubeVideoId": "8L8L9bebcSE"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_lsU6Qqd7Kj4P3RYMF9efY9sDYKWIWMJI4"
     },
     {
       "id": "ep-manmaneh",
@@ -583,7 +595,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Menmene (2022) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/ep2-manmaneh.mp3",
           "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5wx8MYS4bE4nfQHDbhgOVl"
+          "spotifyUrl": "https://open.spotify.com/track/5wx8MYS4bE4nfQHDbhgOVl",
+          "youtubeVideoId": "grwKuWDT5NA"
         },
         {
           "id": "ep2-dashtesoon",
@@ -596,7 +609,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Menmene (2022) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/ep2-dashtesoon.mp3",
           "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/2WkWCqxvfgSM0ZlF116TH3"
+          "spotifyUrl": "https://open.spotify.com/track/2WkWCqxvfgSM0ZlF116TH3",
+          "youtubeVideoId": "nIW0DABWFho"
         },
         {
           "id": "ep2-speak",
@@ -609,7 +623,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Menmene (2022) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/ep2-speak.mp3",
           "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/2t5jBHp3Yc7tGnaqQFFVP6"
+          "spotifyUrl": "https://open.spotify.com/track/2t5jBHp3Yc7tGnaqQFFVP6",
+          "youtubeVideoId": "5saEccoqZ64"
         },
         {
           "id": "ep2-ghamaroo",
@@ -622,9 +637,11 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Menmene (2022) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/ep2-ghamaroo.mp3",
           "artworkUrl": "./assets/covers/ep-manmaneh.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6slVN0IzQBPH7hFO5VGtoC"
+          "spotifyUrl": "https://open.spotify.com/track/6slVN0IzQBPH7hFO5VGtoC",
+          "youtubeVideoId": "PkDEq9M1c8o"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_mfpnmPqF_YtlWL2axPLZucNWx0Z9bRbKU"
     },
     {
       "id": "ep-exhaustion",
@@ -654,7 +671,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Exhaustion (2023)",
           "sampleAudioUrl": "./assets/audio/ex-cuba.m4a",
           "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6N1dpuF2fxvMmKWo8GmOio"
+          "spotifyUrl": "https://open.spotify.com/track/6N1dpuF2fxvMmKWo8GmOio",
+          "youtubeVideoId": "z7xmvp4VQAw"
         },
         {
           "id": "ex-motmaen",
@@ -667,7 +685,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Exhaustion (2023)",
           "sampleAudioUrl": "./assets/audio/ex-motmaen.m4a",
           "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6sufSg15ir0aLxYcO0kQsV"
+          "spotifyUrl": "https://open.spotify.com/track/6sufSg15ir0aLxYcO0kQsV",
+          "youtubeVideoId": "WhKacziK2fY"
         },
         {
           "id": "ex-maskh",
@@ -680,7 +699,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Exhaustion (2023)",
           "sampleAudioUrl": "./assets/audio/ex-maskh.m4a",
           "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5DomtOAO4hVFnXy5B5lufT"
+          "spotifyUrl": "https://open.spotify.com/track/5DomtOAO4hVFnXy5B5lufT",
+          "youtubeVideoId": "Uxqh5-esyl8"
         },
         {
           "id": "ex-khasteam",
@@ -693,9 +713,11 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Exhaustion (2023)",
           "sampleAudioUrl": "./assets/audio/ex-khasteam.m4a",
           "artworkUrl": "./assets/covers/ep-exhaustion.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0ML6JXglqkVWOlDcUNloOq"
+          "spotifyUrl": "https://open.spotify.com/track/0ML6JXglqkVWOlDcUNloOq",
+          "youtubeVideoId": "ctJJ3Uw-Lu4"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_l01dCyKDZjbtc3RpSBIRdyGHgHJddBzQg"
     },
     {
       "id": "ep-mone-kosht",
@@ -725,7 +747,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Mone Kosht (2023) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/mk-ganaveh.m4a",
           "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6YpROSaysAhk4wG8ReYnFs"
+          "spotifyUrl": "https://open.spotify.com/track/6YpROSaysAhk4wG8ReYnFs",
+          "youtubeVideoId": "aZ-ELHvQgFo"
         },
         {
           "id": "mk-mone",
@@ -738,7 +761,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Mone Kosht (2023) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/mk-mone.m4a",
           "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/47gT7hSmoE3uxVYONpdyrD"
+          "spotifyUrl": "https://open.spotify.com/track/47gT7hSmoE3uxVYONpdyrD",
+          "youtubeVideoId": "-c051Cyp0rk"
         },
         {
           "id": "mk-kho",
@@ -751,7 +775,8 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Mone Kosht (2023) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/mk-kho.m4a",
           "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/01A3Trk1LEoQiNhlkZ5j9G"
+          "spotifyUrl": "https://open.spotify.com/track/01A3Trk1LEoQiNhlkZ5j9G",
+          "youtubeVideoId": "rvLfDhZuT9k"
         },
         {
           "id": "mk-usteyso",
@@ -764,9 +789,11 @@ window.SG_DATA = {
           "lyricsEn": "From the EP Mone Kosht (2023) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/mk-usteyso.m4a",
           "artworkUrl": "./assets/covers/ep-mone-kosht.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/36TCfPUSEfSEYc41EijpWY"
+          "spotifyUrl": "https://open.spotify.com/track/36TCfPUSEfSEYc41EijpWY",
+          "youtubeVideoId": "NMS1XczjbZc"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_mhEml5ACS7DO3aLBLxqzKteTeiGdGoFYc"
     },
     {
       "id": "album-your-blue-jacket",
@@ -796,7 +823,8 @@ window.SG_DATA = {
           "lyricsEn": "Opening track of Your Blue Jacket",
           "sampleAudioUrl": "./assets/audio/yj-navazesh.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/28f9ojsrcDFOpHVE0TR86P"
+          "spotifyUrl": "https://open.spotify.com/track/28f9ojsrcDFOpHVE0TR86P",
+          "youtubeVideoId": "UfX_s45X5Fo"
         },
         {
           "id": "yj-jacket",
@@ -810,7 +838,8 @@ window.SG_DATA = {
           "sampleAudioUrl": "./assets/audio/yj-jacket.m4a",
           "appleMusicUrl": "https://music.apple.com/us/album/your-blue-jacket-feat-amir-ganji/1611798953?i=1611798956",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/7jh9ZyXm46ocsjKVwgqS30"
+          "spotifyUrl": "https://open.spotify.com/track/7jh9ZyXm46ocsjKVwgqS30",
+          "youtubeVideoId": "Oni_yfD3zv4"
         },
         {
           "id": "yj-zang",
@@ -823,7 +852,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Your Blue Jacket",
           "sampleAudioUrl": "./assets/audio/yj-zang.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/4WoTR5LRF0xW7MCpcIfQB0"
+          "spotifyUrl": "https://open.spotify.com/track/4WoTR5LRF0xW7MCpcIfQB0",
+          "youtubeVideoId": "8CQD7S2JhZo"
         },
         {
           "id": "yj-utopia",
@@ -836,7 +866,8 @@ window.SG_DATA = {
           "lyricsEn": "Utopia, the nowhere-land sought in imagination.",
           "sampleAudioUrl": "./assets/audio/yj-utopia.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6GHWWiIpQrvvdfwEtO3vZ3"
+          "spotifyUrl": "https://open.spotify.com/track/6GHWWiIpQrvvdfwEtO3vZ3",
+          "youtubeVideoId": "yYP6XPYNyWM"
         },
         {
           "id": "yj-dobareh",
@@ -849,7 +880,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Your Blue Jacket",
           "sampleAudioUrl": "./assets/audio/yj-dobareh.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6W3pKjFVdM4PLC9X8xD0UO"
+          "spotifyUrl": "https://open.spotify.com/track/6W3pKjFVdM4PLC9X8xD0UO",
+          "youtubeVideoId": "CMZVH76e2lw"
         },
         {
           "id": "yj-robb",
@@ -862,7 +894,8 @@ window.SG_DATA = {
           "lyricsEn": "Only fifteen minutes left until departure...",
           "sampleAudioUrl": "./assets/audio/yj-robb.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/79NdAO8uvTT5MajX2F3MLj"
+          "spotifyUrl": "https://open.spotify.com/track/79NdAO8uvTT5MajX2F3MLj",
+          "youtubeVideoId": "pC-5UFxuNVo"
         },
         {
           "id": "yj-doyeki",
@@ -875,9 +908,11 @@ window.SG_DATA = {
           "lyricsEn": "From the album Your Blue Jacket",
           "sampleAudioUrl": "./assets/audio/yj-doyeki.m4a",
           "artworkUrl": "./assets/covers/your-blue-jacket.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/463iFhLdT2TiQhv7NTNWxj"
+          "spotifyUrl": "https://open.spotify.com/track/463iFhLdT2TiQhv7NTNWxj",
+          "youtubeVideoId": "QT_xAQmmzKM"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_myF54mZ0oLMJIk_ZDpkg6_Jg0QR-ykj8I"
     },
     {
       "id": "album-for-that-one-sg",
@@ -910,7 +945,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album For That One S.G — Poem by Anvari",
           "sampleAudioUrl": "./assets/audio/sg-berafti.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1W4lB3q46fafV0tprahPSr"
+          "spotifyUrl": "https://open.spotify.com/track/1W4lB3q46fafV0tprahPSr",
+          "youtubeVideoId": "N6oaGTdAAaM"
         },
         {
           "id": "sg-tousi",
@@ -923,7 +959,8 @@ window.SG_DATA = {
           "lyricsEn": "Shades of gray hesitation facing life’s decisive moments.",
           "sampleAudioUrl": "./assets/audio/sg-tousi.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1uCnFVn1XBeaV4SCgGDxdp"
+          "spotifyUrl": "https://open.spotify.com/track/1uCnFVn1XBeaV4SCgGDxdp",
+          "youtubeVideoId": "AF2Xu_x5CuU"
         },
         {
           "id": "sg-elegy",
@@ -936,7 +973,8 @@ window.SG_DATA = {
           "lyricsEn": "A brief, deep elegy — Poem by Nader Naderpour.",
           "sampleAudioUrl": "./assets/audio/sg-elegy.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/4NwbxfjMo3RAZrmzLLDBK0"
+          "spotifyUrl": "https://open.spotify.com/track/4NwbxfjMo3RAZrmzLLDBK0",
+          "youtubeVideoId": "0x2JOHzj51I"
         },
         {
           "id": "sg-baham",
@@ -949,7 +987,8 @@ window.SG_DATA = {
           "lyricsEn": "Being together—touching kindred hands in the quiet of night.",
           "sampleAudioUrl": "./assets/audio/sg-baham.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3No5ZoyZh5QGpp5RjwPpZx"
+          "spotifyUrl": "https://open.spotify.com/track/3No5ZoyZh5QGpp5RjwPpZx",
+          "youtubeVideoId": "2xaMWXAEeak"
         },
         {
           "id": "sg-tomidooni",
@@ -962,7 +1001,8 @@ window.SG_DATA = {
           "lyricsEn": "You know what secret lies behind these words...",
           "sampleAudioUrl": "./assets/audio/sg-tomidooni.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/61wrZfAdhRHXdfYewnWtGe"
+          "spotifyUrl": "https://open.spotify.com/track/61wrZfAdhRHXdfYewnWtGe",
+          "youtubeVideoId": "pQZrhlWDLBY"
         },
         {
           "id": "sg-tosanam",
@@ -975,7 +1015,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album For That One S.G — Poem by Iraj Mirza",
           "sampleAudioUrl": "./assets/audio/sg-tosanam.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5yfq5vHgr27cmaDp885uDH"
+          "spotifyUrl": "https://open.spotify.com/track/5yfq5vHgr27cmaDp885uDH",
+          "youtubeVideoId": "ldHVm-_Y2Sw"
         },
         {
           "id": "sg-ravaal",
@@ -988,9 +1029,11 @@ window.SG_DATA = {
           "lyricsEn": "Daily routine and breaking molds of repetition.",
           "sampleAudioUrl": "./assets/audio/sg-ravaal.m4a",
           "artworkUrl": "./assets/covers/for-that-one-sg.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1tt78STzm0ljwvIT4RZYBB"
+          "spotifyUrl": "https://open.spotify.com/track/1tt78STzm0ljwvIT4RZYBB",
+          "youtubeVideoId": "1btaU8ggXjI"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_nl2O6CQNQoh-QktJb80XLgl4__-CQpP3o"
     },
     {
       "id": "album-cherknevis",
@@ -1020,7 +1063,8 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-tarikhche.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/4padLD9KdIICxkZo9DmGjN"
+          "spotifyUrl": "https://open.spotify.com/track/4padLD9KdIICxkZo9DmGjN",
+          "youtubeVideoId": "OTjNqEKAy1k"
         },
         {
           "id": "ck-gitar",
@@ -1033,7 +1077,8 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-gitar.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0nKkV60BVyZeagG2fTOi0b"
+          "spotifyUrl": "https://open.spotify.com/track/0nKkV60BVyZeagG2fTOi0b",
+          "youtubeVideoId": "TyLYfYVbOrQ"
         },
         {
           "id": "ck-bargh",
@@ -1046,7 +1091,8 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-bargh.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/4B0zEJsZ4fJqd5HMFdI1rv"
+          "spotifyUrl": "https://open.spotify.com/track/4B0zEJsZ4fJqd5HMFdI1rv",
+          "youtubeVideoId": "3HDf-yxu9o8"
         },
         {
           "id": "ck-avali",
@@ -1059,7 +1105,8 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-avali.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/08KYzmPwXDJWt8PnuUJ2CT"
+          "spotifyUrl": "https://open.spotify.com/track/08KYzmPwXDJWt8PnuUJ2CT",
+          "youtubeVideoId": "dJ-piW0EqBg"
         },
         {
           "id": "ck-pashin",
@@ -1072,7 +1119,8 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-pashin.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/7sLma3kJUYRlOqFZIQOVA3"
+          "spotifyUrl": "https://open.spotify.com/track/7sLma3kJUYRlOqFZIQOVA3",
+          "youtubeVideoId": "gR-bZjvr3DE"
         },
         {
           "id": "ck-jazz",
@@ -1085,7 +1133,8 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-jazz.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0G03irZlqLvJ1IwoHJtREF"
+          "spotifyUrl": "https://open.spotify.com/track/0G03irZlqLvJ1IwoHJtREF",
+          "youtubeVideoId": "mHIZLIMOCSY"
         },
         {
           "id": "ck-szymborska",
@@ -1098,7 +1147,8 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-szymborska.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5pZHhXYfDISgujbQZTaRPw"
+          "spotifyUrl": "https://open.spotify.com/track/5pZHhXYfDISgujbQZTaRPw",
+          "youtubeVideoId": "BaBn4F93U3c"
         },
         {
           "id": "ck-middleeast",
@@ -1111,7 +1161,8 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-middleeast.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5l9CHN8WWuX9g6Uwz8nppN"
+          "spotifyUrl": "https://open.spotify.com/track/5l9CHN8WWuX9g6Uwz8nppN",
+          "youtubeVideoId": "aVlhGy22M6E"
         },
         {
           "id": "ck-zanbil",
@@ -1124,9 +1175,11 @@ window.SG_DATA = {
           "lyricsEn": "From Calligraphic Drafts",
           "sampleAudioUrl": "./assets/audio/ck-zanbil.mp3",
           "artworkUrl": "./assets/covers/cherknevis.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1QVWymSl10PLfK2CkFCfIr"
+          "spotifyUrl": "https://open.spotify.com/track/1QVWymSl10PLfK2CkFCfIr",
+          "youtubeVideoId": "_9jJwZ_cwh4"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_nbpca7J3eZSwCpExqCtwXu0qopMgIGbWQ"
     },
     {
       "id": "album-dore-doori",
@@ -1161,7 +1214,8 @@ window.SG_DATA = {
           "lyricsEn": "Vo Nafahmidi — Poem by Farajollah Kamali.",
           "sampleAudioUrl": "./assets/audio/dd-vo.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6fZKJCo56miQCmdNr8fqxb"
+          "spotifyUrl": "https://open.spotify.com/track/6fZKJCo56miQCmdNr8fqxb",
+          "youtubeVideoId": "OxTYYkVa_AQ"
         },
         {
           "id": "dd-khodom",
@@ -1174,7 +1228,8 @@ window.SG_DATA = {
           "lyricsEn": "Xodom — Poem by Hadi Khorsandi.",
           "sampleAudioUrl": "./assets/audio/dd-khodom.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0RAsSvMSoA8Z008sezscZi"
+          "spotifyUrl": "https://open.spotify.com/track/0RAsSvMSoA8Z008sezscZi",
+          "youtubeVideoId": "CDkjVy-mALg"
         },
         {
           "id": "dd-toashegh",
@@ -1187,7 +1242,8 @@ window.SG_DATA = {
           "lyricsEn": "Who did you love before me? — Poem by Pegah Seyfikar.",
           "sampleAudioUrl": "./assets/audio/dd-toashegh.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1lISTbJs68BYmUVJesBxWf"
+          "spotifyUrl": "https://open.spotify.com/track/1lISTbJs68BYmUVJesBxWf",
+          "youtubeVideoId": "f2AH0xGsa70"
         },
         {
           "id": "dd-ghesseha",
@@ -1200,7 +1256,8 @@ window.SG_DATA = {
           "lyricsEn": "Ghesseha — From Dore Doori (2024), poem by Seyed Hamed Ahmadi.",
           "sampleAudioUrl": "./assets/audio/dd-ghesseha.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5yS6txRXbVBEZG3ri38xJm"
+          "spotifyUrl": "https://open.spotify.com/track/5yS6txRXbVBEZG3ri38xJm",
+          "youtubeVideoId": "vB7NVuiopEo"
         },
         {
           "id": "dd-hanoozam",
@@ -1213,7 +1270,8 @@ window.SG_DATA = {
           "lyricsEn": "Hanoozam — Poem by Pegah Seyfikar.",
           "sampleAudioUrl": "./assets/audio/dd-hanoozam.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3u5892URs1e3P707xonqtU"
+          "spotifyUrl": "https://open.spotify.com/track/3u5892URs1e3P707xonqtU",
+          "youtubeVideoId": "lM3k2UonAEA"
         },
         {
           "id": "dd-bito",
@@ -1226,7 +1284,8 @@ window.SG_DATA = {
           "lyricsEn": "Bi To — From Dore Doori, poem by Hadi Khorsandi.",
           "sampleAudioUrl": "./assets/audio/dd-bito.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0TRF3mJqyjrulFZQcF7e1d"
+          "spotifyUrl": "https://open.spotify.com/track/0TRF3mJqyjrulFZQcF7e1d",
+          "youtubeVideoId": "wetuFubVNlA"
         },
         {
           "id": "dd-cheajab",
@@ -1239,7 +1298,8 @@ window.SG_DATA = {
           "lyricsEn": "Che Ajab Shod — Poem by Iraj Mirza.",
           "sampleAudioUrl": "./assets/audio/dd-cheajab.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1nB06GNNrq1546xZCJMlxh"
+          "spotifyUrl": "https://open.spotify.com/track/1nB06GNNrq1546xZCJMlxh",
+          "youtubeVideoId": "qtQ2e7IPkCM"
         },
         {
           "id": "dd-ghanddan",
@@ -1252,9 +1312,11 @@ window.SG_DATA = {
           "lyricsEn": "Ghanddan — From Dore Doori, poem by Fakhredin Mazarei.",
           "sampleAudioUrl": "./assets/audio/dd-ghanddan.m4a",
           "artworkUrl": "./assets/covers/dore-doori.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5109OAAc31G1paa4qzpSaz"
+          "spotifyUrl": "https://open.spotify.com/track/5109OAAc31G1paa4qzpSaz",
+          "youtubeVideoId": "KRL9Gj--uGw"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_nOgcMeAAdyPNuEMdIFmAbj3t8y7JRTCH4"
     },
     {
       "id": "album-vaghti-khabi",
@@ -1288,7 +1350,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Vaghti Khabi (2025)",
           "sampleAudioUrl": "./assets/audio/vk-adamtah.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3HCc2qDf6s6OeKEUNCdQX1"
+          "spotifyUrl": "https://open.spotify.com/track/3HCc2qDf6s6OeKEUNCdQX1",
+          "youtubeVideoId": "hrQsafMIaG8"
         },
         {
           "id": "vk-vaghtikhabi",
@@ -1301,7 +1364,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Vaghti Khabi (2025)",
           "sampleAudioUrl": "./assets/audio/vk-vaghtikhabi.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/2Ag9BkiAN8DdkcErYutzvF"
+          "spotifyUrl": "https://open.spotify.com/track/2Ag9BkiAN8DdkcErYutzvF",
+          "youtubeVideoId": "GJeEVOkQ70c"
         },
         {
           "id": "vk-bioft",
@@ -1314,7 +1378,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Vaghti Khabi (2025)",
           "sampleAudioUrl": "./assets/audio/vk-bioft.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1RpTXcc5qdLK0ZSt3cJCzm"
+          "spotifyUrl": "https://open.spotify.com/track/1RpTXcc5qdLK0ZSt3cJCzm",
+          "youtubeVideoId": "Zf4YbCFFRUs"
         },
         {
           "id": "vk-nesbatan",
@@ -1327,7 +1392,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Vaghti Khabi (2025)",
           "sampleAudioUrl": "./assets/audio/vk-nesbatan.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6jIEOFa42opxor8EcnVK5p"
+          "spotifyUrl": "https://open.spotify.com/track/6jIEOFa42opxor8EcnVK5p",
+          "youtubeVideoId": "ccYbUpjxV8g"
         },
         {
           "id": "vk-daarim",
@@ -1340,7 +1406,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Vaghti Khabi (2025) — Poem by Iraj Mirza",
           "sampleAudioUrl": "./assets/audio/vk-daarim.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3hbD8I6jiSJ5R4YrqHN7MI"
+          "spotifyUrl": "https://open.spotify.com/track/3hbD8I6jiSJ5R4YrqHN7MI",
+          "youtubeVideoId": "ygk8LWaz2vI"
         },
         {
           "id": "vk-sheykh",
@@ -1353,7 +1420,8 @@ window.SG_DATA = {
           "lyricsEn": "Sharp satirical social commentary — Poem by Hadi Khorsandi.",
           "sampleAudioUrl": "./assets/audio/dd-sheykh.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6VO0cykyxC8bnU5MKsv3cI"
+          "spotifyUrl": "https://open.spotify.com/track/6VO0cykyxC8bnU5MKsv3cI",
+          "youtubeVideoId": "Knqg1KRvDTE"
         },
         {
           "id": "vk-tekun",
@@ -1366,7 +1434,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Vaghti Khabi (2025) — Poem by Hadi Khorsandi",
           "sampleAudioUrl": "./assets/audio/vk-tekun.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1ZtKVV1ccqikbYaJVRa5Q3"
+          "spotifyUrl": "https://open.spotify.com/track/1ZtKVV1ccqikbYaJVRa5Q3",
+          "youtubeVideoId": "yUJKFWibVR0"
         },
         {
           "id": "vk-bolala",
@@ -1379,7 +1448,8 @@ window.SG_DATA = {
           "lyricsEn": "From the album Vaghti Khabi (2025) — Poem by Iraj Mirza",
           "sampleAudioUrl": "./assets/audio/vk-bolala.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6wup60VHhrfOoVmNADyMsO"
+          "spotifyUrl": "https://open.spotify.com/track/6wup60VHhrfOoVmNADyMsO",
+          "youtubeVideoId": "ckMG-maXOnA"
         },
         {
           "id": "vk-eymix",
@@ -1392,9 +1462,11 @@ window.SG_DATA = {
           "lyricsEn": "From the album Vaghti Khabi (2025) — Poem by Abdoreza Mousavi",
           "sampleAudioUrl": "./assets/audio/vk-eymix.m4a",
           "artworkUrl": "./assets/covers/vaghti-khabi.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3a2328fY7FYsktXUgENx9W"
+          "spotifyUrl": "https://open.spotify.com/track/3a2328fY7FYsktXUgENx9W",
+          "youtubeVideoId": "zJly4rIDbaY"
         }
-      ]
+      ],
+      "youtubePlaylistId": "OLAK5uy_nn1WrKAqkDbTqZr6QklAZ9e6KDiVhjiJw"
     },
     {
       "id": "album-singles-collection",
@@ -1480,7 +1552,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-tousi-single.m4a",
           "artworkUrl": "./assets/covers/sg-tousi-single.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/4gDFaFtvfEKOTbQhkQhdaE"
+          "spotifyUrl": "https://open.spotify.com/track/4gDFaFtvfEKOTbQhkQhdaE",
+          "youtubeVideoId": "AF2Xu_x5CuU"
         },
         {
           "id": "sg-pirouz",
@@ -1493,7 +1566,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-pirouz.mp3",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6H9ltgg0Ws4rt77aM141AM"
+          "spotifyUrl": "https://open.spotify.com/track/6H9ltgg0Ws4rt77aM141AM",
+          "youtubeVideoId": "Fm-dqV0QGbQ"
         },
         {
           "id": "sg-yektekeabr",
@@ -1506,7 +1580,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2023)",
           "sampleAudioUrl": "./assets/audio/sg-yektekeabr.m4a",
           "artworkUrl": "./assets/covers/sg-yektekeabr.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5Z3q0oEprOWyXbubIEZZxp"
+          "spotifyUrl": "https://open.spotify.com/track/5Z3q0oEprOWyXbubIEZZxp",
+          "youtubeVideoId": "6ArqMxSmnXM"
         },
         {
           "id": "sg-haiku",
@@ -1519,7 +1594,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2023) — Poem by Mohammad Farzad",
           "sampleAudioUrl": "./assets/audio/sg-haiku.m4a",
           "artworkUrl": "./assets/covers/sg-haiku.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3J3UvoLw5cYhLplWQ07RY7"
+          "spotifyUrl": "https://open.spotify.com/track/3J3UvoLw5cYhLplWQ07RY7",
+          "youtubeVideoId": "L8e1ql7QN2I"
         },
         {
           "id": "sg-miravam",
@@ -1532,7 +1608,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2023)",
           "sampleAudioUrl": "./assets/audio/sg-miravam.m4a",
           "artworkUrl": "./assets/covers/sg-miravam.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/7sTsFX1RSmag0ZtnzRnLyw"
+          "spotifyUrl": "https://open.spotify.com/track/7sTsFX1RSmag0ZtnzRnLyw",
+          "youtubeVideoId": "fPX8ma_lIR4"
         },
         {
           "id": "sg-nastypolicy",
@@ -1545,7 +1622,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2023)",
           "sampleAudioUrl": "./assets/audio/sg-nastypolicy.m4a",
           "artworkUrl": "./assets/covers/sg-nastypolicy.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3XRKNc6TYnlqoVK7WCo6yu"
+          "spotifyUrl": "https://open.spotify.com/track/3XRKNc6TYnlqoVK7WCo6yu",
+          "youtubeVideoId": "GCwpX01VvaI"
         },
         {
           "id": "sg-mikhamet",
@@ -1559,7 +1637,8 @@ window.SG_DATA = {
           "sampleAudioUrl": "./assets/audio/sg-mikhamet.m4a",
           "appleMusicUrl": "https://music.apple.com/us/album/mikhamet/1681578901?i=1681578903",
           "artworkUrl": "./assets/covers/sg-mikhamet.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/6PAaQgEbNL1ikFi8EOQ4DA"
+          "spotifyUrl": "https://open.spotify.com/track/6PAaQgEbNL1ikFi8EOQ4DA",
+          "youtubeVideoId": "FZkPT371i9g"
         },
         {
           "id": "sg-plasticman",
@@ -1572,7 +1651,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2023) — Poem by Mohammad Farzad",
           "sampleAudioUrl": "./assets/audio/sg-plasticman.m4a",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/2iz4ZJojEWiwBVkYTnrP1i"
+          "spotifyUrl": "https://open.spotify.com/track/2iz4ZJojEWiwBVkYTnrP1i",
+          "youtubeVideoId": "VzW9BgfGhQ0"
         },
         {
           "id": "sg-letsmake",
@@ -1585,7 +1665,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2023)",
           "sampleAudioUrl": "./assets/audio/sg-letsmake.m4a",
           "artworkUrl": "./assets/covers/sg-letsmake.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5VjoQZMZniXo3qvYxhvblb"
+          "spotifyUrl": "https://open.spotify.com/track/5VjoQZMZniXo3qvYxhvblb",
+          "youtubeVideoId": "sSsbXfAq_h4"
         },
         {
           "id": "sg-khodaro",
@@ -1598,7 +1679,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2024)",
           "sampleAudioUrl": "./assets/audio/sg-khodaro.m4a",
           "artworkUrl": "./assets/covers/sg-khodaro.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3GHM4T91nbJiCV991cEZje"
+          "spotifyUrl": "https://open.spotify.com/track/3GHM4T91nbJiCV991cEZje",
+          "youtubeVideoId": "XaP_Udbf2C0"
         },
         {
           "id": "sg-halambade",
@@ -1611,7 +1693,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2024)",
           "sampleAudioUrl": "./assets/audio/sg-halambade.m4a",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0taszSOIEahe5bt1FllD2W"
+          "spotifyUrl": "https://open.spotify.com/track/0taszSOIEahe5bt1FllD2W",
+          "youtubeVideoId": "0FopsyXLemY"
         },
         {
           "id": "sg-ya",
@@ -1624,7 +1707,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2024)",
           "sampleAudioUrl": "./assets/audio/sg-ya.m4a",
           "artworkUrl": "./assets/covers/sg-ya.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/4zcMqr02OlyOqmH52jwIsP"
+          "spotifyUrl": "https://open.spotify.com/track/4zcMqr02OlyOqmH52jwIsP",
+          "youtubeVideoId": "COYn5yxmsD8"
         },
         {
           "id": "sg-modige",
@@ -1638,7 +1722,8 @@ window.SG_DATA = {
           "sampleAudioUrl": "./assets/audio/sg-modige.m4a",
           "appleMusicUrl": "https://music.apple.com/us/album/mo-dige/1766433055?i=1766433056",
           "artworkUrl": "./assets/covers/sg-modige.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/4TzlgawFQmVxsD81RJlqvx"
+          "spotifyUrl": "https://open.spotify.com/track/4TzlgawFQmVxsD81RJlqvx",
+          "youtubeVideoId": "-IHltclO4Lw"
         },
         {
           "id": "sg-rabeteha",
@@ -1651,7 +1736,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2025)",
           "sampleAudioUrl": "./assets/audio/sg-rabeteha.m4a",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/14IjECxOvFAST4ekBL6oI8"
+          "spotifyUrl": "https://open.spotify.com/track/14IjECxOvFAST4ekBL6oI8",
+          "youtubeVideoId": "pgcn9R770vY"
         },
         {
           "id": "sg-doyeki-single",
@@ -1664,7 +1750,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2025)",
           "sampleAudioUrl": "./assets/audio/sg-doyeki-single.m4a",
           "artworkUrl": "./assets/covers/sg-doyeki-single.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5VFkdF7Fq7tqtOSf7vb9k1"
+          "spotifyUrl": "https://open.spotify.com/track/5VFkdF7Fq7tqtOSf7vb9k1",
+          "youtubeVideoId": "oTSoC1s36kE"
         },
         {
           "id": "sg-ghesseha-single",
@@ -1677,7 +1764,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2025) — Poem by Seyed Hamed Ahmadi",
           "sampleAudioUrl": "./assets/audio/sg-ghesseha-single.m4a",
           "artworkUrl": "./assets/covers/singles-halam.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0m4bLDUVy8pBJt9oMPin5v"
+          "spotifyUrl": "https://open.spotify.com/track/0m4bLDUVy8pBJt9oMPin5v",
+          "youtubeVideoId": "XOMkkSm1C0s"
         },
         {
           "id": "sg-emsal",
@@ -1690,7 +1778,8 @@ window.SG_DATA = {
           "lyricsEn": "Collaborative Single (2025)",
           "sampleAudioUrl": "./assets/audio/sg-emsal.m4a",
           "artworkUrl": "./assets/covers/sg-emsal.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/3ogUevCplwygdEOtYlS3Zj"
+          "spotifyUrl": "https://open.spotify.com/track/3ogUevCplwygdEOtYlS3Zj",
+          "youtubeVideoId": "dBKFh21KCAc"
         },
         {
           "id": "sg-heni",
@@ -1703,7 +1792,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2025) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/sg-heni.m4a",
           "artworkUrl": "./assets/covers/sg-heni.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/1JfR9KnqOhFlqB6FS0hOFX"
+          "spotifyUrl": "https://open.spotify.com/track/1JfR9KnqOhFlqB6FS0hOFX",
+          "youtubeVideoId": "kL1MpO3YYCk"
         },
         {
           "id": "sg-pasaj",
@@ -1716,7 +1806,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2026)",
           "sampleAudioUrl": "./assets/audio/sg-pasaj.m4a",
           "artworkUrl": "./assets/covers/sg-pasaj.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/18Yxq32E1JTWj8qO6XlUZO"
+          "spotifyUrl": "https://open.spotify.com/track/18Yxq32E1JTWj8qO6XlUZO",
+          "youtubeVideoId": "w3NsGIbVM4Q"
         },
         {
           "id": "sg-yalda",
@@ -1730,7 +1821,8 @@ window.SG_DATA = {
           "sampleAudioUrl": "./assets/audio/sg-yalda.m4a",
           "appleMusicUrl": "https://music.apple.com/us/album/yaldaye-man/6766403130?i=6766403131",
           "artworkUrl": "./assets/covers/sg-yalda.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0BpsrebRwKlYFkfILP8eir"
+          "spotifyUrl": "https://open.spotify.com/track/0BpsrebRwKlYFkfILP8eir",
+          "youtubeVideoId": "SNR2Lwf4J18"
         },
         {
           "id": "sg-havaset-bu",
@@ -1743,7 +1835,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2026) — Poem by Farajollah Kamali",
           "sampleAudioUrl": "./assets/audio/sg-havaset-bu.m4a",
           "artworkUrl": "./assets/covers/sg-havaset-bu.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/5TyYyOBsciq609rywabRlR"
+          "spotifyUrl": "https://open.spotify.com/track/5TyYyOBsciq609rywabRlR",
+          "youtubeVideoId": "gTkEV2O-yg4"
         }
       ]
     }
@@ -1752,15 +1845,15 @@ window.SG_DATA = {
     {
       "id": "sedastan",
       "title": "صداستان",
-      "titleEn": "Sedastan",
+      "titleEn": "SedaSetan",
       "tagline": "آرشیو کامل ۱۰۳ قسمتی (Acast + Anchor) · تلگرام @SedaSetan",
       "taglineEn": "Complete 103-Episode Archive (Acast + Anchor) · @SedaSetan",
       "description": "مجموعه کامل پادکست و گفتارهای صوتی صداستان (ترکیب آرشیو Acast و Anchor/Spotify) شامل شعرخوانی، نقد ادبی، طنز و گفتگوها؛ به‌همراه کانال تلگرام @SedaSetan.",
-      "descriptionEn": "Complete Sedastan podcast archive combining all episodes from Acast and Anchor (Spotify for Creators), featuring poetry readings, satire, literary critiques, and conversations.",
+      "descriptionEn": "Complete SedaSetan podcast archive combining all episodes from Acast and Anchor (Spotify for Creators), featuring poetry readings, satire, literary critiques, and conversations.",
       "rssUrl": "https://anchor.fm/s/fde1c00/podcast/rss",
       "channelUrl": "https://shows.acast.com/sedasetan",
       "channelLabel": "صفحه صداستان در Acast",
-      "channelLabelEn": "Sedastan on Acast",
+      "channelLabelEn": "SedaSetan on Acast",
       "coverUrl": "./assets/covers/podcast-sedastan.jpg",
       "sourceType": "podcast-rss",
       "episodes": [
@@ -2878,6 +2971,1413 @@ window.SG_DATA = {
           "duration": "8:22",
           "link": "https://shows.acast.com/motaka/episodes/658702b91f90d40016800e6d",
           "audioUrl": "https://sphinx.acast.com/p/open/s/658690a86584e20016e752c3/e/658702b91f90d40016800e6d/media.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ganjoor",
+      "title": "آوای گنجور (خوانش‌های سبحان گنجی)",
+      "titleEn": "Ganjoor · Sobhan Ganji Recitations",
+      "tagline": "۱۳۹ خوانش رسمی از ایرج میرزا، قاآنی، سوزنی سمرقندی، انوری و…",
+      "taglineEn": "139 Official Recitations of Classic Persian Poetry on Ganjoor",
+      "description": "مجموعه کامل ۱۳۹ خوانش منتشرشده سبحان گنجی در پایگاه «آوای گنجور» از اشعار ایرج میرزا، قاآنی، سوزنی سمرقندی، انوری، فرخی سیستانی و کسایی؛ همراه با همگام‌سازی خودکار با API رسمی گنجور.",
+      "descriptionEn": "Complete archive of Sobhan Ganji’s 139 published classical poetry recitations on Ava-ye Ganjoor (Iraj Mirza, Qaani, Suzani Samarqandi, Anvari, Farrokhi Sistani, and Kasayi), synced live with the official Ganjoor API.",
+      "rssUrl": "https://api.ganjoor.net/api/audio/published?Skip=0&Take=200",
+      "channelUrl": "https://ava.ganjoor.net/",
+      "channelLabel": "صفحه آوای گنجور",
+      "channelLabelEn": "Ava-ye Ganjoor",
+      "coverUrl": "./assets/covers/podcast-ganjoor.svg",
+      "sourceType": "podcast-rss",
+      "episodes": [
+        {
+          "id": "ganjoor-37894",
+          "title": "قاآنی — قصیدهٔ شمارهٔ ۱۷۷ - در جواب قصیدهٔ حکیم سوزنی",
+          "titleEn": "قاآنی — قصیدهٔ شمارهٔ ۱۷۷ - در جواب قصیدهٔ حکیم سوزنی",
+          "description": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۷۷ - در جواب قصیدهٔ حکیم سوزنی — در جواب قصیده حکیم سوزنی / آمد به برم دوش یکی ساده پسر بر",
+          "descriptionEn": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۷۷ - در جواب قصیدهٔ حکیم سوزنی — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-19",
+          "link": "https://ganjoor.net/ghaani/ghasidegh/sh177",
+          "audioUrl": "https://i.ganjoor.net/ap/42630-sa-596.mp3"
+        },
+        {
+          "id": "ganjoor-37891",
+          "title": "قاآنی — قصیدهٔ شمارهٔ ۱۱۰ - در ستایش شاهزاده رضوان و ساده شجاع السلطنه حسنعلی میرزا طاب ثراه و تخلص به معراج نبی صلعم گوید",
+          "titleEn": "قاآنی — قصیدهٔ شمارهٔ ۱۱۰ - در ستایش شاهزاده رضوان و ساده شجاع السلطنه حسنعلی میرزا طاب ثراه و تخلص به معراج نبی صلعم گوید",
+          "description": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۱۰ - در ستایش شاهزاده رضوان و ساده شجاع السلطنه حسنعلی میرزا طاب ثراه و تخلص به معراج نبی صلعم گوید — در ستایش شاهزاده رضوان و ساده شجاع السلطنه حسنعلی میرزا طاب ثراه و تخلص به معراج نبی صلعم گوید / دو سال بیش ندانم گذشت یاکمتر",
+          "descriptionEn": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۱۰ - در ستایش شاهزاده رضوان و ساده شجاع السلطنه حسنعلی میرزا طاب ثراه و تخلص به معراج نبی صلعم گوید — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-19",
+          "link": "https://ganjoor.net/ghaani/ghasidegh/sh110",
+          "audioUrl": "https://i.ganjoor.net/ap/42563-sa-256.mp3"
+        },
+        {
+          "id": "ganjoor-37890",
+          "title": "قاآنی — قصیدهٔ شمارهٔ ۱۰۹ - د‌ر ستایش مهد کبری و ستر عظمی کافلهٔ‌الملک عاقلهٔ‌الدوله مام پادشاه",
+          "titleEn": "قاآنی — قصیدهٔ شمارهٔ ۱۰۹ - د‌ر ستایش مهد کبری و ستر عظمی کافلهٔ‌الملک عاقلهٔ‌الدوله مام پادشاه",
+          "description": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۰۹ - د‌ر ستایش مهد کبری و ستر عظمی کافلهٔ‌الملک عاقلهٔ‌الدوله مام پادشاه — د ر ستایش مهد کبری و ستر عظمی کافله الملک عاقله الدوله مام پادشاه / دلکا هیچ خبر داری  کان ترک پسر",
+          "descriptionEn": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۰۹ - د‌ر ستایش مهد کبری و ستر عظمی کافلهٔ‌الملک عاقلهٔ‌الدوله مام پادشاه — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-19",
+          "link": "https://ganjoor.net/ghaani/ghasidegh/sh109",
+          "audioUrl": "https://i.ganjoor.net/ap/42562-sa-525.mp3"
+        },
+        {
+          "id": "ganjoor-37889",
+          "title": "قاآنی — قصیدهٔ شمارهٔ ۱۱۸ - مطلع ثانی",
+          "titleEn": "قاآنی — قصیدهٔ شمارهٔ ۱۱۸ - مطلع ثانی",
+          "description": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۱۸ - مطلع ثانی — مطلع ثانی / مباش غره دلا در جهان به فضل و هنر",
+          "descriptionEn": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۱۸ - مطلع ثانی — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-18",
+          "link": "https://ganjoor.net/ghaani/ghasidegh/sh118",
+          "audioUrl": "https://i.ganjoor.net/ap/42571-sa-950.mp3"
+        },
+        {
+          "id": "ganjoor-37864",
+          "title": "ایرج میرزا — شمارهٔ  ۱ - در رثاء درة المعالی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱ - در رثاء درة المعالی",
+          "description": "ایرج میرزا » قالب‌های نو » شمارهٔ  ۱ - در رثاء درة المعالی — در رثاء درة المعالی / شد فصل بهار و گل صلا داد",
+          "descriptionEn": "ایرج میرزا » قالب‌های نو » شمارهٔ  ۱ - در رثاء درة المعالی — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-08",
+          "link": "https://ganjoor.net/iraj/no/sh1",
+          "audioUrl": "https://i.ganjoor.net/ap/86575-sa-7.mp3"
+        },
+        {
+          "id": "ganjoor-37865",
+          "title": "ایرج میرزا — شمارهٔ  ۲ - بامداد",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲ - بامداد",
+          "description": "ایرج میرزا » قالب‌های نو » شمارهٔ  ۲ - بامداد — بامداد / صبحدم کاین طایر چرخ آشیان",
+          "descriptionEn": "ایرج میرزا » قالب‌های نو » شمارهٔ  ۲ - بامداد — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-08",
+          "link": "https://ganjoor.net/iraj/no/sh2",
+          "audioUrl": "https://i.ganjoor.net/ap/86576-sa-538.mp3"
+        },
+        {
+          "id": "ganjoor-37862",
+          "title": "سوزنی سمرقندی — شمارهٔ ۹۰ - در مدح علی بن احمد",
+          "titleEn": "سوزنی سمرقندی — شمارهٔ ۹۰ - در مدح علی بن احمد",
+          "description": "سوزنی سمرقندی » دیوان اشعار » قصاید » شمارهٔ ۹۰ - در مدح علی بن احمد — در مدح علی بن احمد / منم منم زده در دل ز عشق یار آتش",
+          "descriptionEn": "سوزنی سمرقندی » دیوان اشعار » قصاید » شمارهٔ ۹۰ - در مدح علی بن احمد — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-08",
+          "link": "https://ganjoor.net/soozani/divan/ghaside/sh90",
+          "audioUrl": "https://i.ganjoor.net/ap/132128-sa-475.mp3"
+        },
+        {
+          "id": "ganjoor-37861",
+          "title": "ایرج میرزا — شمارهٔ  ۱۰ - انتقاد از حجاب",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۰ - انتقاد از حجاب",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۰ - انتقاد از حجاب — انتقاد از حجاب / نقاب دارد و دل را به جلوه آب کند",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۰ - انتقاد از حجاب — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-08",
+          "link": "https://ganjoor.net/iraj/ghaside/sh10",
+          "audioUrl": "https://i.ganjoor.net/ap/86374-sa-496.mp3"
+        },
+        {
+          "id": "ganjoor-37853",
+          "title": "ایرج میرزا — شمارهٔ  ۵ - در طلبِ اسب از نظام السلطنه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۵ - در طلبِ اسب از نظام السلطنه",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۵ - در طلبِ اسب از نظام السلطنه — در طلب اسب از نظام السلطنه / چشمم سپید شد به ره انتظار اسب",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۵ - در طلبِ اسب از نظام السلطنه — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-06",
+          "link": "https://ganjoor.net/iraj/ghaside/sh5",
+          "audioUrl": "https://i.ganjoor.net/ap/86369-sa-429.mp3"
+        },
+        {
+          "id": "ganjoor-37841",
+          "title": "انوری — قصیدهٔ شمارهٔ ۳۳ - در شکایت فلک و مدح صدر سعدالدین",
+          "titleEn": "انوری — قصیدهٔ شمارهٔ ۳۳ - در شکایت فلک و مدح صدر سعدالدین",
+          "description": "انوری » دیوان اشعار » قصاید » قصیدهٔ شمارهٔ ۳۳ - در شکایت فلک و مدح صدر سعدالدین — در شکایت فلک و مدح صدر سعدالدین / تیر ستم فلک خدنگست",
+          "descriptionEn": "انوری » دیوان اشعار » قصاید » قصیدهٔ شمارهٔ ۳۳ - در شکایت فلک و مدح صدر سعدالدین — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-05",
+          "link": "https://ganjoor.net/anvari/divan-anvari/ghaside-anvari/sh33",
+          "audioUrl": "https://i.ganjoor.net/ap/15942-sa-963.mp3"
+        },
+        {
+          "id": "ganjoor-37829",
+          "title": "سوزنی سمرقندی — شمارهٔ ۲۶ - جلال الدین کیست؟",
+          "titleEn": "سوزنی سمرقندی — شمارهٔ ۲۶ - جلال الدین کیست؟",
+          "description": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۲۶ - جلال الدین کیست؟ — جلال الدین کیست / ز سیم ساده یکی کوه دیده ام بدو نیم",
+          "descriptionEn": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۲۶ - جلال الدین کیست؟ — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-03",
+          "link": "https://ganjoor.net/soozani/divan/hazl/ghazal/sh26",
+          "audioUrl": "https://i.ganjoor.net/ap/132392-sa-658.mp3"
+        },
+        {
+          "id": "ganjoor-37820",
+          "title": "قاآنی — قصیدهٔ شمارهٔ ۲ - در مدح حضرت رضا علیه‌السلام",
+          "titleEn": "قاآنی — قصیدهٔ شمارهٔ ۲ - در مدح حضرت رضا علیه‌السلام",
+          "description": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۲ - در مدح حضرت رضا علیه‌السلام — در مدح حضرت رضا علیه السلام / به گردون تیره ابری بامدادان برشد از دریا",
+          "descriptionEn": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۲ - در مدح حضرت رضا علیه‌السلام — Recited by Sobhan Ganji",
+          "pubDate": "2026-12-01",
+          "link": "https://ganjoor.net/ghaani/ghasidegh/sh2",
+          "audioUrl": "https://i.ganjoor.net/ap/41264-sa-229.mp3"
+        },
+        {
+          "id": "ganjoor-37813",
+          "title": "ایرج میرزا — شمارهٔ  ۱۷",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۷",
+          "description": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۱۷ — به انگشتان پا از زیر کرسی / ز کس ها کرده ام احوال پرسی",
+          "descriptionEn": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۱۷ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-25",
+          "link": "https://ganjoor.net/iraj/abiat-prakndh/sh17",
+          "audioUrl": "https://i.ganjoor.net/ap/86594-sa-528.mp3"
+        },
+        {
+          "id": "ganjoor-37777",
+          "title": "قاآنی — قصیدهٔ شمارهٔ ۱۶۹ - در مطایبه و هزل و ملاعبه فرماید",
+          "titleEn": "قاآنی — قصیدهٔ شمارهٔ ۱۶۹ - در مطایبه و هزل و ملاعبه فرماید",
+          "description": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۶۹ - در مطایبه و هزل و ملاعبه فرماید — در مطایبه و هزل و ملاعبه فرماید / کوهی به قفا بسته ای ای شوخ دلازار",
+          "descriptionEn": "قاآنی » قصاید » قصیدهٔ شمارهٔ ۱۶۹ - در مطایبه و هزل و ملاعبه فرماید — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-21",
+          "link": "https://ganjoor.net/ghaani/ghasidegh/sh169",
+          "audioUrl": "https://i.ganjoor.net/ap/42622-sa-3.mp3"
+        },
+        {
+          "id": "ganjoor-37768",
+          "title": "قاآنی — غزل شمارهٔ ۱۳",
+          "titleEn": "قاآنی — غزل شمارهٔ ۱۳",
+          "description": "قاآنی » غزلیات » غزل شمارهٔ ۱۳ — چه غم ز بی کلهی کآ سمان کلاه من است / زمین بساط و در و دشت بارگاه من است",
+          "descriptionEn": "قاآنی » غزلیات » غزل شمارهٔ ۱۳ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-16",
+          "link": "https://ganjoor.net/ghaani/ghazalgh/sh13",
+          "audioUrl": "https://i.ganjoor.net/ap/45552-sa-416.mp3"
+        },
+        {
+          "id": "ganjoor-37767",
+          "title": "ایرج میرزا — شمارهٔ  ۱۶",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۶",
+          "description": "ایرج میرزا » غزل‌ها » شمارهٔ  ۱۶ — باز روز آمد به پایان شام دلگیر است و من / تا سحر سودای آن زلف چو زنجیر است و من",
+          "descriptionEn": "ایرج میرزا » غزل‌ها » شمارهٔ  ۱۶ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-16",
+          "link": "https://ganjoor.net/iraj/ghazal/sh16",
+          "audioUrl": "https://i.ganjoor.net/ap/86417-sa-366.mp3"
+        },
+        {
+          "id": "ganjoor-37760",
+          "title": "ایرج میرزا — شمارهٔ  ۷",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷",
+          "description": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۷ — نیست جهان جز همین که با تو بگویم / روز و شبانی به یکدگر شده پیوند",
+          "descriptionEn": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۷ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-15",
+          "link": "https://ganjoor.net/iraj/abiat-prakndh/sh7",
+          "audioUrl": "https://i.ganjoor.net/ap/86584-sa-682.mp3"
+        },
+        {
+          "id": "ganjoor-37755",
+          "title": "ایرج میرزا — شمارهٔ  ۱۲",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۲",
+          "description": "ایرج میرزا » غزل‌ها » شمارهٔ  ۱۲ — پیرم و آرزوی وصل جوانان دارم / خانه ویران بود و حسرت مهمان دارم",
+          "descriptionEn": "ایرج میرزا » غزل‌ها » شمارهٔ  ۱۲ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-15",
+          "link": "https://ganjoor.net/iraj/ghazal/sh12",
+          "audioUrl": "https://i.ganjoor.net/ap/86413-sa-352.mp3"
+        },
+        {
+          "id": "ganjoor-37756",
+          "title": "ایرج میرزا — شمارهٔ  ۱۳",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۳",
+          "description": "ایرج میرزا » غزل‌ها » شمارهٔ  ۱۳ — ز یاران آن قدر بد دیده ام کز یار می ترسم / به بیکاری چنان خو کرده ام کز کار می ترسم",
+          "descriptionEn": "ایرج میرزا » غزل‌ها » شمارهٔ  ۱۳ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-15",
+          "link": "https://ganjoor.net/iraj/ghazal/sh13",
+          "audioUrl": "https://i.ganjoor.net/ap/86414-sa-971.mp3"
+        },
+        {
+          "id": "ganjoor-37758",
+          "title": "ایرج میرزا — شمارهٔ  ۱۴",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۴",
+          "description": "ایرج میرزا » غزل‌ها » شمارهٔ  ۱۴ — ما خریدیم به جان عشق تو نی با زر و سیم / به زر و سیم خرد عشق بتان مرد لییم",
+          "descriptionEn": "ایرج میرزا » غزل‌ها » شمارهٔ  ۱۴ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-15",
+          "link": "https://ganjoor.net/iraj/ghazal/sh14",
+          "audioUrl": "https://i.ganjoor.net/ap/86415-sa-168.mp3"
+        },
+        {
+          "id": "ganjoor-37735",
+          "title": "ایرج میرزا — شمارهٔ  ۱",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱",
+          "description": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۱ — امردی رفت تا نماز کند / کرد کون سفید خود بالا",
+          "descriptionEn": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۱ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-14",
+          "link": "https://ganjoor.net/iraj/abiat-prakndh/sh1",
+          "audioUrl": "https://i.ganjoor.net/ap/86578-sa-110.mp3"
+        },
+        {
+          "id": "ganjoor-37736",
+          "title": "ایرج میرزا — شمارهٔ  ۲",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲",
+          "description": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۲ — کو خدا کیست خدا چیست خدا / بی جهت بحث مکن نیست خدا",
+          "descriptionEn": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۲ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-14",
+          "link": "https://ganjoor.net/iraj/abiat-prakndh/sh2",
+          "audioUrl": "https://i.ganjoor.net/ap/86579-sa-735.mp3"
+        },
+        {
+          "id": "ganjoor-37737",
+          "title": "ایرج میرزا — شمارهٔ  ۳",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳",
+          "description": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۳ — دست حافظ به در از جامۀ خواب / هشته در دست یکی جام شراب",
+          "descriptionEn": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۳ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-14",
+          "link": "https://ganjoor.net/iraj/abiat-prakndh/sh3",
+          "audioUrl": "https://i.ganjoor.net/ap/86580-sa-852.mp3"
+        },
+        {
+          "id": "ganjoor-37738",
+          "title": "ایرج میرزا — شمارهٔ  ۴",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۴",
+          "description": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۴ — افسارش از بریشم و پالان ز مخملست / هر چند بد صدا است ولیکن مجللست",
+          "descriptionEn": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۴ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-14",
+          "link": "https://ganjoor.net/iraj/abiat-prakndh/sh4",
+          "audioUrl": "https://i.ganjoor.net/ap/86581-sa-394.mp3"
+        },
+        {
+          "id": "ganjoor-37739",
+          "title": "ایرج میرزا — شمارهٔ  ۵",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۵",
+          "description": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۵ — حضرت اقدس والا ایرج / با همه راست بود با ما کج",
+          "descriptionEn": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۵ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-14",
+          "link": "https://ganjoor.net/iraj/abiat-prakndh/sh5",
+          "audioUrl": "https://i.ganjoor.net/ap/86582-sa-754.mp3"
+        },
+        {
+          "id": "ganjoor-37740",
+          "title": "ایرج میرزا — شمارهٔ  ۶",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶",
+          "description": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۶ — این عکس که بر عکس خودم زیبا شد / تقدیم حضور حضرت والا شد",
+          "descriptionEn": "ایرج میرزا » ابیات پراکنده » شمارهٔ  ۶ — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-14",
+          "link": "https://ganjoor.net/iraj/abiat-prakndh/sh6",
+          "audioUrl": "https://i.ganjoor.net/ap/86583-sa-349.mp3"
+        },
+        {
+          "id": "ganjoor-37699",
+          "title": "فرخی سیستانی — شمارهٔ ۲۱۱ - در مدح خواجه ابوالقاسم احمد بن حسن میمندی گوید",
+          "titleEn": "فرخی سیستانی — شمارهٔ ۲۱۱ - در مدح خواجه ابوالقاسم احمد بن حسن میمندی گوید",
+          "description": "فرخی سیستانی » دیوان اشعار » قصاید » شمارهٔ ۲۱۱ - در مدح خواجه ابوالقاسم احمد بن حسن میمندی گوید — در مدح خواجه ابوالقاسم احمد بن حسن میمندی گوید / دل من همی داد گفتی گوایی",
+          "descriptionEn": "فرخی سیستانی » دیوان اشعار » قصاید » شمارهٔ ۲۱۱ - در مدح خواجه ابوالقاسم احمد بن حسن میمندی گوید — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-05",
+          "link": "https://ganjoor.net/farrokhi/divanf/ghasidefk/sh211",
+          "audioUrl": "https://i.ganjoor.net/ap/62790-sa-603.mp3"
+        },
+        {
+          "id": "ganjoor-37698",
+          "title": "کسایی — پنجاه سالگیِ شاعر",
+          "titleEn": "کسایی — پنجاه سالگیِ شاعر",
+          "description": "کسایی » دیوان اشعار » پنجاه سالگیِ شاعر — پنجاه سالگی شاعر / به سیصد و چهل و یک رسید نوبت سال",
+          "descriptionEn": "کسایی » دیوان اشعار » پنجاه سالگیِ شاعر — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-05",
+          "link": "https://ganjoor.net/kesayee/divank/sh30",
+          "audioUrl": "https://i.ganjoor.net/ap/41617-sa-432.mp3"
+        },
+        {
+          "id": "ganjoor-37693",
+          "title": "انوری — قصیدهٔ شمارهٔ ۱۸ - در مدح ناصرالملة والدین ابوالفتح طاهر",
+          "titleEn": "انوری — قصیدهٔ شمارهٔ ۱۸ - در مدح ناصرالملة والدین ابوالفتح طاهر",
+          "description": "انوری » دیوان اشعار » قصاید » قصیدهٔ شمارهٔ ۱۸ - در مدح ناصرالملة والدین ابوالفتح طاهر — در مدح ناصرالملة والدین ابوالفتح طاهر / اگر محول حال جهانیان نه قضاست",
+          "descriptionEn": "انوری » دیوان اشعار » قصاید » قصیدهٔ شمارهٔ ۱۸ - در مدح ناصرالملة والدین ابوالفتح طاهر — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-04",
+          "link": "https://ganjoor.net/anvari/divan-anvari/ghaside-anvari/sh18",
+          "audioUrl": "https://i.ganjoor.net/ap/15927-sa-909.mp3"
+        },
+        {
+          "id": "ganjoor-37687",
+          "title": "انوری — شمارهٔ ۳۲۳ - در مطایبه",
+          "titleEn": "انوری — شمارهٔ ۳۲۳ - در مطایبه",
+          "description": "انوری » دیوان اشعار » مقطعات » شمارهٔ ۳۲۳ - در مطایبه — در مطایبه / گویند که در طوس گه شدت گرما",
+          "descriptionEn": "انوری » دیوان اشعار » مقطعات » شمارهٔ ۳۲۳ - در مطایبه — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-04",
+          "link": "https://ganjoor.net/anvari/divan-anvari/ghetea/sh323",
+          "audioUrl": "https://i.ganjoor.net/ap/28654-sa-331.mp3"
+        },
+        {
+          "id": "ganjoor-37686",
+          "title": "انوری — قصیدهٔ شمارهٔ ۱۱ - در مدح صاحب ناصرالدین طاهر",
+          "titleEn": "انوری — قصیدهٔ شمارهٔ ۱۱ - در مدح صاحب ناصرالدین طاهر",
+          "description": "انوری » دیوان اشعار » قصاید » قصیدهٔ شمارهٔ ۱۱ - در مدح صاحب ناصرالدین طاهر — در مدح صاحب ناصرالدین طاهر / گشت از دل من قرار غایب",
+          "descriptionEn": "انوری » دیوان اشعار » قصاید » قصیدهٔ شمارهٔ ۱۱ - در مدح صاحب ناصرالدین طاهر — Recited by Sobhan Ganji",
+          "pubDate": "2026-11-04",
+          "link": "https://ganjoor.net/anvari/divan-anvari/ghaside-anvari/sh11",
+          "audioUrl": "https://i.ganjoor.net/ap/15920-sa-920.mp3"
+        },
+        {
+          "id": "ganjoor-37595",
+          "title": "سوزنی سمرقندی — شمارهٔ ۱۲",
+          "titleEn": "سوزنی سمرقندی — شمارهٔ ۱۲",
+          "description": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۱۲ — سوزنیم مرد باندام    ر / شاعر پخته سخن خام    ر",
+          "descriptionEn": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۱۲ — Recited by Sobhan Ganji",
+          "pubDate": "2026-10-18",
+          "link": "https://ganjoor.net/soozani/divan/hazl/ghazal/sh12",
+          "audioUrl": "https://i.ganjoor.net/an/132378-sa-539.mp3"
+        },
+        {
+          "id": "ganjoor-37598",
+          "title": "سوزنی سمرقندی — شمارهٔ ۱۳ - رای بر آنست که بیرون زنم",
+          "titleEn": "سوزنی سمرقندی — شمارهٔ ۱۳ - رای بر آنست که بیرون زنم",
+          "description": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۱۳ - رای بر آنست که بیرون زنم — رای بر آنست که بیرون زنم / سوزنیم مرد گرانمایه    ر",
+          "descriptionEn": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۱۳ - رای بر آنست که بیرون زنم — Recited by Sobhan Ganji",
+          "pubDate": "2026-10-18",
+          "link": "https://ganjoor.net/soozani/divan/hazl/ghazal/sh13",
+          "audioUrl": "https://i.ganjoor.net/an/132379-sa-329.mp3"
+        },
+        {
+          "id": "ganjoor-37587",
+          "title": "سوزنی سمرقندی — شمارهٔ ۱۰ - سوزنیم",
+          "titleEn": "سوزنی سمرقندی — شمارهٔ ۱۰ - سوزنیم",
+          "description": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۱۰ - سوزنیم — سوزنیم / سوزنیم مرد باندازه    ر",
+          "descriptionEn": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۱۰ - سوزنیم — Recited by Sobhan Ganji",
+          "pubDate": "2026-10-17",
+          "link": "https://ganjoor.net/soozani/divan/hazl/ghazal/sh10",
+          "audioUrl": "https://i.ganjoor.net/an/132376-sa-314.mp3"
+        },
+        {
+          "id": "ganjoor-37588",
+          "title": "سوزنی سمرقندی — شمارهٔ ۱۱ - سوزنیم",
+          "titleEn": "سوزنی سمرقندی — شمارهٔ ۱۱ - سوزنیم",
+          "description": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۱۱ - سوزنیم — سوزنیم / سوزنیم موم دل و خاره    ر",
+          "descriptionEn": "سوزنی سمرقندی » دیوان اشعار » هزلیات » غزلیات » شمارهٔ ۱۱ - سوزنیم — Recited by Sobhan Ganji",
+          "pubDate": "2026-10-17",
+          "link": "https://ganjoor.net/soozani/divan/hazl/ghazal/sh11",
+          "audioUrl": "https://i.ganjoor.net/an/132377-sa-126.mp3"
+        },
+        {
+          "id": "ganjoor-37483",
+          "title": "ایرج میرزا — بخش ۱۱",
+          "titleEn": "ایرج میرزا — بخش ۱۱",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۱۱ — بگو عارف به من ز احباب طهران / که می بینم همه شب خواب طهران",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۱۱ — Recited by Sobhan Ganji",
+          "pubDate": "2026-10-01",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh11",
+          "audioUrl": "https://i.ganjoor.net/an/86430-sa-611.mp3"
+        },
+        {
+          "id": "ganjoor-37478",
+          "title": "ایرج میرزا — بخش ۱۰",
+          "titleEn": "ایرج میرزا — بخش ۱۰",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۱۰ — تو عارف واقعا گوساله بودی / که از من این سفر دوری نمودی",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۱۰ — Recited by Sobhan Ganji",
+          "pubDate": "2026-10-01",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh10",
+          "audioUrl": "https://i.ganjoor.net/an/86429-sa-844.mp3"
+        },
+        {
+          "id": "ganjoor-37477",
+          "title": "ایرج میرزا — بخش ۹",
+          "titleEn": "ایرج میرزا — بخش ۹",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۹ — بیا عارف که دنیا حرف مفتست / گهی نازک گهی پخ گه کلفت است",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۹ — Recited by Sobhan Ganji",
+          "pubDate": "2026-10-01",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh9",
+          "audioUrl": "https://i.ganjoor.net/an/86428-sa-172.mp3"
+        },
+        {
+          "id": "ganjoor-37473",
+          "title": "ایرج میرزا — بخش ۸",
+          "titleEn": "ایرج میرزا — بخش ۸",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۸ — خدایا کی شود این خلق خسته / از این عقد و نکاح چشم بسته",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۸ — Recited by Sobhan Ganji",
+          "pubDate": "2026-10-01",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh8",
+          "audioUrl": "https://i.ganjoor.net/an/86427-sa-446.mp3"
+        },
+        {
+          "id": "ganjoor-37471",
+          "title": "ایرج میرزا — بخش ۷",
+          "titleEn": "ایرج میرزا — بخش ۷",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۷ — خدایا تا به کی ساکت نشینم / من این ها جمله از چشم تو بینم",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۷ — Recited by Sobhan Ganji",
+          "pubDate": "2026-09-30",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh7",
+          "audioUrl": "https://i.ganjoor.net/an/86426-sa-337.mp3"
+        },
+        {
+          "id": "ganjoor-37464",
+          "title": "ایرج میرزا — بخش ۶",
+          "titleEn": "ایرج میرزا — بخش ۶",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۶ — حجاب زن که نادان شد چنینست / زن مستورۀ محجوبه اینست",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۶ — Recited by Sobhan Ganji",
+          "pubDate": "2026-09-30",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh6",
+          "audioUrl": "https://i.ganjoor.net/an/86425-sa-15.mp3"
+        },
+        {
+          "id": "ganjoor-37463",
+          "title": "ایرج میرزا — بخش ۵",
+          "titleEn": "ایرج میرزا — بخش ۵",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۵ — بیا گویم برایت داستانی / که تا تأثیر چادر را بدانی",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۵ — Recited by Sobhan Ganji",
+          "pubDate": "2026-09-30",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh5",
+          "audioUrl": "https://i.ganjoor.net/an/86424-sa-817.mp3"
+        },
+        {
+          "id": "ganjoor-37442",
+          "title": "ایرج میرزا — بخش ۱",
+          "titleEn": "ایرج میرزا — بخش ۱",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۱ — شنیدم من که عارف جانم آمد / رفیق سابق طهرانم آمد",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۱ — Recited by Sobhan Ganji",
+          "pubDate": "2026-09-29",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh1",
+          "audioUrl": "https://i.ganjoor.net/an/86420-sa-616.mp3"
+        },
+        {
+          "id": "ganjoor-37445",
+          "title": "ایرج میرزا — بخش ۲",
+          "titleEn": "ایرج میرزا — بخش ۲",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۲ — نمی دانستم ای نامرد کونی / که منزل می کنی در باغ خونی",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۲ — Recited by Sobhan Ganji",
+          "pubDate": "2026-09-29",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh2",
+          "audioUrl": "https://i.ganjoor.net/an/86421-sa-725.mp3"
+        },
+        {
+          "id": "ganjoor-37456",
+          "title": "ایرج میرزا — بخش ۳",
+          "titleEn": "ایرج میرزا — بخش ۳",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۳ — دلم زین عمر بی حاصل سرآمد / که ریش عمر هم کم کم در آمد",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۳ — Recited by Sobhan Ganji",
+          "pubDate": "2026-09-29",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh3",
+          "audioUrl": "https://i.ganjoor.net/an/86422-sa-193.mp3"
+        },
+        {
+          "id": "ganjoor-37460",
+          "title": "ایرج میرزا — بخش ۴",
+          "titleEn": "ایرج میرزا — بخش ۴",
+          "description": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۴ — بدینجا چون رسید اشعار خالص / پریشان شد همه افکار مخلص",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » عارف نامه » بخش ۴ — Recited by Sobhan Ganji",
+          "pubDate": "2026-09-29",
+          "link": "https://ganjoor.net/iraj/masnavi/arefname/sh4",
+          "audioUrl": "https://i.ganjoor.net/an/86423-sa-62.mp3"
+        },
+        {
+          "id": "ganjoor-37246",
+          "title": "ایرج میرزا — شمارۀ ۴",
+          "titleEn": "ایرج میرزا — شمارۀ ۴",
+          "description": "ایرج میرزا » رباعی‌ها » شمارۀ ۴ — هر وقت که دیدی غضبت رو آورد / از یک تا صد شماره کن ای سره مرد",
+          "descriptionEn": "ایرج میرزا » رباعی‌ها » شمارۀ ۴ — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-22",
+          "link": "https://ganjoor.net/iraj/robaee/sh2",
+          "audioUrl": "https://i.ganjoor.net/an/86565-sa-712.mp3"
+        },
+        {
+          "id": "ganjoor-37244",
+          "title": "ایرج میرزا — شمارهٔ  ۱ - در انتقاد از اوضاع کشور",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱ - در انتقاد از اوضاع کشور",
+          "description": "ایرج میرزا » مربّع ترکیب » شمارهٔ  ۱ - در انتقاد از اوضاع کشور — در انتقاد از اوضاع کشور / داش غلم مرگ تو حظ کردم از اشعار تو من",
+          "descriptionEn": "ایرج میرزا » مربّع ترکیب » شمارهٔ  ۱ - در انتقاد از اوضاع کشور — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-21",
+          "link": "https://ganjoor.net/iraj/morabba/sh1",
+          "audioUrl": "https://i.ganjoor.net/an/86572-sa-156.mp3"
+        },
+        {
+          "id": "ganjoor-37245",
+          "title": "ایرج میرزا — شمارهٔ ۱ تا ۳",
+          "titleEn": "ایرج میرزا — شمارهٔ ۱ تا ۳",
+          "description": "ایرج میرزا » رباعی‌ها » شمارهٔ ۱ تا ۳ — تا ۳ / از شاعر به ملک التجار در طلب عهد وفای - ایرج",
+          "descriptionEn": "ایرج میرزا » رباعی‌ها » شمارهٔ ۱ تا ۳ — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-21",
+          "link": "https://ganjoor.net/iraj/robaee/sh1",
+          "audioUrl": "https://i.ganjoor.net/an/86564-sa-293.mp3"
+        },
+        {
+          "id": "ganjoor-37240",
+          "title": "ایرج میرزا — شمارهٔ  ۳۳ - غَلَبه بر خَشم",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۳ - غَلَبه بر خَشم",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۳ - غَلَبه بر خَشم — غلبه بر خشم / پیش تر زان کت غضب گردد عیان",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۳ - غَلَبه بر خَشم — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-21",
+          "link": "https://ganjoor.net/iraj/masnavi/sh33",
+          "audioUrl": "https://i.ganjoor.net/an/86468-sa-117.mp3"
+        },
+        {
+          "id": "ganjoor-37241",
+          "title": "ایرج میرزا — شمارهٔ  ۳۵ - طبیعی گویی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۵ - طبیعی گویی",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۵ - طبیعی گویی — طبیعی گویی / هرچه گویی تو طبیعی می گوی",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۵ - طبیعی گویی — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-21",
+          "link": "https://ganjoor.net/iraj/masnavi/sh35",
+          "audioUrl": "https://i.ganjoor.net/an/86470-sa-72.mp3"
+        },
+        {
+          "id": "ganjoor-37242",
+          "title": "ایرج میرزا — شمارهٔ  ۳۶ - حُرمتِ ربا",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۶ - حُرمتِ ربا",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۶ - حُرمتِ ربا — حرمت ربا / گفت روزی به جعفر صادق",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۶ - حُرمتِ ربا — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-21",
+          "link": "https://ganjoor.net/iraj/masnavi/sh36",
+          "audioUrl": "https://i.ganjoor.net/an/86471-sa-956.mp3"
+        },
+        {
+          "id": "ganjoor-37243",
+          "title": "ایرج میرزا — شمارهٔ  ۳۷ - سَجعِ مُهرِ شُتُر",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۷ - سَجعِ مُهرِ شُتُر",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۷ - سَجعِ مُهرِ شُتُر — سجع مهر شتر / گاه بارم خار باشد گاه در",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۷ - سَجعِ مُهرِ شُتُر — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-21",
+          "link": "https://ganjoor.net/iraj/masnavi/sh37",
+          "audioUrl": "https://i.ganjoor.net/an/86472-sa-373.mp3"
+        },
+        {
+          "id": "ganjoor-37222",
+          "title": "ایرج میرزا — شمارهٔ  ۲۸ - طوطی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۸ - طوطی",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۸ - طوطی — طوطی / مرا هست یک طوطی اندر قفس",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۸ - طوطی — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-20",
+          "link": "https://ganjoor.net/iraj/masnavi/sh28",
+          "audioUrl": "https://i.ganjoor.net/an/86463-sa-666.mp3"
+        },
+        {
+          "id": "ganjoor-37231",
+          "title": "ایرج میرزا — شمارهٔ  ۲۹ - آرزویِ خرِّ دُم بریده",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۹ - آرزویِ خرِّ دُم بریده",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۹ - آرزویِ خرِّ دُم بریده — آرزوی خر دم بریده / بوده است خری که دم نبودش",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۹ - آرزویِ خرِّ دُم بریده — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-20",
+          "link": "https://ganjoor.net/iraj/masnavi/sh29",
+          "audioUrl": "https://i.ganjoor.net/an/86464-sa-543.mp3"
+        },
+        {
+          "id": "ganjoor-37232",
+          "title": "ایرج میرزا — شمارهٔ  ۳۰ - دو قوچِ جنگی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۰ - دو قوچِ جنگی",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۰ - دو قوچِ جنگی — دو قوچ جنگی / چه خواهند از جان هم این دو قوچ",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۰ - دو قوچِ جنگی — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-20",
+          "link": "https://ganjoor.net/iraj/masnavi/sh30",
+          "audioUrl": "https://i.ganjoor.net/an/86465-sa-774.mp3"
+        },
+        {
+          "id": "ganjoor-37233",
+          "title": "ایرج میرزا — شمارهٔ  ۳۱ - گفتگو با جوانِ فرنگی مَآب",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۱ - گفتگو با جوانِ فرنگی مَآب",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۱ - گفتگو با جوانِ فرنگی مَآب — گفتگو با جوان فرنگی مآب / گفتم به جوانکی مفرنگ",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۱ - گفتگو با جوانِ فرنگی مَآب — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-20",
+          "link": "https://ganjoor.net/iraj/masnavi/sh31",
+          "audioUrl": "https://i.ganjoor.net/an/86466-sa-312.mp3"
+        },
+        {
+          "id": "ganjoor-37234",
+          "title": "ایرج میرزا — شمارهٔ  ۳۲ - سوءِ ظَنّ",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۲ - سوءِ ظَنّ",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۲ - سوءِ ظَنّ — سوء ظن / نمی دانم چرا حتم است و واجب",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳۲ - سوءِ ظَنّ — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-20",
+          "link": "https://ganjoor.net/iraj/masnavi/sh32",
+          "audioUrl": "https://i.ganjoor.net/an/86467-sa-924.mp3"
+        },
+        {
+          "id": "ganjoor-37221",
+          "title": "ایرج میرزا — شمارهٔ  ۲۷ - قبلۀ آمال",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۷ - قبلۀ آمال",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۷ - قبلۀ آمال — قبلۀ آمال / حاجیان رخت چو از مکه برند",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۷ - قبلۀ آمال — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-19",
+          "link": "https://ganjoor.net/iraj/masnavi/sh27",
+          "audioUrl": "https://i.ganjoor.net/an/86462-sa-129.mp3"
+        },
+        {
+          "id": "ganjoor-37220",
+          "title": "ایرج میرزا — شمارهٔ  ۲۶ - نکته",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۶ - نکته",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۶ - نکته — نکته / طبع من این نکته چه پاکیزه گفت",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۶ - نکته — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-19",
+          "link": "https://ganjoor.net/iraj/masnavi/sh26",
+          "audioUrl": "https://i.ganjoor.net/an/86461-sa-856.mp3"
+        },
+        {
+          "id": "ganjoor-37212",
+          "title": "ایرج میرزا — شمارهٔ  ۲۱ - انتقاد از مستشاران",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۱ - انتقاد از مستشاران",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۱ - انتقاد از مستشاران — انتقاد از مستشاران / نبینی خیر از دنیا علایی",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۱ - انتقاد از مستشاران — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-19",
+          "link": "https://ganjoor.net/iraj/masnavi/sh21",
+          "audioUrl": "https://i.ganjoor.net/an/86456-sa-914.mp3"
+        },
+        {
+          "id": "ganjoor-37214",
+          "title": "ایرج میرزا — شمارهٔ  ۲۲ - پسرِ بی هنر",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۲ - پسرِ بی هنر",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۲ - پسرِ بی هنر — پسر بی هنر / داشت عباس قلی خان پسری",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۲ - پسرِ بی هنر — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-19",
+          "link": "https://ganjoor.net/iraj/masnavi/sh22",
+          "audioUrl": "https://i.ganjoor.net/an/86457-sa-114.mp3"
+        },
+        {
+          "id": "ganjoor-37216",
+          "title": "ایرج میرزا — شمارهٔ  ۲۳ - در هجوِ اعتمادالتجارِ اصفهانی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۳ - در هجوِ اعتمادالتجارِ اصفهانی",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۳ - در هجوِ اعتمادالتجارِ اصفهانی — در هجو اعتمادالتجار اصفهانی / ای بی خرد اعتماد تجار",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۳ - در هجوِ اعتمادالتجارِ اصفهانی — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-19",
+          "link": "https://ganjoor.net/iraj/masnavi/sh23",
+          "audioUrl": "https://i.ganjoor.net/an/86458-sa-462.mp3"
+        },
+        {
+          "id": "ganjoor-37219",
+          "title": "ایرج میرزا — شمارهٔ  ۲۴ - ستایشِ صنیع الدّوله",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۴ - ستایشِ صنیع الدّوله",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۴ - ستایشِ صنیع الدّوله — ستایش صنیع الدوله / طبیعت گر شگرفی ها نماید",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۴ - ستایشِ صنیع الدّوله — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-19",
+          "link": "https://ganjoor.net/iraj/masnavi/sh24",
+          "audioUrl": "https://i.ganjoor.net/an/86459-sa-934.mp3"
+        },
+        {
+          "id": "ganjoor-37210",
+          "title": "ایرج میرزا — شمارهٔ  ۲۰ - نوروزِ کودکان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۰ - نوروزِ کودکان",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۰ - نوروزِ کودکان — نوروز کودکان / عید نوروز و اول سال است",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲۰ - نوروزِ کودکان — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-19",
+          "link": "https://ganjoor.net/iraj/masnavi/sh20",
+          "audioUrl": "https://i.ganjoor.net/an/86455-sa-344.mp3"
+        },
+        {
+          "id": "ganjoor-37209",
+          "title": "ایرج میرزا — شمارهٔ  ۱۹ - شوقِ درس خواندن",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۹ - شوقِ درس خواندن",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۹ - شوقِ درس خواندن — شوق درس خواندن / حمد بر کردگار یکتا باد",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۹ - شوقِ درس خواندن — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-18",
+          "link": "https://ganjoor.net/iraj/masnavi/sh19",
+          "audioUrl": "https://i.ganjoor.net/an/86454-sa-888.mp3"
+        },
+        {
+          "id": "ganjoor-37207",
+          "title": "ایرج میرزا — شمارهٔ  ۱۸ - کلاغ و روباه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۸ - کلاغ و روباه",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۸ - کلاغ و روباه — کلاغ و روباه / کلاغی به شاخی شده جای گیر",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۸ - کلاغ و روباه — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-18",
+          "link": "https://ganjoor.net/iraj/masnavi/sh18",
+          "audioUrl": "https://i.ganjoor.net/an/86453-sa-803.mp3"
+        },
+        {
+          "id": "ganjoor-37206",
+          "title": "ایرج میرزا — شمارهٔ  ۱۷ - شکوۀ شاگرد",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۷ - شکوۀ شاگرد",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۷ - شکوۀ شاگرد — شکوۀ شاگرد / چنین می گفت شاگردی به مکتب",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۷ - شکوۀ شاگرد — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-18",
+          "link": "https://ganjoor.net/iraj/masnavi/sh17",
+          "audioUrl": "https://i.ganjoor.net/an/86452-sa-934.mp3"
+        },
+        {
+          "id": "ganjoor-37205",
+          "title": "ایرج میرزا — شمارهٔ  ۱۶ - بر سنگ مزار",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۶ - بر سنگ مزار",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۶ - بر سنگ مزار — بر سنگ مزار / ای نکویان که در این دنیایید",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۶ - بر سنگ مزار — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-18",
+          "link": "https://ganjoor.net/iraj/masnavi/sh16",
+          "audioUrl": "https://i.ganjoor.net/an/86451-sa-36.mp3"
+        },
+        {
+          "id": "ganjoor-37196",
+          "title": "ایرج میرزا — شمارهٔ  ۱۵ - مزاح با یکی از وزیران",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۵ - مزاح با یکی از وزیران",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۵ - مزاح با یکی از وزیران — مزاح با یکی از وزیران / وزیرا از مبارک بیضه ات دور",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۵ - مزاح با یکی از وزیران — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-18",
+          "link": "https://ganjoor.net/iraj/masnavi/sh15",
+          "audioUrl": "https://i.ganjoor.net/an/86450-sa-158.mp3"
+        },
+        {
+          "id": "ganjoor-37194",
+          "title": "ایرج میرزا — شمارهٔ  ۱۳ - انتقاد",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۳ - انتقاد",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۳ - انتقاد — انتقاد / باز برتافت به عالم خورشید",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۳ - انتقاد — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-18",
+          "link": "https://ganjoor.net/iraj/masnavi/sh13",
+          "audioUrl": "https://i.ganjoor.net/an/86448-sa-239.mp3"
+        },
+        {
+          "id": "ganjoor-37195",
+          "title": "ایرج میرزا — شمارهٔ  ۱۴ - جواب به خرده‌گیر",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۴ - جواب به خرده‌گیر",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۴ - جواب به خرده‌گیر — جواب به خرده گیر / شنیدم یاوه گویی هرزه پویی",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۴ - جواب به خرده‌گیر — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-18",
+          "link": "https://ganjoor.net/iraj/masnavi/sh14",
+          "audioUrl": "https://i.ganjoor.net/an/86449-sa-277.mp3"
+        },
+        {
+          "id": "ganjoor-37189",
+          "title": "ایرج میرزا — شمارهٔ  ۱۰ - شاعر این بیت ها را گِرداگِردِ تصویرِ خویش نوشته است",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۰ - شاعر این بیت ها را گِرداگِردِ تصویرِ خویش نوشته است",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۰ - شاعر این بیت ها را گِرداگِردِ تصویرِ خویش نوشته است — شاعر این بیت ها را گرداگرد تصویر خویش نوشته است / من آن ساعت که از مادر بزادم",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۰ - شاعر این بیت ها را گِرداگِردِ تصویرِ خویش نوشته است — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-17",
+          "link": "https://ganjoor.net/iraj/masnavi/sh10",
+          "audioUrl": "https://i.ganjoor.net/an/86445-sa-870.mp3"
+        },
+        {
+          "id": "ganjoor-37191",
+          "title": "ایرج میرزا — شمارهٔ  ۱۱ - کار و کوشش سرمایۀ پیروزی است",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۱ - کار و کوشش سرمایۀ پیروزی است",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۱ - کار و کوشش سرمایۀ پیروزی است — کار و کوشش سرمایۀ پیروزی است / برزگری کشته خود را درود",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۱ - کار و کوشش سرمایۀ پیروزی است — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-17",
+          "link": "https://ganjoor.net/iraj/masnavi/sh11",
+          "audioUrl": "https://i.ganjoor.net/an/86446-sa-120.mp3"
+        },
+        {
+          "id": "ganjoor-37192",
+          "title": "ایرج میرزا — شمارهٔ  ۱۲ - هدیۀ عاشق",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۲ - هدیۀ عاشق",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۲ - هدیۀ عاشق — هدیۀ عاشق / عاشقی محنت بسیار کشید",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۱۲ - هدیۀ عاشق — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-17",
+          "link": "https://ganjoor.net/iraj/masnavi/sh12",
+          "audioUrl": "https://i.ganjoor.net/an/86447-sa-227.mp3"
+        },
+        {
+          "id": "ganjoor-37184",
+          "title": "ایرج میرزا — شمارهٔ  ۹ - شیر و موش",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۹ - شیر و موش",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۹ - شیر و موش — شیر و موش / بود شیری به بیشه ای خفته",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۹ - شیر و موش — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-14",
+          "link": "https://ganjoor.net/iraj/masnavi/sh9",
+          "audioUrl": "https://i.ganjoor.net/an/86444-sa-669.mp3"
+        },
+        {
+          "id": "ganjoor-37017",
+          "title": "ایرج میرزا — شمارهٔ  ۷ - خرس و صیّادان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷ - خرس و صیّادان",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۷ - خرس و صیّادان — خرس و صیادان / یکی خرس بودست در جنگلی",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۷ - خرس و صیّادان — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-09",
+          "link": "https://ganjoor.net/iraj/masnavi/sh7",
+          "audioUrl": "https://i.ganjoor.net/an/86442-sa-331.mp3"
+        },
+        {
+          "id": "ganjoor-37020",
+          "title": "ایرج میرزا — شمارهٔ  ۸ - برای کتابِ آقای مخبر السَّلطنه گفته شد در خیالاتِ عالیِ طفل",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸ - برای کتابِ آقای مخبر السَّلطنه گفته شد در خیالاتِ عالیِ طفل",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۸ - برای کتابِ آقای مخبر السَّلطنه گفته شد در خیالاتِ عالیِ طفل — برای کتاب آقای مخبر السلطنه گفته شد در خیالات عالی طفل / بچه ای با شعور با فرهنگ",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۸ - برای کتابِ آقای مخبر السَّلطنه گفته شد در خیالاتِ عالیِ طفل — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-09",
+          "link": "https://ganjoor.net/iraj/masnavi/sh8",
+          "audioUrl": "https://i.ganjoor.net/an/86443-sa-878.mp3"
+        },
+        {
+          "id": "ganjoor-37009",
+          "title": "ایرج میرزا — شمارهٔ  ۶ - داستان دو موش",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶ - داستان دو موش",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۶ - داستان دو موش — داستان دو موش / ای پسر لحظه ای تو گوش بده",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۶ - داستان دو موش — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-06",
+          "link": "https://ganjoor.net/iraj/masnavi/sh6",
+          "audioUrl": "https://i.ganjoor.net/an/86441-sha-459.mp3"
+        },
+        {
+          "id": "ganjoor-37008",
+          "title": "ایرج میرزا — شمارهٔ  ۵ - مکتوب منظوم",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۵ - مکتوب منظوم",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۵ - مکتوب منظوم — مکتوب منظوم / و علیک السلام میرآخور",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۵ - مکتوب منظوم — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-06",
+          "link": "https://ganjoor.net/iraj/masnavi/sh5",
+          "audioUrl": "https://i.ganjoor.net/an/86440-sha-329.mp3"
+        },
+        {
+          "id": "ganjoor-36989",
+          "title": "ایرج میرزا — شمارهٔ  ۳ - مکاتبۀ منظوم",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳ - مکاتبۀ منظوم",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳ - مکاتبۀ منظوم — مکاتبۀ منظوم / به یکی از دوستان متشاعر متذوق خود که معهود بود بیاید و دیر کرده بود این سه بیت را بدیهة نوشتم",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۳ - مکاتبۀ منظوم — Recited by Sobhan Ganji",
+          "pubDate": "2026-08-02",
+          "link": "https://ganjoor.net/iraj/masnavi/sh3",
+          "audioUrl": "https://i.ganjoor.net/an/86438-sa-48.mp3"
+        },
+        {
+          "id": "ganjoor-36975",
+          "title": "ایرج میرزا — شمارهٔ  ۲ - شاه و جام",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲ - شاه و جام",
+          "description": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲ - شاه و جام — شاه و جام / پادشهی رفت به عزم شکار",
+          "descriptionEn": "ایرج میرزا » مثنوی‌ها » شمارهٔ  ۲ - شاه و جام — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-31",
+          "link": "https://ganjoor.net/iraj/masnavi/sh2",
+          "audioUrl": "https://i.ganjoor.net/an/86437-sa-295.mp3"
+        },
+        {
+          "id": "ganjoor-36974",
+          "title": "ایرج میرزا — شمارهٔ  ۳۶ - در مدح امیرنظام",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۶ - در مدح امیرنظام",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۶ - در مدح امیرنظام — در مدح امیرنظام / جانا چه شود گر تو در مهر گشایی",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۶ - در مدح امیرنظام — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-31",
+          "link": "https://ganjoor.net/iraj/ghaside/sh36",
+          "audioUrl": "https://i.ganjoor.net/an/86400-sa-324.mp3"
+        },
+        {
+          "id": "ganjoor-36972",
+          "title": "ایرج میرزا — شمارهٔ  ۳۳ - در مدح مولایِ متّقیان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۳ - در مدح مولایِ متّقیان",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۳ - در مدح مولایِ متّقیان — در مدح مولای متقیان / خوش آن که او را در دل بود ولای علی",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۳ - در مدح مولایِ متّقیان — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-30",
+          "link": "https://ganjoor.net/iraj/ghaside/sh33",
+          "audioUrl": "https://i.ganjoor.net/an/86397-sa-69.mp3"
+        },
+        {
+          "id": "ganjoor-36973",
+          "title": "ایرج میرزا — شمارهٔ  ۳۴ - شکایت از دوریِ یار",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۴ - شکایت از دوریِ یار",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۴ - شکایت از دوریِ یار — شکایت از دوری یار / چندی گزیده یار ز من دوری",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۴ - شکایت از دوریِ یار — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-30",
+          "link": "https://ganjoor.net/iraj/ghaside/sh34",
+          "audioUrl": "https://i.ganjoor.net/an/86398-sa-727.mp3"
+        },
+        {
+          "id": "ganjoor-36971",
+          "title": "ایرج میرزا — شمارهٔ  ۳۲ - شکایت از دوری امیر نظام و مدح قائم مقام",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۲ - شکایت از دوری امیر نظام و مدح قائم مقام",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۲ - شکایت از دوری امیر نظام و مدح قائم مقام — شکایت از دوری امیر نظام و مدح قایم مقام / به حکم آن که ز دل ها بود به دل ها راه",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۲ - شکایت از دوری امیر نظام و مدح قائم مقام — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-30",
+          "link": "https://ganjoor.net/iraj/ghaside/sh32",
+          "audioUrl": "https://i.ganjoor.net/an/86396-sa-155.mp3"
+        },
+        {
+          "id": "ganjoor-36968",
+          "title": "ایرج میرزا — شمارهٔ  ۲۹ - در مدحِ امیرنظام",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۹ - در مدحِ امیرنظام",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۹ - در مدحِ امیرنظام — در مدح امیرنظام / مردم از حسرت آهوروشان و رمشان",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۹ - در مدحِ امیرنظام — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-30",
+          "link": "https://ganjoor.net/iraj/ghaside/sh29",
+          "audioUrl": "https://i.ganjoor.net/an/86393-sa-836.mp3"
+        },
+        {
+          "id": "ganjoor-36969",
+          "title": "ایرج میرزا — شمارهٔ  ۳۰ - در مدحِ حضرتِ مولای متقیان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳۰ - در مدحِ حضرتِ مولای متقیان",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۰ - در مدحِ حضرتِ مولای متقیان — در مدح حضرت مولای متقیان / گفتم رهین مهر تو شد این دل حزین",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳۰ - در مدحِ حضرتِ مولای متقیان — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-30",
+          "link": "https://ganjoor.net/iraj/ghaside/sh30",
+          "audioUrl": "https://i.ganjoor.net/an/86394-sa-267.mp3"
+        },
+        {
+          "id": "ganjoor-36965",
+          "title": "ایرج میرزا — شمارهٔ  ۲۸ - مدح ناصرالّدین شاه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۸ - مدح ناصرالّدین شاه",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۸ - مدح ناصرالّدین شاه — مدح ناصرالدین شاه / مباش ایمن ز کید چرخ ریمن",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۸ - مدح ناصرالّدین شاه — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-28",
+          "link": "https://ganjoor.net/iraj/ghaside/sh28",
+          "audioUrl": "https://i.ganjoor.net/an/86392-sa-414.mp3"
+        },
+        {
+          "id": "ganjoor-36963",
+          "title": "ایرج میرزا — شمارهٔ  ۲۶ - امتحان خطّ و سخن",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۶ - امتحان خطّ و سخن",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۶ - امتحان خطّ و سخن — امتحان خط و سخن / امیر کرد مرا امتحان به خط و سخن",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۶ - امتحان خطّ و سخن — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-28",
+          "link": "https://ganjoor.net/iraj/ghaside/sh26",
+          "audioUrl": "https://i.ganjoor.net/an/86390-sa-308.mp3"
+        },
+        {
+          "id": "ganjoor-36964",
+          "title": "ایرج میرزا — شمارهٔ  ۲۷ - شکوه از چرخ و شکایت از مرگ پدر",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۷ - شکوه از چرخ و شکایت از مرگ پدر",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۷ - شکوه از چرخ و شکایت از مرگ پدر — شکوه از چرخ و شکایت از مرگ پدر / شکوه بر چرخ برند از دشمن",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۷ - شکوه از چرخ و شکایت از مرگ پدر — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-28",
+          "link": "https://ganjoor.net/iraj/ghaside/sh27",
+          "audioUrl": "https://i.ganjoor.net/an/86391-sa-187.mp3"
+        },
+        {
+          "id": "ganjoor-36962",
+          "title": "ایرج میرزا — شمارهٔ  ۲۵ - وسوسه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۵ - وسوسه",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۵ - وسوسه — وسوسه / دیدم و گفتم نادیده اش انگار کنم",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۵ - وسوسه — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-28",
+          "link": "https://ganjoor.net/iraj/ghaside/sh25",
+          "audioUrl": "https://i.ganjoor.net/an/86389-sa-544.mp3"
+        },
+        {
+          "id": "ganjoor-36960",
+          "title": "ایرج میرزا — شمارهٔ  ۲۳ - در نعتِ نبّی خاتَم",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۳ - در نعتِ نبّی خاتَم",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۳ - در نعتِ نبّی خاتَم — در نعت نبی خاتم / نه عاقل است که دارد در این سرای رحیل",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۳ - در نعتِ نبّی خاتَم — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-27",
+          "link": "https://ganjoor.net/iraj/ghaside/sh23",
+          "audioUrl": "https://i.ganjoor.net/an/86387-sa-969.mp3"
+        },
+        {
+          "id": "ganjoor-36961",
+          "title": "ایرج میرزا — شمارهٔ  ۲۴ - در مدح امیر نظام",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۴ - در مدح امیر نظام",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۴ - در مدح امیر نظام — در مدح امیر نظام / چونان شدم ضعیف که گر نه سخن کنم",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۴ - در مدح امیر نظام — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-27",
+          "link": "https://ganjoor.net/iraj/ghaside/sh24",
+          "audioUrl": "https://i.ganjoor.net/an/86388-sa-174.mp3"
+        },
+        {
+          "id": "ganjoor-36958",
+          "title": "ایرج میرزا — شمارهٔ  ۲۲ - شکوه از مرگ پدر و مدح قائم مقام",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۲ - شکوه از مرگ پدر و مدح قائم مقام",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۲ - شکوه از مرگ پدر و مدح قائم مقام — شکوه از مرگ پدر و مدح قایم مقام / زان همه امیدها که بودم در دل",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۲ - شکوه از مرگ پدر و مدح قائم مقام — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-27",
+          "link": "https://ganjoor.net/iraj/ghaside/sh22",
+          "audioUrl": "https://i.ganjoor.net/an/86386-sa-511.mp3"
+        },
+        {
+          "id": "ganjoor-36957",
+          "title": "ایرج میرزا — شمارهٔ  ۲۱ - مزاح با ابوالحسن خان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۱ - مزاح با ابوالحسن خان",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۱ - مزاح با ابوالحسن خان — مزاح با ابوالحسن خان / ای بر کچلان دهر سرهنگ",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۱ - مزاح با ابوالحسن خان — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-27",
+          "link": "https://ganjoor.net/iraj/ghaside/sh21",
+          "audioUrl": "https://i.ganjoor.net/an/86385-sa-93.mp3"
+        },
+        {
+          "id": "ganjoor-36952",
+          "title": "ایرج میرزا — شمارهٔ  ۲۰ - در مدح امیر نظام",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۰ - در مدح امیر نظام",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۰ - در مدح امیر نظام — در مدح امیر نظام / هر که را با سر زلف سیه افتد کارش",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲۰ - در مدح امیر نظام — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-25",
+          "link": "https://ganjoor.net/iraj/ghaside/sh20",
+          "audioUrl": "https://i.ganjoor.net/an/86384-sa-761.mp3"
+        },
+        {
+          "id": "ganjoor-36949",
+          "title": "ایرج میرزا — شمارهٔ  ۱۸ - مزاح با یکی از وزیران",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۸ - مزاح با یکی از وزیران",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۸ - مزاح با یکی از وزیران — مزاح با یکی از وزیران / بیضه ام رنجور شد از بیضه ات دور ای وزیر",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۸ - مزاح با یکی از وزیران — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-24",
+          "link": "https://ganjoor.net/iraj/ghaside/sh18",
+          "audioUrl": "https://i.ganjoor.net/an/86382-sa-337.mp3"
+        },
+        {
+          "id": "ganjoor-36946",
+          "title": "ایرج میرزا — شمارهٔ  ۱۶ - در ورود مظفّرالدین میرزا ولّی عهد به تبریز و مدح امیر نظام",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۶ - در ورود مظفّرالدین میرزا ولّی عهد به تبریز و مدح امیر نظام",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۶ - در ورود مظفّرالدین میرزا ولّی عهد به تبریز و مدح امیر نظام — در ورود مظفرالدین میرزا ولی عهد به تبریز و مدح امیر نظام / چو شاه بنند دل در جهان به رشف ثغور",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۶ - در ورود مظفّرالدین میرزا ولّی عهد به تبریز و مدح امیر نظام — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-23",
+          "link": "https://ganjoor.net/iraj/ghaside/sh16",
+          "audioUrl": "https://i.ganjoor.net/an/86380-sa-891.mp3"
+        },
+        {
+          "id": "ganjoor-36947",
+          "title": "ایرج میرزا — شمارهٔ  ۱۷ - خوشامد به شاه در مهمانیِ وزیر",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۷ - خوشامد به شاه در مهمانیِ وزیر",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۷ - خوشامد به شاه در مهمانیِ وزیر — خوشامد به شاه در مهمانی وزیر / تا شهنشاه جهان گردید مهمان وزیر",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۷ - خوشامد به شاه در مهمانیِ وزیر — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-23",
+          "link": "https://ganjoor.net/iraj/ghaside/sh17",
+          "audioUrl": "https://i.ganjoor.net/an/86381-sa-355.mp3"
+        },
+        {
+          "id": "ganjoor-36938",
+          "title": "ایرج میرزا — شمارهٔ  ۷ - در مدح اعتضادالسَّلطنه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷ - در مدح اعتضادالسَّلطنه",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۷ - در مدح اعتضادالسَّلطنه — در مدح اعتضادالسلطنه / مقبول باد طاعت شهزاده اعتضاد",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۷ - در مدح اعتضادالسَّلطنه — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh7",
+          "audioUrl": "https://i.ganjoor.net/an/86371-sa-518.mp3"
+        },
+        {
+          "id": "ganjoor-36939",
+          "title": "ایرج میرزا — شمارهٔ  ۸ - در مدح نصرة الدوله عم زاده ناصرالدین شاه در تبریز گفته",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸ - در مدح نصرة الدوله عم زاده ناصرالدین شاه در تبریز گفته",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۸ - در مدح نصرة الدوله عم زاده ناصرالدین شاه در تبریز گفته — در مدح نصرة الدوله عم زاده ناصرالدین شاه در تبریز گفته / برخیز که باید به قدح خون رز افگند",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۸ - در مدح نصرة الدوله عم زاده ناصرالدین شاه در تبریز گفته — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh8",
+          "audioUrl": "https://i.ganjoor.net/an/86372-sa-711.mp3"
+        },
+        {
+          "id": "ganjoor-36940",
+          "title": "ایرج میرزا — شمارهٔ  ۱۲ - شکوۀ دوستانه از ملک الشّعرایِ بهار",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۲ - شکوۀ دوستانه از ملک الشّعرایِ بهار",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۲ - شکوۀ دوستانه از ملک الشّعرایِ بهار — شکوۀ دوستانه از ملک الشعرای بهار / ملکا با تو دگر دوستی ما نشود",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۲ - شکوۀ دوستانه از ملک الشّعرایِ بهار — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh12",
+          "audioUrl": "https://i.ganjoor.net/an/86376-sa-239.mp3"
+        },
+        {
+          "id": "ganjoor-36941",
+          "title": "ایرج میرزا — شمارهٔ  ۱۳ - در مدیحه و تبریک عروسی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱۳ - در مدیحه و تبریک عروسی",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۳ - در مدیحه و تبریک عروسی — در مدیحه و تبریک عروسی / برآمد بامدادان مهر انور",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱۳ - در مدیحه و تبریک عروسی — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh13",
+          "audioUrl": "https://i.ganjoor.net/an/86377-sa-554.mp3"
+        },
+        {
+          "id": "ganjoor-36933",
+          "title": "ایرج میرزا — شمارهٔ  ۱ - در ستایش نظام‌السلطنهٔ مافی و اسب خواستن از وی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۱ - در ستایش نظام‌السلطنهٔ مافی و اسب خواستن از وی",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱ - در ستایش نظام‌السلطنهٔ مافی و اسب خواستن از وی — در ستایش نظام السلطنه مافی و اسب خواستن از وی / خواب دیدم که خدا بال و پری داده مرا",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۱ - در ستایش نظام‌السلطنهٔ مافی و اسب خواستن از وی — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh1",
+          "audioUrl": "https://i.ganjoor.net/an/86365-sa-923.mp3"
+        },
+        {
+          "id": "ganjoor-36934",
+          "title": "ایرج میرزا — شمارهٔ  ۲ - دیدار",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲ - دیدار",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲ - دیدار — دیدار / دیدم اندر گردش بازار عبدالله را",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۲ - دیدار — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh2",
+          "audioUrl": "https://i.ganjoor.net/an/86366-sa-210.mp3"
+        },
+        {
+          "id": "ganjoor-36935",
+          "title": "ایرج میرزا — شمارهٔ  ۳ - در رثاء مرحومه دُرَّةُ المَعالی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۳ - در رثاء مرحومه دُرَّةُ المَعالی",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳ - در رثاء مرحومه دُرَّةُ المَعالی — در رثاء مرحومه درة المعالی / ز درج دیده در آورده ام لالی را",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۳ - در رثاء مرحومه دُرَّةُ المَعالی — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh3",
+          "audioUrl": "https://i.ganjoor.net/an/86367-sa-28.mp3"
+        },
+        {
+          "id": "ganjoor-36936",
+          "title": "ایرج میرزا — شمارهٔ  ۴ - در مدح امیرنظام گروسی در زمان حیات پدر گفته",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۴ - در مدح امیرنظام گروسی در زمان حیات پدر گفته",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۴ - در مدح امیرنظام گروسی در زمان حیات پدر گفته — در مدح امیرنظام گروسی در زمان حیات پدر گفته / حسب مرد هنرمند به فضلست و ادب",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۴ - در مدح امیرنظام گروسی در زمان حیات پدر گفته — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh4",
+          "audioUrl": "https://i.ganjoor.net/an/86368-sa-777.mp3"
+        },
+        {
+          "id": "ganjoor-36937",
+          "title": "ایرج میرزا — شمارهٔ  ۶ - حسب الامر جناب جلالت مآبِ اجلِّ اکرم آقایِ قائم مقام مَدّظِلُّه العالی محضِ فرح خاطرِ مبارک حضرت اجلّ روحی فِداه عرض شد",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶ - حسب الامر جناب جلالت مآبِ اجلِّ اکرم آقایِ قائم مقام مَدّظِلُّه العالی محضِ فرح خاطرِ مبارک حضرت اجلّ روحی فِداه عرض شد",
+          "description": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۶ - حسب الامر جناب جلالت مآبِ اجلِّ اکرم آقایِ قائم مقام مَدّظِلُّه العالی محضِ فرح خاطرِ مبارک حضرت اجلّ روحی فِداه عرض شد — حسب الامر جناب جلالت مآب اجل اکرم آقای قایم مقام مدظله العالی محض فرح خاطر مبارک حضرت اجل روحی فداه عرض شد / دلا ز بخت بد من علی ق…",
+          "descriptionEn": "ایرج میرزا » قصیده‌ها » شمارهٔ  ۶ - حسب الامر جناب جلالت مآبِ اجلِّ اکرم آقایِ قائم مقام مَدّظِلُّه العالی محضِ فرح خاطرِ مبارک حضرت اجلّ روحی فِداه عرض شد — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-22",
+          "link": "https://ganjoor.net/iraj/ghaside/sh6",
+          "audioUrl": "https://i.ganjoor.net/an/86370-sa-586.mp3"
+        },
+        {
+          "id": "ganjoor-36923",
+          "title": "ایرج میرزا — شمارهٔ  ۸۹ - غمزه‌های خانم",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۹ - غمزه‌های خانم",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۹ - غمزه‌های خانم — غمزه های خانم / با غمزاتی که تو خانم کنی",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۹ - غمزه‌های خانم — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh89",
+          "audioUrl": "https://i.ganjoor.net/an/86562-sa-473.mp3"
+        },
+        {
+          "id": "ganjoor-36922",
+          "title": "ایرج میرزا — شمارهٔ  ۸۸ - تقاضا گله از مُعز الملک",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۸ - تقاضا گله از مُعز الملک",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۸ - تقاضا گله از مُعز الملک — تقاضا گله از معز الملک / ای معزالملک ای اندر سخا ضرب المثل",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۸ - تقاضا گله از مُعز الملک — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh88",
+          "audioUrl": "https://i.ganjoor.net/an/86561-sa-105.mp3"
+        },
+        {
+          "id": "ganjoor-36913",
+          "title": "ایرج میرزا — شمارهٔ  ۷۹ - سفر اصفهان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۹ - سفر اصفهان",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۹ - سفر اصفهان — سفر اصفهان / ای مهین خواجه در وزارت تو",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۹ - سفر اصفهان — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh79",
+          "audioUrl": "https://i.ganjoor.net/an/86552-sa-450.mp3"
+        },
+        {
+          "id": "ganjoor-36914",
+          "title": "ایرج میرزا — شمارهٔ  ۸۱ - انتقاد از قمه‌زنان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۱ - انتقاد از قمه‌زنان",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۱ - انتقاد از قمه‌زنان — انتقاد از قمه زنان / زن قحبه چه می کشی خودت را",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۱ - انتقاد از قمه‌زنان — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh81",
+          "audioUrl": "https://i.ganjoor.net/an/86554-sa-133.mp3"
+        },
+        {
+          "id": "ganjoor-36915",
+          "title": "ایرج میرزا — شمارهٔ  ۸۲ - شهر کثیف",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۲ - شهر کثیف",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۲ - شهر کثیف — شهر کثیف / جز گه و گند و کثافت چیزی",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۲ - شهر کثیف — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh82",
+          "audioUrl": "https://i.ganjoor.net/an/86555-sa-153.mp3"
+        },
+        {
+          "id": "ganjoor-36916",
+          "title": "ایرج میرزا — شمارهٔ  ۸۳ - قربان کمال السلطنه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۳ - قربان کمال السلطنه",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۳ - قربان کمال السلطنه — قربان کمال السلطنه / روز قتل ابن ملجم لعنت الله علیه",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۳ - قربان کمال السلطنه — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh83",
+          "audioUrl": "https://i.ganjoor.net/an/86556-sa-540.mp3"
+        },
+        {
+          "id": "ganjoor-36917",
+          "title": "ایرج میرزا — شمارهٔ  ۸۴ - بلدیه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۴ - بلدیه",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۴ - بلدیه — بلدیه / پر شد در و دیوار بلد از گل و از لای",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۴ - بلدیه — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh84",
+          "audioUrl": "https://i.ganjoor.net/an/86557-sa-215.mp3"
+        },
+        {
+          "id": "ganjoor-36919",
+          "title": "ایرج میرزا — شمارهٔ  ۸۵ - مزاح با وثوق الدوله",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۵ - مزاح با وثوق الدوله",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۵ - مزاح با وثوق الدوله — مزاح با وثوق الدوله / ای وثوق الدوله آمد فصل دی",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۵ - مزاح با وثوق الدوله — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh85",
+          "audioUrl": "https://i.ganjoor.net/an/86558-sa-539.mp3"
+        },
+        {
+          "id": "ganjoor-36920",
+          "title": "ایرج میرزا — شمارهٔ  ۸۶ - ماده تاریخ وفات میرزا عارف  (۱۳۰۷ هق)",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۶ - ماده تاریخ وفات میرزا عارف  (۱۳۰۷ هق)",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۶ - ماده تاریخ وفات میرزا عارف  (۱۳۰۷ هق) — ماده تاریخ وفات میرزا عارف  ۱۳۰۷ هق / میرزا عارف که زیر بار فضل",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۶ - ماده تاریخ وفات میرزا عارف  (۱۳۰۷ هق) — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh86",
+          "audioUrl": "https://i.ganjoor.net/an/86559-sa-578.mp3"
+        },
+        {
+          "id": "ganjoor-36921",
+          "title": "ایرج میرزا — شمارهٔ  ۸۷ - خیر مقدم و گله",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۸۷ - خیر مقدم و گله",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۷ - خیر مقدم و گله — خیر مقدم و گله / وه چه خوب آمدی صفا کردی",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۸۷ - خیر مقدم و گله — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh87",
+          "audioUrl": "https://i.ganjoor.net/an/86560-sa-238.mp3"
+        },
+        {
+          "id": "ganjoor-36911",
+          "title": "ایرج میرزا — شمارهٔ  ۷۷ - حیله",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۷ - حیله",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۷ - حیله — حیله / دیشب دو نفر از رفقا آمده بودند",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۷ - حیله — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh77",
+          "audioUrl": "https://i.ganjoor.net/an/86550-sa-982.mp3"
+        },
+        {
+          "id": "ganjoor-36912",
+          "title": "ایرج میرزا — شمارهٔ  ۷۸ - دو هدیه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۸ - دو هدیه",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۸ - دو هدیه — دو هدیه / آمد مرا دو هدیه چو دو قرص مهر و ماه",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۸ - دو هدیه — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh78",
+          "audioUrl": "https://i.ganjoor.net/an/86551-sa-37.mp3"
+        },
+        {
+          "id": "ganjoor-36901",
+          "title": "ایرج میرزا — شمارهٔ  ۶۶ - سازش روس و انگلیس",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۶ - سازش روس و انگلیس",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۶ - سازش روس و انگلیس — سازش روس و انگلیس / گویند که انگلیس با روس",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۶ - سازش روس و انگلیس — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh66",
+          "audioUrl": "https://i.ganjoor.net/an/86539-sa-77.mp3"
+        },
+        {
+          "id": "ganjoor-36902",
+          "title": "ایرج میرزا — شمارهٔ  ۶۷ - تاریخ بنای ادارهٔ لشکر شرق  (۱۳۴۱ هق)",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۷ - تاریخ بنای ادارهٔ لشکر شرق  (۱۳۴۱ هق)",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۷ - تاریخ بنای ادارهٔ لشکر شرق  (۱۳۴۱ هق) — تاریخ بنای اداره لشکر شرق  ۱۳۴۱ هق / حسین آقا امیر لشکر آن بر دو رضا چاکر",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۷ - تاریخ بنای ادارهٔ لشکر شرق  (۱۳۴۱ هق) — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh67",
+          "audioUrl": "https://i.ganjoor.net/an/86540-sa-801.mp3"
+        },
+        {
+          "id": "ganjoor-36903",
+          "title": "ایرج میرزا — شمارهٔ  ۶۸ - بچه ژاندارم",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۸ - بچه ژاندارم",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۸ - بچه ژاندارم — بچه ژاندارم / پیوسته به جنگی تو به ما ای بچه ژاندارم",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۸ - بچه ژاندارم — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh68",
+          "audioUrl": "https://i.ganjoor.net/an/86541-sa-931.mp3"
+        },
+        {
+          "id": "ganjoor-36904",
+          "title": "ایرج میرزا — شمارهٔ  ۷۰",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۰",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۰ — بر سر سفرۀ سپهسالار / جوجه ها را کباب می بینم",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۰ — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh70",
+          "audioUrl": "https://i.ganjoor.net/an/86543-sa-941.mp3"
+        },
+        {
+          "id": "ganjoor-36905",
+          "title": "ایرج میرزا — شمارهٔ  ۷۱ - پیام به نظام الدوله",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۱ - پیام به نظام الدوله",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۱ - پیام به نظام الدوله — پیام به نظام الدوله / ناظم الدوله روز جمعۀ ما",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۱ - پیام به نظام الدوله — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh71",
+          "audioUrl": "https://i.ganjoor.net/an/86544-sa-339.mp3"
+        },
+        {
+          "id": "ganjoor-36906",
+          "title": "ایرج میرزا — شمارهٔ  ۷۲ - وطن دوستی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۲ - وطن دوستی",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۲ - وطن دوستی — وطن دوستی / ما که اطفال این دبستانیم",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۲ - وطن دوستی — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh72",
+          "audioUrl": "https://i.ganjoor.net/an/86545-sa-456.mp3"
+        },
+        {
+          "id": "ganjoor-36907",
+          "title": "ایرج میرزا — شمارهٔ  ۷۳ - حکایت خلعت",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۳ - حکایت خلعت",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۳ - حکایت خلعت — حکایت خلعت / مستوفی کل قصۀ چل طوطی شد",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۳ - حکایت خلعت — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh73",
+          "audioUrl": "https://i.ganjoor.net/an/86546-sa-94.mp3"
+        },
+        {
+          "id": "ganjoor-36908",
+          "title": "ایرج میرزا — شمارهٔ  ۷۴ - رسوا",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۴ - رسوا",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۴ - رسوا — رسوا / گویی که تو رسوایی من با تو نیامیزم",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۴ - رسوا — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh74",
+          "audioUrl": "https://i.ganjoor.net/an/86547-sa-832.mp3"
+        },
+        {
+          "id": "ganjoor-36909",
+          "title": "ایرج میرزا — شمارهٔ  ۷۵ - مزاح با مقبل دیوان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۵ - مزاح با مقبل دیوان",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۵ - مزاح با مقبل دیوان — مزاح با مقبل دیوان / قنبل الدوله مقبل دیوان",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۵ - مزاح با مقبل دیوان — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh75",
+          "audioUrl": "https://i.ganjoor.net/an/86548-sa-61.mp3"
+        },
+        {
+          "id": "ganjoor-36910",
+          "title": "ایرج میرزا — شمارهٔ  ۷۶ - یادآوری",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۷۶ - یادآوری",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۶ - یادآوری — یادآوری / خسروا گرچه فراموشی در طبع تو نیست",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۷۶ - یادآوری — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh76",
+          "audioUrl": "https://i.ganjoor.net/an/86549-sa-473.mp3"
+        },
+        {
+          "id": "ganjoor-36897",
+          "title": "ایرج میرزا — شمارهٔ  ۶۳ - انتقاد از قمه‌زنی",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۳ - انتقاد از قمه‌زنی",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۳ - انتقاد از قمه‌زنی — انتقاد از قمه زنی / بشنو که لطیفۀ قشنگی است",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۳ - انتقاد از قمه‌زنی — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh63",
+          "audioUrl": "https://i.ganjoor.net/an/86536-sa-955.mp3"
+        },
+        {
+          "id": "ganjoor-36898",
+          "title": "ایرج میرزا — شمارهٔ  ۶۴ - گریز از نادان",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۴ - گریز از نادان",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۴ - گریز از نادان — گریز از نادان / دادم به مسیوهال خراسان را",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۴ - گریز از نادان — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh64",
+          "audioUrl": "https://i.ganjoor.net/an/86537-sa-787.mp3"
+        },
+        {
+          "id": "ganjoor-36899",
+          "title": "ایرج میرزا — شمارهٔ  ۶۵ - قلب مادر",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۵ - قلب مادر",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۵ - قلب مادر — قلب مادر / داد معشوقه به عاشق پیغام",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۵ - قلب مادر — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh65",
+          "audioUrl": "https://i.ganjoor.net/an/86538-sa-382.mp3"
+        },
+        {
+          "id": "ganjoor-36900",
+          "title": "ایرج میرزا — شمارهٔ  ۲۹ - جواب به حامی عارف",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۲۹ - جواب به حامی عارف",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۲۹ - جواب به حامی عارف — جواب به حامی عارف / میم سپاسی کجاست تا که نگوید",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۲۹ - جواب به حامی عارف — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-20",
+          "link": "https://ganjoor.net/iraj/ghete/sh29",
+          "audioUrl": "https://i.ganjoor.net/an/86502-sa-418.mp3"
+        },
+        {
+          "id": "ganjoor-36894",
+          "title": "ایرج میرزا — شمارهٔ  ۶۰ - در پشت کتابی که برای سردار عبدالعزیز خان جنرال قنسول افغان مقیم مشهد فرستاده نوشته است",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۰ - در پشت کتابی که برای سردار عبدالعزیز خان جنرال قنسول افغان مقیم مشهد فرستاده نوشته است",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۰ - در پشت کتابی که برای سردار عبدالعزیز خان جنرال قنسول افغان مقیم مشهد فرستاده نوشته است — در پشت کتابی که برای سردار عبدالعزیز خان جنرال قنسول افغان مقیم مشهد فرستاده نوشته است / عزیز نسخۀ اشعار صابر شاعر",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۰ - در پشت کتابی که برای سردار عبدالعزیز خان جنرال قنسول افغان مقیم مشهد فرستاده نوشته است — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-19",
+          "link": "https://ganjoor.net/iraj/ghete/sh60",
+          "audioUrl": "https://i.ganjoor.net/an/86533-sa-681.mp3"
+        },
+        {
+          "id": "ganjoor-36895",
+          "title": "ایرج میرزا — شمارهٔ  ۶۱ - قطعه",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۱ - قطعه",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۱ - قطعه — قطعه / گویند ماکیان را باید گرفت و کشت",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۱ - قطعه — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-19",
+          "link": "https://ganjoor.net/iraj/ghete/sh61",
+          "audioUrl": "https://i.ganjoor.net/an/86534-sa-534.mp3"
+        },
+        {
+          "id": "ganjoor-36896",
+          "title": "ایرج میرزا — شمارهٔ  ۶۲ - درویش",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۶۲ - درویش",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۲ - درویش — درویش / کیست آن بیشعور درویشی",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۶۲ - درویش — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-19",
+          "link": "https://ganjoor.net/iraj/ghete/sh62",
+          "audioUrl": "https://i.ganjoor.net/an/86535-sa-256.mp3"
+        },
+        {
+          "id": "ganjoor-36885",
+          "title": "ایرج میرزا — شمارهٔ  ۵۰ - جواب تبریک شوریده",
+          "titleEn": "ایرج میرزا — شمارهٔ  ۵۰ - جواب تبریک شوریده",
+          "description": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۵۰ - جواب تبریک شوریده — جواب تبریک شوریده / گفت شوریده به من تهینت عید ز فارس",
+          "descriptionEn": "ایرج میرزا » قطعه‌ها » شمارهٔ  ۵۰ - جواب تبریک شوریده — Recited by Sobhan Ganji",
+          "pubDate": "2026-07-19",
+          "link": "https://ganjoor.net/iraj/ghete/sh50",
+          "audioUrl": "https://i.ganjoor.net/an/86523-sa-561.mp3"
         }
       ]
     }

@@ -478,6 +478,9 @@
     var shuffleMode = true;
     var showSpotifyEmbed = false;
     var spotifyEmbedSrc = links.spotifyEmbedUrl || '';
+    var showYoutubeEmbed = true;
+    var ytTrackId = null;
+    var ytAutoplay = false;
     var showLyrics = false;
     var isPlaying = false;
     var volume = 0.72;
@@ -751,6 +754,55 @@
       });
     })();
 
+    function syncGanjoorApi(show) {
+      if (!show || !show.rssUrl || show.rssUrl.indexOf('api.ganjoor.net') === -1) return;
+      window.fetch(show.rssUrl).then(function (res) {
+        if (!res.ok) throw new Error('Ganjoor API failed');
+        return res.json();
+      }).then(function (items) {
+        if (!Array.isArray(items)) return;
+        var existingIds = {};
+        var existingAudio = {};
+        (show.episodes || []).forEach(function (ep) {
+          if (ep.id) existingIds[ep.id] = true;
+          if (ep.audioUrl) existingAudio[ep.audioUrl] = true;
+        });
+        var fresh = [];
+        items.forEach(function (item) {
+          if (!item || String(item.audioArtist || '').indexOf('سبحان گنجی') === -1) return;
+          var epId = 'ganjoor-' + item.id;
+          if (existingIds[epId] || (item.mp3Url && existingAudio[item.mp3Url])) return;
+          var fullTitle = String(item.poemFullTitle || '').trim();
+          var poet = fullTitle.split('»')[0].trim();
+          var rawTitle = String(item.audioTitle || '').trim();
+          var title = rawTitle.indexOf(poet) === 0 ? rawTitle : (poet + ' — ' + rawTitle);
+          var lines = String(item.plainText || '').replace(/\r/g, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+          var excerpt = lines.slice(0, 2).join(' / ');
+          fresh.push({
+            id: epId,
+            title: title,
+            titleEn: title,
+            description: excerpt ? (fullTitle + ' — ' + excerpt.slice(0, 130) + (excerpt.length > 130 ? '…' : '')) : fullTitle,
+            descriptionEn: fullTitle + ' — Recited by Sobhan Ganji',
+            pubDate: item.publishDate ? String(item.publishDate).slice(0, 10) : undefined,
+            link: item.poemFullUrl ? ('https://ganjoor.net' + item.poemFullUrl) : 'https://ava.ganjoor.net/',
+            audioUrl: item.mp3Url
+          });
+        });
+        if (fresh.length > 0) {
+          livePodEpisodesByShow[show.id] = fresh.concat(show.episodes || []);
+          if (activeMode === 'podcasts') render();
+        }
+      }).catch(function () {
+        // Silent fallback to bundled Ganjoor archive
+      });
+    }
+
+    var ganjoorShowInit = podcasts.find(function (s) { return s.id === 'ganjoor'; });
+    if (ganjoorShowInit) {
+      syncGanjoorApi(ganjoorShowInit);
+    }
+
     // Initialize audio source for initial podcast episode if entering on podcasts mode
     loadPodcastEpisodeAudio(false);
 
@@ -767,6 +819,49 @@
       var targetUrl = (tr && tr.spotifyUrl) || (alb && alb.spotifyUrl) || links.spotifyUrl || '';
       spotifyEmbedSrc = toSpotifyEmbedUrl(targetUrl);
       showSpotifyEmbed = true;
+    }
+
+    function toYoutubeEmbedUrl(videoId, playlistId, autoplay) {
+      var ap = autoplay ? '&autoplay=1' : '';
+      if (videoId && playlistId) {
+        return 'https://www.youtube.com/embed/' + videoId + '?list=' + playlistId + '&rel=0' + ap;
+      }
+      if (videoId) {
+        return 'https://www.youtube.com/embed/' + videoId + '?rel=0' + ap;
+      }
+      if (playlistId) {
+        return 'https://www.youtube.com/embed/videoseries?list=' + playlistId + '&rel=0' + ap;
+      }
+      return '';
+    }
+
+    function getActiveYoutubeInfo(selectedAlbum, activeTrack) {
+      var trList = selectedAlbum && selectedAlbum.tracks ? selectedAlbum.tracks : [];
+      var target =
+        (ytTrackId && trList.find(function (t) { return t.id === ytTrackId; })) ||
+        (activeTrack && trList.some(function (t) { return t.id === activeTrack.id; }) ? activeTrack : null) ||
+        trList.find(function (t) { return Boolean(t.youtubeVideoId); }) ||
+        trList[0] ||
+        null;
+      var vid = target && target.youtubeVideoId ? target.youtubeVideoId : '';
+      var pl = selectedAlbum && selectedAlbum.youtubePlaylistId ? selectedAlbum.youtubePlaylistId : '';
+      var embedUrl = toYoutubeEmbedUrl(vid, pl, ytAutoplay);
+      var watchUrl = vid
+        ? ('https://www.youtube.com/watch?v=' + vid + (pl ? '&list=' + pl : ''))
+        : (pl ? ('https://www.youtube.com/playlist?list=' + pl) : (links.youtubeReleases || 'https://www.youtube.com/@SobhanGanji/releases'));
+      return { track: target, embedUrl: embedUrl, watchUrl: watchUrl };
+    }
+
+    function openYoutubeForTrack(tr, alb, autoplay) {
+      pauseAudio();
+      pausePodcastAudio();
+      if (tr) {
+        ytTrackId = tr.id;
+      } else if (alb && alb.tracks && alb.tracks[0]) {
+        ytTrackId = alb.tracks[0].id;
+      }
+      ytAutoplay = autoplay !== false;
+      showYoutubeEmbed = true;
     }
 
     function scrollStageIfNeeded(alwaysScroll) {
@@ -1117,7 +1212,7 @@
           ? (isFa ? 'ویدیو یوتیوب' : 'YouTube Video')
           : ep.audioUrl
           ? (isFa ? 'فایل صوتی' : 'Audio')
-          : (isFa ? 'پست صداستان' : 'Sedastan Post');
+          : (isFa ? 'پست صداستان' : 'SedaSetan Post');
         return (
           '<button type="button" class="podcast-ep-row' + (isEpSel ? ' is-selected' : '') + '" data-pod-ep="' + esc(ep.id) + '">' +
           (ep.thumbnailUrl
@@ -1144,7 +1239,7 @@
           '<div style="border:1px solid #222229;background:#09090c;padding:14px;font-size:12px;color:#a4a4ae;line-height:1.75;">' +
           (isFa
             ? 'تمامی اپیزودهای پادکست صداستان به‌ترتیب از جدیدترین به قدیمی‌ترین در پلیر مقابل قابل مرور و پخش مستقیم هستند.'
-            : 'All Sedastan podcast episodes are listed in reverse chronological order inside the embedded Acast player.') +
+            : 'All SedaSetan podcast episodes are listed in reverse chronological order inside the embedded Acast player.') +
           '</div></div>'
         : '<div class="podcast-ep-list">' +
           '<div style="padding:8px 14px;background:#09090c;border-bottom:1px solid #1c1c23;display:flex;justify-content:space-between;font-size:11px;color:#888;" class="font-mono-tabular">' +
@@ -1152,7 +1247,7 @@
           '<span>' + fmtDigits(podInfo.index + 1, isFa) + ' / ' + fmtDigits(activeEps.length, isFa) + '</span>' +
           '</div>' +
           (activeEps.length > 15
-            ? '<div style="padding:10px;background:#0a0a0e;border-bottom:1px solid #1c1c23;"><input type="search" id="sg-pod-search" value="' + esc(podSearchQuery) + '" placeholder="' + (isFa ? 'جستجو در اپیزودهای صداستان…' : 'Filter episodes…') + '" style="width:100%;padding:7px 10px;background:#121218;border:1px solid #2a2a34;color:#fff;font-size:12px;outline:none;" /></div>'
+            ? '<div style="padding:10px;background:#0a0a0e;border-bottom:1px solid #1c1c23;"><input type="search" id="sg-pod-search" value="' + esc(podSearchQuery) + '" placeholder="' + (isFa ? 'جستجو در اپیزودها و اشعار…' : 'Filter episodes…') + '" style="width:100%;padding:7px 10px;background:#121218;border:1px solid #2a2a34;color:#fff;font-size:12px;outline:none;" /></div>'
             : '') +
           queueRowsHtml +
           '</div>';
@@ -1165,7 +1260,7 @@
         '<div class="podcast-deck-head">' +
         '<span style="font-size:12px;font-weight:900;color:#e7010e;">' + esc(isFa ? 'پخش‌کننده پادکست · ' + activeShow.title : 'PODCAST DECK · ' + activeShow.titleEn) + '</span>' +
         '<div style="display:flex;align-items:center;gap:12px;font-size:12px;">' +
-        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#aaa;text-decoration:none;" class="font-mono-tabular">RSS ↗</a>' +
+        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#aaa;text-decoration:none;" class="font-mono-tabular">' + (activeShow.id === 'ganjoor' ? 'API ↗' : 'RSS ↗') + '</a>' +
         '<button type="button" id="sg-switch-to-music" class="btn" style="padding:5px 10px;font-size:11px;">' + (isFa ? 'پلیر موسیقی' : 'Music Player') + '</button>' +
         '</div></div>' +
         '<div class="podcast-deck-body"' + (activeShow.embedUrl ? ' style="padding:16px;background:#08080b;"' : '') + '>' + deckBodyHtml + '</div>' +
@@ -1177,7 +1272,7 @@
         '<p style="margin:0 0 12px;font-size:12px;color:#a4a4ae;line-height:1.7;">' + esc(isFa ? activeShow.description : activeShow.descriptionEn) + '</p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
         '<a href="' + esc(activeShow.channelUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;">' + esc(isFa ? activeShow.channelLabel : activeShow.channelLabelEn) + ' ↗</a>' +
-        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (activeShow.id === 'sedastan' ? 'Anchor RSS ↗' : 'RSS Feed ↗') + '</a>' +
+        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (activeShow.id === 'sedastan' ? 'Anchor RSS ↗' : activeShow.id === 'ganjoor' ? 'Ganjoor API ↗' : 'RSS Feed ↗') + '</a>' +
         (activeShow.id === 'sedastan' ? '<a href="https://t.me/SedaSetan" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (isFa ? 'تلگرام @SedaSetan ↗' : 'Telegram @SedaSetan ↗') + '</a>' : '') +
         '</div></div>' +
         rightBottomHtml +
@@ -1231,6 +1326,7 @@
       if (activeMode === 'podcasts') {
         mainStageHtml = renderPodcastDeskHtml(isFa);
       } else {
+        var ytInfo = getActiveYoutubeInfo(selectedAlbum, activeTrack);
         var nowPlayingHtml =
           '<div class="now-playing-box">' +
           '<div class="np-row">' +
@@ -1242,7 +1338,7 @@
             ? '<div style="font-size:11px;color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? 'شعر: ' + (activeTrack.poet || '') : 'Poem: ' + (activeTrack.poetEn || activeTrack.poet || '')) + '</div>'
             : '') +
           '<div class="font-mono-tabular" id="sg-shuffle-time" style="font-size:11px;color:#888;">' +
-          (activeTrack.sampleAudioUrl ? fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa) : (isFa ? 'پخش کامل در اسپاتیفای' : 'Full stream via Spotify')) +
+          (activeTrack.sampleAudioUrl ? fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa) : (activeTrack.youtubeVideoId ? (isFa ? 'پخش کامل در یوتیوب (بدون ورود)' : 'Full stream via YouTube (No Login)') : (isFa ? 'پخش کامل در اسپاتیفای' : 'Full stream via Spotify'))) +
           '</div>' +
           '</div></div>' +
           '<input type="range" id="sg-shuffle-scrub" class="scrubber" min="0" max="' + Math.max(1, durationSec) + '" value="' + (activeTrack.sampleAudioUrl ? progressSec : 0) + '" />' +
@@ -1251,6 +1347,9 @@
           '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
           (activeTrack.lyrics
             ? '<button type="button" id="sg-toggle-lyrics" class="btn" style="padding:4px 8px;font-size:11px;color:#e7010e;">' + (showLyrics ? (isFa ? 'بستن متن' : 'Hide Notes') : (isFa ? 'توضیح قطعه' : 'Notes')) + '</button>'
+            : '') +
+          (activeTrack.youtubeVideoId
+            ? '<button type="button" id="sg-now-youtube" class="btn" style="padding:4px 8px;font-size:11px;color:#ff4e45;border-color:rgba(255,0,0,0.45);">▶ ' + (isFa ? 'یوتیوب' : 'YouTube') + '</button>'
             : '') +
           (activeTrack.spotifyUrl
             ? '<a href="' + esc(activeTrack.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify" style="padding:4px 8px;font-size:11px;">Spotify ↗</a>'
@@ -1301,6 +1400,7 @@
           .map(function (tr, i) {
             var isCur = tr.id === activeTrack.id;
             var hasAudio = Boolean(tr.sampleAudioUrl);
+            var isYtCur = showYoutubeEmbed && ytInfo.track && ytInfo.track.id === tr.id;
             var poetLine = isFa ? (tr.poet || 'سبحان گنجی') : (tr.poetEn || tr.poet || 'Sobhan Ganji');
             return (
               '<div class="track-row' + (isCur ? ' is-active' : '') + '" data-track-row="' + esc(tr.id) + '" role="button" tabindex="0">' +
@@ -1313,10 +1413,13 @@
               '<span class="font-mono-tabular" style="color:#777;font-weight:400;margin-inline-end:6px;">' + fmtDigits(String(i + 1).padStart(2, '0'), isFa) + '</span>' +
               esc(isFa ? tr.title : tr.titleEn || tr.title) + '</div>' +
               '<div style="font-size:11px;color:#999;">' + esc(isFa ? 'شعر: ' + poetLine : 'Poem: ' + poetLine) +
-              (hasAudio ? '' : ' <span class="font-mono-tabular" style="color:#666;">· ' + (isFa ? 'اسپاتیفای' : 'Spotify') + '</span>') +
+              (hasAudio ? '' : (tr.youtubeVideoId ? ' <span class="font-mono-tabular" style="color:#888;">· YouTube</span>' : ' <span class="font-mono-tabular" style="color:#666;">· ' + (isFa ? 'اسپاتیفای' : 'Spotify') + '</span>')) +
               '</div>' +
               '</div></div>' +
-              '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">' +
+              (tr.youtubeVideoId
+                ? '<button type="button" data-yt-track="' + esc(tr.id) + '" class="btn" style="padding:4px 8px;font-size:10px;' + (isYtCur ? 'background:#ff0000;border-color:#ff0000;color:#fff;' : 'border-color:rgba(255,0,0,0.5);color:#ff4e45;') + '">▶ ' + (isFa ? 'پخش کامل یوتیوب' : 'YouTube') + '</button>'
+                : '') +
               (tr.spotifyUrl
                 ? '<a href="' + esc(tr.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" data-external-link="1" class="btn btn-spotify" style="padding:4px 8px;font-size:10px;">Spotify ↗</a>'
                 : '') +
@@ -1327,6 +1430,7 @@
           .join('');
 
         var hasPlayableInSelected = selectedAlbum.tracks.some(function (t) { return Boolean(t.sampleAudioUrl); });
+        var hasYoutubeInSelected = Boolean(selectedAlbum.youtubePlaylistId || selectedAlbum.tracks.some(function (t) { return Boolean(t.youtubeVideoId); }));
         var albumPoetsLine = selectedAlbum.poets && selectedAlbum.poets.length
           ? (isFa ? 'شاعران: ' + selectedAlbum.poets.join('، ') : 'Poets: ' + selectedAlbum.poets.join(', '))
           : '';
@@ -1348,8 +1452,22 @@
           (hasPlayableInSelected
             ? '<button type="button" id="sg-play-selected-album" class="btn btn-red">' + (trackBelongsToSelected && isPlaying ? (isFa ? '⏸ توقف' : '⏸ Pause') : (isFa ? '▶ پخش آلبوم' : '▶ Play Release')) + '</button>'
             : '<button type="button" id="sg-play-selected-spotify" class="btn btn-red">' + (isFa ? '▶ پخش در اسپاتیفای' : '▶ Play via Spotify') + '</button>') +
+          (hasYoutubeInSelected
+            ? '<button type="button" id="sg-play-selected-youtube" class="btn" style="background:#1c080a;border-color:rgba(255,0,0,0.7);color:#fff;">▶ ' + (isFa ? 'پخش کامل در یوتیوب (بدون ورود)' : 'Play Full on YouTube (No Login)') + '</button>'
+            : '') +
           '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
           '</div></div>' +
+          (showYoutubeEmbed && ytInfo.embedUrl
+            ? '<div style="border:1px solid #26262e;background:#08080b;padding:14px 16px;display:flex;flex-direction:column;gap:12px;">' +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">' +
+              '<span style="color:#fff;font-weight:800;">▶ ' + esc(isFa ? 'پخش‌کننده یوتیوب (بدون نیاز به ورود) — ' + (ytInfo.track ? ytInfo.track.title : selectedAlbum.title) : 'YouTube Player (No Login Required) — ' + (ytInfo.track ? (ytInfo.track.titleEn || ytInfo.track.title) : selectedAlbum.titleEn)) + '</span>' +
+              '<div style="display:flex;align-items:center;gap:10px;">' +
+              '<a href="' + esc(ytInfo.watchUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#ff4e45;font-size:11px;font-weight:700;text-decoration:none;">' + (isFa ? 'باز کردن در یوتیوب ↗' : 'Open on YouTube ↗') + '</a>' +
+              '<button type="button" id="sg-close-youtube" class="btn" style="padding:4px 8px;font-size:11px;">' + (isFa ? 'بستن' : 'Close') + '</button>' +
+              '</div></div>' +
+              '<div class="cinema-iframe-wrap" style="max-height:340px;border:1px solid #222229;"><iframe title="YouTube Music Player" class="cinema-iframe" src="' + esc(ytInfo.embedUrl) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' +
+              '</div>'
+            : '') +
           (showSpotifyEmbed
             ? '<div style="border:1px solid #26262e;background:#0a0a0d;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">' +
               '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">' +
@@ -1363,17 +1481,20 @@
           '<div style="border:1px solid #26262e;background:#0d0d10;padding:18px;display:flex;flex-direction:column;gap:14px;">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
           '<div>' +
-          '<div style="font-size:15px;font-weight:800;color:#fff;">' + (isFa ? 'پخش مستقیم از سرور سایت (بدون نیاز به فیلترشکن)' : 'Direct Site Audio (No VPN Required)') + '</div>' +
+          '<div style="font-size:15px;font-weight:800;color:#fff;">' + (isFa ? 'پخش مستقیم از سایت و یوتیوب رسمی (بدون نیاز به ورود)' : 'Direct Site Audio & Official YouTube Releases (No Login Required)') + '</div>' +
           '<div style="font-size:12px;color:#999;margin-top:4px;">' +
           (isFa
-            ? 'تمامی ' + fmtDigits(playableTracks.length, true) + ' فایل صوتی و کاور آلبوم‌ها مستقیماً روی هاست همین وب‌سایت میزبانی می‌شوند.'
-            : 'All ' + playableTracks.length + ' audio files and covers stream directly from this host.') +
+            ? 'تمامی ' + fmtDigits(playableTracks.length, true) + ' قطعه با فایل مستقیم سایت و پلی‌لیست‌های رسمی یوتیوب در همین صفحه بدون نیاز به لاگین قابل پخش هستند.'
+            : 'All ' + playableTracks.length + ' tracks play directly via site audio and official YouTube release embeds right here without signing in.') +
           '</div></div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          (ytInfo.embedUrl
+            ? '<button type="button" id="sg-toggle-youtube" class="btn" style="border-color:rgba(255,0,0,0.6);">' + (showYoutubeEmbed ? (isFa ? 'بستن پلیر یوتیوب' : 'Hide YouTube Player') : (isFa ? 'نمایش پلیر یوتیوب' : 'Show YouTube Player')) + '</button>'
+            : '') +
           '<button type="button" id="sg-toggle-spotify" class="btn">' +
           (showSpotifyEmbed ? (isFa ? 'بستن پلیر اسپاتیفای' : 'Hide Spotify Player') : (isFa ? 'نمایش پلیر اسپاتیفای' : 'Load Spotify Player')) +
           '</button>' +
-          '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
+          '<a href="' + esc(links.youtubeReleases || 'https://www.youtube.com/@SobhanGanji/releases') + '" target="_blank" rel="noopener noreferrer" class="btn" style="background:#ff0000;border-color:#ff0000;color:#fff;">YouTube Releases ↗</a>' +
           '</div></div>' +
           '</div></div>';
 
@@ -1437,6 +1558,7 @@
         '<div><p class="eyebrow">' + (isFa ? 'شنیدنی · پخش‌کننده آثار موسیقایی و پادکست‌ها' : 'LISTEN · MUSIC & PODCASTS PLAYER') + '</p>' +
         '<h1 class="page-title">' + (isFa ? 'موسیقی، دکلمه‌ها و پادکست‌ها' : 'MUSIC, POETRY & PODCASTS') + '</h1></div>' +
         '<div class="action-row">' +
+        '<a href="' + esc(links.youtubeReleases || 'https://www.youtube.com/@SobhanGanji/releases') + '" target="_blank" rel="noopener noreferrer" class="btn" style="border-color:rgba(255,0,0,0.65);">▶ ' + (isFa ? 'آلبوم‌ها در یوتیوب ↗' : 'YouTube Releases ↗') + '</a>' +
         '<a href="' + esc(links.audiomackUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Audiomack ↗</a>' +
         '<a href="' + esc(links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
         '<a href="' + esc(links.appleMusic || '#') + '" target="_blank" rel="noopener noreferrer" class="btn">Apple Music ↗</a>' +
@@ -1569,6 +1691,48 @@
         });
       }
 
+      var closeYoutubeBtn = document.getElementById('sg-close-youtube');
+      if (closeYoutubeBtn) {
+        closeYoutubeBtn.addEventListener('click', function () {
+          showYoutubeEmbed = false;
+          ytAutoplay = false;
+          render();
+        });
+      }
+
+      var toggleYoutubeBtn = document.getElementById('sg-toggle-youtube');
+      if (toggleYoutubeBtn) {
+        toggleYoutubeBtn.addEventListener('click', function () {
+          if (!showYoutubeEmbed) {
+            showYoutubeEmbed = true;
+            ytAutoplay = false;
+          } else {
+            showYoutubeEmbed = false;
+            ytAutoplay = false;
+          }
+          render();
+        });
+      }
+
+      var playSelectedYtBtn = document.getElementById('sg-play-selected-youtube');
+      if (playSelectedYtBtn) {
+        playSelectedYtBtn.addEventListener('click', function () {
+          var ytCur = getActiveYoutubeInfo(selectedAlbum, activeTrack);
+          openYoutubeForTrack(ytCur.track || selectedAlbum.tracks[0], selectedAlbum, true);
+          render();
+          scrollStageIfNeeded(false);
+        });
+      }
+
+      var nowYoutubeBtn = document.getElementById('sg-now-youtube');
+      if (nowYoutubeBtn) {
+        nowYoutubeBtn.addEventListener('click', function () {
+          openYoutubeForTrack(activeTrack, activeAlbum, true);
+          render();
+          scrollStageIfNeeded(false);
+        });
+      }
+
       var playSelectedBtn = document.getElementById('sg-play-selected-album');
       if (playSelectedBtn) {
         playSelectedBtn.addEventListener('click', function () {
@@ -1578,9 +1742,11 @@
             render();
             return;
           }
+          ytAutoplay = false;
           var firstPlayable = selectedAlbum.tracks.find(function (t) { return Boolean(t.sampleAudioUrl); });
           if (firstPlayable) {
             activeTrackId = firstPlayable.id;
+            ytTrackId = firstPlayable.id;
             progressSec = 0;
             startCurrentTrackAudio();
             render();
@@ -1796,7 +1962,10 @@
           if (catalogFilter === 'podcasts') catalogFilter = 'all';
           var curPair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
           selectedAlbumId = aid;
+          ytAutoplay = false;
           if (targetAlb && targetAlb.tracks && targetAlb.tracks.length) {
+            var firstYt = targetAlb.tracks.find(function (t) { return Boolean(t.youtubeVideoId); }) || targetAlb.tracks[0];
+            ytTrackId = firstYt ? firstYt.id : null;
             var firstPlayable = targetAlb.tracks.find(function (t) { return Boolean(t.sampleAudioUrl); });
             if (firstPlayable) {
               if (curPair && curPair.album.id === aid && curPair.track.sampleAudioUrl) {
@@ -1809,6 +1978,9 @@
                 startCurrentTrackAudio();
                 spotifyEmbedSrc = toSpotifyEmbedUrl(firstPlayable.spotifyUrl || targetAlb.spotifyUrl);
               }
+            } else if (firstYt && (firstYt.youtubeVideoId || targetAlb.youtubePlaylistId)) {
+              activeTrackId = firstYt.id;
+              openYoutubeForTrack(firstYt, targetAlb, true);
             } else {
               activeTrackId = targetAlb.tracks[0].id;
               progressSec = 0;
@@ -1823,7 +1995,11 @@
 
       function activateTrackFromList(tid, allowToggleIfActive) {
         pausePodcastAudio();
+        ytAutoplay = false;
         var clickedPair = allTracks.find(function (p) { return p.track.id === tid; });
+        if (clickedPair && clickedPair.track.youtubeVideoId) {
+          ytTrackId = tid;
+        }
         if (clickedPair && clickedPair.track.sampleAudioUrl) {
           if (activeTrackId === tid && isPlaying) {
             if (allowToggleIfActive) pauseAudio();
@@ -1835,6 +2011,9 @@
             startCurrentTrackAudio();
             spotifyEmbedSrc = toSpotifyEmbedUrl(clickedPair.track.spotifyUrl || clickedPair.album.spotifyUrl);
           }
+        } else if (clickedPair && (clickedPair.track.youtubeVideoId || clickedPair.album.youtubePlaylistId)) {
+          activeTrackId = tid;
+          openYoutubeForTrack(clickedPair.track, clickedPair.album, true);
         } else if (clickedPair) {
           activeTrackId = tid;
           progressSec = 0;
@@ -1847,7 +2026,7 @@
 
       root.querySelectorAll('[data-track-row]').forEach(function (row) {
         row.addEventListener('click', function (e) {
-          if (e.target && e.target.closest && e.target.closest('a[data-external-link]')) return;
+          if (e.target && e.target.closest && e.target.closest('a[data-external-link],button[data-yt-track]')) return;
           activateTrackFromList(row.getAttribute('data-track-row'), false);
         });
         row.addEventListener('keydown', function (e) {
@@ -1862,6 +2041,19 @@
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
           activateTrackFromList(btn.getAttribute('data-play-track'), true);
+        });
+      });
+
+      root.querySelectorAll('[data-yt-track]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var tid = btn.getAttribute('data-yt-track');
+          var pair = allTracks.find(function (p) { return p.track.id === tid; });
+          if (pair) {
+            openYoutubeForTrack(pair.track, pair.album, true);
+            render();
+            scrollStageIfNeeded(false);
+          }
         });
       });
     }
