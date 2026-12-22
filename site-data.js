@@ -2978,7 +2978,7 @@ window.SG_DATA = {
       "id": "ganjoor",
       "title": "آوای گنجور",
       "titleEn": "Ganjoor · Sobhan Ganji Recitations",
-      "tagline": "۱۳۹ خوانش رسمی از ایرج میرزا، قاآنی، سوزنی سمرقندی، انوری و…",
+      "tagline": " خوانش اشعار ایرج میرزا، سوزنی، قاآنی، انوری و دیگر بزرگان ادبیات فارسی",
       "taglineEn": "139 Official Recitations of Classic Persian Poetry on Ganjoor",
       "description": "مجموعه کامل ۱۳۹ خوانش منتشرشده سبحان گنجی در پایگاه «آوای گنجور» از اشعار ایرج میرزا، قاآنی، سوزنی سمرقندی، انوری، فرخی سیستانی و کسایی؛ همراه با همگام‌سازی خودکار با API رسمی گنجور.",
       "descriptionEn": "Complete archive of Sobhan Ganji’s 139 published classical poetry recitations on Ava-ye Ganjoor (Iraj Mirza, Qaani, Suzani Samarqandi, Anvari, Farrokhi Sistani, and Kasayi), synced live with the official Ganjoor API.",
@@ -2986,7 +2986,7 @@ window.SG_DATA = {
       "channelUrl": "https://ava.ganjoor.net/",
       "channelLabel": "صفحه آوای گنجور",
       "channelLabelEn": "Ava-ye Ganjoor",
-      "coverUrl": "./assets/covers/podcast-ganjoor.svg",
+      "coverUrl": "./assets/covers/podcast-ganjoor.png",
       "sourceType": "podcast-rss",
       "episodes": [
         {
