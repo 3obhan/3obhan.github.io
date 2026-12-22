@@ -2986,7 +2986,7 @@ window.SG_DATA = {
       "channelUrl": "https://ava.ganjoor.net/",
       "channelLabel": "صفحه آوای گنجور",
       "channelLabelEn": "Ava-ye Ganjoor",
-      "coverUrl": "./assets/covers/podcast-ganjoor.png",
+      "coverUrl": "./assets/covers/podcast-ganjoor.jpg",
       "sourceType": "podcast-rss",
       "episodes": [
         {
