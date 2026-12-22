@@ -202,8 +202,8 @@
         '<div class="footer-bottom">' +
         '<span>' +
         (isFa
-          ? '© ۱۴۰۵ سبحان گنجی — نسخه گیت‌هاب'
-          : '© 2026 SOBHAN GANJI — GITHUB PAGES EDITION.') +
+          ? '© ۱۴۰۵ سبحان گنجی'
+          : '© 2026 SOBHAN GANJI') +
         '</span>' +
         '<a class="enamad-badge" referrerPolicy="origin" target="_blank" rel="noopener noreferrer" href="' +
         esc(linksData.enamadUrl || 'https://trustseal.enamad.ir/') + '" aria-label="eNamad">' +
@@ -1338,7 +1338,7 @@
             ? '<div style="font-size:11px;color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? 'شعر: ' + (activeTrack.poet || '') : 'Poem: ' + (activeTrack.poetEn || activeTrack.poet || '')) + '</div>'
             : '') +
           '<div class="font-mono-tabular" id="sg-shuffle-time" style="font-size:11px;color:#888;">' +
-          (activeTrack.sampleAudioUrl ? fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa) : (activeTrack.youtubeVideoId ? (isFa ? 'پخش کامل در یوتیوب (بدون ورود)' : 'Full stream via YouTube (No Login)') : (isFa ? 'پخش کامل در اسپاتیفای' : 'Full stream via Spotify'))) +
+          (activeTrack.sampleAudioUrl ? fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa) : (activeTrack.youtubeVideoId ? (isFa ? 'پخش کامل در یوتیوب' : 'Full stream via YouTube') : (isFa ? 'پخش کامل در اسپاتیفای' : 'Full stream via Spotify'))) +
           '</div>' +
           '</div></div>' +
           '<input type="range" id="sg-shuffle-scrub" class="scrubber" min="0" max="' + Math.max(1, durationSec) + '" value="' + (activeTrack.sampleAudioUrl ? progressSec : 0) + '" />' +
@@ -1453,14 +1453,14 @@
             ? '<button type="button" id="sg-play-selected-album" class="btn btn-red">' + (trackBelongsToSelected && isPlaying ? (isFa ? '⏸ توقف' : '⏸ Pause') : (isFa ? '▶ پخش آلبوم' : '▶ Play Release')) + '</button>'
             : '<button type="button" id="sg-play-selected-spotify" class="btn btn-red">' + (isFa ? '▶ پخش در اسپاتیفای' : '▶ Play via Spotify') + '</button>') +
           (hasYoutubeInSelected
-            ? '<button type="button" id="sg-play-selected-youtube" class="btn" style="background:#1c080a;border-color:rgba(255,0,0,0.7);color:#fff;">▶ ' + (isFa ? 'پخش کامل در یوتیوب (بدون ورود)' : 'Play Full on YouTube (No Login)') + '</button>'
+            ? '<button type="button" id="sg-play-selected-youtube" class="btn" style="background:#1c080a;border-color:rgba(255,0,0,0.7);color:#fff;">▶ ' + (isFa ? 'پخش کامل در یوتیوب' : 'Play Full on YouTube') + '</button>'
             : '') +
           '<a href="' + esc(selectedAlbum.spotifyUrl || links.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">Spotify ↗</a>' +
           '</div></div>' +
           (showYoutubeEmbed && ytInfo.embedUrl
             ? '<div style="border:1px solid #26262e;background:#08080b;padding:14px 16px;display:flex;flex-direction:column;gap:12px;">' +
               '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">' +
-              '<span style="color:#fff;font-weight:800;">▶ ' + esc(isFa ? 'پخش‌کننده یوتیوب (بدون نیاز به ورود) — ' + (ytInfo.track ? ytInfo.track.title : selectedAlbum.title) : 'YouTube Player (No Login Required) — ' + (ytInfo.track ? (ytInfo.track.titleEn || ytInfo.track.title) : selectedAlbum.titleEn)) + '</span>' +
+              '<span style="color:#fff;font-weight:800;">▶ ' + esc(isFa ? 'پخش‌کننده یوتیوب — ' + (ytInfo.track ? ytInfo.track.title : selectedAlbum.title) : 'YouTube Player — ' + (ytInfo.track ? (ytInfo.track.titleEn || ytInfo.track.title) : selectedAlbum.titleEn)) + '</span>' +
               '<div style="display:flex;align-items:center;gap:10px;">' +
               '<a href="' + esc(ytInfo.watchUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#ff4e45;font-size:11px;font-weight:700;text-decoration:none;">' + (isFa ? 'باز کردن در یوتیوب ↗' : 'Open on YouTube ↗') + '</a>' +
               '<button type="button" id="sg-close-youtube" class="btn" style="padding:4px 8px;font-size:11px;">' + (isFa ? 'بستن' : 'Close') + '</button>' +
@@ -1481,7 +1481,7 @@
           '<div style="border:1px solid #26262e;background:#0d0d10;padding:18px;display:flex;flex-direction:column;gap:14px;">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
           '<div>' +
-          '<div style="font-size:15px;font-weight:800;color:#fff;">' + (isFa ? 'پخش مستقیم از سایت و یوتیوب رسمی (بدون نیاز به ورود)' : 'Direct Site Audio & Official YouTube Releases (No Login Required)') + '</div>' +
+          '<div style="font-size:15px;font-weight:800;color:#fff;">' + (isFa ? 'پخش مستقیم از سایت و یوتیوب رسمی' : 'Direct Site Audio & Official YouTube Releases') + '</div>' +
           '<div style="font-size:12px;color:#999;margin-top:4px;">' +
           (isFa
             ? 'تمامی ' + fmtDigits(playableTracks.length, true) + ' قطعه با فایل مستقیم سایت و پلی‌لیست‌های رسمی یوتیوب در همین صفحه بدون نیاز به لاگین قابل پخش هستند.'
