@@ -1249,7 +1249,7 @@
       }
       if (ipodMode === 'settings') {
         return [
-          { id: 'set-shuffle', label: isFa ? ('Shuffle: ' + (shuffleMode ? 'روشن' : 'خاموش')) : ('Shuffle: ' + (shuffleMode ? 'On' : 'Off')), chev: false, act: 'set-shuffle' },
+          { id: 'set-shuffle', label: isFa ? ('پخش تصادفی: ' + (shuffleMode ? 'روشن' : 'خاموش')) : ('Shuffle: ' + (shuffleMode ? 'On' : 'Off')), chev: false, act: 'set-shuffle' },
           { id: 'set-about', label: isFa ? 'درباره' : 'About', chev: true, act: 'about' }
         ];
       }
@@ -1839,12 +1839,12 @@
             (ipodCover
               ? '<img src="' + esc(assetUrl(ipodCover)) + '" alt="" referrerpolicy="no-referrer" class="ipod-classic-art" />'
               : '<div class="ipod-classic-art-fallback">SG</div>') +
-            '<b class="ipod-classic-now-title">' + esc(isFa ? activeTrack.title : (activeTrack.titleEn || activeTrack.title)) + '</b>' +
-            '<span class="ipod-classic-now-album">' + esc(isFa ? activeAlbum.title : (activeAlbum.titleEn || activeAlbum.title)) + '</span>' +
+            '<b class="ipod-classic-now-title" dir="auto">' + esc(isFa ? activeTrack.title : (activeTrack.titleEn || activeTrack.title)) + '</b>' +
+            '<span class="ipod-classic-now-album" dir="auto">' + esc(isFa ? activeAlbum.title : (activeAlbum.titleEn || activeAlbum.title)) + '</span>' +
             '<div class="ipod-classic-progress" id="sg-ipod-progress" role="slider" aria-label="Playback progress" aria-valuenow="' + Math.round(ipodPct) + '" aria-valuemin="0" aria-valuemax="100" tabindex="0">' +
             '<i class="ipod-classic-progress-fill" id="sg-ipod-bar-fill" style="width:' + ipodPct.toFixed(1) + '%;"></i>' +
             '</div>' +
-            '<div class="ipod-classic-time font-mono-tabular" id="sg-ipod-time">' + esc(ipodTimeTxt) + '</div>' +
+            '<div class="ipod-classic-time font-mono-tabular" id="sg-ipod-time" dir="ltr">' + esc(ipodTimeTxt) + '</div>' +
             '</div>';
         } else {
           ipodScreenBodyHtml =
@@ -1853,7 +1853,7 @@
               var idx = pageStart + j;
               return (
                 '<button type="button" class="ipod-classic-row' + (idx === ipodSel ? ' is-sel' : '') + '" data-ipod-idx="' + idx + '">' +
-                '<span class="ipod-classic-row-label">' + esc(it.label) + '</span>' +
+                '<span class="ipod-classic-row-label" dir="auto">' + esc(it.label) + '</span>' +
                 '<span class="ipod-classic-row-chev" aria-hidden="true">' + (it.chev ? (isFa ? '‹' : '›') : '') + '</span>' +
                 '</button>'
               );
@@ -1866,7 +1866,7 @@
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#999;">' +
           '<button type="button" id="sg-ipod-mute-btn" class="btn" style="padding:3px 7px;font-size:11px;border-color:transparent;background:transparent;color:' + (effVol === 0 ? '#e7010e' : '#bbb') + ';">' +
           (effVol === 0 ? '✕ ' : '♪ ') + '<span class="font-mono-tabular">' + fmtPct(effVol * 100, isFa) + '</span></button>' +
-          '<span class="font-mono-tabular" id="sg-shuffle-time" style="color:#888;">' + esc(activeTrack.sampleAudioUrl ? (fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa)) : ipodTimeTxt) + '</span>' +
+          '<span class="font-mono-tabular" id="sg-shuffle-time" dir="ltr" style="color:#888;unicode-bidi:isolate;">' + esc(activeTrack.sampleAudioUrl ? (fmtDigits(fmtTime(progressSec), isFa) + ' / ' + fmtDigits(fmtTime(durationSec), isFa)) : ipodTimeTxt) + '</span>' +
           '</div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid #222229;padding-top:10px;">' +
           '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
@@ -1905,7 +1905,7 @@
           '<div class="ipod-classic-screen">' +
           '<div class="ipod-classic-bar">' +
           '<span class="ipod-classic-status" aria-hidden="true">' + ipodStatusGlyph + '</span>' +
-          '<span dir="' + (isFa && ipodMode !== 'menu' ? 'rtl' : 'ltr') + '">' + esc(displayTitle) + '</span>' +
+          '<span dir="auto">' + esc(displayTitle) + '</span>' +
           '<span class="ipod-classic-bat" aria-hidden="true">▰▰▰▱</span>' +
           '</div>' +
           ipodScreenBodyHtml +
@@ -1933,15 +1933,15 @@
             var poetLine = isFa ? (tr.poet || 'سبحان گنجی') : (tr.poetEn || tr.poet || 'Sobhan Ganji');
             return (
               '<div class="track-row' + (isCur ? ' is-active' : '') + '" data-track-row="' + esc(tr.id) + '" role="button" tabindex="0">' +
-              '<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">' +
+              '<div style="display:flex;align-items:center;gap:12px;min-width:180px;flex:1;">' +
               '<button type="button" class="btn ' + (isCur && isPlaying ? 'btn-red' : '') + '" data-play-track="' + esc(tr.id) + '" style="' + (hasAudio ? '' : 'opacity:0.45;') + '">' +
               (isCur && isPlaying ? '⏸' : '▶') +
               '</button>' +
-              '<div style="min-width:0;">' +
-              '<div style="font-size:13px;font-weight:800;color:#fff;">' +
+              '<div style="min-width:0;flex:1;">' +
+              '<div style="font-size:13px;font-weight:800;color:#fff;line-height:1.5;">' +
               '<span class="font-mono-tabular" style="color:#777;font-weight:400;margin-inline-end:6px;">' + fmtDigits(String(i + 1).padStart(2, '0'), isFa) + '</span>' +
-              esc(isFa ? tr.title : tr.titleEn || tr.title) + '</div>' +
-              '<div style="font-size:11px;color:#999;">' + esc(isFa ? 'شعر: ' + poetLine : 'Poem: ' + poetLine) +
+              '<bdi>' + esc(isFa ? tr.title : tr.titleEn || tr.title) + '</bdi></div>' +
+              '<div style="font-size:11px;color:#999;line-height:1.5;">' + esc(isFa ? 'شعر: ' + poetLine : 'Poem: ' + poetLine) +
               (hasAudio ? '' : (tr.youtubeVideoId ? ' <span class="font-mono-tabular" style="color:#888;">· YouTube</span>' : ' <span class="font-mono-tabular" style="color:#666;">· ' + (isFa ? 'اسپاتیفای' : 'Spotify') + '</span>')) +
               '</div>' +
               '</div></div>' +
@@ -1952,7 +1952,7 @@
               (tr.spotifyUrl
                 ? '<a href="' + esc(tr.spotifyUrl) + '" target="_blank" rel="noopener noreferrer" data-external-link="1" class="btn btn-spotify" style="padding:4px 8px;font-size:10px;">Spotify ↗</a>'
                 : '') +
-              '<span class="font-mono-tabular" style="font-size:12px;color:#888;">' + esc(fmtDigits(tr.duration || '3:20', isFa)) + '</span>' +
+              '<span class="font-mono-tabular" dir="ltr" style="font-size:12px;color:#888;unicode-bidi:isolate;">' + esc(fmtDigits(tr.duration || '3:20', isFa)) + '</span>' +
               shareButtonHtml({
                 url: buildShareUrl('listen/music/', { album: selectedAlbum.id, track: tr.id }),
                 title: (isFa ? selectedAlbum.title : selectedAlbum.titleEn || selectedAlbum.title) + ' — ' + (isFa ? tr.title : tr.titleEn || tr.title),
@@ -1973,9 +1973,9 @@
           : '';
 
         var rightWorkspaceHtml =
-          '<div style="display:flex;flex-direction:column;gap:20px;">' +
+          '<div style="display:flex;flex-direction:column;gap:20px;min-width:0;">' +
           '<div style="background:#111114;border:1px solid #26262e;padding:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">' +
-          '<div style="display:flex;align-items:flex-start;gap:14px;min-width:0;flex:1;">' +
+          '<div style="display:flex;align-items:flex-start;gap:14px;min-width:180px;flex:1;">' +
           (selectedAlbum.artworkUrl
             ? '<img src="' + esc(assetUrl(selectedAlbum.artworkUrl)) + '" alt="" style="width:72px;height:72px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />'
             : '') +
@@ -2209,7 +2209,7 @@
           var idx = pageStart + j;
           return (
             '<button type="button" class="ipod-classic-row' + (idx === ipodSel ? ' is-sel' : '') + '" data-ipod-idx="' + idx + '">' +
-            '<span class="ipod-classic-row-label">' + esc(it.label) + '</span>' +
+            '<span class="ipod-classic-row-label" dir="auto">' + esc(it.label) + '</span>' +
             '<span class="ipod-classic-row-chev" aria-hidden="true">' + (it.chev ? (isFaNow ? '‹' : '›') : '') + '</span>' +
             '</button>'
           );
