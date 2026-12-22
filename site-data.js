@@ -2976,7 +2976,7 @@ window.SG_DATA = {
     },
     {
       "id": "ganjoor",
-      "title": "آوای گنجور (خوانش‌های سبحان گنجی)",
+      "title": "آوای گنجور",
       "titleEn": "Ganjoor · Sobhan Ganji Recitations",
       "tagline": "خوانش‌های رسمی اشعار کلاسیک فارسی با همگام‌سازی خودکار از گنجور",
       "taglineEn": "Official Recitations of Classic Persian Poetry · Auto-Synced from Ganjoor",
@@ -2986,7 +2986,7 @@ window.SG_DATA = {
       "channelUrl": "https://ava.ganjoor.net/",
       "channelLabel": "صفحه آوای گنجور",
       "channelLabelEn": "Ava-ye Ganjoor",
-      "coverUrl": "./assets/covers/podcast-ganjoor.svg",
+      "coverUrl": "./assets/covers/podcast-ganjoor.jpg",
       "sourceType": "podcast-rss",
       "episodes": [
         {
