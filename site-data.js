@@ -10,8 +10,8 @@ window.SG_DATA = {
       "کارگردان"
     ],
     "summary": "سبحان گنجی (متولد ۱۷ اسفند ۱۳۶۴ در تهران) شاعر، نویسنده و آهنگساز ایرانی‌ است که طراحی دو سامانهٔ «منطک» (ابزار سنجش منطق متن فارسی و انگلیسی) و «آقای دادگر» (قاضی هوشمند تعیین کنندهٔ میزان حق در هر اختلاف نظری) و ساخت چند فیلم‌ کوتاه تجربی مثل «چراغ ایرانی چماق نارنجی»، «لنگر»، «ضلع کوچک مثلث»، «کشف استعداد یک بازنده برای مردن» را در کارنامه دارد. آلبوم‌های موسیقی «جوش شیرین»، «وقتی خوابی»، «دور دوری»، «ژاکت آبیت»، «منمنه» و «مونه کشت» عنوان تعدادی از آثار شنیداری اوست که در آنها علاوه بر شعر و ترانه‌های خود، اشعاری از انوری، ایرج میرزا، هادی خرسندی، فخرالدین مزارعی و فرج‌الله کمالی را نیز اجرا کرده. «قوای جنسی پانصد گراز را دارم» (پنجاه دوتابیتی - ۱۳۸۳) «کاندوم: طرح یانگوم، طعم خرما» (مجموعه شعر - ۱۳۸۵) «هیچ کس تنها نیست» (داستان بلند - ۱۳۸۸) «آ فاحشه‌ست؛ شما چطور؟» (رمان - ١۴٠۵) «لای پای پاندا» (گزیده شعرها - ۱۴۰۱) از جمله مکتوبات گنجی در زمینهٔ ادبی و کتاب «جادوی جعبه‌ای» (جستارهای به هم پیوسته در نقد و بررسی درام‌های دنباله‌دار- ۱۳۹۳) از تالیفات غیرداستانی‌ اوست.",
-    "summaryEn": "SOBHAN GANJI (BORN MARCH 8, 1986 IN TEHRAN) IS AN IRANIAN POET, WRITER, AND COMPOSER WHOSE SHORT FILM CREDITS INCLUDE IRANIAN LIGHT, ORANGE STICK (2009), DISCOVERING A LOSER’S TALENT FOR DYING (2011), AND THE SMALL SIDE OF THE TRIANGLE (2012). HIS POETRY COLLECTION BOOKS IN ENGLISH ARE THE THINNEST CONDOM (2022) AND PLASTIC PANTHER (2023); HIS MUSIC ALBUMS INCLUDE THE PAST, LETS MAKE A BABY BABY AND THE NASTY POLICY. ALSO HE CREATE TWO ONLINE TOOLS FOR MAKING THE WORLD MORE LOGICAL: MR JUDGE AND MANTEC",
-    "quote": "«این وب‌سایت آرشیو کامل آثار شنیدنی، دیدنی، خواندنی و ابزارهای کردنی سبحان گنجی است»",
+    "summaryEn": "SOBHAN GANJI (BORN MARCH 8, 1986 IN TEHRAN) IS AN IRANIAN POET, WRITER, AND COMPOSER WHOSE SHORT FILM CREDITS INCLUDE IRANIAN LAMP, ORANGE BATON (2009), DISCOVERING A LOSER’S TALENT FOR DYING (2011), AND THE SMALL SIDE OF THE TRIANGLE (2012). HIS BOOKS SPAN POETRY COLLECTIONS (I POSSESS THE VIRILITY OF 500 BOARS, 2005; SIN WITH ME, 2007; BETWEEN THE PANDA’S LEGS, 2023), FICTION (FACEBOOK NOVEL, 2010; NO ONE IS ALONE, 2011; THAT LONG ONE, 2012), AND ESSAYS (WATAVASOW, 2014), ALONGSIDE STUDIO ALBUMS SUCH AS YOUR BLUE JACKET (2022) AND DORE DOORI (2025).",
+    "quote": "«این وب‌سایت آرشیو کامل آثار شنیدنی، دیدنی، خواندنی و ابزارهای کردنی سبحان گنجی است.»",
     "links": {
       "appleMusic": "https://music.apple.com/us/artist/sobhan-ganji/1611798955",
       "audiomackUrl": "https://audiomack.com/sobhanganji",
@@ -2427,7 +2427,7 @@ window.SG_DATA = {
         {
           "id": "sedastan-040",
           "title": "چند غزل از سبحان گنجی",
-          "description": "برای من که سرم کارگاه مس‌کوبی‌ستصدای تو سند سردخانه‌ای چوبی‌ستولی فقیه تن تازه‌ات نمی‌داندسپور پیر تنم عضو حزب خون‌روبی‌ستچه هیچ تو چه همه‌ چیز هر که غیر از توبدی تمامِ به جز تو، تمام تو خوبی‌ستصلابت کف کفشت ضمانت صلح استو شال‌گردنت آویز حکم مکتوبی‌ستکه قانعم کرده جز تو هیچ چیز جهاننمی‌تواند ثابت کند چه آشوبی‌ستکجای شب‌کده‌ی ما هواش مطلوب استکه روزنامه نوشته هوای مطلوبی‌ست؟دلم گرفته نپرس از کجا نپرس از کیدلم گرفته. همین×××ناف لبت را کنده‌اند از بیخ با نهتاریخ همراه است با این ماجرا؛ نه؟می‌بینمت، می‌خواهمت، می‌بوسمت، میپرسم که آیا دوست داری باز... یا... نه؟با هم دوباره...؟ -نه! چرا؟ انگار... شایدشاید... شبیهِ... مثلِ... اصلا... خب... چرا نه؟حتی خدا را می‌شود راضی به من کردحتی خدا را می‌شود اما تو را نهباید نوارِ قلب من را دیده باشیباید نوارِ قلب من را دید تا... نهبا قلب من بازی بکن ای خوب... این قلبخیلی لری‌اش می‌شود مال شمانهدهلیز در دهلیز می‌خواهم لبت رارگ تا رگش را... قرمزی‌اش را... بیا نهرا بین دست و سینه‌ات تقسیم کن؛ منمن دوستت دارم. تو دشمن باش با نه×××ببر ببر ببرم. تا خودت ببر. مرسیفرو کن‌ام به خودت کلّه تا کمر. مرسیو قلّه‌های تنت را به فتح راضی کنو راضی‌ام کن از این فتح پر خطر. مرسیاز این که بی تو به جایی نمی‌رسم ممنوناز این که با تو به تو می‌کنم سفر مرسیتمام کودکی‌ات را شروع کن با مندوباره بچّه شو و بی هوا بپر. مرسیشبیه‌تر به خودم می‌شوم تو که باشیمرا شبیه خودت کن. شبیه‌تر. مرسینخواب این همه حیف است چشم وحشی توکه رام پلک تو باشد مژه‌دمر! مرسیو وقت آینه‌ات را تلف نکن لطفاتلف نکن یعنی که نده هدر. مرسی×××چشم تو شاهکار اساطیر رومی است؟یا کار دست آینه‌سازان بومی است؟امکان ندارد این که فقط یک خدا تو را...تعداد خالقان تن تو نجومی استچون عقل شرح محشری‌ات را نمی‌دهدهر عاقلی که عاشق تو شد هیومی استهر شب تن برهنه‌ات از قبل بهتر استجنس تن برهنه‌ات انگار مومی استانگشت‌های ما که حریفت نمی‌شوندبازیِّ تیم دست ظریفت هجومی استاین روزها همه به تو وصل‌اند؛ تو چطور؟ابریشمی‌ست شمع لبت یا...[هی غر نزن که لیلی و شیرین نمی‌شومعشق است؛ عشق؛ من چه کنم خب؟ عمومی است]×××با لطف به پای ثابت غم، خرمابگذار کنار میم ِماتم خرمااین‌طور نخواه هر چه را با هر چهاین‌طور نشو که هم خدا هم خرماسوغاتی چشم تو: عسل. قم: سوهانزنجان: چاقو. نجف: کفن. بم: خرماآبانِ لبت جعبه‌ی پُر خرمالومردادِ لبم کارتنِ کم‌ خرماتصویرِ درختِ لُخت، دستی عریانسردرگمیِ حضرت مریم، خرمابر خاتم انبیا محمّد صلواتبر محور چسبناک عالم... -خرما!؟مرسی. من از این میوه بدم می‌آیدمیوه نه... همین... چیز... بگو... خَـ..م؟! خرمامرحوم همیشه پایه‌ی شادی بودهرچند به پای ثابت غم، خرما…×××بغل گرفته زمین را گلوله، سگ، یانگوماحاطه کرده زمان را اصولِ سگ-یانگومتبر نزن که بیفتد ستاره‌ام بدبخت!تشر نزن که بخندم به دولِ سگ یانگوم!هزار متری قانون به عرض سگ باروتهزار ضلعی انسان به طول سگ یانگوم[- می‌شه منو ببرین کافی‌شاپ خان‌دایی؟- به شرط عمه‌کوچیکه‌ت قبوله] سگ، یانگوم:یکی به قدرتِ شمشیرِ بچه‌یانگوم، سگیکی به قدمتِ زنجیرِ توله‌سگ، یانگومموجهید به جرمِ قبول زن به زناموظفید به حکم قبول سگ... یانگوم!؟چرا؟ همه‌ش دو سه ساعت نشد که ول کردمتو را و چسبیدی به چوچول سگ؟! یانگوم،گلوله، سگ، اینترنت، موبایل، ناخن‌گیرو غیره×××",
+          "description": "‫برای من که سرم کارگاه مس‌کوبی‌ست‬‫صدای تو سند سردخانه‌ای چوبی‌ست‬‫ولی فقیه تن تازه‌ات نمی‌داند‬‫سپور پیر تنم عضو حزب خون‌روبی‌ست‬‫چه هیچ تو چه همه‌ چیز هر که غیر از تو‬‫بدی تمامِ به جز تو، تمام تو خوبی‌ست‬‫صلابت کف کفشت ضمانت صلح است‬‫و شال‌گردنت آویز حکم مکتوبی‌ست‬‫که قانعم کرده جز تو هیچ چیز جهان‬‫نمی‌تواند ثابت کند چه آشوبی‌ست‬‫کجای شب‌کده‌ی ما هواش مطلوب است‬‫که روزنامه نوشته هوای مطلوبی‌ست؟‬‫دلم گرفته نپرس از کجا نپرس از کی‬‫دلم گرفته. همین‬‫×××‬‫ناف لبت را کنده‌اند از بیخ با نه‬‫تاریخ همراه است با این ماجرا؛ نه؟‬‫می‌بینمت، می‌خواهمت، می‌بوسمت، می‬‫پرسم که آیا دوست داری باز... یا... نه؟‬‫با هم دوباره...؟ -نه! چرا؟ انگار... شاید‬‫شاید... شبیهِ... مثلِ... اصلا... خب... چرا نه؟‬‫حتی خدا را می‌شود راضی به من کرد‬‫حتی خدا را می‌شود اما تو را نه‬‫باید نوارِ قلب من را دیده باشی‬‫باید نوارِ قلب من را دید تا... نه‬‫با قلب من بازی بکن ای خوب... این قلب‬‫خیلی لری‌اش می‌شود مال شمانه‬‫دهلیز در دهلیز می‌خواهم لبت را‬‫رگ تا رگش را... قرمزی‌اش را... بیا نه‬‫را بین دست و سینه‌ات تقسیم کن؛ من‬‫من دوستت دارم. تو دشمن باش با نه‬‫×××‬‫ببر ببر ببرم. تا خودت ببر. مرسی‬‫فرو کن‌ام به خودت کلّه تا کمر. مرسی‬‫و قلّه‌های تنت را به فتح راضی کن‬‫و راضی‌ام کن از این فتح پر خطر. مرسی‬‫از این که بی تو به جایی نمی‌رسم ممنون‬‫از این که با تو به تو می‌کنم سفر مرسی‬‫تمام کودکی‌ات را شروع کن با من‬‫دوباره بچّه شو و بی هوا بپر. مرسی‬‫شبیه‌تر به خودم می‌شوم تو که باشی‬‫مرا شبیه خودت کن. شبیه‌تر. مرسی‬‫نخواب این همه حیف است چشم وحشی تو‬‫که رام پلک تو باشد مژه‌دمر! مرسی‬‫و وقت آینه‌ات را تلف نکن لطفا‬‫تلف نکن یعنی که نده هدر. مرسی‬‫×××‬‫چشم تو شاهکار اساطیر رومی است؟‬‫یا کار دست آینه‌سازان بومی است؟‬‫امکان ندارد این که فقط یک خدا تو را...‬‫تعداد خالقان تن تو نجومی است‬‫چون عقل شرح محشری‌ات را نمی‌دهد‬‫هر عاقلی که عاشق تو شد هیومی است‬‫هر شب تن برهنه‌ات از قبل بهتر است‬‫جنس تن برهنه‌ات انگار مومی است‬‫انگشت‌های ما که حریفت نمی‌شوند‬‫بازیِّ تیم دست ظریفت هجومی است‬‫این روزها همه به تو وصل‌اند؛ تو چطور؟‬‫ابریشمی‌ست شمع لبت یا...‬‫[هی غر نزن که لیلی و شیرین نمی‌شوم‬‫عشق است؛ عشق؛ من چه کنم خب؟ عمومی است]‬‫×××‬‫با لطف به پای ثابت غم، خرما‬‫بگذار کنار میم ِماتم خرما‬‫این‌طور نخواه هر چه را با هر چه‬‫این‌طور نشو که هم خدا هم خرما‬‫سوغاتی چشم تو: عسل. قم: سوهان‬‫زنجان: چاقو. نجف: کفن. بم: خرما‬‫آبانِ لبت جعبه‌ی پُر خرمالو‬‫مردادِ لبم کارتنِ کم‌ خرما‬‫تصویرِ درختِ لُخت، دستی عریان‬‫سردرگمیِ حضرت مریم، خرما‬‫بر خاتم انبیا محمّد صلوات‬‫بر محور چسبناک عالم... -خرما!؟‬‫مرسی. من از این میوه بدم می‌آید‬‫میوه نه... همین... چیز... بگو... خَـ..م؟! خرما‬‫مرحوم همیشه پایه‌ی شادی بود‬‫هرچند به پای ثابت غم، خرما…‬‫×××‬‫بغل گرفته زمین را گلوله، سگ، یانگوم‬‫احاطه کرده زمان را اصولِ سگ-یانگوم‬‫تبر نزن که بیفتد ستاره‌ام بدبخت!‬‫تشر نزن که بخندم به دولِ سگ یانگوم!‬‫هزار متری قانون به عرض سگ باروت‬‫هزار ضلعی انسان به طول سگ یانگوم‬‫[- می‌شه منو ببرین کافی‌شاپ خان‌دایی؟‬‫- به شرط عمه‌کوچیکه‌ت قبوله] سگ، یانگوم:‬‫یکی به قدرتِ شمشیرِ بچه‌یانگوم، سگ‬‫یکی به قدمتِ زنجیرِ توله‌سگ، یانگوم‬‫موجهید به جرمِ قبول زن به زنا‬‫موظفید به حکم قبول سگ... یانگوم!؟‬‫چرا؟ همه‌ش دو سه ساعت نشد که ول کردم‬‫تو را و چسبیدی به چوچول سگ؟! یانگوم،‬‫گلوله، سگ، اینترنت، موبایل، ناخن‌گیر‬‫و غیره‬‫×××‬",
           "pubDate": "2023-03-13",
           "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e20b6gv",
           "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/0a917f5e-e479-49fc-a665-13714aadc768/media.mp3",
@@ -2445,7 +2445,7 @@ window.SG_DATA = {
         {
           "id": "sedastan-038",
           "title": "مقدمه‌ای بر دوتابیتی",
-          "description": "‎من راه اگر به حق نبرم جلق می‌زنمصابون خوب اگر نخرم جلق می‌زنمبا دست‌های کم‌هنرم کار می‌کنمبا دست‌های پرهنرم جلق می‌زنم×‎شبیه رخش اگر دیر می‌رسم گاهی‎مرا ببخش اگر دیر می‌رسم گاهی‎ملاک زندگی‌ام پیک برتر است بگو‎به بخش پخش اگر دیر می‌رسم گاهی×‎هر وقت که پشت میز شطرنجی پارک‎سرباز نگاه تو اسیرم شده است،‎لب‌های من و دست تو و گردن تو‎لب‌های تو و گفتن دیرم شده است×‎هوا هوای لواط است زودتر برگرد‎چقدر صبر کنم تا ببینمت نامرد؟‎کلکسیون زده‌ام با قصیده‌های فراق‎که بیت بیت مرا دولتت مصادره کرد×‎اِنَّ‌الحُسَین... ورد زبان شد نیامدی‎حتی یزید نافله‌خوان شد نیامدی‎دیگر برای آمدنت چند تا دروغ؟‎صحرای کربلا اُبُدان شد نیامدی×‎دل هر چه کهنه باز به دل ختم می‌شود‎گیسوی گیر کرده به تل ختم می‌شود‎ما هر دو کشته مرده‌ی سکسیم پس چرا‎هر بار حرف‌مان به هگل ختم می‌شود×‎برای اینکه بدانی چقدر غمگینم‎نگاه کن که چه مدت تو را نمی‌بینم‎(تمام شاعری‌ام بیت قبل بود ای دوست‎ببین چطور به آن بیت خوب می‌رینم!)×‎ردّ گه مانده روی ایرانم‎کیر خر رفته توی ایرانم‎دیگر ایران‌تان* به تخمم نیست‎*این هووی ببوی ایرانم×‎دوباره عشق دوباره کمی حقیر شدن‎دوباره ساعت سه باز ترس دیر شدن‎دوباره حدس دوباره گمان دوباره خیال‎دوباره آخر سر عاشقانه کیر شدن×‎سنگ سیاه کعبه‌ی من سنگ فندک است‎اصلا سرود ملی‌ام آهنگ فندک است‎فندک که هست زندگی‌ام رنگ زندگی‌ست‎بنزین که هست خودکشی‌ام لنگ فندک است×‎چه وقت‌ها که هدر کرده‌ام به نام زمان‎چه روزها که رساندم به شب به کام زمان‎و اشتیاق من انگار بیشتر شده است‎برای دیدنت از دیدن امام زمان×‎مسیر کنده‌ی بیل‌ام؛ زمخت و زبر و یغور‎حصیر بر تن فیل‌ام؛ زمخت و زبر و یغور ‎به شخصه عاشق هم‌جنس‌خواه‌های زن‌ام‎ولی کلفت‌سبیل‌ام؛ زمخت و زبر و یغور×‎از این ایران آش و لاش سیرم‎از این دنیای بی پاداش سیرم‎زبان فارسی را موش خورده‎من از اما اگر ای کاش سیرم×‎برای تنهایی‌ها نماز را دارم‎برای مزّه‌ی دیزی پیاز را دارم‎برای اینکه برای کسی پدر بشوم‎قوای جنسی پانصد گراز را دارم×‎اگر که زلزله آمد به بم به تخم چپم‎اگر نشد خبری باز هم به تخم چپم‎نه اینکه فرقی باشد میان چپ با راست‎اسیر وزن شدم لاجرم به تخم چپم×‎از مزّه و رنگ سس بدم می‌آید‎از بردن اسمِ کس بدم می‌آید‎کس کس کس کس کس کس کس کس کس کس‎درضمن از آندلس بدم می‌آید×‎موزونی‌ات زبانزد دکتر مظاهری‌ست‎شوریدگی‌ت اسوه‌ی شهرام ناظری‌ست‎شب‌ها به خانه‌تان که می‌آییم نیستی‎این کارهات سوژه‌ی عباس قادری‌ست×‎ذغال و سیخ و سس و باد هست؛ بال کم است‎شمال بی تو به اندازه‌ی شمال کم است‎تو مثلِ... مثلِ... تو مثلِ... چقدر خوبی تو ‎تو را شبیه چه چیزی کنم؟ مثال کم است×‎دوباره قیچیِ مرگ ارّه شد رفیق بیا‎دوباره گرگ شرف برّه شد رفیق بیا‎نه اینکه قافیه تنگ است؛ راست می‌گویم‎دلم برای تو یک ذرّه شد رفیق بیا×‎صبور می‌شوم از شوق این که می‌آیی‎جسور می‌شوم از شوق این که می‌آیی‎بیا ببین که چه برقی زده‌ست منطقه‌تان‎سپور می‌شوم از شوق این که می‌آیی×‎چهار ماه که با اضطراب خوابم برد‎سه ماه هم که به لطف شراب خوابم برد‎دو ماه هم که به عشق تو زندگی کردم‎و با مساعدت قرص خواب خوابم برد×‎مریخ میخِ تیر و زمین محو ماه بود‎حال خدای عزّ و جل افتضاح بود‎زل زد به جبرئیل... و با احترام گفت‎حق با تو بود... خلقت‌شان اشتباه بود×‎شناسنامه‌ی من برگ ازدواج ندارد‎درخت کاج به پروانه احتیاج ندارد‎(غزل نمی‌کنم این بیت خوب را که بدانی‎اگر بمیرم عجز غزل علاج ندارد)×",
+          "description": "‎‫من راه اگر به حق نبرم جلق می‌زنم‬‫صابون خوب اگر نخرم جلق می‌زنم‬‫با دست‌های کم‌هنرم کار می‌کنم‬‫با دست‌های پرهنرم جلق می‌زنم×‬‎‫شبیه رخش اگر دیر می‌رسم گاهی‬‎‫مرا ببخش اگر دیر می‌رسم گاهی‬‎‫ملاک زندگی‌ام پیک برتر است بگو‬‎‫به بخش پخش اگر دیر می‌رسم گاهی×‬‎‫هر وقت که پشت میز شطرنجی پارک‬‎‫سرباز نگاه تو اسیرم شده است،‬‎‫لب‌های من و دست تو و گردن تو‬‎‫لب‌های تو و گفتن دیرم شده است×‬‎‫هوا هوای لواط است زودتر برگرد‬‎‫چقدر صبر کنم تا ببینمت نامرد؟‬‎‫کلکسیون زده‌ام با قصیده‌های فراق‬‎‫که بیت بیت مرا دولتت مصادره کرد×‬‎‫اِنَّ‌الحُسَین... ورد زبان شد نیامدی‬‎‫حتی یزید نافله‌خوان شد نیامدی‬‎‫دیگر برای آمدنت چند تا دروغ؟‬‎‫صحرای کربلا اُبُدان شد نیامدی×‬‎‫دل هر چه کهنه باز به دل ختم می‌شود‬‎‫گیسوی گیر کرده به تل ختم می‌شود‬‎‫ما هر دو کشته مرده‌ی سکسیم پس چرا‬‎‫هر بار حرف‌مان به هگل ختم می‌شود×‬‎‫برای اینکه بدانی چقدر غمگینم‬‎‫نگاه کن که چه مدت تو را نمی‌بینم‬‎‫(تمام شاعری‌ام بیت قبل بود ای دوست‬‎‫ببین چطور به آن بیت خوب می‌رینم!)×‬‎‫ردّ گه مانده روی ایرانم‬‎‫کیر خر رفته توی ایرانم‬‎‫دیگر ایران‌تان* به تخمم نیست‬‎‫*این هووی ببوی ایرانم×‬‎‫دوباره عشق دوباره کمی حقیر شدن‬‎‫دوباره ساعت سه باز ترس دیر شدن‬‎‫دوباره حدس دوباره گمان دوباره خیال‬‎‫دوباره آخر سر عاشقانه کیر شدن×‬‎‫سنگ سیاه کعبه‌ی من سنگ فندک است‬‎‫اصلا سرود ملی‌ام آهنگ فندک است‬‎‫فندک که هست زندگی‌ام رنگ زندگی‌ست‬‎‫بنزین که هست خودکشی‌ام لنگ فندک است×‬‎‫چه وقت‌ها که هدر کرده‌ام به نام زمان‬‎‫چه روزها که رساندم به شب به کام زمان‬‎‫و اشتیاق من انگار بیشتر شده است‬‎‫برای دیدنت از دیدن امام زمان×‬‎‫مسیر کنده‌ی بیل‌ام؛ زمخت و زبر و یغور‬‎‫حصیر بر تن فیل‌ام؛ زمخت و زبر و یغور ‬‎‫به شخصه عاشق هم‌جنس‌خواه‌های زن‌ام‬‎‫ولی کلفت‌سبیل‌ام؛ زمخت و زبر و یغور×‬‎‫از این ایران آش و لاش سیرم‬‎‫از این دنیای بی پاداش سیرم‬‎‫زبان فارسی را موش خورده‬‎‫من از اما اگر ای کاش سیرم×‬‎‫برای تنهایی‌ها نماز را دارم‬‎‫برای مزّه‌ی دیزی پیاز را دارم‬‎‫برای اینکه برای کسی پدر بشوم‬‎‫قوای جنسی پانصد گراز را دارم×‬‎‫اگر که زلزله آمد به بم به تخم چپم‬‎‫اگر نشد خبری باز هم به تخم چپم‬‎‫نه اینکه فرقی باشد میان چپ با راست‬‎‫اسیر وزن شدم لاجرم به تخم چپم×‬‎‫از مزّه و رنگ سس بدم می‌آید‬‎‫از بردن اسمِ کس بدم می‌آید‬‎‫کس کس کس کس کس کس کس کس کس کس‬‎‫درضمن از آندلس بدم می‌آید×‬‎‫موزونی‌ات زبانزد دکتر مظاهری‌ست‬‎‫شوریدگی‌ت اسوه‌ی شهرام ناظری‌ست‬‎‫شب‌ها به خانه‌تان که می‌آییم نیستی‬‎‫این کارهات سوژه‌ی عباس قادری‌ست×‬‎‫ذغال و سیخ و سس و باد هست؛ بال کم است‬‎‫شمال بی تو به اندازه‌ی شمال کم است‬‎‫تو مثلِ... مثلِ... تو مثلِ... چقدر خوبی تو ‬‎‫تو را شبیه چه چیزی کنم؟ مثال کم است×‬‎‫دوباره قیچیِ مرگ ارّه شد رفیق بیا‬‎‫دوباره گرگ شرف برّه شد رفیق بیا‬‎‫نه اینکه قافیه تنگ است؛ راست می‌گویم‬‎‫دلم برای تو یک ذرّه شد رفیق بیا×‬‎‫صبور می‌شوم از شوق این که می‌آیی‬‎‫جسور می‌شوم از شوق این که می‌آیی‬‎‫بیا ببین که چه برقی زده‌ست منطقه‌تان‬‎‫سپور می‌شوم از شوق این که می‌آیی×‬‎‫چهار ماه که با اضطراب خوابم برد‬‎‫سه ماه هم که به لطف شراب خوابم برد‬‎‫دو ماه هم که به عشق تو زندگی کردم‬‎‫و با مساعدت قرص خواب خوابم برد×‬‎‫مریخ میخِ تیر و زمین محو ماه بود‬‎‫حال خدای عزّ و جل افتضاح بود‬‎‫زل زد به جبرئیل... و با احترام گفت‬‎‫حق با تو بود... خلقت‌شان اشتباه بود×‬‎‫شناسنامه‌ی من برگ ازدواج ندارد‬‎‫درخت کاج به پروانه احتیاج ندارد‬‎‫(غزل نمی‌کنم این بیت خوب را که بدانی‬‎‫اگر بمیرم عجز غزل علاج ندارد)×‬",
           "pubDate": "2023-03-06",
           "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1vth7a",
           "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/e303543a-e67e-4edb-a4a3-f3b8e6856803/media.mp3",
@@ -2472,7 +2472,7 @@ window.SG_DATA = {
         {
           "id": "sedastan-035",
           "title": "از اسماعیل خوئی به عبدالکریم سروش",
-          "description": "سروش ِ اهرمنا! که ت مغالطت کار است: هزار گونه دروغ ات نهان به گفتار است! تو را شریف گمانیده بودم، آه، ار نه ز همسخن شدن ام با تو یاوه گو عار است. تو نیز از جنم ِ شیخی، ار چه ات هرگز به دوش بر نه عبا و به سر نه دستار است…الخو\"عمری ست بر کناره ی دریا نشسته ام: تا آبِ رفته باز رسانم به جوی خویش.\" عبدالکریم سروش: از رهبرانِ\"انقلابِ فرهنگی\"در فرمانفرمایی ی آخوندی ای رفته با گذشتِ زمان آبروی تو! آن آبِ رفته باز نیاید به جوی تو دنبالِ دشمن این سوی وآن سو عبث مگرد: ای خودستا! توبوده ای و بس عدوی تو...الخ",
+          "description": "‫سروش ِ اهرمنا! که ت مغالطت کار است: هزار گونه دروغ ات نهان به گفتار است! تو را شریف گمانیده بودم، آه، ار نه ز همسخن شدن ام با تو یاوه گو عار است. تو نیز از جنم ِ شیخی، ار چه ات هرگز به دوش بر نه عبا و به سر نه دستار است…الخ‬‫و‬‫\"عمری ست بر کناره ی دریا نشسته ام: تا آبِ رفته باز رسانم به جوی خویش.\" عبدالکریم سروش: از رهبرانِ\"انقلابِ فرهنگی\"در فرمانفرمایی ی آخوندی ای رفته با گذشتِ زمان آبروی تو! آن آبِ رفته باز نیاید به جوی تو‬‫ دنبالِ دشمن این سوی وآن سو عبث مگرد: ای خودستا! توبوده ای و بس عدوی تو...الخ‬",
           "pubDate": "2023-02-20",
           "link": "https://podcasters.spotify.com/pod/show/sedasetan/episodes/ep-e1v9a7a",
           "audioUrl": "https://sphinx.acast.com/p/open/s/65fb9758619f0d0016f38d5e/e/15c0f430-540f-44af-9994-c707b25f9aeb/media.mp3",
@@ -2976,7 +2976,7 @@ window.SG_DATA = {
     },
     {
       "id": "ganjoor",
-      "title": "آوای گنجور",
+      "title": "آوای گنجور (خوانش‌های سبحان گنجی)",
       "titleEn": "Ganjoor · Sobhan Ganji Recitations",
       "tagline": "خوانش‌های رسمی اشعار کلاسیک فارسی با همگام‌سازی خودکار از گنجور",
       "taglineEn": "Official Recitations of Classic Persian Poetry · Auto-Synced from Ganjoor",
@@ -2986,7 +2986,7 @@ window.SG_DATA = {
       "channelUrl": "https://ava.ganjoor.net/",
       "channelLabel": "صفحه آوای گنجور",
       "channelLabelEn": "Ava-ye Ganjoor",
-      "coverUrl": "./assets/covers/podcast-ganjoor.jpg",
+      "coverUrl": "./assets/covers/podcast-ganjoor.svg",
       "sourceType": "podcast-rss",
       "episodes": [
         {
@@ -5173,11 +5173,11 @@ window.SG_DATA = {
       "synopsis": "فیلم کوتاه تجربی و طنز سیاه (۲۰۱۱) درباره شخصیتی که در تمام امور زندگی خود را بازنده می‌یابد تا سرانجام استعداد پنهانش را کشف می‌کند.",
       "synopsisEn": "A 2011 dark philosophical satire following a perennial failure who discovers an unexpected mastery over stillness and mortality.",
       "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۱).",
-      "duration": "۲۱ دقیقه",
+      "duration": "1:21",
       "tag": "طنز سیاه · ۲۰۱۱",
       "youtubeId": "AkU3_JLjzQ8",
       "playlistIndex": 1,
-      "youtubeUrl": "https://youtu.be/AkU3_JLjzQ8?list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1"
+      "youtubeUrl": "https://www.youtube.com/watch?v=AkU3_JLjzQ8&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=1"
     },
     {
       "id": "film-kashto",
@@ -5185,15 +5185,15 @@ window.SG_DATA = {
       "titleEn": "I Wish You Felt Like I Do",
       "type": "فیلم کوتاه",
       "typeEn": "Short Film",
-      "year": "فیلم کوتاه",
+      "year": "۲۰۱۷ / ۱۳۹۵",
       "synopsis": "فیلم کوتاه روایی و شاعرانه درباره شکاف عاطفی و هم‌حسی میان دو نفر.",
       "synopsisEn": "An intimate short film exploring emotional distance and the desire for shared perception.",
       "directorNotes": "کارگردانی سبحان گنجی.",
-      "duration": "۱۴ دقیقه",
-      "tag": "درام کوتاه",
-      "youtubeId": "AkU3_JLjzQ8",
-      "playlistIndex": 2,
-      "youtubeUrl": "https://youtube.com/playlist?list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&si=n1EcmV4Uirt7RzEd"
+      "duration": "3:01",
+      "tag": "درام کوتاه · ۲۰۱۷",
+      "youtubeId": "LTfabU4FWaM",
+      "playlistIndex": 5,
+      "youtubeUrl": "https://www.youtube.com/watch?v=LTfabU4FWaM&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=5"
     },
     {
       "id": "film-5",
@@ -5201,15 +5201,15 @@ window.SG_DATA = {
       "titleEn": "Iranian Lamp, Orange Baton",
       "type": "فیلم کوتاه تجربی",
       "typeEn": "Experimental Short Film",
-      "year": "۲۰۰۹ / ۱۳۸۸",
-      "synopsis": "ساخته‌شده در ۲۰۰۹؛ روایتی سورئال و نمادین با کنتراست بصری و صداگذاری فرمی.",
-      "synopsisEn": "Directed in 2009 — a surrealist contrast between traditional illumination and modern instruments of force.",
-      "directorNotes": "کارگردانی سبحان گنجی (۲۰۰۹).",
-      "duration": "۱۴ دقیقه",
-      "tag": "تجربی · ۲۰۰۹",
-      "youtubeId": "AkU3_JLjzQ8",
-      "playlistIndex": 3,
-      "youtubeUrl": "https://www.youtube.com/watch?v=AkU3_JLjzQ8&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=5"
+      "year": "۲۰۱۱ / ۱۳۹۰",
+      "synopsis": "روایتی سورئال و نمادین با کنتراست بصری و صداگذاری فرمی.",
+      "synopsisEn": "A surrealist contrast between traditional illumination and modern instruments of force.",
+      "directorNotes": "کارگردانی سبحان گنجی.",
+      "duration": "3:47",
+      "tag": "تجربی · ۲۰۱۱",
+      "youtubeId": "gJFtR-dQbz4",
+      "playlistIndex": 6,
+      "youtubeUrl": "https://www.youtube.com/watch?v=gJFtR-dQbz4&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=6"
     },
     {
       "id": "film-6",
@@ -5217,15 +5217,15 @@ window.SG_DATA = {
       "titleEn": "The Tale of Our Restlessness (Mahan)",
       "type": "فیلم کوتاه تجربی",
       "typeEn": "Experimental Short Film",
-      "year": "فیلم کوتاه",
+      "year": "۲۰۱۲ / ۱۳۹۰",
       "synopsis": "مرثیه‌ای بصری پیرامون بی‌قراری، حافظه جمعی و موسیقی بداهه.",
       "synopsisEn": "A visual elegy interweaving spoken poetry, memory, and improvised sound.",
-      "directorNotes": "کارگردانی سبحان گنجی.",
-      "duration": "۲۵ دقیقه",
-      "tag": "شاعرانگی بصری",
-      "youtubeId": "AkU3_JLjzQ8",
-      "playlistIndex": 4,
-      "youtubeUrl": "https://www.youtube.com/watch?v=AkU3_JLjzQ8&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=6"
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۲).",
+      "duration": "0:53",
+      "tag": "شاعرانگی بصری · ۲۰۱۲",
+      "youtubeId": "P7ko_0rktug",
+      "playlistIndex": 9,
+      "youtubeUrl": "https://www.youtube.com/watch?v=P7ko_0rktug&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=9"
     },
     {
       "id": "film-triangle",
@@ -5237,11 +5237,11 @@ window.SG_DATA = {
       "synopsis": "فیلم کوتاه ساخته‌شده در سال ۲۰۱۲ درباره هندسه روابط و تنش‌های خاموش.",
       "synopsisEn": "A 2012 short film studying interpersonal geometry and silent tension.",
       "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۲).",
-      "duration": "۱۵ دقیقه",
+      "duration": "6:47",
       "tag": "هندسه و درام · ۲۰۱۲",
-      "youtubeId": "AkU3_JLjzQ8",
-      "playlistIndex": 5,
-      "youtubeUrl": "https://www.youtube.com/watch?v=AkU3_JLjzQ8&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=3"
+      "youtubeId": "mObDuRrVnHQ",
+      "playlistIndex": 11,
+      "youtubeUrl": "https://www.youtube.com/watch?v=mObDuRrVnHQ&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=11"
     },
     {
       "id": "film-cigarx",
@@ -5249,15 +5249,15 @@ window.SG_DATA = {
       "titleEn": "CigarX",
       "type": "فیلم کوتاه تجربی",
       "typeEn": "Experimental Short Film",
-      "year": "فیلم کوتاه",
+      "year": "۲۰۱۶ / ۱۳۹۵",
       "synopsis": "فیلم کوتاه فرم‌گرا پیرامون دود، زمان معلق و موتیف‌های مینیمال.",
       "synopsisEn": "Minimalist formal piece centered on smoke, rhythm, and suspended time.",
-      "directorNotes": "کارگردانی سبحان گنجی.",
-      "duration": "۱۱ دقیقه",
-      "tag": "فرم و آوانگارد",
-      "youtubeId": "YpRcRocLmIA",
-      "playlistIndex": 6,
-      "youtubeUrl": "https://youtu.be/YpRcRocLmIA?si=vcJ3jlkmLdf2wvAH"
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۶).",
+      "duration": "0:19",
+      "tag": "فرم و آوانگارد · ۲۰۱۶",
+      "youtubeId": "bP85HPF5m7I",
+      "playlistIndex": 10,
+      "youtubeUrl": "https://www.youtube.com/watch?v=bP85HPF5m7I&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=10"
     },
     {
       "id": "film-2",
@@ -5265,15 +5265,159 @@ window.SG_DATA = {
       "titleEn": "Anchor (Langar)",
       "type": "فیلم کوتاه تجربی",
       "typeEn": "Experimental Short Film",
-      "year": "فیلم کوتاه",
-      "synopsis": "تصویرسازی مفهوم سکون، وزن و رسوب در دنیایی در حال حرکت مدام.",
-      "synopsisEn": "A tactile visual study on weight, water, rust, and immobility.",
-      "directorNotes": "کارگردانی سبحان گنجی.",
-      "duration": "۱۲ دقیقه",
-      "tag": "سکون و صدا",
+      "year": "۲۰۱۱ / ۱۳۹۰",
+      "synopsis": "تصویرسازی مفهوم سکون، وزن و رسوب در دنیایی در حال حرکت مدام (نسخه اصلی ۲۰۱۱).",
+      "synopsisEn": "A tactile visual study on weight, water, rust, and immobility (2011 original).",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۱).",
+      "duration": "1:14",
+      "tag": "سکون و صدا · ۲۰۱۱",
+      "youtubeId": "9UJudK8u5qE",
+      "playlistIndex": 3,
+      "youtubeUrl": "https://www.youtube.com/watch?v=9UJudK8u5qE&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=3"
+    },
+    {
+      "id": "film-langar-remaster",
+      "title": "لنگر — نسخه بازسازی‌شده",
+      "titleEn": "Anchor (Langar) — Restored Edition",
+      "type": "فیلم کوتاه تجربی",
+      "typeEn": "Experimental Short Film",
+      "year": "۲۰۲۴ / ۱۴۰۳",
+      "synopsis": "نسخه بازسازی‌شده فیلم کوتاه تجربی لنگر منتشرشده در سال ۲۰۲۴.",
+      "synopsisEn": "The 2024 restored edition of the experimental short film Anchor (Langar).",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۲۴).",
+      "duration": "1:31",
+      "tag": "نسخه بازسازی‌شده · ۲۰۲۴",
       "youtubeId": "fuxv36jxAbk",
+      "playlistIndex": 14,
+      "youtubeUrl": "https://www.youtube.com/watch?v=fuxv36jxAbk&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=14"
+    },
+    {
+      "id": "film-minsky",
+      "title": "مینسکی — یه جغله ربات در جستجوی رمز و راز حیات",
+      "titleEn": "Minsky — A Little Robot Seeking the Meaning of Life",
+      "type": "انیمیشن کوتاه / تجربی",
+      "typeEn": "Short Animation / Experimental",
+      "year": "۲۰۲۴ / ۱۴۰۲",
+      "synopsis": "ماجرای ربات کوچکی به نام مینسکی در جستجوی رمز و راز حیات.",
+      "synopsisEn": "A 2024 short film following a small robot named Minsky in search of life’s secret.",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۲۴).",
+      "duration": "5:36",
+      "tag": "انیمیشن · ۲۰۲۴",
+      "youtubeId": "YpRcRocLmIA",
+      "playlistIndex": 13,
+      "youtubeUrl": "https://www.youtube.com/watch?v=YpRcRocLmIA&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=13"
+    },
+    {
+      "id": "film-khanqablanka",
+      "title": "خانقابلانکا",
+      "titleEn": "Khanqablanka",
+      "type": "فیلم کوتاه",
+      "typeEn": "Short Film",
+      "year": "۲۰۲۲ / ۱۴۰۱",
+      "synopsis": "فیلم کوتاه از آرشیو رسمی آثار تصویری سبحان گنجی در یوتیوب (۲۰۲۲).",
+      "synopsisEn": "Experimental short film from the official 2022 archive.",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۲۲).",
+      "duration": "2:25",
+      "tag": "فیلم کوتاه · ۲۰۲۲",
+      "youtubeId": "nBAoPpFFHWs",
+      "playlistIndex": 12,
+      "youtubeUrl": "https://www.youtube.com/watch?v=nBAoPpFFHWs&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=12"
+    },
+    {
+      "id": "film-middle-eastern",
+      "title": "یک عاشقانه‌ی خاورمیانه‌ای کوتاه روی مثلث واژگون",
+      "titleEn": "A Short Middle Eastern Romance on an Inverted Triangle",
+      "type": "فیلم کوتاه تجربی",
+      "typeEn": "Experimental Short Film",
+      "year": "۲۰۲۳ / ۱۴۰۲",
+      "synopsis": "مینیا‌تور شاعرانه و تصویری درباره عشق و هندسه (۲۰۲۳).",
+      "synopsisEn": "A 2023 poetic visual miniature exploring love and geometry.",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۲۳).",
+      "duration": "0:59",
+      "tag": "تجربی · ۲۰۲۳",
+      "youtubeId": "AIdPZst9Smw",
+      "playlistIndex": 15,
+      "youtubeUrl": "https://www.youtube.com/watch?v=AIdPZst9Smw&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=15"
+    },
+    {
+      "id": "film-koreh",
+      "title": "کره",
+      "titleEn": "Koreh (The Globe)",
+      "type": "فیلم کوتاه",
+      "typeEn": "Short Film",
+      "year": "۲۰۱۱ / ۱۳۹۰",
+      "synopsis": "فیلم کوتاه «کره» از نخستین آثار تصویری سبحان گنجی (۲۰۱۱).",
+      "synopsisEn": "A 2011 short film from Sobhan Ganji’s early cinema archive.",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۱).",
+      "duration": "4:49",
+      "tag": "فیلم کوتاه · ۲۰۱۱",
+      "youtubeId": "DvXhZiW3kjQ",
+      "playlistIndex": 2,
+      "youtubeUrl": "https://www.youtube.com/watch?v=DvXhZiW3kjQ&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=2"
+    },
+    {
+      "id": "film-daghodogh",
+      "title": "داغ و دوغ",
+      "titleEn": "Dagh o Doogh",
+      "type": "فیلم کوتاه",
+      "typeEn": "Short Film",
+      "year": "۲۰۱۱ / ۱۳۹۰",
+      "synopsis": "فیلم کوتاه طنز «داغ و دوغ» از آرشیو رسمی فیلم‌های کوتاه (۲۰۱۱).",
+      "synopsisEn": "A 2011 satirical short piece from the YouTube films archive.",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۱).",
+      "duration": "2:09",
+      "tag": "طنز · ۲۰۱۱",
+      "youtubeId": "GjlD3t2-l9s",
+      "playlistIndex": 4,
+      "youtubeUrl": "https://www.youtube.com/watch?v=GjlD3t2-l9s&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=4"
+    },
+    {
+      "id": "film-alamin",
+      "title": "عالمین پای — شوخی با بزرگان",
+      "titleEn": "Alamin Pie — Parodying the Greats",
+      "type": "فیلم کوتاه طنز",
+      "typeEn": "Satirical Short Film",
+      "year": "۲۰۱۱ / ۱۳۹۰",
+      "synopsis": "فیلم کوتاه طنز و پارودی درباره روایت‌ها و نام‌های بزرگ (۲۰۱۱).",
+      "synopsisEn": "A 2011 playful parody short poking fun at grand narratives and icons.",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۱).",
+      "duration": "1:20",
+      "tag": "طنز · ۲۰۱۱",
+      "youtubeId": "uRfcmWw7PtY",
       "playlistIndex": 7,
-      "youtubeUrl": "https://youtu.be/fuxv36jxAbk?list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1"
+      "youtubeUrl": "https://www.youtube.com/watch?v=uRfcmWw7PtY&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=7"
+    },
+    {
+      "id": "film-zor",
+      "title": "زور و فلسفه",
+      "titleEn": "Force & Philosophy",
+      "type": "فیلم کوتاه",
+      "typeEn": "Short Film",
+      "year": "۲۰۱۱ / ۱۳۹۰",
+      "synopsis": "فیلم کوتاه مینیمال درباره رویارویی زور و فلسفه (۲۰۱۱).",
+      "synopsisEn": "A crisp 2011 miniature confronting brute force with philosophy.",
+      "directorNotes": "کارگردانی سبحان گنجی (۲۰۱۱).",
+      "duration": "0:31",
+      "tag": "مینیمال · ۲۰۱۱",
+      "youtubeId": "ZyglXHwgZQ0",
+      "playlistIndex": 8,
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZyglXHwgZQ0&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=8"
+    },
+    {
+      "id": "film-emergence",
+      "title": "انیمیشن تجلی تکوین (پدیده ایمرجنس چیست به زبان تصویر)",
+      "titleEn": "Emergence (Visual Essay Animation)",
+      "type": "انیمیشن کوتاه",
+      "typeEn": "Short Animation",
+      "year": "انیمیشن کوتاه",
+      "synopsis": "انیمیشن تصویری در توضیح مفهوم پدیده ایمرجنس (تجلی تکوین).",
+      "synopsisEn": "A visual animation illustrating the phenomenon of emergence.",
+      "directorNotes": "سبحان گنجی.",
+      "duration": "7:31",
+      "tag": "انیمیشن · جستار تصویری",
+      "youtubeId": "dhdx8pCu8-o",
+      "playlistIndex": 20,
+      "youtubeUrl": "https://www.youtube.com/watch?v=dhdx8pCu8-o&list=PL3_MUB3FQySE5q_vIcTE2JVQF9ZlYc9t1&index=20"
     }
   ],
   "VIDEO_PLAYLISTS_DATA": [
@@ -5283,7 +5427,55 @@ window.SG_DATA = {
       "titleEn": "Music Videos Playlist",
       "description": "مجموعه نماهنگ‌ها و ویدیوآرت‌های رسمی قطعات موسیقی سبحان گنجی.",
       "descriptionEn": "Official music videos and visual pieces accompanying Sobhan Ganji’s tracks.",
-      "youtubeUrl": "https://youtube.com/playlist?list=PL3_MUB3FQySH6k1H7ndkIgysKZ_4FWAbj&si=ynX1eP4cGfhW3pag"
+      "youtubeUrl": "https://youtube.com/playlist?list=PL3_MUB3FQySH6k1H7ndkIgysKZ_4FWAbj",
+      "playlistId": "PL3_MUB3FQySH6k1H7ndkIgysKZ_4FWAbj",
+      "videos": [
+        {
+          "videoId": "fPX8ma_lIR4",
+          "title": "@SobhanGanji - Miravam (Official Music Video)",
+          "duration": "2:27"
+        },
+        {
+          "videoId": "9Xe6Y6M7jVc",
+          "title": "DILAN ASOO | دست من نیست - Can't Help It / Resistance Rock",
+          "duration": "3:01"
+        },
+        {
+          "videoId": "H46LvbsObek",
+          "title": "@SobhanGanji - Elegy (Official Music Video)",
+          "duration": "1:28"
+        },
+        {
+          "videoId": "_gatnADG5yQ",
+          "title": "@SobhanGanji - 22 Caliber Colt (Official Music Video)",
+          "duration": "2:59"
+        },
+        {
+          "videoId": "qbZBOG1IQCI",
+          "title": "@SobhanGanji - The Past (Official Music Video)",
+          "duration": "1:47"
+        },
+        {
+          "videoId": "knDtb1N4Npc",
+          "title": "⁠@SobhanGanji - One Against One (Official Music Video)",
+          "duration": "2:59"
+        },
+        {
+          "videoId": "hrQsafMIaG8",
+          "title": "Adam Ta Bachas (Music Video) Sobhan Ganji",
+          "duration": "2:58"
+        },
+        {
+          "videoId": "dBKFh21KCAc",
+          "title": "امسال – سیاوش کامکار، سبحان گنجی، شُلِکس | Emsal – Siavash Kamkar, @SobhanGanji  Sholex | AI Video",
+          "duration": "2:41"
+        },
+        {
+          "videoId": "73gIXwQubbA",
+          "title": "ویدئوی آهنگ شیخ و دلال",
+          "duration": "2:38"
+        }
+      ]
     },
     {
       "id": "vid-jok",
@@ -5291,7 +5483,340 @@ window.SG_DATA = {
       "titleEn": "Jokes & Satire Playlist",
       "description": "ویدیوهای طنز، بداهه‌پردازی‌ها و شوخی‌های تلخ کلامی.",
       "descriptionEn": "Dark humor clips, spoken satire, and improvisations.",
-      "youtubeUrl": "https://youtube.com/playlist?list=PL3_MUB3FQySH488AAvfkA2hTwnMVpfYWW&si=MxnxbcZ9ya02wFYm"
+      "youtubeUrl": "https://youtube.com/playlist?list=PL3_MUB3FQySH488AAvfkA2hTwnMVpfYWW",
+      "playlistId": "PL3_MUB3FQySH488AAvfkA2hTwnMVpfYWW",
+      "videos": [
+        {
+          "videoId": "lmg_i-el06A",
+          "title": "#جوک #شورت #هندسه #ریاضی مربع مستطیل",
+          "duration": "0:08"
+        },
+        {
+          "videoId": "N9Z2ksT7GuM",
+          "title": "دو ملا، یک مادربزرگ و چند تن خواب‌آلود",
+          "duration": "6:23"
+        },
+        {
+          "videoId": "SfuSucKHrsA",
+          "title": "#شورت #مایکل_جکسون #طنز #محرم #پارودی",
+          "duration": "0:57"
+        },
+        {
+          "videoId": "vij15uUvnK4",
+          "title": "#جوک #ازدواج پنجم و پرده بکارت اول #شورت #خنده #خنده_دار",
+          "duration": "1:25"
+        },
+        {
+          "videoId": "RwtWfe4FvN4",
+          "title": "#جوک هیئت #ژاپنی و راه حل مشکلات #ایران #مجتبی_واحدی",
+          "duration": "1:00"
+        },
+        {
+          "videoId": "lhA4i3oPPHs",
+          "title": "آلت شاه و حالت کنیز",
+          "duration": "4:55"
+        },
+        {
+          "videoId": "G17r7bBFnQE",
+          "title": "جوک تعاملی - نقش مبهم",
+          "duration": "2:04"
+        },
+        {
+          "videoId": "3RZct6mhUEY",
+          "title": "#جوک #رشتی #شورت #خنده دو جوک شک کردم و درآر",
+          "duration": "1:51"
+        },
+        {
+          "videoId": "O14tqj4xqEc",
+          "title": "#جوک فریاد زیر آب #داریوش #سیروس_الوند #شورت #خنده",
+          "duration": "0:25"
+        },
+        {
+          "videoId": "mYy2D4xZWUE",
+          "title": "#جوک تظاهرات در #رشت",
+          "duration": "2:02"
+        },
+        {
+          "videoId": "xQ3XEkilQ2A",
+          "title": "جوک ماه عسل طوطیانه",
+          "duration": "5:20"
+        },
+        {
+          "videoId": "SIZ12POm8wc",
+          "title": "#جوک آقای رام #انقلاب #خلخالی #خنده #اعدام #شورت",
+          "duration": "0:38"
+        },
+        {
+          "videoId": "wKbDY9CHBe4",
+          "title": "جوک افغانستانی قدیمی",
+          "duration": "8:25"
+        },
+        {
+          "videoId": "LxlI7oazifA",
+          "title": "#شورت #جوک #کار شرکت کون گشادها",
+          "duration": "2:11"
+        },
+        {
+          "videoId": "WlMoXkJ6DIY",
+          "title": "گنده لات #رشت #تهران #قهوه #لات",
+          "duration": "2:41"
+        },
+        {
+          "videoId": "fEEGpc50MD8",
+          "title": "#جوک #لطیفه #شورت #تاکسی #خانم #طنز #شغل #کار",
+          "duration": "0:57"
+        },
+        {
+          "videoId": "oiBGuLCISug",
+          "title": "#شورت #جوک #شیاف #دکتر",
+          "duration": "1:00"
+        },
+        {
+          "videoId": "b-NeirZqaJQ",
+          "title": "#جوک #سکس #رابطه پدربزرگ مادربزرگ #لطیفه #خنده #خنده_دار #شورت",
+          "duration": "0:30"
+        },
+        {
+          "videoId": "_d2n9zcYfDk",
+          "title": "#جوک #زلزله #آبادان",
+          "duration": "0:10"
+        },
+        {
+          "videoId": "ryY71dPZLbU",
+          "title": "ترانه بازی - سقوط داریوش و شهیار و واروژان",
+          "duration": "6:40"
+        },
+        {
+          "videoId": "X1NQhhGPsR4",
+          "title": "جوک خبر حمله امریکا #جوک #جنگ #خنده",
+          "duration": "0:07"
+        },
+        {
+          "videoId": "hzIenRkFKO4",
+          "title": "#جوک #دکتر #مکالمه_زبان #لطیفه #خنده_دار",
+          "duration": "0:18"
+        },
+        {
+          "videoId": "LveeucLpc9s",
+          "title": "#جوک مالیدن به #ماشین #خنده #طنز",
+          "duration": "0:12"
+        },
+        {
+          "videoId": "6Os7gf2khDo",
+          "title": "جوک دکتر جون این چی داره #جوک #خنده #خنده_دار #دکتر #آلت",
+          "duration": "0:16"
+        },
+        {
+          "videoId": "I0RNPaMlg4o",
+          "title": "#جوک دختر و دوست پسر و سکس از پنجره",
+          "duration": "0:45"
+        },
+        {
+          "videoId": "Jggp2dcOgFI",
+          "title": "جوک دو قناری #لطیفه #خنده #جوک قناری #رابطه #جک",
+          "duration": "0:57"
+        },
+        {
+          "videoId": "Hli3wK4f7bY",
+          "title": "#جوک سکس دایناسورها #خنده ‌#آموزش جوک باحال",
+          "duration": "0:38"
+        },
+        {
+          "videoId": "0vrcVf-gkqE",
+          "title": "جوک جوان و دیدن کس عمه",
+          "duration": "1:25"
+        },
+        {
+          "videoId": "WqjsYWKtPdY",
+          "title": "#جوک اصغر آقا زن جنده #رشتی #خنده #لطیفه",
+          "duration": "1:01"
+        },
+        {
+          "videoId": "azHKIe0thiw",
+          "title": "جوک سردرد و سکس",
+          "duration": "1:56"
+        },
+        {
+          "videoId": "ttDhKcwC6CQ",
+          "title": "جوک #جوک جانباز #لطیقه #کوتاه #خنده #بامزه",
+          "duration": "0:09"
+        },
+        {
+          "videoId": "inwM-lU-BMY",
+          "title": "جوک #جوک #عرب و #بچه عرب در ساحل #طنز #جک #قدیمی",
+          "duration": "0:10"
+        },
+        {
+          "videoId": "KgNhmU_xw5k",
+          "title": "جوک اعترافات کلیسا #جوک #آخوند #کشیش #دین #لطیفه #خنده",
+          "duration": "0:53"
+        },
+        {
+          "videoId": "P98PKMXm7AY",
+          "title": "جوک تلویزیون ٢٨ اینچ",
+          "duration": "1:50"
+        },
+        {
+          "videoId": "ovDucGtEJ08",
+          "title": "#جوک فضایی ها و انتخاب آدم برای دور دور",
+          "duration": "0:59"
+        },
+        {
+          "videoId": "n4PxvT0VQ2c",
+          "title": "#جوک #لطیفه #شورت #خنده #یوتیوب_فارسی #زن #ناز #دکتر #هرمون",
+          "duration": "0:57"
+        },
+        {
+          "videoId": "mTwYSGvYzes",
+          "title": "#جوک #آخوند حاضر جواب و آتش و حضرت ابراهیم #شورت #خنده #یوتیوب_فارسی #لطیفه #قرآن #ابراهيم",
+          "duration": "1:00"
+        },
+        {
+          "videoId": "VAutR0awvds",
+          "title": "#جوک #قزوینی #دعوا با #زن #خواب در #پارک",
+          "duration": "0:41"
+        },
+        {
+          "videoId": "Q2SrITvYWE8",
+          "title": "#جوک #خنده #رستوران سفارش #غذا #سرآشپز #شورت #یوتیوب_فارسی #لطیفه #طنز",
+          "duration": "0:27"
+        },
+        {
+          "videoId": "3LFPbY_OkSs",
+          "title": "جوک تماس تلفنی اسب #شورت #طنز #جوک #خنده #حیوانات #بامزه #یوتیوب_فارسی",
+          "duration": "0:36"
+        },
+        {
+          "videoId": "h9lKM2hIgDo",
+          "title": "جوک #جوک #لطیفه #پسر #دختر #سینه #دوست_پسر #دوستدختر #امتحانات",
+          "duration": "0:25"
+        },
+        {
+          "videoId": "XnOafDUBVwU",
+          "title": "#جوک اولین سفر خامنه‌ای به عنوان رهبر",
+          "duration": "0:29"
+        },
+        {
+          "videoId": "uSY0aF85P7Q",
+          "title": "جوک خبرنگار در قزوین #جوک #جک #قزوین #لطیفه #خنده #خنده_دار #یوتیوب",
+          "duration": "1:01"
+        },
+        {
+          "videoId": "f0hEh30ZD18",
+          "title": "جوک منطق در پارک",
+          "duration": "3:01"
+        },
+        {
+          "videoId": "FoOO8pcOcvM",
+          "title": "#جوک #لطیفه #خنده #خنده_دار #جوک_باحال #یوتیوب_فارسی #شورت رشتی ها و جنگ بوسنی",
+          "duration": "0:54"
+        },
+        {
+          "videoId": "Y4BnjHt1Uy0",
+          "title": "جوک مرد آبادانی در قطار #خانوم #جک #جوک #لطیفه #خنده #طنز #خنده_دار",
+          "duration": "0:39"
+        },
+        {
+          "videoId": "CkhJ_ibJvAg",
+          "title": "جوک جاکش",
+          "duration": "2:29"
+        },
+        {
+          "videoId": "WhU2eocnnFY",
+          "title": "جوک ابی در تاکسی",
+          "duration": "0:34"
+        },
+        {
+          "videoId": "o8Q-6TaNPgs",
+          "title": "#جوک عالی #خنده #آخرت #یوتوب #خنده_دار #بهترین ‌#جک #لطیفه #دنیا #مرگ #زندگی_نرمال #دین #نقد",
+          "duration": "0:49"
+        },
+        {
+          "videoId": "yWh5WmEnicY",
+          "title": "جوک ماه عسل و طوطی چشم چرون",
+          "duration": "3:08"
+        },
+        {
+          "videoId": "PUDNr7mjpgs",
+          "title": "ریشه ی تمایل جنسی آدم و حوا",
+          "duration": "1:01"
+        },
+        {
+          "videoId": "7CL9dgNgoAk",
+          "title": "#جوک #شورت #ایرانی #هواپیما #خلبان #میکروفون #لطیفه #خنده #یوتیوب_فارسی",
+          "duration": "0:53"
+        },
+        {
+          "videoId": "fZkiJjwThN4",
+          "title": "#جوک #خنده_دار #خنده #لطیفه یارو میره #دکتر میگه آقای دکتر دستم به...",
+          "duration": "1:01"
+        },
+        {
+          "videoId": "HbDssTIao14",
+          "title": "جوک #جوک روباه و پشت بوته #صدا #لطیفه #طنز #قصه #خنده",
+          "duration": "0:46"
+        },
+        {
+          "videoId": "aRzwjwcfBm8",
+          "title": "جوک - شرکت کون گشادها",
+          "duration": "1:57"
+        },
+        {
+          "videoId": "V2MMuQ4zQpI",
+          "title": "جوک گوریل بالای درخت",
+          "duration": "5:40"
+        },
+        {
+          "videoId": "__FYaUx7_uc",
+          "title": "جوک ادود",
+          "duration": "1:31"
+        },
+        {
+          "videoId": "jcGo_YRtZH8",
+          "title": "مشکلات جوانان - مسئله گوز",
+          "duration": "1:37"
+        },
+        {
+          "videoId": "6EN-mJ2lCm8",
+          "title": "جوک خانومی که میره سر خاک شوهرش #جوک #لطیفه #خنده #یوتیوب_فارسی",
+          "duration": "0:31"
+        },
+        {
+          "videoId": "-ZVHS9u4dB0",
+          "title": "جوک دختر بلند کردن نوح",
+          "duration": "4:15"
+        },
+        {
+          "videoId": "Yo60TkmId2I",
+          "title": "#جوک #شرت خانوم رو در بیارم #شورت #طنز #یوتیوب_فارسی #شورت #خنده #لطیفه #ادبیات #تاکسی",
+          "duration": "0:34"
+        },
+        {
+          "videoId": "aAQ1iPqoncE",
+          "title": "#جوک لکنت زبان در #سوپرمارکت #لطیفه #شورت #یوتیوب_فارسی #یوتیوب #طنز",
+          "duration": "0:12"
+        },
+        {
+          "videoId": "6Jselx7n_20",
+          "title": "#جوک #هات_داگ #آمریکا #ساندویچ #لطیفه #انگلیسی #شورت #یوتیوب_فارسی",
+          "duration": "0:51"
+        },
+        {
+          "videoId": "1F8QIdcCagc",
+          "title": "جوک سکس و شیخ و مریدان",
+          "duration": "4:22"
+        },
+        {
+          "videoId": "lyKf6gsQ4tQ",
+          "title": "#جوک #بچه و #بابا روز اول #مدرسه کله مکعبی #جک #لطیفه #طنز #خنده_دار #خنده_دار_ترین_کلیپ_های_دنیا",
+          "duration": "0:23"
+        },
+        {
+          "videoId": "GdD1Z4B4kug",
+          "title": "#جوک خانوم پونصد #پیکان #پراید #شورت #طنز #خیابان #لطیفه #خنده #خنده_دار",
+          "duration": "0:56"
+        }
+      ]
     },
     {
       "id": "vid-taranehbazi",
@@ -5299,7 +5824,135 @@ window.SG_DATA = {
       "titleEn": "Taraneh-Bazi Playlist",
       "description": "اجراهای زنده، اتودهای آوازی و هم‌خوانی‌های خلاقانه با ترانه‌ها.",
       "descriptionEn": "Live sessions, vocal experiments, and playful song deconstructions.",
-      "youtubeUrl": "https://youtube.com/playlist?list=PL3_MUB3FQySHUNw-O1kxCZLdzgVbxLpmh&si=ojrvI3B-s-LzxKaw"
+      "youtubeUrl": "https://youtube.com/playlist?list=PL3_MUB3FQySHUNw-O1kxCZLdzgVbxLpmh",
+      "playlistId": "PL3_MUB3FQySHUNw-O1kxCZLdzgVbxLpmh",
+      "videos": [
+        {
+          "videoId": "5lVdScvPRsg",
+          "title": "ترانه بازی - لاشی میشه با سیاوش قمیشی بگم بگم راه نندازی؟",
+          "duration": "11:47"
+        },
+        {
+          "videoId": "LylCU4yGF1M",
+          "title": "ترانه بازی - من و داریوش و کوجی زادوری",
+          "duration": "20:00"
+        },
+        {
+          "videoId": "pzu5p8eYIxY",
+          "title": "ترانه بازی - نمی دونی مگه دختر",
+          "duration": "19:03"
+        },
+        {
+          "videoId": "c-vJwDNABT8",
+          "title": "ترانه بازی - گل و تگرگ سیاوش قمیشی",
+          "duration": "11:06"
+        },
+        {
+          "videoId": "_yXGdep06u8",
+          "title": "ترانه بازی - تو نی نی چشات خیسه یاور همیشه مومن",
+          "duration": "12:42"
+        },
+        {
+          "videoId": "DOr8xocqTW4",
+          "title": "ترانه بازی - تعریف فالش، شاملو، خشایار اعتمادی و اندکی شریعتی",
+          "duration": "18:04"
+        },
+        {
+          "videoId": "x3DbNymMBOc",
+          "title": "ترانه بازی - نگاهی به دو کار از محمد اصفهانی",
+          "duration": "14:51"
+        },
+        {
+          "videoId": "xT0UZ5eA-HM",
+          "title": "ترانه بازی - از روح ابی تا پیتزا و هیدن و شایع",
+          "duration": "20:06"
+        },
+        {
+          "videoId": "us36UzKl_AM",
+          "title": "ترانه بازی - بررسی قافیه در چند کار رپ",
+          "duration": "1:02:13"
+        },
+        {
+          "videoId": "AaSNtL7PHAc",
+          "title": "ترانه بازی - محسن نامجو عدد بده",
+          "duration": "13:05"
+        },
+        {
+          "videoId": "mMu1u7qV-lk",
+          "title": "@ShahyarGhanbari نماز عاشقانه بر قله ی ترانه",
+          "duration": "26:54"
+        },
+        {
+          "videoId": "Kv3EMYaUU6o",
+          "title": "بازی متارنه - دور دور با خواننده‌ها",
+          "duration": "22:58"
+        },
+        {
+          "videoId": "0bFecCanfFM",
+          "title": "ترانه بازی - سفرنامه @ShahyarGhanbari",
+          "duration": "9:34"
+        },
+        {
+          "videoId": "l2cwGDyXcO4",
+          "title": "چند شعر از کانال اشعار ممنوعه",
+          "duration": "16:23"
+        },
+        {
+          "videoId": "uTf6enALJAs",
+          "title": "درباره و اجرای آهنگ یا",
+          "duration": "3:49"
+        },
+        {
+          "videoId": "IUdHEfSOpQU",
+          "title": "#داریوش #ترانه ای پرندهٔ مهاجر #جنتی #نقد #شعر",
+          "duration": "2:02"
+        },
+        {
+          "videoId": "fcdM629gKfk",
+          "title": "#اتود #ترانه پگاه صیفی کار #خواننده #آهنگ_جدید #عاشقانه",
+          "duration": "1:00"
+        },
+        {
+          "videoId": "ryY71dPZLbU",
+          "title": "ترانه بازی - سقوط داریوش و شهیار و واروژان",
+          "duration": "6:40"
+        },
+        {
+          "videoId": "9V0Z5Y9cUFw",
+          "title": "نقد آهنگ روزگار غریب علیرضا قربانی",
+          "duration": "0:55"
+        },
+        {
+          "videoId": "Tq4UuBX6XZ0",
+          "title": "#خوانندگی #ابی #شورت #محتوا #فرم #ویدیوکوتاه #اثر",
+          "duration": "1:01"
+        },
+        {
+          "videoId": "jz4C9H-YxD0",
+          "title": "یلدای من با ترانهٔ حسین شنبه‌زاده",
+          "duration": "3:58"
+        },
+        {
+          "videoId": "DfC_AzsjpS0",
+          "title": "#شعر #ایرج_جنتی_عطایی #ترانه #ابی #داریوش",
+          "duration": "2:15"
+        },
+        {
+          "videoId": "TmBwZ30abZ4",
+          "title": "بازخوانی شعر درد دل فرج کمالی به بهانه سالگرد آهنگ منمنه",
+          "duration": "18:08"
+        },
+        {
+          "videoId": "8jqj7eIJJsU",
+          "title": "بازخوانی اسپیک ♠️ خوندیم ای سفر پوی حکم دل بیدن بسه",
+          "duration": "17:35"
+        },
+        {
+          "videoId": "dQFQMpLOwE8",
+          "title": "خدا رو خوش میاد دختر که اسبی؟ - ترانه‌بازی",
+          "duration": "24:52"
+        }
+      ]
     }
   ],
   "DESIGN_WORKS_DATA": [
