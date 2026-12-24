@@ -681,6 +681,7 @@
       var qAlbObj = albums.find(function (a) { return a.id === qParams.album; });
       if (qAlbObj && qAlbObj.tracks && qAlbObj.tracks[0]) initialTrackId = qAlbObj.tracks[0].id;
     }
+    var hasTrackDeepLink = false;
     if (qParams.track) {
       var foundTrAlb = albums.find(function (a) {
         return (a.tracks || []).some(function (t) { return t.id === qParams.track; });
@@ -688,8 +689,10 @@
       if (foundTrAlb) {
         initialAlbumId = foundTrAlb.id;
         initialTrackId = qParams.track;
+        hasTrackDeepLink = true;
       }
     }
+    var hasAlbumDeepLink = Boolean(qParams.album && albums.some(function (a) { return a.id === qParams.album; }));
 
     var activeMode = subPage === 'podcasts' ? 'podcasts' : 'music';
     var catalogFilter = subPage === 'podcasts' ? 'podcasts' : 'all';
@@ -699,7 +702,7 @@
     var showSpotifyEmbed = false;
     var spotifyEmbedSrc = links.spotifyEmbedUrl || '';
     var showYoutubeEmbed = true;
-    var ytTrackId = qParams.track || null;
+    var ytTrackId = hasTrackDeepLink ? initialTrackId : null;
     var ytAutoplay = false;
     var showLyrics = false;
     var isPlaying = false;
@@ -711,9 +714,9 @@
     audioEl.preload = 'metadata';
 
     // Classic 1st-gen White iPod UI navigation state
-    var ipodMode = 'menu'; // 'menu' | 'playlists' | 'artists' | 'albums' | 'songs' | 'settings' | 'about' | 'now'
+    var ipodMode = hasTrackDeepLink ? 'now' : 'menu'; // 'menu' | 'playlists' | 'artists' | 'albums' | 'songs' | 'settings' | 'about' | 'now'
     var ipodSel = 0;
-    var ipodTitle = 'iPod';
+    var ipodTitle = hasTrackDeepLink ? (getLang() === 'fa' ? 'در حال پخش' : 'Now Playing') : 'iPod';
     var ipodPlaylistFilter = 'all'; // 'all' | 'album' | 'ep' | 'single'
     var ipodScopeAlbumId = null;
     var ipodHistory = [];
@@ -726,9 +729,17 @@
     var initialPodShowId = podcasts[0] ? podcasts[0].id : 'sedastan';
     if (qParams.show && podcasts.some(function (s) { return s.id === qParams.show; })) {
       initialPodShowId = qParams.show;
+    } else if (qParams.ep) {
+      var ownerShow = podcasts.find(function (s) {
+        return (s.episodes || []).some(function (e) { return e.id === qParams.ep; });
+      });
+      if (ownerShow) {
+        initialPodShowId = ownerShow.id;
+      }
     }
     var selectedPodShowId = initialPodShowId;
     var selectedPodEpByShow = {};
+    var hasPodDeepLink = Boolean(qParams.ep);
     var pendingPodDeepLink = qParams.ep ? { showId: qParams.show || initialPodShowId, epId: qParams.ep } : null;
     if (qParams.ep) {
       selectedPodEpByShow[initialPodShowId] = qParams.ep;
@@ -812,7 +823,18 @@
       podIsLoading = false;
     }
 
-    function loadPodcastEpisodeAudio(autoPlay) {
+    function focusDeepLinkedPodcast() {
+      window.setTimeout(function () {
+        var desk = document.getElementById('sg-podcast-desk');
+        if (desk) desk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var selRow = document.querySelector('.podcast-ep-list .podcast-ep-row.is-selected');
+        if (selRow && typeof selRow.scrollIntoView === 'function') {
+          selRow.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+        }
+      }, 120);
+    }
+
+    function loadPodcastEpisodeAudio(autoPlay, quietAutoplay) {
       var info = getActivePodEpisode();
       var ep = info && info.episode;
       podAudioEl.pause();
@@ -838,10 +860,12 @@
             podIsPlaying = true;
             podIsLoading = false;
             render();
-          }).catch(function () {
+          }).catch(function (err) {
             podIsPlaying = false;
             podIsLoading = false;
-            podAudioError = true;
+            if (!(quietAutoplay && err && err.name === 'NotAllowedError')) {
+              podAudioError = true;
+            }
             render();
           });
         }
@@ -985,14 +1009,21 @@
 
           if (fresh.length > 0) {
             livePodEpisodesByShow[show.id] = fresh.concat(show.episodes || []);
+            var resolvedAnchor = false;
             if (pendingPodDeepLink && (!pendingPodDeepLink.showId || pendingPodDeepLink.showId === show.id)) {
               if (fresh.some(function (f) { return f.id === pendingPodDeepLink.epId; })) {
+                selectedPodShowId = show.id;
                 selectedPodEpByShow[show.id] = pendingPodDeepLink.epId;
                 pendingPodDeepLink = null;
+                resolvedAnchor = true;
               }
             }
             if (activeMode === 'podcasts') {
               render();
+              if (resolvedAnchor) {
+                loadPodcastEpisodeAudio(true, true);
+                focusDeepLinkedPodcast();
+              }
             }
           }
         }).catch(function () {
@@ -1041,13 +1072,22 @@
             return String(b.pubDate || '').localeCompare(String(a.pubDate || ''));
           });
           livePodEpisodesByShow[show.id] = fresh.concat(show.episodes || []);
+          var resolvedGanjoor = false;
           if (pendingPodDeepLink && (!pendingPodDeepLink.showId || pendingPodDeepLink.showId === show.id)) {
             if (fresh.some(function (f) { return f.id === pendingPodDeepLink.epId; })) {
+              selectedPodShowId = show.id;
               selectedPodEpByShow[show.id] = pendingPodDeepLink.epId;
               pendingPodDeepLink = null;
+              resolvedGanjoor = true;
             }
           }
-          if (activeMode === 'podcasts') render();
+          if (activeMode === 'podcasts') {
+            render();
+            if (resolvedGanjoor) {
+              loadPodcastEpisodeAudio(true, true);
+              focusDeepLinkedPodcast();
+            }
+          }
         }
       }).catch(function () {
         // Silent fallback to bundled Ganjoor archive
@@ -1060,7 +1100,7 @@
     }
 
     // Initialize audio source for initial podcast episode if entering on podcasts mode
-    loadPodcastEpisodeAudio(false);
+    loadPodcastEpisodeAudio(activeMode === 'podcasts' && hasPodDeepLink, true);
 
     function toSpotifyEmbedUrl(url) {
       if (!url) return links.spotifyEmbedUrl || '';
@@ -1351,7 +1391,7 @@
     audioEl.addEventListener('playing', function () { failStreak = 0; });
 
     audioEl.addEventListener('error', function () {
-      if (!audioEl.getAttribute('src')) return;
+      if (!audioEl.getAttribute('src') || !audioEl.error) return;
       if (activeTrackId) brokenIds[activeTrackId] = true;
       failStreak++;
       if (failStreak > playableTracks.length) {
@@ -1362,7 +1402,7 @@
       stepTrack(1);
     });
 
-    function startCurrentTrackAudio() {
+    function startCurrentTrackAudio(quietAutoplay) {
       pausePodcastAudio();
       var pair = allTracks.find(function (p) { return p.track.id === activeTrackId; });
       var sampleUrl = assetUrl(pair && pair.track && pair.track.sampleAudioUrl);
@@ -2733,19 +2773,53 @@
     }
 
     injectSharedChrome('listen', render);
+    if (activeMode === 'music' && hasTrackDeepLink) {
+      var dlPair = allTracks.find(function (p) { return p.track.id === initialTrackId; });
+      if (dlPair) {
+        if (dlPair.track.sampleAudioUrl) {
+          startCurrentTrackAudio(true);
+          spotifyEmbedSrc = toSpotifyEmbedUrl(dlPair.track.spotifyUrl || dlPair.album.spotifyUrl);
+        } else if (dlPair.track.youtubeVideoId || dlPair.album.youtubePlaylistId) {
+          ytTrackId = dlPair.track.id;
+          ytAutoplay = true;
+          showYoutubeEmbed = true;
+        } else if (dlPair.track.spotifyUrl || dlPair.album.spotifyUrl) {
+          openSpotifyForTrack(dlPair.track, dlPair.album);
+        }
+      }
+    }
     render();
+    if (activeMode === 'podcasts' && hasPodDeepLink) {
+      focusDeepLinkedPodcast();
+    } else if (activeMode === 'music' && (hasTrackDeepLink || hasAlbumDeepLink)) {
+      window.setTimeout(function () {
+        var stageEl = document.getElementById('sg-listen-stage');
+        if (stageEl) stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (hasTrackDeepLink) {
+          var rowEl = document.querySelector('[data-track-row="' + initialTrackId + '"]');
+          if (rowEl && typeof rowEl.scrollIntoView === 'function') {
+            rowEl.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+          }
+        }
+      }, 120);
+    }
   }
 
   /* ==================== WATCH: HUB + DEDICATED FILMS / VIDEOS / DESIGNS SUB-PAGES ==================== */
   function initWatchPage() {
     var initMode = consumeUrlParams();
+    var qWatch = getQueryParams();
     var subPage = getSubPage(initMode, ['films', 'videos', 'designs']);
+    if (!subPage) {
+      if (qWatch.film) subPage = 'films';
+      else if (qWatch.playlist) subPage = 'videos';
+      else if (qWatch.portfolio || qWatch.page || qWatch.design) subPage = 'designs';
+    }
     var root = document.getElementById('watch-root');
     var films = DATA.STORE_FILMS || [];
     var playlists = DATA.VIDEO_PLAYLISTS_DATA || [];
     var designs = DATA.DESIGN_WORKS_DATA || [];
     var links = DATA.STUDIO_LINKS || {};
-    var qWatch = getQueryParams();
     var activeFilmId = (qWatch.film && films.some(function (f) { return f.id === qWatch.film; }))
       ? qWatch.film
       : (films[0] ? films[0].id : '');
@@ -3169,6 +3243,14 @@
 
     injectSharedChrome('watch', render);
     render();
+    if (qWatch.film || qWatch.portfolio || qWatch.design || qWatch.playlist) {
+      window.setTimeout(function () {
+        var target = document.querySelector('.cinema-screen-wrap') || document.querySelector('.portfolio-reader') || document.querySelector('.cinema-stage');
+        if (target && typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+    }
   }
 
   /* ==================== READ: HUB + DEDICATED BOOKS / POEMS / NOTES PAGES (NARROW SINGLE-PAGE KINDLE) ==================== */
@@ -3176,11 +3258,22 @@
     var initMode = consumeUrlParams();
     var qRead = getQueryParams();
     var subPage = getSubPage(initMode, ['books', 'poems', 'notes']);
+    if (!subPage) {
+      if (qRead.book) subPage = 'books';
+      else if (qRead.poem || qRead.cat) subPage = 'poems';
+      else if (qRead.note) subPage = 'notes';
+    }
     var root = document.getElementById('read-root');
     var books = DATA.STORE_BOOKS || [];
     var enBooks = DATA.ENGLISH_BOOKS || [];
     var notes = DATA.NOTES_DATA || [];
     var categories = DATA.POETRY_CATEGORIES || [];
+    if (qRead.book) {
+      var inFa = books.some(function (b) { return b.id === qRead.book; });
+      var inEn = enBooks.some(function (b) { return b.id === qRead.book; });
+      if (inFa && !inEn) setLang('fa');
+      else if (inEn && !inFa) setLang('en');
+    }
     var bookCatFilter = 'all';
     var selectedBookId = (qRead.book && books.some(function (b) { return b.id === qRead.book; })) ? qRead.book : (books[0] ? books[0].id : '');
     var selectedEnBookId = (qRead.book && enBooks.some(function (b) { return b.id === qRead.book; })) ? qRead.book : (enBooks[0] ? enBooks[0].id : '');
@@ -3869,6 +3962,18 @@
 
     injectSharedChrome('read', render);
     render();
+    if (qRead.book || qRead.poem || qRead.note) {
+      window.setTimeout(function () {
+        var selRow = document.querySelector('.read-list .read-list-item.is-selected');
+        if (selRow && typeof selRow.scrollIntoView === 'function') {
+          selRow.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+        }
+        var kindleEl = document.querySelector('.kindle-chassis');
+        if (kindleEl && typeof kindleEl.scrollIntoView === 'function') {
+          kindleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+    }
   }
 
   /* ==================== DO: HUB + DEDICATED MANTEC / MR JUDGE / VAJHE TASFIE SUB-PAGES ==================== */
@@ -4145,7 +4250,23 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var page = document.body.getAttribute('data-page');
-    if (page === 'home') initHomePage();
+    if (page === 'home') {
+      var qHome = getQueryParams();
+      var targetSub = '';
+      if (qHome.ep || qHome.show) targetSub = 'listen/podcasts/';
+      else if (qHome.track || qHome.album) targetSub = 'listen/music/';
+      else if (qHome.poem || qHome.cat) targetSub = 'read/poems/';
+      else if (qHome.note) targetSub = 'read/notes/';
+      else if (qHome.book) targetSub = 'read/books/';
+      else if (qHome.film) targetSub = 'watch/films/';
+      else if (qHome.playlist) targetSub = 'watch/videos/';
+      else if (qHome.portfolio || qHome.design || qHome.page) targetSub = 'watch/designs/';
+      if (targetSub) {
+        window.location.replace(pageUrl(targetSub) + window.location.search + window.location.hash);
+        return;
+      }
+      initHomePage();
+    }
     else if (page === 'listen') initListenPage();
     else if (page === 'watch') initWatchPage();
     else if (page === 'read') initReadPage();
