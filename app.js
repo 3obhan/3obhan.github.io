@@ -2812,7 +2812,7 @@
     var subPage = getSubPage(initMode, ['films', 'videos', 'designs']);
     if (!subPage) {
       if (qWatch.film) subPage = 'films';
-      else if (qWatch.playlist) subPage = 'videos';
+      else if (qWatch.playlist || qWatch.video) subPage = 'videos';
       else if (qWatch.portfolio || qWatch.page || qWatch.design) subPage = 'designs';
     }
     var root = document.getElementById('watch-root');
@@ -2823,6 +2823,21 @@
     var activeFilmId = (qWatch.film && films.some(function (f) { return f.id === qWatch.film; }))
       ? qWatch.film
       : (films[0] ? films[0].id : '');
+    var activePlaylistId = (function () {
+      if (qWatch.playlist && playlists.some(function (p) { return p.id === qWatch.playlist; })) return qWatch.playlist;
+      if (qWatch.video) {
+        var foundPl = playlists.find(function (p) {
+          return (p.videos || []).some(function (v) { return v.videoId === qWatch.video; });
+        });
+        if (foundPl) return foundPl.id;
+      }
+      return playlists[0] ? playlists[0].id : '';
+    })();
+    var activeVideoByPl = {};
+    if (qWatch.video && activePlaylistId) {
+      activeVideoByPl[activePlaylistId] = qWatch.video;
+    }
+    var videoSearch = '';
 
     var makePages = function (prefix, count) {
       var arr = [];
@@ -2868,8 +2883,8 @@
             kicker: isFa ? fmtDigits(films.length, true) + ' فیلم کوتاه' : films.length + ' Short Films',
             title: isFa ? 'فیلم‌ها' : 'Films',
             desc: isFa
-              ? 'تماشای مستقیم ۱۱ فیلم کوتاه و تجربی سبحان گنجی بر پرده خصوصی سینما در داخل همین سایت.'
-              : 'Eleven experimental and narrative short films screened directly inside the site’s private theater.',
+              ? 'تماشای مستقیم ' + fmtDigits(films.length, true) + ' فیلم کوتاه و تجربی سبحان گنجی بر پرده خصوصی سینما در داخل همین سایت.'
+              : films.length + ' experimental and narrative short films screened directly inside the site’s private theater.',
             cta: isFa ? 'ورود به صفحه فیلم‌ها' : 'Open Films Page',
           },
           {
@@ -2932,32 +2947,121 @@
       }
 
       var activeFilm = films.find(function (f) { return f.id === activeFilmId; }) || films[0];
-      var embedUrl = 'https://www.youtube.com/embed/' + encodeURIComponent(activeFilm.youtubeId) + '?rel=0&modestbranding=1';
+      var embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(activeFilm.youtubeId) + '?rel=0&modestbranding=1';
+      var activePl = playlists.find(function (p) { return p.id === activePlaylistId; }) || playlists[0];
+      var plVideos = (activePl && activePl.videos) ? activePl.videos : [];
+      var wantedVidId = (activePl && activeVideoByPl[activePl.id]) || (plVideos[0] ? plVideos[0].videoId : '');
+      var activeVidIdx = plVideos.findIndex(function (v) { return v.videoId === wantedVidId; });
+      if (activeVidIdx < 0) activeVidIdx = 0;
+      var activeVid = plVideos[activeVidIdx] || plVideos[0] || null;
 
       var bodyHtml = '';
+      var buildVidCardsHtml = null;
       if (subPage === 'videos') {
-        var plHtml = playlists
+        var plTabsHtml = playlists
           .map(function (pl) {
+            var isAct = activePl && pl.id === activePl.id;
+            var cnt = (pl.videos || []).length;
             return (
-              '<div class="reel-card">' +
-              '<div>' +
-              '<h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#fff;">' + esc(isFa ? pl.title : pl.titleEn) + '</h3>' +
-              '<p style="margin:0;font-size:13px;line-height:1.7;color:#aaa;">' + esc(isFa ? pl.description : pl.descriptionEn) + '</p>' +
+              '<button type="button" class="reel-card' + (isAct ? ' is-active' : '') + '" style="text-align:start;cursor:pointer;padding:18px;gap:8px;" data-vid-pl="' + esc(pl.id) + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:11px;color:' + (isAct ? '#e7010e' : '#888') + ';">' +
+              '<span style="font-weight:800;">' + (isFa ? 'پلی‌لیست' : 'PLAYLIST') + '</span>' +
+              '<span class="font-mono-tabular" style="color:#999;">' + fmtDigits(cnt, isFa) + (isFa ? ' ویدیو' : ' videos') + '</span>' +
               '</div>' +
-              '<div class="action-row">' +
-              '<a href="' + esc(pl.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'مشاهده در یوتیوب ↗' : 'Watch on YouTube ↗') + '</a>' +
-              shareButtonHtml({
-                url: buildShareUrl('watch/videos/', { playlist: pl.id }),
-                title: isFa ? pl.title : pl.titleEn,
-                isFa: isFa
-              }) +
-              '</div></div>'
+              '<div style="font-size:17px;font-weight:800;color:#fff;">' + esc(isFa ? pl.title : pl.titleEn) + '</div>' +
+              '<div style="font-size:12px;line-height:1.65;color:#aaa;">' + esc(isFa ? pl.description : pl.descriptionEn) + '</div>' +
+              '</button>'
             );
           })
           .join('');
+
+        var vidStageHtml = '';
+        if (activePl && activeVid) {
+          var vidEmbed =
+            'https://www.youtube-nocookie.com/embed/' +
+            encodeURIComponent(activeVid.videoId) +
+            '?' +
+            (activePl.playlistId ? 'list=' + encodeURIComponent(activePl.playlistId) + '&' : '') +
+            'rel=0&modestbranding=1';
+          var vidWatchUrl =
+            'https://www.youtube.com/watch?v=' +
+            encodeURIComponent(activeVid.videoId) +
+            (activePl.playlistId ? '&list=' + encodeURIComponent(activePl.playlistId) : '');
+          buildVidCardsHtml = function (searchText) {
+            var qLower = String(searchText || '').trim().toLowerCase();
+            var filteredVids = plVideos.filter(function (v) {
+              return !qLower || String(v.title || '').toLowerCase().indexOf(qLower) !== -1;
+            });
+            return filteredVids
+              .map(function (v) {
+                var realIdx = plVideos.findIndex(function (x) { return x.videoId === v.videoId; });
+                var isSel = v.videoId === activeVid.videoId;
+                return (
+                  '<button type="button" class="reel-card' + (isSel ? ' is-active' : '') + '" style="text-align:start;cursor:pointer;padding:14px;gap:8px;flex-direction:row;align-items:flex-start;justify-content:space-between;" data-watch-vid="' + esc(v.videoId) + '">' +
+                  '<div style="min-width:0;flex:1;">' +
+                  '<div class="font-mono-tabular" style="font-size:11px;color:#888;margin-bottom:4px;">' +
+                  fmtDigits(realIdx + 1, isFa) +
+                  (v.duration ? ' · <span dir="ltr">' + esc(fmtDigits(v.duration, isFa)) + '</span>' : '') +
+                  '</div>' +
+                  '<div style="font-size:13px;font-weight:700;color:#fff;line-height:1.5;">' + esc(v.title) + '</div>' +
+                  '</div>' +
+                  '<span style="width:28px;height:28px;border:1px solid ' + (isSel ? '#e7010e' : '#333') + ';background:' + (isSel ? '#e7010e' : 'transparent') + ';color:' + (isSel ? '#fff' : '#888') + ';display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">▶</span>' +
+                  '</button>'
+                );
+              })
+              .join('');
+          }
+          var vidCardsHtml = buildVidCardsHtml(videoSearch);
+
+          vidStageHtml =
+            '<div class="cinema-screen-wrap" id="sg-video-stage">' +
+            '<div class="cinema-top-mask">' +
+            '<span style="font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(activeVid.title) + '</span>' +
+            '<span class="font-mono-tabular" dir="ltr" style="color:#888;font-weight:400;flex-shrink:0;">' +
+            (activeVid.duration ? esc(fmtDigits(activeVid.duration, isFa)) + ' · ' : '') +
+            fmtDigits(activeVidIdx + 1, isFa) + ' / ' + fmtDigits(plVideos.length, isFa) +
+            '</span></div>' +
+            '<div class="cinema-iframe-wrap">' +
+            '<iframe class="cinema-iframe" src="' + vidEmbed + '" title="' + esc(activeVid.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+            '</div>' +
+            '<div class="cinema-bottom-deck">' +
+            '<div style="max-width:680px;">' +
+            '<div style="font-size:11px;font-weight:800;color:#e7010e;">' +
+            esc(isFa ? activePl.title : activePl.titleEn) +
+            (activeVid.duration ? ' · <span class="font-mono-tabular" dir="ltr">' + esc(fmtDigits(activeVid.duration, isFa)) + '</span>' : '') +
+            '</div>' +
+            '<h2 style="margin:4px 0 8px;font-size:22px;font-weight:800;color:#fff;">' + esc(activeVid.title) + '</h2>' +
+            '<p style="margin:0;font-size:13px;line-height:1.7;color:#bbb;">' + esc(isFa ? activePl.description : activePl.descriptionEn) + '</p>' +
+            '</div>' +
+            '<div class="action-row" style="flex-wrap:wrap;">' +
+            '<button type="button" class="btn" id="sg-vid-prev">' + (isFa ? 'قبلی' : 'Prev') + '</button>' +
+            '<button type="button" class="btn" id="sg-vid-next">' + (isFa ? 'بعدی' : 'Next') + '</button>' +
+            '<a href="' + esc(vidWatchUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'تماشا در یوتیوب ↗' : 'Watch on YouTube ↗') + '</a>' +
+            '<a href="' + esc(activePl.youtubeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'پلی‌لیست کامل ↗' : 'Full Playlist ↗') + '</a>' +
+            shareButtonHtml({
+              url: buildShareUrl('watch/videos/', { playlist: activePl.id, video: activeVid.videoId }),
+              title: activeVid.title,
+              isFa: isFa,
+              label: isFa ? 'اشتراک‌گذاری ویدیو' : 'Share Video'
+            }) +
+            '</div></div></div>' +
+            '<div style="display:flex;flex-direction:column;gap:16px;">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
+            '<h3 style="margin:0;font-size:16px;font-weight:800;color:#fff;">' +
+            esc(isFa ? 'ویدیوهای ' + activePl.title + ' (' + fmtDigits(plVideos.length, true) + ')' : activePl.titleEn + ' (' + plVideos.length + ')') +
+            '</h3>' +
+            (plVideos.length > 10
+              ? '<input type="search" id="sg-vid-search" value="' + esc(videoSearch) + '" placeholder="' + esc(isFa ? 'جستجو در عنوان ویدیوها…' : 'Search videos…') + '" style="padding:8px 12px;background:#0e0e12;border:1px solid #2a2a34;color:#fff;font-size:12px;min-width:240px;font-family:inherit;outline:none;" />'
+              : '') +
+            '</div>' +
+            '<div class="reel-grid" id="sg-vid-list" style="max-height:560px;overflow-y:auto;">' + vidCardsHtml + '</div>' +
+            '</div>';
+        }
+
         bodyHtml =
-          '<section class="cinema-stage"><div class="container">' +
-          '<div class="reel-grid">' + plHtml + '</div>' +
+          '<section class="cinema-stage"><div class="container" style="display:flex;flex-direction:column;gap:28px;">' +
+          '<div class="reel-grid">' + plTabsHtml + '</div>' +
+          vidStageHtml +
           '</div></section>';
       } else if (subPage === 'designs') {
         var desHtml = designs
@@ -3069,7 +3173,9 @@
               '<div class="reel-card' + activeCls + '">' +
               '<div>' +
               '<div style="font-size:11px;color:#888;font-weight:400;margin-bottom:6px;">' +
-              esc(isFa ? f.type : f.typeEn || f.type) + '</div>' +
+              esc(isFa ? f.type : f.typeEn || f.type) +
+              (f.duration ? ' · <span class="font-mono-tabular" dir="ltr">' + esc(fmtDigits(f.duration, isFa)) + '</span>' : '') +
+              '</div>' +
               '<h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#fff;">' + esc(isFa ? f.title : f.titleEn || f.title) + '</h3>' +
               '<p style="margin:0;font-size:12px;line-height:1.7;color:#aaa;">' + esc(isFa ? f.synopsis : f.synopsisEn || f.synopsis) + '</p>' +
               '</div>' +
@@ -3090,14 +3196,20 @@
           '<div class="cinema-screen-wrap">' +
           '<div class="cinema-top-mask">' +
           '<span style="font-weight:700;color:#fff;">' + esc(isFa ? activeFilm.title : activeFilm.titleEn || activeFilm.title) + '</span>' +
-          '<span style="color:#888;font-weight:400;">' + esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) + '</span>' +
-          '</div>' +
+          '<span style="color:#888;font-weight:400;">' +
+          esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) +
+          (activeFilm.duration ? ' · <span class="font-mono-tabular" dir="ltr">' + esc(fmtDigits(activeFilm.duration, isFa)) + '</span>' : '') +
+          '</span></div>' +
           '<div class="cinema-iframe-wrap">' +
           '<iframe class="cinema-iframe" src="' + embedUrl + '" title="' + esc(activeFilm.titleEn || activeFilm.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
           '</div>' +
           '<div class="cinema-bottom-deck">' +
           '<div style="max-width:680px;">' +
-          '<div style="font-size:11px;font-weight:800;color:#e7010e;">' + esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) + '</div>' +
+          '<div style="font-size:11px;font-weight:800;color:#e7010e;">' +
+          esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) +
+          (activeFilm.year ? ' · ' + esc(activeFilm.year) : '') +
+          (activeFilm.duration ? ' · <span class="font-mono-tabular" dir="ltr">' + esc(fmtDigits(activeFilm.duration, isFa)) + '</span>' : '') +
+          '</div>' +
           '<h2 style="margin:4px 0 8px;font-size:24px;font-weight:800;color:#fff;">' + esc(isFa ? activeFilm.title : activeFilm.titleEn || activeFilm.title) + '</h2>' +
           '<p style="margin:0;font-size:13px;line-height:1.7;color:#bbb;">' + esc(isFa ? activeFilm.synopsis : activeFilm.synopsisEn || activeFilm.synopsis) + '</p>' +
           '</div>' +
@@ -3154,6 +3266,8 @@
 
       if (subPage === 'films' && activeFilm) {
         syncShareQuery({ film: activeFilm.id });
+      } else if (subPage === 'videos' && activePl) {
+        syncShareQuery({ playlist: activePl.id, video: activeVid ? activeVid.videoId : '' });
       } else if (subPage === 'designs' && lightbox) {
         syncShareQuery({ portfolio: lightbox.key, page: lightbox.page + 1 });
       }
@@ -3174,9 +3288,61 @@
         btn.addEventListener('click', function () {
           activeFilmId = btn.getAttribute('data-watch-reel');
           render();
-          window.scrollTo({ top: 140, behavior: 'smooth' });
+          var st = document.querySelector('.cinema-screen-wrap');
+          if (st && typeof st.scrollIntoView === 'function') st.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
+
+      root.querySelectorAll('[data-vid-pl]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePlaylistId = btn.getAttribute('data-vid-pl');
+          videoSearch = '';
+          render();
+          var vs = document.getElementById('sg-video-stage');
+          if (vs && typeof vs.scrollIntoView === 'function') vs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      function bindVidCardClicks(scope) {
+        (scope || root).querySelectorAll('[data-watch-vid]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!activePl) return;
+            activeVideoByPl[activePl.id] = btn.getAttribute('data-watch-vid');
+            render();
+            var vs = document.getElementById('sg-video-stage');
+            if (vs && typeof vs.scrollIntoView === 'function') vs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+      bindVidCardClicks(root);
+
+      var vidPrevBtn = document.getElementById('sg-vid-prev');
+      if (vidPrevBtn && activePl && plVideos.length > 1) {
+        vidPrevBtn.addEventListener('click', function () {
+          var nextIdx = (activeVidIdx - 1 + plVideos.length) % plVideos.length;
+          activeVideoByPl[activePl.id] = plVideos[nextIdx].videoId;
+          render();
+        });
+      }
+      var vidNextBtn = document.getElementById('sg-vid-next');
+      if (vidNextBtn && activePl && plVideos.length > 1) {
+        vidNextBtn.addEventListener('click', function () {
+          var nextIdx = (activeVidIdx + 1) % plVideos.length;
+          activeVideoByPl[activePl.id] = plVideos[nextIdx].videoId;
+          render();
+        });
+      }
+      var vidSearchInput = document.getElementById('sg-vid-search');
+      if (vidSearchInput) {
+        vidSearchInput.addEventListener('input', function () {
+          videoSearch = vidSearchInput.value || '';
+          var listEl = document.getElementById('sg-vid-list');
+          if (listEl && typeof buildVidCardsHtml === 'function') {
+            listEl.innerHTML = buildVidCardsHtml(videoSearch);
+            bindVidCardClicks(listEl);
+          }
+        });
+      }
 
       root.querySelectorAll('[data-pf-mode]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -3243,9 +3409,9 @@
 
     injectSharedChrome('watch', render);
     render();
-    if (qWatch.film || qWatch.portfolio || qWatch.design || qWatch.playlist) {
+    if (qWatch.film || qWatch.portfolio || qWatch.design || qWatch.playlist || qWatch.video) {
       window.setTimeout(function () {
-        var target = document.querySelector('.cinema-screen-wrap') || document.querySelector('.portfolio-reader') || document.querySelector('.cinema-stage');
+        var target = document.getElementById('sg-video-stage') || document.querySelector('.cinema-screen-wrap') || document.querySelector('.portfolio-reader') || document.querySelector('.cinema-stage');
         if (target && typeof target.scrollIntoView === 'function') {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -4259,7 +4425,7 @@
       else if (qHome.note) targetSub = 'read/notes/';
       else if (qHome.book) targetSub = 'read/books/';
       else if (qHome.film) targetSub = 'watch/films/';
-      else if (qHome.playlist) targetSub = 'watch/videos/';
+      else if (qHome.playlist || qHome.video) targetSub = 'watch/videos/';
       else if (qHome.portfolio || qHome.design || qHome.page) targetSub = 'watch/designs/';
       if (targetSub) {
         window.location.replace(pageUrl(targetSub) + window.location.search + window.location.hash);
