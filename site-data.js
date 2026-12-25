@@ -1569,7 +1569,7 @@ window.SG_DATA = {
           "lyrics": "تک‌آهنگ (۲۰۲۲)",
           "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-pirouz.mp3",
-          "artworkUrl": "./assets/covers/singles-halam.jpg",
+          "artworkUrl": "./assets/covers/sg-pirooz.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6H9ltgg0Ws4rt77aM141AM",
           "youtubeVideoId": "Fm-dqV0QGbQ"
         },
