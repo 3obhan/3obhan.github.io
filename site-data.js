@@ -1500,7 +1500,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-nimkat.m4a",
           "artworkUrl": "./assets/covers/sg-nimkat.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/12PArpgA2c7osTU1n2oiXD"
+          "spotifyUrl": "https://open.spotify.com/track/12PArpgA2c7osTU1n2oiXD",
+          "youtubeVideoId": "ARJSDsYYuSQ"
         },
         {
           "id": "sg-thepast",
@@ -1513,7 +1514,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-thepast.mp3",
           "artworkUrl": "./assets/covers/sg-thepast.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/658Qdl6PdTW9hdMcRdeHVE"
+          "spotifyUrl": "https://open.spotify.com/track/658Qdl6PdTW9hdMcRdeHVE",
+          "youtubeVideoId": "dt7X6KTbiBY"
         },
         {
           "id": "sg-colt22",
@@ -1526,7 +1528,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-colt22.mp3",
           "artworkUrl": "./assets/covers/sg-colt22.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/0stTSUqFwzQhQsvHHwazrh"
+          "spotifyUrl": "https://open.spotify.com/track/0stTSUqFwzQhQsvHHwazrh",
+          "youtubeVideoId": "Z2f9w8f3c0o"
         },
         {
           "id": "sg-panda-single",
@@ -1539,7 +1542,8 @@ window.SG_DATA = {
           "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-panda-single.m4a",
           "artworkUrl": "./assets/covers/sg-panda-single.jpg",
-          "spotifyUrl": "https://open.spotify.com/track/7Ee8wGsAoiIZUdv95qA0U5"
+          "spotifyUrl": "https://open.spotify.com/track/7Ee8wGsAoiIZUdv95qA0U5",
+          "youtubeVideoId": "cX43n-_cA0o"
         },
         {
           "id": "sg-tousi-single",
@@ -6023,7 +6027,7 @@ window.SG_DATA = {
     {
       "id": "app-mantec",
       "number": "APP 01",
-      "name": "منطک (Mantec)",
+      "name": "منطک",
       "nameEn": "Mantec",
       "tagline": "تحلیلگر منطقی متن، کاشف خطای دسته‌بندی و مصحح برگه امتحانی با عقل محض",
       "taglineEn": "Pure-Reason Logical Text Analyzer & Graded Exam-Paper Fallacy Detector",
@@ -6039,7 +6043,7 @@ window.SG_DATA = {
     {
       "id": "app-mr-judge",
       "number": "APP 02",
-      "name": "آقای دادگر (Mr Judge)",
+      "name": "آقای دادگر",
       "nameEn": "Mr Judge",
       "tagline": "داور هوشمند و ریاضی اختلافات با امتیازدهی مستقل ۰ تا ۱۰۰، لینک دعوت و دادنامه PDF",
       "taglineEn": "Mathematical, Unbiased AI Arbitrator with Independent 0–100 Scoring & Decree PDF",
@@ -6057,21 +6061,21 @@ window.SG_DATA = {
     {
       "id": "srv-1",
       "number": "01",
-      "title": "مهندسی منطق صوری و کشف مغالطات (منطک)",
-      "titleEn": "Pure Reason & Fallacy Auditing (Mantec)",
-      "description": "طراحی موتورهای تحلیل متن که خطای دسته‌بندی، تناقض‌های عقلی و ۱۲+ مغالطه رایج را از دل متن بیرون می‌کشند و با قلم قرمز گزارش می‌کنند.",
-      "descriptionEn": "Two-layer reasoning architecture isolating category mistakes, logical contradictions, and 12+ formal/informal fallacies with verbatim citations.",
-      "deliverables": "عقل محض + مغالطات · برگه امتحانی خط‌دار · حالت آفلاین",
+      "title": "منطک",
+      "titleEn": "Mantec",
+      "description": "ابزار سنجش منطق متن",
+      "descriptionEn": "Logical Analyzer Tool",
+      "deliverables": "تحلیل متن با منطق محض",
       "deliverablesEn": "Pure reason + fallacies · Ruled exam sheet · Offline engine"
     },
     {
       "id": "srv-2",
       "number": "02",
-      "title": "داوری ریاضی اختلافات و دقت سورها (آقای دادگر)",
-      "titleEn": "Mathematical Dispute Arbitration (Mr Judge)",
-      "description": "ارزیابی منازعات بر پایه نظریه مجموعه‌ها، راستی‌آزمایی تقویمی/ریاضی و شواهد ملموس، همراه با امتیازدهی مستقل ۰ تا ۱۰۰ به هر یک از طرفین.",
-      "descriptionEn": "Set-theoretic quantifier precision, calendar/math verification, tangible proof weighting, and non-diplomatic 0–100 independent scores.",
-      "deliverables": "امتیاز مستقل ۰–۱۰۰ · لینک دعوت دوطرفه · تایپ صوتی",
+      "title": "آقای دادگر",
+      "titleEn": "Mr Judge",
+      "description": "قضاوت در مشت شماست",
+      "descriptionEn": "Your Honor in Your Pocket",
+      "deliverables": "ارزیابی میزان محق بودن هر یک از طرفین",
       "deliverablesEn": "0–100 scoring · 2-party invite link · Voice dictation"
     },
     {
