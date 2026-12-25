@@ -3311,4 +3311,610 @@ body.lang-fa .ipod-classic {
   gap: 10px;
 }
 
+/* ==================== RADIO-SHAPED PODCAST PLAYER ==================== */
+.radio-shell-wrap {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.radio-handle-bar {
+  width: min(260px, 60%);
+  height: 10px;
+  margin: 0 auto 2px;
+  border-radius: 8px 8px 0 0;
+  border: 2px solid #75706a;
+  border-bottom: none;
+  background: linear-gradient(180deg, #3c3a37 0%, #1c1b19 100%);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.radio-cabinet {
+  position: relative;
+  border-radius: 18px;
+  padding: 12px;
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 210, 175, 0.025) 0px,
+      rgba(255, 210, 175, 0.025) 2px,
+      rgba(0, 0, 0, 0.14) 2px,
+      rgba(0, 0, 0, 0.14) 6px
+    ),
+    linear-gradient(160deg, #4b2f1f 0%, #2a1911 52%, #190f0a 100%);
+  border: 1px solid #6b4730;
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.85),
+    inset 0 2px 1px rgba(255, 224, 195, 0.22),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.65);
+}
+
+.radio-feet {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 36px;
+}
+
+.radio-foot {
+  width: 44px;
+  height: 10px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #27272c 0%, #0d0d10 100%);
+  border: 1px solid #3f3f46;
+  border-top: none;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.75);
+}
+
+.radio-faceplate {
+  border-radius: 11px;
+  background: linear-gradient(180deg, #1b1a1e 0%, #101014 100%);
+  border: 1px solid #323036;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.radio-top-strip {
+  padding: 11px 16px;
+  background: linear-gradient(180deg, #242228 0%, #161519 100%);
+  border-bottom: 1px solid #2e2c33;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.radio-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4b1518;
+  border: 1px solid #150506;
+  display: inline-block;
+  flex-shrink: 0;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.radio-led.is-on {
+  background: #ff2b35;
+  box-shadow: 0 0 10px rgba(231, 1, 14, 0.9), 0 0 3px #fff;
+}
+
+.radio-speaker-bar {
+  position: relative;
+  height: 44px;
+  padding: 8px 16px;
+  background-color: #0e0e11;
+  background-image: radial-gradient(circle, rgba(255, 240, 220, 0.24) 1.35px, transparent 1.65px);
+  background-size: 7px 7px;
+  border-bottom: 1px solid #26262c;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.85), inset 0 -2px 6px rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.radio-speaker-bar.is-playing {
+  background-image:
+    radial-gradient(circle, rgba(231, 1, 14, 0.28) 1.35px, transparent 1.65px),
+    radial-gradient(circle, rgba(255, 232, 200, 0.28) 1.35px, transparent 1.65px);
+  background-size: 7px 7px;
+}
+
+.radio-badge {
+  background: rgba(12, 12, 15, 0.92);
+  border: 1px solid #3f3b38;
+  color: #e4cbb2;
+  padding: 2px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 3px;
+}
+
+.radio-dial-glass {
+  position: relative;
+  border-radius: 6px;
+  padding: 12px 14px 10px;
+  background: linear-gradient(180deg, #271f15 0%, #16110b 55%, #1d170f 100%);
+  border: 1px solid #4e3f2d;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.radio-dial-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 58% 0;
+  background: linear-gradient(180deg, rgba(255, 240, 210, 0.09) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.radio-dial-scale {
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #d8be98;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(216, 190, 152, 0.48) 0px,
+    rgba(216, 190, 152, 0.48) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  background-size: 100% 6px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  padding-bottom: 8px;
+}
+
+.radio-dial-track {
+  position: relative;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(216, 190, 152, 0.25);
+  overflow: visible;
+}
+
+.radio-dial-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #b6010b 0%, #e7010e 100%);
+  transition: width 0.1s linear;
+}
+
+.radio-dial-fill::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -26px;
+  bottom: -4px;
+  width: 3px;
+  border-radius: 2px;
+  background: #ff2d38;
+  box-shadow: 0 0 10px rgba(255, 45, 56, 0.95), 0 0 2px #fff;
+}
+
+.radio-knob-shell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #27252b 0%, #151418 100%);
+  border: 1px solid #3c3a42;
+}
+
+/* ==================== TV-SHAPED FILM PLAYER ==================== */
+.tv-set-wrap {
+  position: relative;
+  padding-top: 26px;
+  padding-bottom: 18px;
+}
+
+.tv-antenna {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tv-antenna::before,
+.tv-antenna::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 34px;
+  background: linear-gradient(180deg, #d4d4d8 0%, #52525b 100%);
+  transform-origin: bottom center;
+  border-radius: 2px;
+}
+
+.tv-antenna::before {
+  transform: translateX(-6px) rotate(-42deg);
+}
+
+.tv-antenna::after {
+  transform: translateX(4px) rotate(42deg);
+}
+
+.tv-antenna-base {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 8px;
+  border-radius: 6px 6px 0 0;
+  background: #27272c;
+  border: 1px solid #52525b;
+  border-bottom: none;
+}
+
+.tv-cabinet {
+  position: relative;
+  z-index: 2;
+  border-radius: 24px;
+  padding: 14px;
+  background:
+    repeating-linear-gradient(
+      91deg,
+      rgba(255, 220, 190, 0.02) 0px,
+      rgba(255, 220, 190, 0.02) 3px,
+      rgba(0, 0, 0, 0.16) 3px,
+      rgba(0, 0, 0, 0.16) 8px
+    ),
+    linear-gradient(155deg, #3c271d 0%, #221611 45%, #120d0b 100%);
+  border: 2px solid #5c3d2d;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.95),
+    inset 0 2px 1px rgba(255, 228, 200, 0.2),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.8);
+}
+
+.tv-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  background: linear-gradient(180deg, #17171b 0%, #0d0d10 100%);
+  border-radius: 16px;
+  border: 1px solid #2c2c34;
+  padding: 12px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.88);
+}
+
+@media (min-width: 960px) {
+  .tv-inner {
+    grid-template-columns: minmax(0, 1fr) 156px;
+    padding: 16px;
+    gap: 16px;
+  }
+}
+
+.tv-bezel {
+  position: relative;
+  border-radius: 18px;
+  padding: 8px;
+  background: linear-gradient(180deg, #09090c 0%, #1d1d22 100%);
+  border: 2px solid #2c2c34;
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.95);
+}
+
+.tv-screen-glass {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid #22222a;
+}
+
+.tv-screen-bar {
+  padding: 7px 12px;
+  background: #0a0a0e;
+  border-bottom: 1px solid #1e1e26;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.tv-side-panel {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #212025 0%, #141418 100%);
+  border: 1px solid #313038;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 960px) {
+  .tv-side-panel {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 14px 12px;
+  }
+}
+
+.tv-ch-readout {
+  width: 100%;
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #090707;
+  border: 1px solid #3a2323;
+  color: #ff454f;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 10px rgba(231, 1, 14, 0.75);
+}
+
+.tv-dial-btn {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 2px solid #52525b;
+  background: radial-gradient(circle at 35% 32%, #3f3f46 0%, #18181b 65%, #0c0c0f 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tv-dial-btn:hover {
+  border-color: #e7010e;
+}
+
+.tv-dial-btn::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #e7010e;
+  box-shadow: 0 0 6px rgba(231, 1, 14, 0.8);
+}
+
+.tv-dial-btn::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.tv-speaker-slots {
+  width: 100%;
+  height: 46px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    180deg,
+    #060608 0px,
+    #060608 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border: 1px solid #2c2c33;
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .tv-speaker-slots {
+    display: block;
+  }
+}
+
+.tv-feet {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 10%;
+}
+
+.tv-foot {
+  width: 22px;
+  height: 18px;
+  background: linear-gradient(180deg, #3b261b 0%, #1c110c 100%);
+  border: 1px solid #5c3d2d;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.75);
+}
+
+.tv-foot--left {
+  transform: skewX(-18deg);
+}
+
+.tv-foot--right {
+  transform: skewX(18deg);
+}
+
+/* ==================== DESIGN STUDIO / DRAFTING DESK ==================== */
+.studio-desk {
+  position: relative;
+  border-radius: 14px;
+  padding: 20px;
+  background-color: #10171b;
+  background-image:
+    linear-gradient(rgba(155, 210, 220, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155, 210, 220, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(155, 210, 220, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155, 210, 220, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  border: 1px solid #2b3c44;
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.65), 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .studio-desk {
+    padding: 28px;
+  }
+}
+
+.studio-ruler {
+  height: 28px;
+  border-radius: 4px;
+  padding-inline: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.28) 0px,
+      rgba(255, 255, 255, 0.28) 1px,
+      transparent 1px,
+      transparent 10px
+    ) bottom / 100% 6px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.42) 0px,
+      rgba(255, 255, 255, 0.42) 1px,
+      transparent 1px,
+      transparent 50px
+    ) bottom / 100% 11px no-repeat,
+    linear-gradient(180deg, #323c42 0%, #1d2428 100%);
+  border: 1px solid #485861;
+  color: #cfe3ea;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.studio-binder {
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid #354750;
+  background: #0d1215;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  margin-bottom: 0 !important;
+}
+
+.studio-binder-rings {
+  height: 16px;
+  background: #090d10;
+  border-bottom: 1px solid #223037;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding-inline: 16px;
+}
+
+.studio-ring {
+  width: 18px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d4d4d8 0%, #52525b 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.studio-paper-frame {
+  position: relative;
+  background: #f4f1ea;
+  padding: 18px;
+  border-radius: 3px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.studio-paper-frame::before,
+.studio-paper-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+}
+
+.studio-paper-frame::before {
+  background:
+    linear-gradient(#1f2933, #1f2933) top left / 12px 1px no-repeat,
+    linear-gradient(#1f2933, #1f2933) top left / 1px 12px no-repeat,
+    linear-gradient(#1f2933, #1f2933) top right / 12px 1px no-repeat,
+    linear-gradient(#1f2933, #1f2933) top right / 1px 12px no-repeat;
+  opacity: 0.45;
+}
+
+.studio-paper-frame::after {
+  background:
+    linear-gradient(#1f2933, #1f2933) bottom left / 12px 1px no-repeat,
+    linear-gradient(#1f2933, #1f2933) bottom left / 1px 12px no-repeat,
+    linear-gradient(#1f2933, #1f2933) bottom right / 12px 1px no-repeat,
+    linear-gradient(#1f2933, #1f2933) bottom right / 1px 12px no-repeat;
+  opacity: 0.45;
+}
+
+.studio-proof-card {
+  position: relative;
+  background: #0d1215;
+  border: 1px solid #354750;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+.studio-proof-pin {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff5860, #b6010b);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+}
+
+.studio-proof-mat {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background:
+    linear-gradient(rgba(15, 23, 30, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 30, 0.04) 1px, transparent 1px),
+    #ece8df;
+  background-size: 16px 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #2a3942;
+}
+
+
 
