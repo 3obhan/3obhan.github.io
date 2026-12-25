@@ -48,6 +48,18 @@ function buildTitle(item) {
   return full;
 }
 
+function truncateUtf8(str, maxBytes) {
+  let out = '';
+  let bytes = 0;
+  for (const ch of String(str || '')) {
+    const chBytes = Buffer.byteLength(ch, 'utf8');
+    if (bytes + chBytes > maxBytes) break;
+    out += ch;
+    bytes += chBytes;
+  }
+  return out;
+}
+
 function buildDescription(item) {
   const fullTitle = String(item.poemFullTitle || '').trim();
   const poemText = String(item.plainText || '')
@@ -55,12 +67,16 @@ function buildDescription(item) {
     .replace(/\r/g, '\n')
     .trim();
   const poemUrl = item.poemFullUrl ? `https://ganjoor.net${item.poemFullUrl}` : 'https://ava.ganjoor.net/';
-  const parts = [];
-  if (fullTitle) parts.push(fullTitle);
-  if (poemText) parts.push(poemText);
-  parts.push(`خوانش: ${ARTIST_NAME}`);
-  parts.push(`متن شعر در گنجور: ${poemUrl}`);
-  return parts.join('\n\n');
+  const footer = `\n\nخوانش: ${ARTIST_NAME}\nمتن کامل شعر در گنجور: ${poemUrl}`;
+  const header = fullTitle ? `${fullTitle}\n\n` : '';
+  const maxPoemBytes = Math.max(200, 3500 - Buffer.byteLength(header + footer, 'utf8'));
+  let body = poemText;
+  if (Buffer.byteLength(body, 'utf8') > maxPoemBytes) {
+    const sliced = truncateUtf8(body, maxPoemBytes - 10);
+    const lastNewline = sliced.lastIndexOf('\n');
+    body = `${(lastNewline > 80 ? sliced.slice(0, lastNewline) : sliced).trim()}\n…`;
+  }
+  return `${header}${body}${footer}`.trim();
 }
 
 function toRfc2822(value) {
@@ -137,23 +153,20 @@ function generateRssXml(items) {
         : 0;
       const pubDate = toRfc2822(item.publishDate || item.fileLastUpdated);
       const pageLink = `${SITE_URL}/listen/podcasts/?show=ganjoor&ep=ganjoor-${id}&lang=fa`;
-      const poetParts = String(item.poemFullTitle || '').split('»').map((s) => s.trim()).filter(Boolean);
-      const summaryLine = poetParts.length > 0 ? poetParts.join(' » ') : title;
 
       return [
         '    <item>',
         `      <title>${escapeXml(title)}</title>`,
+        `      <description>${escapeXml(description)}</description>`,
         `      <link>${escapeXml(pageLink)}</link>`,
         `      <guid isPermaLink="false">ganjoor-audio-${escapeXml(id)}</guid>`,
+        `      <dc:creator>${escapeXml(ARTIST_NAME)}</dc:creator>`,
         `      <pubDate>${escapeXml(pubDate)}</pubDate>`,
-        `      <description>${escapeXml(description)}</description>`,
-        `      <itunes:title>${escapeXml(title)}</itunes:title>`,
-        `      <itunes:author>${escapeXml(ARTIST_NAME)}</itunes:author>`,
-        `      <itunes:subtitle>${escapeXml(summaryLine)}</itunes:subtitle>`,
-        `      <itunes:summary>${escapeXml(description)}</itunes:summary>`,
-        `      <itunes:image href="${escapeXml(COVER_URL)}" />`,
-        '      <itunes:explicit>false</itunes:explicit>',
         `      <enclosure url="${escapeXml(mp3Url)}" length="${lengthBytes}" type="audio/mpeg" />`,
+        `      <itunes:author>${escapeXml(ARTIST_NAME)}</itunes:author>`,
+        '      <itunes:explicit>false</itunes:explicit>',
+        '      <itunes:episodeType>full</itunes:episodeType>',
+        `      <itunes:image href="${escapeXml(COVER_URL)}" />`,
         '    </item>',
       ].join('\n');
     })
@@ -161,38 +174,35 @@ function generateRssXml(items) {
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0"',
-    '  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"',
-    '  xmlns:atom="http://www.w3.org/2005/Atom"',
-    '  xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+    '<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">',
     '  <channel>',
     `    <title>${escapeXml(SHOW_TITLE)}</title>`,
-    `    <link>${escapeXml(CHANNEL_URL)}</link>`,
-    `    <atom:link href="${escapeXml(FEED_SELF_URL)}" rel="self" type="application/rss+xml" />`,
-    '    <language>fa</language>',
-    `    <copyright>© ${new Date().getUTCFullYear()} ${escapeXml(ARTIST_NAME)} · Ava-ye Ganjoor</copyright>`,
     `    <description>${escapeXml(SHOW_DESCRIPTION)}</description>`,
-    `    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>`,
+    `    <link>${escapeXml(CHANNEL_URL)}</link>`,
     '    <generator>3obhan Ganjoor RSS Builder</generator>',
+    `    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>`,
+    `    <atom:link href="${escapeXml(FEED_SELF_URL)}" rel="self" type="application/rss+xml" />`,
+    `    <author>${escapeXml(ARTIST_NAME)}</author>`,
+    `    <copyright>© ${new Date().getUTCFullYear()} ${escapeXml(ARTIST_NAME)} · Ava-ye Ganjoor</copyright>`,
+    '    <language>fa</language>',
     '    <ttl>720</ttl>',
     `    <itunes:author>${escapeXml(ARTIST_NAME)}</itunes:author>`,
     `    <itunes:subtitle>${escapeXml(SHOW_SUBTITLE)}</itunes:subtitle>`,
-    `    <itunes:summary>${escapeXml(SHOW_DESCRIPTION)}</itunes:summary>`,
     '    <itunes:type>episodic</itunes:type>',
+    '    <itunes:owner>',
+    `      <itunes:name>${escapeXml(ARTIST_NAME)}</itunes:name>`,
+    `      <itunes:email>${escapeXml(AUTHOR_EMAIL)}</itunes:email>`,
+    '    </itunes:owner>',
     '    <itunes:explicit>false</itunes:explicit>',
+    '    <itunes:category text="Arts">',
+    '      <itunes:category text="Books" />',
+    '    </itunes:category>',
     `    <itunes:image href="${escapeXml(COVER_URL)}" />`,
     '    <image>',
     `      <url>${escapeXml(COVER_URL)}</url>`,
     `      <title>${escapeXml(SHOW_TITLE)}</title>`,
     `      <link>${escapeXml(CHANNEL_URL)}</link>`,
     '    </image>',
-    '    <itunes:owner>',
-    `      <itunes:name>${escapeXml(ARTIST_NAME)}</itunes:name>`,
-    `      <itunes:email>${escapeXml(AUTHOR_EMAIL)}</itunes:email>`,
-    '    </itunes:owner>',
-    '    <itunes:category text="Arts">',
-    '      <itunes:category text="Books" />',
-    '    </itunes:category>',
     itemsXml,
     '  </channel>',
     '</rss>',
