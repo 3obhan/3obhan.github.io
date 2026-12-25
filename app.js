@@ -880,9 +880,18 @@
       var fillEl = document.getElementById('sg-pod-bar-fill');
       var curEl = document.getElementById('sg-pod-cur');
       var durEl = document.getElementById('sg-pod-dur');
+      var freqEl = document.getElementById('sg-pod-freq');
+      var topFreqEl = document.getElementById('sg-pod-top-freq');
+      var pct = podDurationSec > 0 ? Math.min(100, (podProgressSec / podDurationSec) * 100) : 0;
       if (fillEl) {
-        var pct = podDurationSec > 0 ? Math.min(100, (podProgressSec / podDurationSec) * 100) : 0;
         fillEl.style.width = pct + '%';
+      }
+      var mhz = (88 + (pct / 100) * 20).toFixed(1);
+      if (freqEl) {
+        freqEl.textContent = 'FM ' + mhz + ' MHz';
+      }
+      if (topFreqEl) {
+        topFreqEl.textContent = (podIsPlaying ? 'ON AIR' : 'STANDBY') + ' · ' + mhz + ' MHz';
       }
       if (curEl) {
         curEl.textContent = fmtDigits(fmtTime(podProgressSec), isFa);
@@ -1622,12 +1631,12 @@
               : '') +
             '</div></div>' +
 
-            '<div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">' +
-            '<div id="sg-pod-scrub" dir="ltr" role="slider" tabindex="0" style="height:10px;background:#202028;cursor:pointer;position:relative;overflow:hidden;">' +
-            '<div id="sg-pod-bar-fill" style="height:100%;background:#e7010e;width:' + progressPct + '%;transition:width 0.1s linear;"></div>' +
-            '</div>' +
-            '<div class="font-mono-tabular" style="display:flex;justify-content:space-between;font-size:12px;color:#888;">' +
+            '<div id="sg-pod-scrub" dir="ltr" role="slider" tabindex="0" class="radio-dial-glass">' +
+            '<div class="radio-dial-scale font-mono-tabular"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>' +
+            '<div class="radio-dial-track"><div id="sg-pod-bar-fill" class="radio-dial-fill" style="width:' + progressPct + '%;"></div></div>' +
+            '<div class="font-mono-tabular" style="margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#d8be98;">' +
             '<span id="sg-pod-cur">' + fmtDigits(fmtTime(podProgressSec), isFa) + '</span>' +
+            '<span id="sg-pod-freq" style="color:#ff5d66;font-weight:800;">FM ' + (88 + (progressPct / 100) * 20).toFixed(1) + ' MHz</span>' +
             '<span id="sg-pod-dur">' + fmtDigits(durVal, isFa) + '</span>' +
             '</div></div>' +
 
@@ -1640,8 +1649,8 @@
             '<button type="button" id="sg-pod-ff" class="btn font-mono-tabular" style="height:42px;">↻ ' + fmtDigits('30', isFa) + 's</button>' +
             '<button type="button" id="sg-pod-rate" class="btn font-mono-tabular" style="height:42px;">' + fmtDigits(podRate, isFa) + '×</button>' +
             '</div>' +
-            '<div style="display:flex;align-items:center;gap:8px;">' +
-            '<button type="button" id="sg-pod-mute" class="btn" style="padding:6px 10px;">' + (podMuted || podVolume === 0 ? '🔇' : '🔊') + '</button>' +
+            '<div class="radio-knob-shell">' +
+            '<button type="button" id="sg-pod-mute" class="btn" style="padding:4px 8px;border:none;background:transparent;color:#d8be98;">' + (podMuted || podVolume === 0 ? '🔇' : '🔊') + '</button>' +
             '<input type="range" id="sg-pod-vol" dir="ltr" min="0" max="1" step="0.05" value="' + (podMuted ? 0 : podVolume) + '" class="scrubber" style="width:82px;" />' +
             '</div></div>' +
 
@@ -1763,13 +1772,24 @@
           queueRowsHtml +
           '</div>';
 
+      var topPct = podDurationSec > 0 ? Math.min(100, (podProgressSec / podDurationSec) * 100) : 0;
+      var topMhz = (88 + (topPct / 100) * 20).toFixed(1);
+      var ganjoorFeedUrl = 'https://3obhan.github.io/feeds/ganjoor.xml';
+      var showRssHref = activeShow.id === 'ganjoor' ? ganjoorFeedUrl : activeShow.rssUrl;
+
       return (
         '<div id="sg-podcast-desk">' +
         '<div class="podcast-show-strip">' + showTabsHtml + '</div>' +
         '<div class="podcast-desk-grid">' +
-        '<div class="podcast-deck-card">' +
-        '<div class="podcast-deck-head">' +
-        '<span style="font-size:12px;font-weight:900;color:#e7010e;">' + esc(isFa ? 'پخش‌کننده پادکست · ' + activeShow.title : 'PODCAST DECK · ' + activeShow.titleEn) + '</span>' +
+        '<div class="radio-shell-wrap">' +
+        '<div class="radio-handle-bar" aria-hidden="true"></div>' +
+        '<div class="radio-cabinet">' +
+        '<div class="radio-faceplate">' +
+        '<div class="radio-top-strip">' +
+        '<span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#e4cbb2;">' +
+        '<span class="radio-led' + (podIsPlaying ? ' is-on' : '') + '" aria-hidden="true"></span>' +
+        esc(isFa ? 'رادیو پادکست · ' + activeShow.title : 'RADIO RECEIVER · ' + activeShow.titleEn) +
+        '</span>' +
         '<div style="display:flex;align-items:center;gap:12px;font-size:12px;">' +
         shareButtonHtml({
           url: activeShow.embedUrl || !activeEp
@@ -1782,10 +1802,16 @@
           variant: 'subtle',
           label: activeShow.embedUrl ? (isFa ? 'اشتراک‌گذاری پادکست' : 'Share Show') : (isFa ? 'اشتراک‌گذاری اپیزود' : 'Share Episode')
         }) +
-        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#aaa;text-decoration:none;" class="font-mono-tabular">' + (activeShow.id === 'ganjoor' ? 'API ↗' : 'RSS ↗') + '</a>' +
+        '<a href="' + esc(showRssHref) + '" target="_blank" rel="noopener noreferrer" style="color:#d8be98;text-decoration:none;" class="font-mono-tabular">RSS ↗</a>' +
         '<button type="button" id="sg-switch-to-music" class="btn" style="padding:5px 10px;font-size:11px;">' + (isFa ? 'پلیر موسیقی' : 'Music Player') + '</button>' +
         '</div></div>' +
+        '<div class="radio-speaker-bar' + (podIsPlaying ? ' is-playing' : '') + '" aria-hidden="true">' +
+        '<span class="radio-badge">SG · FM-01</span>' +
+        '<span id="sg-pod-top-freq" class="radio-badge font-mono-tabular" dir="ltr">' + (podIsPlaying ? 'ON AIR' : 'STANDBY') + ' · ' + topMhz + ' MHz</span>' +
+        '</div>' +
         '<div class="podcast-deck-body"' + (activeShow.embedUrl ? ' style="padding:16px;background:#08080b;"' : '') + '>' + deckBodyHtml + '</div>' +
+        '</div></div>' +
+        '<div class="radio-feet" aria-hidden="true"><span class="radio-foot"></span><span class="radio-foot"></span></div>' +
         '</div>' +
 
         '<div class="podcast-deck-card">' +
@@ -1794,7 +1820,8 @@
         '<p style="margin:0 0 12px;font-size:12px;color:#a4a4ae;line-height:1.7;">' + esc(isFa ? activeShow.description : activeShow.descriptionEn) + '</p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
         '<a href="' + esc(activeShow.channelUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;">' + esc(isFa ? activeShow.channelLabel : activeShow.channelLabelEn) + ' ↗</a>' +
-        '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (activeShow.id === 'sedastan' ? 'Anchor RSS ↗' : activeShow.id === 'ganjoor' ? 'Ganjoor API ↗' : 'RSS Feed ↗') + '</a>' +
+        '<a href="' + esc(showRssHref) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (activeShow.id === 'sedastan' ? 'Anchor RSS ↗' : activeShow.id === 'ganjoor' ? (isFa ? 'فید RSS پادگیرها ↗' : 'Podcast RSS ↗') : 'RSS Feed ↗') + '</a>' +
+        (activeShow.id === 'ganjoor' ? '<a href="' + esc(activeShow.rssUrl) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;color:#aaa;">Ganjoor API ↗</a>' : '') +
         (activeShow.id === 'sedastan' ? '<a href="https://t.me/SedaSetan" target="_blank" rel="noopener noreferrer" class="btn" style="padding:6px 12px;font-size:11px;">' + (isFa ? 'تلگرام @SedaSetan ↗' : 'Telegram @SedaSetan ↗') + '</a>' : '') +
         shareButtonHtml({
           url: buildShareUrl('listen/podcasts/', { show: activeShow.id }),
@@ -3083,30 +3110,6 @@
           vidStageHtml +
           '</div></section>';
       } else if (subPage === 'designs') {
-        var desHtml = designs
-          .map(function (d) {
-            return (
-              '<div class="reel-card" style="padding:0;overflow:hidden;">' +
-              '<div style="aspect-ratio:4/3;background:#141418;display:flex;align-items:center;justify-content:center;padding:20px;border-bottom:1px solid #222229;">' +
-              '<img src="' + esc(assetUrl(d.imageUrl)) + '" alt="' + esc(isFa ? d.title : d.titleEn) + '" style="max-width:100%;max-height:100%;object-fit:contain;" />' +
-              '</div>' +
-              '<div style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
-              '<div style="min-width:0;">' +
-              '<div style="font-size:11px;font-weight:800;color:#e7010e;margin-bottom:4px;">' + esc(isFa ? d.kind : d.kindEn) + '</div>' +
-              '<h3 style="margin:0;font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? d.title : d.titleEn) + '</h3>' +
-              '</div>' +
-              shareButtonHtml({
-                url: buildShareUrl('watch/designs/', { design: d.id }),
-                title: isFa ? d.title : d.titleEn,
-                isFa: isFa,
-                iconOnly: true,
-                variant: 'subtle'
-              }) +
-              '</div></div>'
-            );
-          })
-          .join('');
-
         var portfolioHtml = portfolios
           .map(function (pf) {
             var idx = pageIdxMap[pf.key] || 0;
@@ -3142,18 +3145,23 @@
                 })
                 .join('');
               viewerBody =
-                '<div class="portfolio-stage">' +
-                '<img src="' + esc(pf.pages[idx]) + '" alt="' + esc(labelText) + ' - ' + (idx + 1) + '" data-pf-zoom="' + pf.key + '" data-pf-page="' + idx + '" />' +
-                '</div>' +
+                '<div class="portfolio-stage" style="background:#121a1f;padding:24px;">' +
+                '<div class="studio-paper-frame">' +
+                '<img src="' + esc(pf.pages[idx]) + '" alt="' + esc(labelText) + ' - ' + (idx + 1) + '" data-pf-zoom="' + pf.key + '" data-pf-page="' + idx + '" style="border:none;" />' +
+                '</div></div>' +
                 '<div class="portfolio-thumbs">' + thumbs + '</div>';
             }
 
+            var ringsHtml = '';
+            for (var rIdx = 0; rIdx < 10; rIdx++) ringsHtml += '<span class="studio-ring"></span>';
+
             return (
-              '<div class="portfolio-reader">' +
-              '<div class="portfolio-reader-bar">' +
+              '<div class="portfolio-reader studio-binder">' +
+              '<div class="studio-binder-rings" aria-hidden="true">' + ringsHtml + '</div>' +
+              '<div class="portfolio-reader-bar" style="background:#12191e;border-bottom:1px solid #25333b;">' +
               '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">' +
               '<span style="font-size:14px;font-weight:800;color:#fff;">' + esc(labelText) + '</span>' +
-              '<span class="font-mono-tabular" style="font-size:11px;color:#888;">' +
+              '<span class="font-mono-tabular" style="font-size:11px;color:#8fa5b0;">' +
               (isFa ? 'صفحه ' + fmtDigits(idx + 1, true) + ' از ' + fmtDigits(total, true) : 'Page ' + (idx + 1) + ' / ' + total) +
               '</span></div>' +
               '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
@@ -3180,10 +3188,15 @@
 
         bodyHtml =
           '<section class="cinema-stage"><div class="container">' +
-          '<h2 style="margin:0 0 20px;font-size:22px;font-weight:800;color:#fff;">' + (isFa ? 'لوگوها، آیکون‌ها، کاورآرت‌ها و دیگر کارهای گرافیکی' : 'Logos, Icons, Cover Art & Graphic Design') + '</h2>' +
+          '<div class="studio-desk">' +
+          '<div class="studio-ruler" aria-hidden="true">' +
+          '<span>' + (isFa ? 'دفتر طراحی سبحان گنجی' : 'SG DESIGN STUDIO') + '</span>' +
+          '<span dir="ltr">0 · 10 · 20 · 30 · 40 · 50 CM</span>' +
+          '</div>' +
+          '<div><div style="font-size:11px;font-weight:900;color:#e7010e;margin-bottom:4px;">' + (isFa ? 'میز طراحی، اتودها و کتابچه پورتفولیو' : 'DRAFTING DESK & INLINE PORTFOLIOS') + '</div>' +
+          '<h2 style="margin:0;font-size:22px;font-weight:800;color:#fff;">' + (isFa ? 'لوگوها، آیکون‌ها، کاورآرت‌ها و دیگر کارهای گرافیکی' : 'Logos, Icons, Cover Art & Graphic Design') + '</h2></div>' +
           portfolioHtml +
-          '<div class="reel-grid">' + desHtml + '</div>' +
-          '</div></section>';
+          '</div></div></section>';
       } else {
         var reelsHtml = films
           .map(function (f) {
@@ -3210,19 +3223,42 @@
           })
           .join('');
 
+        var activeFilmIdx = Math.max(0, films.findIndex(function (f) { return f.id === activeFilm.id; }));
+        var tvChLabel = 'CH ' + String(activeFilmIdx + 1).padStart(2, '0') + ' / ' + String(films.length).padStart(2, '0');
+        var tvDialDeg = Math.round((activeFilmIdx / Math.max(1, films.length)) * 360);
+
         bodyHtml =
-          '<section class="cinema-stage"><div class="container" style="display:flex;flex-direction:column;gap:36px;">' +
-          '<div class="cinema-screen-wrap">' +
-          '<div class="cinema-top-mask">' +
-          '<span style="font-weight:700;color:#fff;">' + esc(isFa ? activeFilm.title : activeFilm.titleEn || activeFilm.title) + '</span>' +
-          '<span style="color:#888;font-weight:400;">' +
+          '<section class="cinema-stage"><div class="container" style="display:flex;flex-direction:column;gap:28px;">' +
+          '<div class="tv-set-wrap cinema-screen-wrap">' +
+          '<div class="tv-antenna" aria-hidden="true"><span class="tv-antenna-base"></span></div>' +
+          '<div class="tv-cabinet">' +
+          '<div class="tv-inner">' +
+          '<div class="tv-bezel"><div class="tv-screen-glass">' +
+          '<div class="tv-screen-bar">' +
+          '<span style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(isFa ? activeFilm.title : activeFilm.titleEn || activeFilm.title) + '</span>' +
+          '<span style="color:#888;font-weight:400;flex-shrink:0;">' +
           esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) +
           (activeFilm.duration ? ' · <span class="font-mono-tabular" dir="ltr">' + esc(fmtDigits(activeFilm.duration, isFa)) + '</span>' : '') +
           '</span></div>' +
           '<div class="cinema-iframe-wrap">' +
           '<iframe class="cinema-iframe" src="' + embedUrl + '" title="' + esc(activeFilm.titleEn || activeFilm.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+          '</div></div></div>' +
+          '<div class="tv-side-panel">' +
+          '<div style="width:100%;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#a1a1aa;" class="font-mono-tabular">' +
+          '<span style="display:inline-flex;align-items:center;gap:6px;"><span class="radio-led is-on" aria-hidden="true"></span>ON</span>' +
+          '<span>SG · TV-16</span></div>' +
+          '<div class="tv-ch-readout" dir="ltr">' + tvChLabel + '</div>' +
+          '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">' +
+          '<button type="button" id="sg-tv-dial" class="tv-dial-btn" style="transform:rotate(' + tvDialDeg + 'deg);" title="' + (isFa ? 'تعویض کانال (فیلم بعدی)' : 'Next channel') + '" aria-label="' + (isFa ? 'کانال بعدی' : 'Next channel') + '"></button>' +
+          '<div style="display:flex;gap:6px;">' +
+          '<button type="button" id="sg-tv-prev" class="btn" style="padding:4px 9px;font-size:11px;" aria-label="' + (isFa ? 'فیلم قبلی' : 'Previous film') + '">' + (isFa ? '→' : '←') + '</button>' +
+          '<button type="button" id="sg-tv-next" class="btn" style="padding:4px 9px;font-size:11px;" aria-label="' + (isFa ? 'فیلم بعدی' : 'Next film') + '">' + (isFa ? '←' : '→') + '</button>' +
+          '</div></div>' +
+          '<div class="tv-speaker-slots" aria-hidden="true"></div>' +
+          '</div></div></div>' +
+          '<div class="tv-feet" aria-hidden="true"><span class="tv-foot tv-foot--left"></span><span class="tv-foot tv-foot--right"></span></div>' +
           '</div>' +
-          '<div class="cinema-bottom-deck">' +
+          '<div class="cinema-bottom-deck" style="border:1px solid #222229;background:#0a0a0e;">' +
           '<div style="max-width:680px;">' +
           '<div style="font-size:11px;font-weight:800;color:#e7010e;">' +
           esc(isFa ? activeFilm.type : activeFilm.typeEn || activeFilm.type) +
@@ -3242,7 +3278,7 @@
             isFa: isFa,
             label: isFa ? 'اشتراک‌گذاری لینک فیلم' : 'Share Film Link'
           }) +
-          '</div></div></div>' +
+          '</div></div>' +
           '<div class="reel-grid">' + reelsHtml + '</div>' +
           '</div></section>';
       }
@@ -3311,6 +3347,20 @@
           if (st && typeof st.scrollIntoView === 'function') st.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
+
+      function stepTvChannel(delta) {
+        if (!films.length) return;
+        var cur = Math.max(0, films.findIndex(function (f) { return f.id === activeFilmId; }));
+        var nxt = (cur + delta + films.length) % films.length;
+        activeFilmId = films[nxt].id;
+        render();
+      }
+      var tvDialBtn = document.getElementById('sg-tv-dial');
+      if (tvDialBtn) tvDialBtn.addEventListener('click', function () { stepTvChannel(1); });
+      var tvPrevBtn = document.getElementById('sg-tv-prev');
+      if (tvPrevBtn) tvPrevBtn.addEventListener('click', function () { stepTvChannel(-1); });
+      var tvNextBtn = document.getElementById('sg-tv-next');
+      if (tvNextBtn) tvNextBtn.addEventListener('click', function () { stepTvChannel(1); });
 
       root.querySelectorAll('[data-vid-pl]').forEach(function (btn) {
         btn.addEventListener('click', function () {
