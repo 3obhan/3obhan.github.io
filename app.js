@@ -945,7 +945,17 @@
         return;
       }
       function normTitle(s) {
-        return String(s || '').replace(/[\s\u200c\-–—:؛،.!؟?()«»"’']/g, '').toLowerCase();
+        return String(s || '')
+          .replace(/\s*\([^)]*\)\s*$/, '')
+          .replace(/[\s\u200c\-–—:؛،.!؟?()«»"’']/g, '')
+          .toLowerCase();
+      }
+      function dayDiff(a, b) {
+        if (!a || !b) return 9999;
+        var ta = Date.parse(a);
+        var tb = Date.parse(b);
+        if (isNaN(ta) || isNaN(tb)) return 9999;
+        return Math.abs(ta - tb) / 86400000;
       }
       podcasts.forEach(function (show) {
         if (!show || show.embedUrl || !show.rssUrl || show.rssUrl.indexOf('anchor.fm/') === -1) {
@@ -961,16 +971,19 @@
           if (!nodes.length) return;
 
           var existingLinks = {};
+          var existingAudio = {};
           var existingTitles = [];
           (show.episodes || []).forEach(function (ep) {
             if (ep.link) existingLinks[ep.link] = true;
+            if (ep.audioUrl) existingAudio[ep.audioUrl] = true;
             existingTitles.push({
               t: normTitle(ep.title),
-              ym: String(ep.pubDate || '').slice(0, 7)
+              d: String(ep.pubDate || '').slice(0, 10)
             });
           });
 
           var fresh = [];
+          var seenFresh = {};
           nodes.slice(0, 15).forEach(function (node, index) {
             var titleNode = node.querySelector('title');
             var title = cleanRssHtml(titleNode ? titleNode.textContent : '');
@@ -978,6 +991,8 @@
 
             var linkNode = node.querySelector('link');
             var link = linkNode && linkNode.textContent ? linkNode.textContent.trim() : '';
+            var encNode = node.querySelector('enclosure');
+            var audioUrl = encNode ? (encNode.getAttribute('url') || '') : '';
             var pubNode = node.querySelector('pubDate');
             var isoDate = '';
             if (pubNode && pubNode.textContent) {
@@ -986,14 +1001,18 @@
             }
 
             var nt = normTitle(title);
-            var ym = isoDate.slice(0, 7);
-            var isDup = Boolean(link && existingLinks[link]) || existingTitles.some(function (e) {
-              return e.ym === ym && (e.t === nt || (e.t.length >= nt.length && e.t.slice(e.t.length - nt.length) === nt));
-            });
+            var freshKey = link || audioUrl || (nt + '|' + isoDate);
+            if (seenFresh[freshKey]) return;
+            var isDup =
+              Boolean(link && existingLinks[link]) ||
+              Boolean(audioUrl && existingAudio[audioUrl]) ||
+              existingTitles.some(function (e) {
+                return dayDiff(e.d, isoDate) <= 7 && (e.t === nt || (nt.length > 0 && e.t.length >= nt.length && e.t.slice(e.t.length - nt.length) === nt));
+              });
             if (isDup) return;
+            seenFresh[freshKey] = true;
 
             var descNode = node.querySelector('description');
-            var encNode = node.querySelector('enclosure');
             var durNodes = node.getElementsByTagName('itunes:duration');
 
             fresh.push({
@@ -1003,7 +1022,7 @@
               pubDate: isoDate || undefined,
               duration: durNodes && durNodes[0] ? String(durNodes[0].textContent || '').trim() : undefined,
               link: link,
-              audioUrl: encNode ? encNode.getAttribute('url') : undefined
+              audioUrl: audioUrl || undefined
             });
           });
 
