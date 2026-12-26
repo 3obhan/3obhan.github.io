@@ -1617,8 +1617,8 @@
           var durVal = podDurationSec > 0 ? fmtTime(podDurationSec) : (activeEp.duration || '—');
           var progressPct = podDurationSec > 0 ? Math.min(100, (podProgressSec / podDurationSec) * 100) : 0;
           deckBodyHtml =
-            '<div style="display:flex;align-items:flex-start;gap:16px;">' +
-            '<img src="' + esc(assetUrl(activeEp.thumbnailUrl || activeShow.coverUrl)) + '" alt="' + esc(activeShow.title) + '" referrerpolicy="no-referrer" style="width:88px;height:88px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />' +
+            '<div class="pod-ep-header" style="display:flex;align-items:flex-start;gap:16px;">' +
+            '<img class="pod-active-cover" src="' + esc(assetUrl(activeEp.thumbnailUrl || activeShow.coverUrl)) + '" alt="' + esc(activeShow.title) + '" referrerpolicy="no-referrer" style="width:88px;height:88px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />' +
             '<div style="min-width:0;flex:1;">' +
             '<div class="font-mono-tabular" style="font-size:12px;color:#999;margin-bottom:4px;">' +
             esc(isFa ? activeShow.title : activeShow.titleEn) +
@@ -3097,7 +3097,7 @@
             esc(isFa ? 'ویدیوهای ' + activePl.title + ' (' + fmtDigits(plVideos.length, true) + ')' : activePl.titleEn + ' (' + plVideos.length + ')') +
             '</h3>' +
             (plVideos.length > 10
-              ? '<input type="search" id="sg-vid-search" value="' + esc(videoSearch) + '" placeholder="' + esc(isFa ? 'جستجو در عنوان ویدیوها…' : 'Search videos…') + '" style="padding:8px 12px;background:#0e0e12;border:1px solid #2a2a34;color:#fff;font-size:12px;min-width:240px;font-family:inherit;outline:none;" />'
+              ? '<input type="search" id="sg-vid-search" value="' + esc(videoSearch) + '" placeholder="' + esc(isFa ? 'جستجو در عنوان ویدیوها…' : 'Search videos…') + '" style="padding:8px 12px;background:#0e0e12;border:1px solid #2a2a34;color:#fff;font-size:12px;font-family:inherit;outline:none;" />'
               : '') +
             '</div>' +
             '<div class="reel-grid" id="sg-vid-list" style="max-height:560px;overflow-y:auto;">' + vidCardsHtml + '</div>' +
@@ -3145,7 +3145,7 @@
                 })
                 .join('');
               viewerBody =
-                '<div class="portfolio-stage" style="background:#121a1f;padding:24px;">' +
+                '<div class="portfolio-stage portfolio-stage--studio">' +
                 '<div class="studio-paper-frame">' +
                 '<img src="' + esc(pf.pages[idx]) + '" alt="' + esc(labelText) + ' - ' + (idx + 1) + '" data-pf-zoom="' + pf.key + '" data-pf-page="' + idx + '" style="border:none;" />' +
                 '</div></div>' +
@@ -4429,7 +4429,7 @@
           '<div id="vajhe-count" class="font-mono-tabular" style="font-size:12px;color:#888;margin-top:4px;">' +
           (isFa ? fmtDigits(glossary.length, true) + ' از ' + fmtDigits(glossary.length, true) + ' واژه' : glossary.length + ' of ' + glossary.length + ' entries') +
           '</div></div>' +
-          '<input id="vajhe-search-input" type="text" dir="rtl" placeholder="' + (isFa ? 'جست‌وجو در واژه‌ها...' : 'Search Persian entries...') + '" style="background:#121216;border:1px solid #2a2a34;color:#fff;padding:8px 12px;font-size:12px;min-width:220px;" />' +
+          '<input id="vajhe-search-input" type="text" dir="rtl" placeholder="' + (isFa ? 'جست‌وجو در واژه‌ها...' : 'Search Persian entries...') + '" style="background:#121216;border:1px solid #2a2a34;color:#fff;padding:8px 12px;font-size:12px;" />' +
           '</div>' +
           '<div style="overflow-x:auto;border:1px solid #2b2b34;" dir="rtl">' +
           '<table style="width:100%;border-collapse:collapse;font-size:13px;">' +
