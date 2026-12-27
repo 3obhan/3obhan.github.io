@@ -124,18 +124,47 @@
 
   function buildShareUrl(relFolder, params) {
     try {
-      var rel = pageUrl(relFolder || '');
-      var resolved = new URL(rel, window.location.href);
-      resolved.search = '';
-      resolved.hash = '';
+      var folder = relFolder || '';
+      var remaining = {};
       if (params) {
         Object.keys(params).forEach(function (k) {
           var v = params[k];
           if (v !== undefined && v !== null && String(v) !== '') {
-            resolved.searchParams.set(k, String(v));
+            remaining[k] = String(v);
           }
         });
       }
+      if (folder === 'read/poems/' && remaining.poem) {
+        folder = 'read/poems/' + encodeURIComponent(remaining.poem) + '/';
+        delete remaining.poem;
+        delete remaining.cat;
+      } else if (folder === 'read/books/' && remaining.book) {
+        folder = 'read/books/' + encodeURIComponent(remaining.book) + '/';
+        delete remaining.book;
+        delete remaining.lang;
+      } else if (folder === 'read/notes/' && remaining.note) {
+        folder = 'read/notes/' + encodeURIComponent(remaining.note) + '/';
+        delete remaining.note;
+      } else if (folder === 'listen/music/' && remaining.album) {
+        folder = 'listen/music/' + encodeURIComponent(remaining.album) + '/';
+        delete remaining.album;
+      } else if (folder === 'listen/podcasts/' && remaining.show) {
+        folder = 'listen/podcasts/' + encodeURIComponent(remaining.show) + '/';
+        delete remaining.show;
+      } else if (folder === 'watch/films/' && remaining.film) {
+        folder = 'watch/films/' + encodeURIComponent(remaining.film) + '/';
+        delete remaining.film;
+      } else if (folder === 'watch/videos/' && remaining.playlist) {
+        folder = 'watch/videos/' + encodeURIComponent(remaining.playlist) + '/';
+        delete remaining.playlist;
+      }
+      var rel = pageUrl(folder);
+      var resolved = new URL(rel, window.location.href);
+      resolved.search = '';
+      resolved.hash = '';
+      Object.keys(remaining).forEach(function (k) {
+        resolved.searchParams.set(k, remaining[k]);
+      });
       return resolved.toString();
     } catch (e) {
       return window.location.href;
@@ -377,17 +406,21 @@
         '<p class="eyebrow" style="color:rgba(255,255,255,0.9);">' +
         (isFa ? 'ارتباط مستقیم و پیوندها' : 'DIRECT LINKS & STUDIO') +
         '</p>' +
-        '<div class="font-condensed" style="font-size:clamp(26px,4vw,44px);font-weight:700;color:#fff;text-transform:uppercase;">' +
-        (isFa ? 'سبحان گنجی' : 'SOBHAN GANJI') +
+        '<div class="font-condensed" style="font-size:clamp(26px,4vw,44px);font-weight:700;text-transform:uppercase;">' +
+        (isFa
+          ? '<span style="color:#050505;">سبحان</span> <span style="color:#ffffff;">گنجی</span>'
+          : '<span style="color:#050505;">SOBHAN</span> <span style="color:#ffffff;">GANJI</span>') +
         '</div></div></div>' +
         '<div class="footer-links">' +
         '<a href="' + esc(linksData.mantecUrl || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer">' + (isFa ? 'اپلیکیشن منطک ↗' : 'MANTEC APP ↗') + '</a>' +
         '<a href="' + esc(linksData.mrJudgeUrl || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer">' + (isFa ? 'اپلیکیشن آقای دادگر ↗' : 'MR JUDGE APP ↗') + '</a>' +
-        '<a href="' + esc(linksData.github || 'https://github.com/3obhan') + '" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>' +
-        '<a href="mailto:' + esc(linksData.email || 'Sobhan.Ganji@Yahoo.com') + '">EMAIL ↗</a>' +
-        '<a href="' + esc(linksData.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer">SPOTIFY ↗</a>' +
-        '<a href="' + esc(linksData.youtubePlaylist || '#') + '" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>' +
-        '<a href="' + esc(linksData.amazonShort || '#') + '" target="_blank" rel="noopener noreferrer">AMAZON ↗</a>' +
+        (linksData.imdb
+          ? '<a href="' + esc(linksData.imdb) + '" target="_blank" rel="noopener noreferrer">' + (isFa ? 'آی‌ام‌دی‌بی ↗' : 'IMDb ↗') + '</a>'
+          : '') +
+        '<a href="mailto:' + esc(linksData.email || 'Sobhan.Ganji@Yahoo.com') + '">' + (isFa ? 'ایمیل ↗' : 'EMAIL ↗') + '</a>' +
+        '<a href="' + esc(linksData.spotifyUrl || '#') + '" target="_blank" rel="noopener noreferrer">' + (isFa ? 'اسپاتیفای ↗' : 'SPOTIFY ↗') + '</a>' +
+        '<a href="' + esc(linksData.youtubePlaylist || '#') + '" target="_blank" rel="noopener noreferrer">' + (isFa ? 'یوتیوب ↗' : 'YOUTUBE ↗') + '</a>' +
+        '<a href="' + esc(linksData.amazonShort || '#') + '" target="_blank" rel="noopener noreferrer">' + (isFa ? 'آمازون ↗' : 'AMAZON ↗') + '</a>' +
         '<button type="button" id="sg-privacy-btn" style="background:none;border:none;font-weight:800;cursor:pointer;padding:0;color:inherit;">' + (isFa ? 'حریم خصوصی' : 'PRIVACY') + '</button>' +
         '<button type="button" id="sg-license-btn" style="background:none;border:none;font-weight:800;cursor:pointer;padding:0;color:inherit;">' + (isFa ? 'مجوز آثار' : 'LICENSE') + '</button>' +
         '</div>' +
@@ -1808,7 +1841,6 @@
         '<button type="button" id="sg-switch-to-music" class="btn radio-btn-light" style="padding:5px 10px;font-size:11px;">' + (isFa ? 'پلیر موسیقی' : 'Music Player') + '</button>' +
         '</div></div>' +
         '<div class="radio-speaker-bar' + (podIsPlaying ? ' is-playing' : '') + '" aria-hidden="true">' +
-        '<span class="radio-badge">SG · FM-01</span>' +
         '<span id="sg-pod-top-freq" class="radio-badge font-mono-tabular" dir="ltr">' + (podIsPlaying ? 'ON AIR' : 'STANDBY') + ' · ' + topMhz + ' MHz</span>' +
         '</div>' +
         '<div class="podcast-deck-body"' + (activeShow.embedUrl ? ' style="padding:14px;background:#f4f4f6;"' : '') + '>' + deckBodyHtml + '</div>' +
@@ -3711,7 +3743,7 @@
           },
           {
             href: pageUrl('read/poems/'),
-            kicker: isFa ? fmtDigits(POEMS.length, true) + ' شعر' : POEMS.length + ' Persian Poems',
+            kicker: isFa ? fmtDigits(POEMS.length || 201, true) + ' شعر' : (POEMS.length || 201) + ' Persian Poems',
             title: isFa ? 'شعرها' : 'Poetry Archive',
             desc: isFa
               ? 'آرشیو کامل شعرها در ۵ بخش چکه، چامه، چکامه، چارتکه و ترانه همراه با جست‌وجو و نمایش تک‌صفحه‌ای در کیندل.'
@@ -4065,8 +4097,6 @@
           variant: 'kindle',
           label: isFa ? 'اشتراک' : 'Share'
         }) +
-        '<button type="button" id="sg-font-sm" class="btn" style="padding:3px 9px;background:#e5dfd2;color:#171717;border-color:#c9c1b2;">A−</button>' +
-        '<button type="button" id="sg-font-lg" class="btn" style="padding:3px 9px;background:#e5dfd2;color:#171717;border-color:#c9c1b2;">A+</button>' +
         '</div></div>' +
         '<div class="kindle-body ' + fontSizeClass + (subPage === 'books' ? ' is-cover' : '') + '">' +
         '<div class="kindle-pages" dir="' + kindleContentDir + '">' + kindleInnerHtml + '</div>' +
@@ -4092,16 +4122,6 @@
           render();
         });
       }
-      document.getElementById('sg-font-sm').addEventListener('click', function () {
-        pendingPos = pageCount ? pageIdx / pageCount : 0;
-        fontSizeClass = fontSizeClass === 'font-lg' ? 'font-md' : 'font-sm';
-        render();
-      });
-      document.getElementById('sg-font-lg').addEventListener('click', function () {
-        pendingPos = pageCount ? pageIdx / pageCount : 0;
-        fontSizeClass = fontSizeClass === 'font-sm' ? 'font-md' : 'font-lg';
-        render();
-      });
       document.getElementById('sg-kindle-prev').addEventListener('click', function () { turnKindlePage(-1); });
       document.getElementById('sg-kindle-next').addEventListener('click', function () { turnKindlePage(1); });
 
@@ -4509,5 +4529,16 @@
     else if (page === 'watch') initWatchPage();
     else if (page === 'read') initReadPage();
     else if (page === 'do') initDoPage();
+    else if (page === 'item') {
+      var itemSection = document.body.getAttribute('data-section') || '';
+      var defaultLang = document.body.getAttribute('data-default-lang');
+      if (defaultLang && !getQueryParams().lang && !localStorage.getItem(LANG_KEY)) {
+        document.documentElement.lang = defaultLang;
+        document.documentElement.dir = defaultLang === 'fa' ? 'rtl' : 'ltr';
+        document.body.classList.toggle('lang-fa', defaultLang === 'fa');
+        document.body.classList.toggle('lang-en', defaultLang !== 'fa');
+      }
+      injectSharedChrome(itemSection, function () {});
+    }
   });
 })();
