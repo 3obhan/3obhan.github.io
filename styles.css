@@ -1792,11 +1792,21 @@ body.lang-fa .font-mono-tabular {
   width: 100%;
   max-width: 430px;
   margin: 0 auto;
-  border: 10px solid #1d1d22;
-  border-radius: 24px;
-  background: #141418;
-  padding: 12px;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+  border: 1px solid #d6d6dc;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f4f6 58%, #e6e6eb 100%);
+  padding: 18px 18px 14px;
+  box-shadow:
+    0 30px 75px rgba(0, 0, 0, 0.52),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 480px) {
+  .kindle-chassis {
+    padding: 14px 12px 12px;
+    border-radius: 24px;
+  }
 }
 
 .kindle-screen {
@@ -2031,13 +2041,14 @@ body.lang-fa .font-mono-tabular {
 }
 
 .kindle-chin {
-  padding-top: 10px;
+  padding-top: 12px;
   text-align: center;
-  font-family: 'Oswald', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: #666;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: #27272a;
 }
 
 /* ==================== DO: HARDO BROCHURE ==================== */
@@ -3269,7 +3280,7 @@ body.lang-fa .ipod-classic {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 30px;
+  width: var(--ipod-div-len, 30px);
   height: 1px;
   background: #c4c4c4;
   transform-origin: 0 50%;
@@ -3355,103 +3366,119 @@ body.lang-fa .ipod-classic {
   gap: 10px;
 }
 
-/* ==================== RADIO-SHAPED PODCAST PLAYER ==================== */
+/* ==================== RADIO-SHAPED PODCAST PLAYER (MATTE WHITE) ==================== */
 .radio-shell-wrap {
   position: relative;
-  padding-bottom: 10px;
+  padding-top: 34px;
+  padding-bottom: 12px;
 }
 
 .radio-handle-bar {
-  width: min(260px, 60%);
-  height: 10px;
-  margin: 0 auto 2px;
-  border-radius: 8px 8px 0 0;
-  border: 2px solid #75706a;
-  border-bottom: none;
-  background: linear-gradient(180deg, #3c3a37 0%, #1c1b19 100%);
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.45);
+  position: absolute;
+  top: 28px;
+  left: 44px;
+  width: min(210px, 52%);
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(180deg, #f4f4f6 0%, #a8a8b2 48%, #e5e5ea 100%);
+  transform-origin: left center;
+  transform: rotate(-16deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.radio-handle-bar::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #a1a1aa 65%, #52525b 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
 }
 
 .radio-cabinet {
   position: relative;
-  border-radius: 18px;
-  padding: 12px;
-  background:
-    repeating-linear-gradient(
-      92deg,
-      rgba(255, 210, 175, 0.025) 0px,
-      rgba(255, 210, 175, 0.025) 2px,
-      rgba(0, 0, 0, 0.14) 2px,
-      rgba(0, 0, 0, 0.14) 6px
-    ),
-    linear-gradient(160deg, #4b2f1f 0%, #2a1911 52%, #190f0a 100%);
-  border: 1px solid #6b4730;
+  z-index: 2;
+  border-radius: 28px;
+  padding: 18px;
+  background: linear-gradient(160deg, #ffffff 0%, #f4f4f6 52%, #e6e6ea 100%);
+  border: 1px solid #d7d7dc;
   box-shadow:
-    0 26px 60px rgba(0, 0, 0, 0.85),
-    inset 0 2px 1px rgba(255, 224, 195, 0.22),
-    inset 0 -4px 10px rgba(0, 0, 0, 0.65);
+    0 28px 65px rgba(0, 0, 0, 0.52),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.08);
+  color: #18181b;
 }
 
 .radio-feet {
   display: flex;
   justify-content: space-between;
-  padding-inline: 36px;
+  padding-inline: 44px;
+  margin-top: -1px;
 }
 
 .radio-foot {
-  width: 44px;
-  height: 10px;
+  width: 34px;
+  height: 9px;
   border-radius: 0 0 8px 8px;
-  background: linear-gradient(180deg, #27272c 0%, #0d0d10 100%);
-  border: 1px solid #3f3f46;
-  border-top: none;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.75);
+  background: linear-gradient(180deg, #2b2b30 0%, #0d0d10 100%);
+  border: none;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
 }
 
 .radio-faceplate {
-  border-radius: 11px;
-  background: linear-gradient(180deg, #1b1a1e 0%, #101014 100%);
-  border: 1px solid #323036;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fbfbfc 0%, #f1f1f4 100%);
+  border: 1px solid #e1e1e6;
   overflow: hidden;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .radio-top-strip {
-  padding: 11px 16px;
-  background: linear-gradient(180deg, #242228 0%, #161519 100%);
-  border-bottom: 1px solid #2e2c33;
+  padding: 12px 16px;
+  background: #f5f5f7;
+  border-bottom: 1px solid #e2e2e7;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  color: #18181b;
 }
 
 .radio-led {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #4b1518;
-  border: 1px solid #150506;
+  background: #d4d4d8;
+  border: 1px solid rgba(0, 0, 0, 0.16);
   display: inline-block;
   flex-shrink: 0;
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .radio-led.is-on {
-  background: #ff2b35;
-  box-shadow: 0 0 10px rgba(231, 1, 14, 0.9), 0 0 3px #fff;
+  background: #e7010e;
+  border-color: #a30009;
+  box-shadow: 0 0 8px rgba(231, 1, 14, 0.75);
 }
 
 .radio-speaker-bar {
   position: relative;
-  height: 44px;
+  height: 46px;
   padding: 8px 16px;
-  background-color: #0e0e11;
-  background-image: radial-gradient(circle, rgba(255, 240, 220, 0.24) 1.35px, transparent 1.65px);
-  background-size: 7px 7px;
-  border-bottom: 1px solid #26262c;
-  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.85), inset 0 -2px 6px rgba(0, 0, 0, 0.7);
+  background-color: #f3f3f6;
+  background-image: radial-gradient(circle, #1f1f24 1.8px, transparent 2.1px);
+  background-size: 9px 9px;
+  border-bottom: 1px solid #e2e2e7;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3459,30 +3486,31 @@ body.lang-fa .ipod-classic {
 
 .radio-speaker-bar.is-playing {
   background-image:
-    radial-gradient(circle, rgba(231, 1, 14, 0.28) 1.35px, transparent 1.65px),
-    radial-gradient(circle, rgba(255, 232, 200, 0.28) 1.35px, transparent 1.65px);
-  background-size: 7px 7px;
+    radial-gradient(circle, #e7010e 1.35px, transparent 1.7px),
+    radial-gradient(circle, #1f1f24 1.85px, transparent 2.15px);
+  background-size: 18px 18px, 9px 9px;
 }
 
 .radio-badge {
-  background: rgba(12, 12, 15, 0.92);
-  border: 1px solid #3f3b38;
-  color: #e4cbb2;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #d4d4da;
+  color: #1f1f24;
   padding: 2px 9px;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  border-radius: 3px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 .radio-dial-glass {
   position: relative;
-  border-radius: 6px;
+  border-radius: 12px;
   padding: 12px 14px 10px;
-  background: linear-gradient(180deg, #271f15 0%, #16110b 55%, #1d170f 100%);
-  border: 1px solid #4e3f2d;
-  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #ececf0 0%, #f8f8fa 55%, #efeff2 100%);
+  border: 1px solid #d4d4db;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.09), 0 1px 0 #ffffff;
   cursor: pointer;
   overflow: hidden;
 }
@@ -3491,7 +3519,7 @@ body.lang-fa .ipod-classic {
   content: "";
   position: absolute;
   inset: 0 0 58% 0;
-  background: linear-gradient(180deg, rgba(255, 240, 210, 0.09) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 100%);
   pointer-events: none;
 }
 
@@ -3502,12 +3530,13 @@ body.lang-fa .ipod-classic {
   align-items: flex-end;
   justify-content: space-between;
   font-size: 9px;
+  font-weight: 700;
   letter-spacing: 0.06em;
-  color: #d8be98;
+  color: #3f3f46;
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(216, 190, 152, 0.48) 0px,
-    rgba(216, 190, 152, 0.48) 1px,
+    rgba(39, 39, 42, 0.35) 0px,
+    rgba(39, 39, 42, 0.35) 1px,
     transparent 1px,
     transparent 12px
   );
@@ -3519,19 +3548,19 @@ body.lang-fa .ipod-classic {
 
 .radio-dial-track {
   position: relative;
-  height: 10px;
+  height: 8px;
   margin-top: 6px;
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(216, 190, 152, 0.25);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   overflow: visible;
 }
 
 .radio-dial-fill {
   position: relative;
   height: 100%;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #b6010b 0%, #e7010e 100%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #bf000a 0%, #e7010e 100%);
   transition: width 0.1s linear;
 }
 
@@ -3539,28 +3568,73 @@ body.lang-fa .ipod-classic {
   content: "";
   position: absolute;
   right: -2px;
-  top: -26px;
+  top: -24px;
   bottom: -4px;
-  width: 3px;
+  width: 2.5px;
   border-radius: 2px;
-  background: #ff2d38;
-  box-shadow: 0 0 10px rgba(255, 45, 56, 0.95), 0 0 2px #fff;
+  background: #e7010e;
+  box-shadow: 0 0 6px rgba(231, 1, 14, 0.65);
 }
 
 .radio-knob-shell {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #27252b 0%, #151418 100%);
-  border: 1px solid #3c3a42;
+  background: linear-gradient(180deg, #ffffff 0%, #ededf1 100%);
+  border: 1px solid #d4d4db;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 #ffffff;
 }
 
-/* ==================== TV-SHAPED FILM PLAYER ==================== */
+.radio-hw-dial {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f1f4 72%, #e2e2e7 100%);
+  border: 1px solid #cfcfd6;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14), inset 0 2px 2px #ffffff;
+  position: relative;
+  flex-shrink: 0;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .radio-hw-dial {
+    display: inline-block;
+  }
+}
+
+.radio-hw-dial::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  width: 2px;
+  height: 15px;
+  background: #52525b;
+  border-radius: 2px;
+  transform: rotate(36deg);
+  transform-origin: center bottom;
+}
+
+.radio-btn-light {
+  background: #ffffff !important;
+  color: #18181b !important;
+  border: 1px solid #d4d4db !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.radio-btn-light:hover {
+  border-color: #18181b !important;
+  color: #000000 !important;
+}
+
+/* ==================== TV-SHAPED FILM PLAYER (MATTE WHITE) ==================== */
 .tv-set-wrap {
   position: relative;
-  padding-top: 26px;
+  padding-top: 34px;
   padding-bottom: 18px;
 }
 
@@ -3569,8 +3643,8 @@ body.lang-fa .ipod-classic {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 140px;
-  height: 30px;
+  width: 170px;
+  height: 38px;
   pointer-events: none;
   z-index: 1;
 }
@@ -3581,93 +3655,87 @@ body.lang-fa .ipod-classic {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 2px;
-  height: 34px;
-  background: linear-gradient(180deg, #d4d4d8 0%, #52525b 100%);
+  width: 3px;
+  height: 42px;
+  background: linear-gradient(180deg, #fafafa 0%, #9ca3af 55%, #d4d4d8 100%);
   transform-origin: bottom center;
-  border-radius: 2px;
+  border-radius: 999px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
 }
 
 .tv-antenna::before {
-  transform: translateX(-6px) rotate(-42deg);
+  transform: translateX(-5px) rotate(-42deg);
 }
 
 .tv-antenna::after {
-  transform: translateX(4px) rotate(42deg);
+  transform: translateX(2px) rotate(42deg);
 }
 
 .tv-antenna-base {
   position: absolute;
-  bottom: -2px;
+  bottom: -3px;
   left: 50%;
   transform: translateX(-50%);
-  width: 30px;
-  height: 8px;
-  border-radius: 6px 6px 0 0;
-  background: #27272c;
-  border: 1px solid #52525b;
+  width: 32px;
+  height: 10px;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, #f4f4f6 0%, #d1d1d6 100%);
+  border: 1px solid #c4c4cc;
   border-bottom: none;
 }
 
 .tv-cabinet {
   position: relative;
   z-index: 2;
-  border-radius: 24px;
-  padding: 14px;
-  background:
-    repeating-linear-gradient(
-      91deg,
-      rgba(255, 220, 190, 0.02) 0px,
-      rgba(255, 220, 190, 0.02) 3px,
-      rgba(0, 0, 0, 0.16) 3px,
-      rgba(0, 0, 0, 0.16) 8px
-    ),
-    linear-gradient(155deg, #3c271d 0%, #221611 45%, #120d0b 100%);
-  border: 2px solid #5c3d2d;
+  border-radius: 30px;
+  padding: 18px;
+  background: linear-gradient(160deg, #ffffff 0%, #f3f3f5 50%, #e4e4e8 100%);
+  border: 1px solid #d4d4da;
   box-shadow:
-    0 34px 90px rgba(0, 0, 0, 0.95),
-    inset 0 2px 1px rgba(255, 228, 200, 0.2),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.8);
+    0 34px 85px rgba(0, 0, 0, 0.58),
+    inset 0 2px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.09);
 }
 
 .tv-inner {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
-  background: linear-gradient(180deg, #17171b 0%, #0d0d10 100%);
-  border-radius: 16px;
-  border: 1px solid #2c2c34;
-  padding: 12px;
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.88);
+  background: transparent;
+  border-radius: 20px;
+  border: none;
+  padding: 0;
+  box-shadow: none;
 }
 
 @media (min-width: 960px) {
   .tv-inner {
-    grid-template-columns: minmax(0, 1fr) 156px;
-    padding: 16px;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 152px;
+    gap: 18px;
   }
 }
 
 .tv-bezel {
   position: relative;
-  border-radius: 18px;
-  padding: 8px;
-  background: linear-gradient(180deg, #09090c 0%, #1d1d22 100%);
-  border: 2px solid #2c2c34;
-  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.95);
+  border-radius: 24px;
+  padding: 10px;
+  background: linear-gradient(165deg, #27272c 0%, #0d0d10 60%, #1c1c21 100%);
+  border: 2px solid #d8d8de;
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.92),
+    0 2px 8px rgba(0, 0, 0, 0.16);
 }
 
 .tv-screen-glass {
   position: relative;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
   background: #000;
-  border: 1px solid #22222a;
+  border: 1px solid #1f1f24;
 }
 
 .tv-screen-bar {
-  padding: 7px 12px;
+  padding: 7px 14px;
   background: #0a0a0e;
   border-bottom: 1px solid #1e1e26;
   display: flex;
@@ -3684,11 +3752,12 @@ body.lang-fa .ipod-classic {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #212025 0%, #141418 100%);
-  border: 1px solid #313038;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f7f7f9 0%, #ebebf0 100%);
+  border: 1px solid #dadadf;
+  box-shadow: inset 0 1px 0 #ffffff;
+  color: #18181b;
 }
 
 @media (min-width: 960px) {
@@ -3696,40 +3765,44 @@ body.lang-fa .ipod-classic {
     flex-direction: column;
     flex-wrap: nowrap;
     justify-content: space-between;
-    padding: 14px 12px;
+    padding: 16px 14px;
   }
 }
 
 .tv-ch-readout {
   width: 100%;
   text-align: center;
-  padding: 7px 10px;
-  border-radius: 6px;
-  background: #090707;
-  border: 1px solid #3a2323;
-  color: #ff454f;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #d4d4db;
+  color: #18181b;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.14em;
-  text-shadow: 0 0 10px rgba(231, 1, 14, 0.75);
+  letter-spacing: 0.1em;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .tv-dial-btn {
-  width: 66px;
-  height: 66px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  border: 2px solid #52525b;
-  background: radial-gradient(circle at 35% 32%, #3f3f46 0%, #18181b 65%, #0c0c0f 100%);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  border: 1px solid #cfcfd6;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f1f4 68%, #dedee4 100%);
+  box-shadow:
+    0 7px 14px rgba(0, 0, 0, 0.16),
+    inset 0 2px 3px #ffffff,
+    inset 0 -3px 6px rgba(0, 0, 0, 0.08);
   position: relative;
   cursor: pointer;
-  transition: transform 0.22s ease, border-color 0.2s ease;
+  transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   flex-shrink: 0;
 }
 
 .tv-dial-btn:hover {
   border-color: #e7010e;
+  box-shadow: 0 8px 16px rgba(231, 1, 14, 0.18), inset 0 2px 3px #ffffff;
 }
 
 .tv-dial-btn::before {
@@ -3738,34 +3811,34 @@ body.lang-fa .ipod-classic {
   top: 7px;
   left: 50%;
   transform: translateX(-50%);
-  width: 4px;
-  height: 18px;
-  border-radius: 2px;
+  width: 3px;
+  height: 15px;
+  border-radius: 999px;
   background: #e7010e;
-  box-shadow: 0 0 6px rgba(231, 1, 14, 0.8);
 }
 
 .tv-dial-btn::after {
   content: "";
   position: absolute;
-  inset: 14px;
+  inset: 12px;
   border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .tv-speaker-slots {
   width: 100%;
-  height: 46px;
-  border-radius: 4px;
+  height: 38px;
+  border-radius: 6px;
   background: repeating-linear-gradient(
     180deg,
-    #060608 0px,
-    #060608 4px,
+    #1f1f24 0px,
+    #1f1f24 4px,
     transparent 4px,
-    transparent 8px
+    transparent 10px
   );
-  border: 1px solid #2c2c33;
+  border: none;
   display: none;
+  opacity: 0.9;
 }
 
 @media (min-width: 960px) {
@@ -3777,55 +3850,72 @@ body.lang-fa .ipod-classic {
 .tv-feet {
   display: flex;
   justify-content: space-between;
-  padding-inline: 10%;
+  padding-inline: 11%;
+  margin-top: -1px;
 }
 
 .tv-foot {
   width: 22px;
   height: 18px;
-  background: linear-gradient(180deg, #3b261b 0%, #1c110c 100%);
-  border: 1px solid #5c3d2d;
+  background: linear-gradient(180deg, #f3f3f5 0%, #d4d4dc 100%);
+  border: 1px solid #c9c9d2;
   border-top: none;
-  border-radius: 0 0 5px 5px;
-  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.75);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.42);
 }
 
 .tv-foot--left {
-  transform: skewX(-18deg);
+  transform: skewX(-16deg);
 }
 
 .tv-foot--right {
-  transform: skewX(18deg);
+  transform: skewX(16deg);
 }
 
-/* ==================== DESIGN STUDIO / DRAFTING DESK ==================== */
+/* ==================== DESIGN STUDIO / WHITE SPIRAL NOTEBOOK (NO PENCIL) ==================== */
 .studio-desk {
   position: relative;
-  border-radius: 14px;
-  padding: 20px;
-  background-color: #10171b;
-  background-image:
-    linear-gradient(rgba(155, 210, 220, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(155, 210, 220, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(155, 210, 220, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(155, 210, 220, 0.14) 1px, transparent 1px);
-  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
-  border: 1px solid #2b3c44;
-  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.65), 0 24px 60px rgba(0, 0, 0, 0.65);
+  border-radius: 22px;
+  padding: 20px 20px 24px 36px;
+  background: linear-gradient(165deg, #ffffff 0%, #f6f6f8 60%, #ececf0 100%);
+  border: 1px solid #d9d9e0;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.5),
+    inset 0 2px 2px #ffffff,
+    inset 0 -4px 12px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   gap: 24px;
+  color: #18181b;
+}
+
+.studio-desk::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 24px;
+  bottom: 24px;
+  width: 30px;
+  background-image:
+    radial-gradient(circle at 26px 14px, #1f1f24 3.8px, transparent 4.3px),
+    linear-gradient(180deg, transparent 8px, #d4d4dc 8px, #8f8f99 10px, #f4f4f6 12px, #8f8f99 14px, transparent 14px),
+    linear-gradient(180deg, transparent 16px, #c4c4cc 16px, #71717a 18px, #ededf2 20px, transparent 20px);
+  background-size: 30px 34px;
+  background-repeat: repeat-y;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+  z-index: 3;
 }
 
 @media (min-width: 640px) {
   .studio-desk {
-    padding: 28px;
+    padding: 28px 30px 32px 48px;
   }
 }
 
 .studio-ruler {
   height: 28px;
-  border-radius: 4px;
+  border-radius: 6px;
   padding-inline: 14px;
   display: flex;
   align-items: center;
@@ -3833,43 +3923,44 @@ body.lang-fa .ipod-classic {
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.28) 0px,
-      rgba(255, 255, 255, 0.28) 1px,
+      rgba(24, 24, 27, 0.16) 0px,
+      rgba(24, 24, 27, 0.16) 1px,
       transparent 1px,
       transparent 10px
-    ) bottom / 100% 6px no-repeat,
+    ) bottom / 100% 5px no-repeat,
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.42) 0px,
-      rgba(255, 255, 255, 0.42) 1px,
+      rgba(24, 24, 27, 0.3) 0px,
+      rgba(24, 24, 27, 0.3) 1px,
       transparent 1px,
       transparent 50px
-    ) bottom / 100% 11px no-repeat,
-    linear-gradient(180deg, #323c42 0%, #1d2428 100%);
-  border: 1px solid #485861;
-  color: #cfe3ea;
+    ) bottom / 100% 9px no-repeat,
+    linear-gradient(180deg, #fafafa 0%, #ededf1 100%);
+  border: 1px solid #d4d4db;
+  color: #3f3f46;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .studio-binder {
   position: relative;
-  border-radius: 8px;
-  border: 1px solid #354750;
-  background: #0d1215;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+  border-radius: 14px;
+  border: 1px solid #dcdce2;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
   overflow: hidden;
   margin-bottom: 0 !important;
+  color: #18181b;
 }
 
 .studio-binder-rings {
-  height: 16px;
-  background: #090d10;
-  border-bottom: 1px solid #223037;
+  height: 18px;
+  background: #f5f5f7;
+  border-bottom: 1px solid #e2e2e8;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
@@ -3877,19 +3968,21 @@ body.lang-fa .ipod-classic {
 }
 
 .studio-ring {
-  width: 18px;
-  height: 7px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #d4d4d8 0%, #52525b 100%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #9ca3af;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .studio-paper-frame {
   position: relative;
-  background: #f4f1ea;
-  padding: 18px;
-  border-radius: 3px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+  background: #fafafa;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e2e7;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3906,29 +3999,29 @@ body.lang-fa .ipod-classic {
 
 .studio-paper-frame::before {
   background:
-    linear-gradient(#1f2933, #1f2933) top left / 12px 1px no-repeat,
-    linear-gradient(#1f2933, #1f2933) top left / 1px 12px no-repeat,
-    linear-gradient(#1f2933, #1f2933) top right / 12px 1px no-repeat,
-    linear-gradient(#1f2933, #1f2933) top right / 1px 12px no-repeat;
-  opacity: 0.45;
+    linear-gradient(#52525b, #52525b) top left / 10px 1px no-repeat,
+    linear-gradient(#52525b, #52525b) top left / 1px 10px no-repeat,
+    linear-gradient(#52525b, #52525b) top right / 10px 1px no-repeat,
+    linear-gradient(#52525b, #52525b) top right / 1px 10px no-repeat;
+  opacity: 0.35;
 }
 
 .studio-paper-frame::after {
   background:
-    linear-gradient(#1f2933, #1f2933) bottom left / 12px 1px no-repeat,
-    linear-gradient(#1f2933, #1f2933) bottom left / 1px 12px no-repeat,
-    linear-gradient(#1f2933, #1f2933) bottom right / 12px 1px no-repeat,
-    linear-gradient(#1f2933, #1f2933) bottom right / 1px 12px no-repeat;
-  opacity: 0.45;
+    linear-gradient(#52525b, #52525b) bottom left / 10px 1px no-repeat,
+    linear-gradient(#52525b, #52525b) bottom left / 1px 10px no-repeat,
+    linear-gradient(#52525b, #52525b) bottom right / 10px 1px no-repeat,
+    linear-gradient(#52525b, #52525b) bottom right / 1px 10px no-repeat;
+  opacity: 0.35;
 }
 
 .studio-proof-card {
   position: relative;
-  background: #0d1215;
-  border: 1px solid #354750;
-  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #d4d4db;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
 
 .studio-proof-pin {
@@ -3940,8 +4033,8 @@ body.lang-fa .ipod-classic {
   height: 10px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ff5860, #b6010b);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
   z-index: 2;
 }
 
@@ -3951,13 +4044,13 @@ body.lang-fa .ipod-classic {
   background:
     linear-gradient(rgba(15, 23, 30, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(15, 23, 30, 0.04) 1px, transparent 1px),
-    #ece8df;
+    #f8f8fa;
   background-size: 16px 16px;
   padding: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid #2a3942;
+  border-bottom: 1px solid #e4e4e8;
 }
 
 /* ==================== MOBILE RESPONSIVENESS POLISH ==================== */
@@ -3979,8 +4072,28 @@ body.lang-fa .ipod-classic {
 }
 
 .portfolio-stage--studio {
-  background: #121a1f;
+  background: #f1f1f4;
   padding: 24px;
+}
+
+.studio-binder .portfolio-grid {
+  background: #f5f5f7;
+}
+
+.studio-binder .portfolio-grid-card {
+  background: #ffffff;
+  border: 1px solid #d9d9e0;
+  border-radius: 8px;
+}
+
+.studio-binder .portfolio-thumbs {
+  background: #fafafa;
+  border-top: 1px solid #e2e2e8;
+}
+
+.studio-binder .portfolio-thumb-btn {
+  background: #ffffff;
+  border-color: #d4d4db;
 }
 
 #sg-vid-search {
@@ -3996,10 +4109,21 @@ body.lang-fa .ipod-classic {
 }
 
 @media (max-width: 639px) {
-  /* Radio podcast player */
+  .radio-shell-wrap {
+    padding-top: 24px;
+  }
+  .radio-handle-bar {
+    top: 20px;
+    left: 28px;
+    width: min(140px, 48%);
+    height: 3px;
+  }
   .radio-cabinet {
-    padding: 8px;
-    border-radius: 14px;
+    padding: 10px;
+    border-radius: 20px;
+  }
+  .radio-faceplate {
+    border-radius: 13px;
   }
   .radio-top-strip {
     padding: 10px 12px;
@@ -4012,12 +4136,12 @@ body.lang-fa .ipod-classic {
   }
   .radio-badge {
     font-size: 9px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     padding: 2px 6px;
     white-space: nowrap;
   }
   .radio-feet {
-    padding-inline: 20px;
+    padding-inline: 24px;
   }
   .podcast-deck-body {
     padding: 14px;
@@ -4028,7 +4152,7 @@ body.lang-fa .ipod-classic {
   }
   .radio-knob-shell {
     gap: 6px;
-    padding: 4px 8px;
+    padding: 4px 10px;
   }
   .pod-ep-header {
     gap: 12px !important;
@@ -4038,34 +4162,32 @@ body.lang-fa .ipod-classic {
     height: 68px !important;
   }
 
-  /* TV film player */
   .tv-set-wrap {
-    padding-top: 20px;
+    padding-top: 22px;
     padding-bottom: 12px;
   }
   .tv-antenna {
-    width: 100px;
-    height: 22px;
+    width: 112px;
+    height: 24px;
   }
   .tv-antenna::before,
   .tv-antenna::after {
-    height: 26px;
+    height: 28px;
+    width: 2.5px;
   }
   .tv-cabinet {
-    padding: 8px;
-    border-radius: 16px;
+    padding: 10px;
+    border-radius: 20px;
   }
   .tv-inner {
-    padding: 8px;
     gap: 10px;
-    border-radius: 12px;
   }
   .tv-bezel {
-    padding: 4px;
-    border-radius: 12px;
+    padding: 5px;
+    border-radius: 14px;
   }
   .tv-screen-glass {
-    border-radius: 9px;
+    border-radius: 10px;
   }
   .tv-screen-bar {
     padding: 6px 8px;
@@ -4076,12 +4198,13 @@ body.lang-fa .ipod-classic {
   .tv-side-panel {
     padding: 10px;
     gap: 8px;
+    border-radius: 12px;
   }
   .tv-ch-readout {
     width: auto;
     font-size: 11px;
-    padding: 5px 8px;
-    letter-spacing: 0.08em;
+    padding: 4px 8px;
+    letter-spacing: 0.06em;
   }
   .tv-dial-btn {
     width: 44px;
@@ -4089,18 +4212,31 @@ body.lang-fa .ipod-classic {
   }
   .tv-dial-btn::before {
     top: 5px;
-    height: 12px;
-    width: 3px;
+    height: 11px;
+    width: 2.5px;
   }
   .tv-dial-btn::after {
-    inset: 10px;
+    inset: 9px;
   }
 
-  /* Design studio & portfolio binders */
   .studio-desk {
-    padding: 12px;
+    padding: 24px 12px 16px;
     gap: 16px;
-    border-radius: 10px;
+    border-radius: 14px;
+    margin-top: 8px;
+  }
+  .studio-desk::before {
+    left: 20px;
+    right: 20px;
+    top: -10px;
+    bottom: auto;
+    width: auto;
+    height: 22px;
+    background-image:
+      radial-gradient(circle at 12px 16px, #1f1f24 3px, transparent 3.5px),
+      linear-gradient(90deg, transparent 8px, #d4d4dc 8px, #8f8f99 10px, #f4f4f6 12px, #8f8f99 14px, transparent 14px);
+    background-size: 24px 22px;
+    background-repeat: repeat-x;
   }
   .studio-ruler {
     font-size: 9px;
@@ -4115,8 +4251,8 @@ body.lang-fa .ipod-classic {
     padding-inline: 10px;
   }
   .studio-ring {
-    width: 14px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
   .portfolio-reader-bar {
     padding: 10px 12px;
@@ -4127,7 +4263,7 @@ body.lang-fa .ipod-classic {
     padding: 10px;
   }
   .studio-paper-frame {
-    padding: 10px;
+    padding: 8px;
   }
   .portfolio-grid {
     padding: 10px;
@@ -4143,7 +4279,6 @@ body.lang-fa .ipod-classic {
     padding: 10px;
   }
 
-  /* General mobile card & deck tightening */
   .cinema-bottom-deck {
     padding: 14px 16px;
     gap: 12px;
@@ -4172,9 +4307,20 @@ body.lang-fa .ipod-classic {
     padding: 20px 16px 24px;
     border-radius: 28px;
   }
+  .ipod-classic-wheel {
+    width: 214px;
+    height: 214px;
+    --ipod-div-r: 79px;
+    --ipod-div-len: 28px;
+  }
+  .ipod-classic-touch {
+    width: 158px;
+    height: 158px;
+  }
   .radio-badge {
     font-size: 8px;
     letter-spacing: 0.04em;
     padding: 2px 5px;
   }
 }
+
