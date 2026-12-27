@@ -1596,21 +1596,21 @@
       var deckBodyHtml = '';
       if (activeShow.embedUrl) {
         deckBodyHtml =
-          '<iframe title="' + esc(isFa ? activeShow.title : activeShow.titleEn) + '" src="' + esc(activeShow.embedUrl) + '" frameborder="0" width="100%" height="630px" allow="autoplay; clipboard-write; encrypted-media" style="width:100%;height:630px;border:0;display:block;background:#0c0c10;" loading="lazy"></iframe>';
+          '<iframe title="' + esc(isFa ? activeShow.title : activeShow.titleEn) + '" src="' + esc(activeShow.embedUrl) + '" frameborder="0" width="100%" height="630px" allow="autoplay; clipboard-write; encrypted-media" style="width:100%;height:630px;border:1px solid #d4d4db;border-radius:12px;display:block;background:#0c0c10;" loading="lazy"></iframe>';
       } else if (activeEp) {
         if (activeEp.youtubeId) {
           deckBodyHtml =
-            '<div class="cinema-iframe-wrap" style="border:1px solid #24242b;">' +
+            '<div class="cinema-iframe-wrap" style="border:1px solid #d4d4db;border-radius:12px;overflow:hidden;">' +
             '<iframe title="' + esc(activeEp.title) + '" class="cinema-iframe" src="https://www.youtube.com/embed/' + esc(activeEp.youtubeId) + '?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
             '</div>' +
             '<div>' +
-            '<div class="font-mono-tabular" style="font-size:12px;color:#999;margin-bottom:6px;">' +
+            '<div class="font-mono-tabular" style="font-size:12px;color:#52525b;margin-bottom:6px;">' +
             esc(isFa ? activeShow.title : activeShow.titleEn) +
             (activeEp.pubDate ? ' · ' + esc(fmtDigits(activeEp.pubDate, isFa)) : '') +
             ' · YouTube Episode</div>' +
-            '<h3 style="margin:0 0 8px;font-size:20px;font-weight:900;color:#fff;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
+            '<h3 style="margin:0 0 8px;font-size:20px;font-weight:900;color:#18181b;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
             ((activeEp.description || activeEp.descriptionEn)
-              ? '<p style="margin:0;font-size:13px;color:#b4b4bc;line-height:1.75;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
+              ? '<p style="margin:0;font-size:13px;color:#3f3f46;line-height:1.75;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
               : '') +
             '</div>';
         } else if (activeEp.audioUrl) {
@@ -1618,46 +1618,47 @@
           var progressPct = podDurationSec > 0 ? Math.min(100, (podProgressSec / podDurationSec) * 100) : 0;
           deckBodyHtml =
             '<div class="pod-ep-header" style="display:flex;align-items:flex-start;gap:16px;">' +
-            '<img class="pod-active-cover" src="' + esc(assetUrl(activeEp.thumbnailUrl || activeShow.coverUrl)) + '" alt="' + esc(activeShow.title) + '" referrerpolicy="no-referrer" style="width:88px;height:88px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />' +
+            '<img class="pod-active-cover" src="' + esc(assetUrl(activeEp.thumbnailUrl || activeShow.coverUrl)) + '" alt="' + esc(activeShow.title) + '" referrerpolicy="no-referrer" style="width:88px;height:88px;object-fit:cover;border:1px solid #d4d4db;border-radius:8px;flex-shrink:0;" />' +
             '<div style="min-width:0;flex:1;">' +
-            '<div class="font-mono-tabular" style="font-size:12px;color:#999;margin-bottom:4px;">' +
+            '<div class="font-mono-tabular" style="font-size:12px;color:#52525b;margin-bottom:4px;">' +
             esc(isFa ? activeShow.title : activeShow.titleEn) +
             (activeEp.pubDate ? ' · ' + esc(fmtDigits(activeEp.pubDate, isFa)) : '') +
             ' · ' + esc(fmtDigits(durVal, isFa)) +
             '</div>' +
-            '<h3 style="margin:0 0 6px;font-size:20px;font-weight:900;color:#fff;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
+            '<h3 style="margin:0 0 6px;font-size:20px;font-weight:900;color:#18181b;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
             ((activeEp.description || activeEp.descriptionEn)
-              ? '<p style="margin:0;font-size:13px;color:#b4b4bc;line-height:1.7;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
+              ? '<p style="margin:0;font-size:13px;color:#3f3f46;line-height:1.7;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
               : '') +
             '</div></div>' +
 
             '<div id="sg-pod-scrub" dir="ltr" role="slider" tabindex="0" class="radio-dial-glass">' +
             '<div class="radio-dial-scale font-mono-tabular"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>' +
             '<div class="radio-dial-track"><div id="sg-pod-bar-fill" class="radio-dial-fill" style="width:' + progressPct + '%;"></div></div>' +
-            '<div class="font-mono-tabular" style="margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#d8be98;">' +
+            '<div class="font-mono-tabular" style="margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#3f3f46;">' +
             '<span id="sg-pod-cur">' + fmtDigits(fmtTime(podProgressSec), isFa) + '</span>' +
-            '<span id="sg-pod-freq" style="color:#ff5d66;font-weight:800;">FM ' + (88 + (progressPct / 100) * 20).toFixed(1) + ' MHz</span>' +
+            '<span id="sg-pod-freq" style="color:#e7010e;font-weight:800;">FM ' + (88 + (progressPct / 100) * 20).toFixed(1) + ' MHz</span>' +
             '<span id="sg-pod-dur">' + fmtDigits(durVal, isFa) + '</span>' +
             '</div></div>' +
 
             '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
             '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
-            '<button type="button" id="sg-pod-play" class="btn btn-red" style="height:42px;padding:0 18px;">' +
+            '<button type="button" id="sg-pod-play" class="btn btn-red" style="height:42px;padding:0 18px;border-radius:999px;">' +
             (podIsLoading ? (isFa ? 'در حال بارگذاری…' : 'Loading…') : (podIsPlaying ? (isFa ? '⏸ توقف' : '⏸ Pause') : (isFa ? '▶ پخش اپیزود' : '▶ Play Episode'))) +
             '</button>' +
-            '<button type="button" id="sg-pod-rw" class="btn font-mono-tabular" style="height:42px;">↺ ' + fmtDigits('15', isFa) + 's</button>' +
-            '<button type="button" id="sg-pod-ff" class="btn font-mono-tabular" style="height:42px;">↻ ' + fmtDigits('30', isFa) + 's</button>' +
-            '<button type="button" id="sg-pod-rate" class="btn font-mono-tabular" style="height:42px;">' + fmtDigits(podRate, isFa) + '×</button>' +
+            '<button type="button" id="sg-pod-rw" class="btn radio-btn-light font-mono-tabular" style="height:42px;">↺ ' + fmtDigits('15', isFa) + 's</button>' +
+            '<button type="button" id="sg-pod-ff" class="btn radio-btn-light font-mono-tabular" style="height:42px;">↻ ' + fmtDigits('30', isFa) + 's</button>' +
+            '<button type="button" id="sg-pod-rate" class="btn radio-btn-light font-mono-tabular" style="height:42px;">' + fmtDigits(podRate, isFa) + '×</button>' +
             '</div>' +
+            '<div style="display:flex;align-items:center;gap:10px;">' +
             '<div class="radio-knob-shell">' +
-            '<button type="button" id="sg-pod-mute" class="btn" style="padding:4px 8px;border:none;background:transparent;color:#d8be98;">' + (podMuted || podVolume === 0 ? '🔇' : '🔊') + '</button>' +
+            '<button type="button" id="sg-pod-mute" class="btn" style="padding:4px 8px;border:none;background:transparent;color:#18181b;">' + (podMuted || podVolume === 0 ? '🔇' : '🔊') + '</button>' +
             '<input type="range" id="sg-pod-vol" dir="ltr" min="0" max="1" step="0.05" value="' + (podMuted ? 0 : podVolume) + '" class="scrubber" style="width:82px;" />' +
-            '</div></div>' +
+            '</div><span class="radio-hw-dial" aria-hidden="true"></span></div></div>' +
 
             (podAudioError
-              ? '<div style="border:1px solid #3a2024;background:#160b0d;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px;">' +
-                '<span style="color:#e4b4ba;">' + (isFa ? 'فایل صوتی این اپیزود روی سرور مبدا در دسترس نیست؛ می‌توانید از صفحه اصلی بشنوید.' : 'Remote stream temporarily unavailable on host; open source episode page directly.') + '</span>' +
-                (activeEp.link ? '<a href="' + esc(activeEp.link) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;">' + (isFa ? 'شنیدن در مبدا ↗' : 'Open Source ↗') + '</a>' : '') +
+              ? '<div style="border:1px solid #fecaca;background:#fef2f2;border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px;">' +
+                '<span style="color:#991b1b;">' + (isFa ? 'فایل صوتی این اپیزود روی سرور مبدا در دسترس نیست؛ می‌توانید از صفحه اصلی بشنوید.' : 'Remote stream temporarily unavailable on host; open source episode page directly.') + '</span>' +
+                (activeEp.link ? '<a href="' + esc(activeEp.link) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="padding:6px 12px;font-size:11px;border-radius:999px;">' + (isFa ? 'شنیدن در مبدا ↗' : 'Open Source ↗') + '</a>' : '') +
                 '</div>'
               : '') +
 
@@ -1666,44 +1667,45 @@
                 (podShowTgEmbed ? (isFa ? 'بستن کارت تلگرام صداستان' : 'Hide Telegram Card') : (isFa ? 'نمایش پست اصلی در تلگرام صداستان' : 'Show Telegram Post')) +
                 '</button>' +
                 (podShowTgEmbed
-                  ? '<div style="margin-top:10px;border:1px solid #222229;background:#08080a;overflow:hidden;"><iframe title="' + esc(activeEp.title) + '" src="https://t.me/' + esc(activeEp.telegramPost) + '?embed=1&dark=1" style="width:100%;min-height:260px;border:0;" loading="lazy"></iframe></div>'
+                  ? '<div style="margin-top:10px;border:1px solid #d4d4db;border-radius:12px;background:#ffffff;overflow:hidden;"><iframe title="' + esc(activeEp.title) + '" src="https://t.me/' + esc(activeEp.telegramPost) + '?embed=1" style="width:100%;min-height:260px;border:0;" loading="lazy"></iframe></div>'
                   : '') +
                 '</div>'
               : '');
         } else {
           deckBodyHtml =
-            '<div style="display:flex;align-items:flex-start;gap:16px;">' +
-            '<img src="' + esc(assetUrl(activeShow.coverUrl)) + '" alt="' + esc(activeShow.title) + '" referrerpolicy="no-referrer" style="width:76px;height:76px;object-fit:cover;border:1px solid #333;flex-shrink:0;" />' +
+            '<div class="pod-ep-header" style="display:flex;align-items:flex-start;gap:16px;">' +
+            '<img src="' + esc(assetUrl(activeShow.coverUrl)) + '" alt="' + esc(activeShow.title) + '" referrerpolicy="no-referrer" style="width:76px;height:76px;object-fit:cover;border:1px solid #d4d4db;border-radius:8px;flex-shrink:0;" />' +
             '<div style="min-width:0;flex:1;">' +
-            '<div class="font-mono-tabular" style="font-size:12px;color:#999;margin-bottom:4px;">' +
+            '<div class="font-mono-tabular" style="font-size:12px;color:#52525b;margin-bottom:4px;">' +
             esc(isFa ? activeShow.title : activeShow.titleEn) +
             (activeEp.pubDate ? ' · ' + esc(fmtDigits(activeEp.pubDate, isFa)) : '') +
             '</div>' +
-            '<h3 style="margin:0 0 8px;font-size:20px;font-weight:900;color:#fff;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
+            '<h3 style="margin:0 0 8px;font-size:20px;font-weight:900;color:#18181b;line-height:1.45;">' + esc(isFa ? activeEp.title : activeEp.titleEn || activeEp.title) + '</h3>' +
             ((activeEp.description || activeEp.descriptionEn)
-              ? '<p style="margin:0;font-size:13px;color:#c4c4cc;line-height:1.8;white-space:pre-line;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
+              ? '<p style="margin:0;font-size:13px;color:#3f3f46;line-height:1.8;white-space:pre-line;">' + esc(isFa ? activeEp.description : activeEp.descriptionEn || activeEp.description) + '</p>'
               : '') +
             '</div></div>' +
             (activeEp.telegramPost
-              ? '<div style="border:1px solid #24242b;background:#08080b;overflow:hidden;"><iframe title="' + esc(activeEp.title) + '" src="https://t.me/' + esc(activeEp.telegramPost) + '?embed=1&dark=1" style="width:100%;min-height:300px;border:0;" loading="lazy"></iframe></div>'
+              ? '<div style="border:1px solid #d4d4db;border-radius:12px;background:#ffffff;overflow:hidden;"><iframe title="' + esc(activeEp.title) + '" src="https://t.me/' + esc(activeEp.telegramPost) + '?embed=1" style="width:100%;min-height:300px;border:0;" loading="lazy"></iframe></div>'
               : '');
         }
 
         deckBodyHtml +=
-          '<div style="padding-top:16px;border-top:1px solid #1e1e26;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div style="padding-top:16px;border-top:1px solid #e2e2e7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
           '<div style="display:flex;gap:8px;">' +
-          '<button type="button" id="sg-pod-prev" class="btn" ' + (activeEps.length <= 1 ? 'disabled style="opacity:0.4;"' : '') + '>' + (isFa ? '→ اپیزود قبلی' : '← Previous') + '</button>' +
-          '<button type="button" id="sg-pod-next" class="btn" ' + (activeEps.length <= 1 ? 'disabled style="opacity:0.4;"' : '') + '>' + (isFa ? 'اپیزود بعدی ←' : 'Next →') + '</button>' +
+          '<button type="button" id="sg-pod-prev" class="btn radio-btn-light" ' + (activeEps.length <= 1 ? 'disabled style="opacity:0.4;"' : '') + '>' + (isFa ? '→ اپیزود قبلی' : '← Previous') + '</button>' +
+          '<button type="button" id="sg-pod-next" class="btn radio-btn-light" ' + (activeEps.length <= 1 ? 'disabled style="opacity:0.4;"' : '') + '>' + (isFa ? 'اپیزود بعدی ←' : 'Next →') + '</button>' +
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
           shareButtonHtml({
             url: buildShareUrl('listen/podcasts/', { show: activeShow.id, ep: activeEp.id }),
             title: (isFa ? activeShow.title : activeShow.titleEn) + ' — ' + (isFa ? activeEp.title : activeEp.titleEn || activeEp.title),
             isFa: isFa,
+            variant: 'kindle',
             label: isFa ? 'اشتراک‌گذاری اپیزود' : 'Share Episode'
           }) +
           (activeEp.link
-            ? '<a href="' + esc(activeEp.link) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'باز کردن در منبع اصلی ↗' : 'Open Episode ↗') + '</a>'
+            ? '<a href="' + esc(activeEp.link) + '" target="_blank" rel="noopener noreferrer" class="btn radio-btn-light">' + (isFa ? 'باز کردن در منبع اصلی ↗' : 'Open Episode ↗') + '</a>'
             : '') +
           '</div>' +
           '</div>';
@@ -1786,7 +1788,7 @@
         '<div class="radio-cabinet">' +
         '<div class="radio-faceplate">' +
         '<div class="radio-top-strip">' +
-        '<span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#e4cbb2;">' +
+        '<span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#18181b;">' +
         '<span class="radio-led' + (podIsPlaying ? ' is-on' : '') + '" aria-hidden="true"></span>' +
         esc(isFa ? 'رادیو پادکست · ' + activeShow.title : 'RADIO RECEIVER · ' + activeShow.titleEn) +
         '</span>' +
@@ -1799,17 +1801,17 @@
             ? (isFa ? activeShow.title : activeShow.titleEn) + ' — ' + (isFa ? activeEp.title : activeEp.titleEn || activeEp.title)
             : (isFa ? activeShow.title : activeShow.titleEn),
           isFa: isFa,
-          variant: 'subtle',
+          variant: 'kindle',
           label: activeShow.embedUrl ? (isFa ? 'اشتراک‌گذاری پادکست' : 'Share Show') : (isFa ? 'اشتراک‌گذاری اپیزود' : 'Share Episode')
         }) +
-        '<a href="' + esc(showRssHref) + '" target="_blank" rel="noopener noreferrer" style="color:#d8be98;text-decoration:none;" class="font-mono-tabular">RSS ↗</a>' +
-        '<button type="button" id="sg-switch-to-music" class="btn" style="padding:5px 10px;font-size:11px;">' + (isFa ? 'پلیر موسیقی' : 'Music Player') + '</button>' +
+        '<a href="' + esc(showRssHref) + '" target="_blank" rel="noopener noreferrer" style="color:#3f3f46;text-decoration:none;font-weight:700;" class="font-mono-tabular">RSS ↗</a>' +
+        '<button type="button" id="sg-switch-to-music" class="btn radio-btn-light" style="padding:5px 10px;font-size:11px;">' + (isFa ? 'پلیر موسیقی' : 'Music Player') + '</button>' +
         '</div></div>' +
         '<div class="radio-speaker-bar' + (podIsPlaying ? ' is-playing' : '') + '" aria-hidden="true">' +
         '<span class="radio-badge">SG · FM-01</span>' +
         '<span id="sg-pod-top-freq" class="radio-badge font-mono-tabular" dir="ltr">' + (podIsPlaying ? 'ON AIR' : 'STANDBY') + ' · ' + topMhz + ' MHz</span>' +
         '</div>' +
-        '<div class="podcast-deck-body"' + (activeShow.embedUrl ? ' style="padding:16px;background:#08080b;"' : '') + '>' + deckBodyHtml + '</div>' +
+        '<div class="podcast-deck-body"' + (activeShow.embedUrl ? ' style="padding:14px;background:#f4f4f6;"' : '') + '>' + deckBodyHtml + '</div>' +
         '</div></div>' +
         '<div class="radio-feet" aria-hidden="true"><span class="radio-foot"></span><span class="radio-foot"></span></div>' +
         '</div>' +
@@ -1997,10 +1999,10 @@
           ipodScreenBodyHtml +
           '</div>' +
           '<div class="ipod-classic-wheel">' +
-          '<span class="ipod-classic-div" style="transform:rotate(45deg) translateX(89px)" aria-hidden="true"></span>' +
-          '<span class="ipod-classic-div" style="transform:rotate(135deg) translateX(89px)" aria-hidden="true"></span>' +
-          '<span class="ipod-classic-div" style="transform:rotate(225deg) translateX(89px)" aria-hidden="true"></span>' +
-          '<span class="ipod-classic-div" style="transform:rotate(315deg) translateX(89px)" aria-hidden="true"></span>' +
+          '<span class="ipod-classic-div" style="transform:rotate(45deg) translateX(var(--ipod-div-r, 89px))" aria-hidden="true"></span>' +
+          '<span class="ipod-classic-div" style="transform:rotate(135deg) translateX(var(--ipod-div-r, 89px))" aria-hidden="true"></span>' +
+          '<span class="ipod-classic-div" style="transform:rotate(225deg) translateX(var(--ipod-div-r, 89px))" aria-hidden="true"></span>' +
+          '<span class="ipod-classic-div" style="transform:rotate(315deg) translateX(var(--ipod-div-r, 89px))" aria-hidden="true"></span>' +
           '<div class="ipod-classic-touch" id="sg-ipod-touch"></div>' +
           '<button type="button" id="sg-ipod-menu" class="ipod-classic-menu" aria-label="Menu">menu</button>' +
           '<button type="button" id="sg-prev-track" class="ipod-classic-prev" aria-label="Previous">|&#9664;&#9664;</button>' +
@@ -3158,25 +3160,26 @@
             return (
               '<div class="portfolio-reader studio-binder">' +
               '<div class="studio-binder-rings" aria-hidden="true">' + ringsHtml + '</div>' +
-              '<div class="portfolio-reader-bar" style="background:#12191e;border-bottom:1px solid #25333b;">' +
+              '<div class="portfolio-reader-bar" style="background:#f7f7f9;border-bottom:1px solid #e2e2e8;">' +
               '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">' +
-              '<span style="font-size:14px;font-weight:800;color:#fff;">' + esc(labelText) + '</span>' +
-              '<span class="font-mono-tabular" style="font-size:11px;color:#8fa5b0;">' +
+              '<span style="font-size:14px;font-weight:800;color:#18181b;">' + esc(labelText) + '</span>' +
+              '<span class="font-mono-tabular" style="font-size:11px;color:#52525b;">' +
               (isFa ? 'صفحه ' + fmtDigits(idx + 1, true) + ' از ' + fmtDigits(total, true) : 'Page ' + (idx + 1) + ' / ' + total) +
               '</span></div>' +
               '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
-              '<button type="button" class="btn" style="padding:6px 10px;font-size:11px;" data-pf-mode="' + pf.key + '">' +
+              '<button type="button" class="btn radio-btn-light" style="padding:6px 10px;font-size:11px;" data-pf-mode="' + pf.key + '">' +
               (mode === 'book' ? (isFa ? 'نمایش همه صفحات' : 'All Pages') : (isFa ? 'نمای تک‌صفحه' : 'Single Page')) +
               '</button>' +
               (mode === 'book'
-                ? '<button type="button" class="btn" style="padding:6px 10px;font-size:11px;" data-pf-step="' + pf.key + '" data-pf-dir="-1">' + (isFa ? 'قبلی' : 'Prev') + '</button>' +
-                  '<button type="button" class="btn" style="padding:6px 10px;font-size:11px;" data-pf-step="' + pf.key + '" data-pf-dir="1">' + (isFa ? 'بعدی' : 'Next') + '</button>' +
-                  '<button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11px;" data-pf-zoom="' + pf.key + '" data-pf-page="' + idx + '">' + (isFa ? 'بزرگ‌نمایی' : 'Zoom') + '</button>'
+                ? '<button type="button" class="btn radio-btn-light" style="padding:6px 10px;font-size:11px;" data-pf-step="' + pf.key + '" data-pf-dir="-1">' + (isFa ? 'قبلی' : 'Prev') + '</button>' +
+                  '<button type="button" class="btn radio-btn-light" style="padding:6px 10px;font-size:11px;" data-pf-step="' + pf.key + '" data-pf-dir="1">' + (isFa ? 'بعدی' : 'Next') + '</button>' +
+                  '<button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11px;border-radius:999px;" data-pf-zoom="' + pf.key + '" data-pf-page="' + idx + '">' + (isFa ? 'بزرگ‌نمایی' : 'Zoom') + '</button>'
                 : '') +
               shareButtonHtml({
                 url: buildShareUrl('watch/designs/', { portfolio: pf.key, page: idx + 1 }),
                 title: labelText + ' - ' + (idx + 1),
                 isFa: isFa,
+                variant: 'kindle',
                 label: isFa ? 'اشتراک‌گذاری صفحه' : 'Share'
               }) +
               '</div></div>' +
@@ -3194,7 +3197,7 @@
           '<span dir="ltr">0 · 10 · 20 · 30 · 40 · 50 CM</span>' +
           '</div>' +
           '<div><div style="font-size:11px;font-weight:900;color:#e7010e;margin-bottom:4px;">' + (isFa ? 'میز طراحی، اتودها و کتابچه پورتفولیو' : 'DRAFTING DESK & INLINE PORTFOLIOS') + '</div>' +
-          '<h2 style="margin:0;font-size:22px;font-weight:800;color:#fff;">' + (isFa ? 'لوگوها، آیکون‌ها، کاورآرت‌ها و دیگر کارهای گرافیکی' : 'Logos, Icons, Cover Art & Graphic Design') + '</h2></div>' +
+          '<h2 style="margin:0;font-size:22px;font-weight:800;color:#18181b;">' + (isFa ? 'لوگوها، آیکون‌ها، کاورآرت‌ها و دیگر کارهای گرافیکی' : 'Logos, Icons, Cover Art & Graphic Design') + '</h2></div>' +
           portfolioHtml +
           '</div></div></section>';
       } else {
@@ -3244,15 +3247,15 @@
           '<iframe class="cinema-iframe" src="' + embedUrl + '" title="' + esc(activeFilm.titleEn || activeFilm.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
           '</div></div></div>' +
           '<div class="tv-side-panel">' +
-          '<div style="width:100%;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#a1a1aa;" class="font-mono-tabular">' +
-          '<span style="display:inline-flex;align-items:center;gap:6px;"><span class="radio-led is-on" aria-hidden="true"></span>ON</span>' +
+          '<div style="width:100%;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#52525b;" class="font-mono-tabular">' +
+          '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#18181b;"><span class="radio-led is-on" aria-hidden="true"></span>ON</span>' +
           '<span>SG · TV-16</span></div>' +
           '<div class="tv-ch-readout" dir="ltr">' + tvChLabel + '</div>' +
-          '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;">' +
           '<button type="button" id="sg-tv-dial" class="tv-dial-btn" style="transform:rotate(' + tvDialDeg + 'deg);" title="' + (isFa ? 'تعویض کانال (فیلم بعدی)' : 'Next channel') + '" aria-label="' + (isFa ? 'کانال بعدی' : 'Next channel') + '"></button>' +
           '<div style="display:flex;gap:6px;">' +
-          '<button type="button" id="sg-tv-prev" class="btn" style="padding:4px 9px;font-size:11px;" aria-label="' + (isFa ? 'فیلم قبلی' : 'Previous film') + '">' + (isFa ? '→' : '←') + '</button>' +
-          '<button type="button" id="sg-tv-next" class="btn" style="padding:4px 9px;font-size:11px;" aria-label="' + (isFa ? 'فیلم بعدی' : 'Next film') + '">' + (isFa ? '←' : '→') + '</button>' +
+          '<button type="button" id="sg-tv-prev" class="btn radio-btn-light" style="width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:12px;" aria-label="' + (isFa ? 'فیلم قبلی' : 'Previous film') + '">' + (isFa ? '→' : '←') + '</button>' +
+          '<button type="button" id="sg-tv-next" class="btn radio-btn-light" style="width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:12px;" aria-label="' + (isFa ? 'فیلم بعدی' : 'Next film') + '">' + (isFa ? '←' : '→') + '</button>' +
           '</div></div>' +
           '<div class="tv-speaker-slots" aria-hidden="true"></div>' +
           '</div></div></div>' +
@@ -4078,7 +4081,7 @@
         '</div>' +
         '<div class="kindle-flash" aria-hidden="true"></div>' +
         '</div>' +
-        '<div class="kindle-chin">kindle · Sobhan Ganji Library</div>' +
+        '<div class="kindle-chin">kindle</div>' +
         '</div></div></div></div></section>';
 
       var switchFaBtn = document.getElementById('sg-switch-fa-read');
