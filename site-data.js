@@ -46,6 +46,7 @@ window.SG_DATA = {
     "logosPdfUrl": "./assets/Portfolio-Logos-Compressed.pdf",
     "coversPdfUrl": "./assets/Portfolio_throw_covers.pdf",
     "github": "https://github.com/3obhan",
+    "imdb": "https://www.imdb.com/name/nm13623573/",
     "email": "Sobhan.Ganji@Yahoo.com",
     "spotifyArtistId": "326jmF8ho8Znjrk8ryoYny",
     "spotifyEmbedUrl": "https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO1KHRs0?utm_source=generator&theme=0",
@@ -1569,7 +1570,7 @@ window.SG_DATA = {
           "lyrics": "تک‌آهنگ (۲۰۲۲)",
           "lyricsEn": "Standalone Single (2022)",
           "sampleAudioUrl": "./assets/audio/sg-pirouz.mp3",
-          "artworkUrl": "./assets/covers/sg-pirooz.jpg",
+          "artworkUrl": "./assets/covers/singles-halam.jpg",
           "spotifyUrl": "https://open.spotify.com/track/6H9ltgg0Ws4rt77aM141AM",
           "youtubeVideoId": "Fm-dqV0QGbQ"
         },
@@ -6027,7 +6028,7 @@ window.SG_DATA = {
     {
       "id": "app-mantec",
       "number": "APP 01",
-      "name": "منطک",
+      "name": "منطک (Mantec)",
       "nameEn": "Mantec",
       "tagline": "تحلیلگر منطقی متن، کاشف خطای دسته‌بندی و مصحح برگه امتحانی با عقل محض",
       "taglineEn": "Pure-Reason Logical Text Analyzer & Graded Exam-Paper Fallacy Detector",
@@ -6043,7 +6044,7 @@ window.SG_DATA = {
     {
       "id": "app-mr-judge",
       "number": "APP 02",
-      "name": "آقای دادگر",
+      "name": "آقای دادگر (Mr Judge)",
       "nameEn": "Mr Judge",
       "tagline": "داور هوشمند و ریاضی اختلافات با امتیازدهی مستقل ۰ تا ۱۰۰، لینک دعوت و دادنامه PDF",
       "taglineEn": "Mathematical, Unbiased AI Arbitrator with Independent 0–100 Scoring & Decree PDF",
@@ -6061,21 +6062,21 @@ window.SG_DATA = {
     {
       "id": "srv-1",
       "number": "01",
-      "title": "منطک",
-      "titleEn": "Mantec",
-      "description": "ابزار سنجش منطق متن",
-      "descriptionEn": "Logical Analyzer Tool",
-      "deliverables": "تحلیل متن با منطق محض",
+      "title": "مهندسی منطق صوری و کشف مغالطات (منطک)",
+      "titleEn": "Pure Reason & Fallacy Auditing (Mantec)",
+      "description": "طراحی موتورهای تحلیل متن که خطای دسته‌بندی، تناقض‌های عقلی و ۱۲+ مغالطه رایج را از دل متن بیرون می‌کشند و با قلم قرمز گزارش می‌کنند.",
+      "descriptionEn": "Two-layer reasoning architecture isolating category mistakes, logical contradictions, and 12+ formal/informal fallacies with verbatim citations.",
+      "deliverables": "عقل محض + مغالطات · برگه امتحانی خط‌دار · حالت آفلاین",
       "deliverablesEn": "Pure reason + fallacies · Ruled exam sheet · Offline engine"
     },
     {
       "id": "srv-2",
       "number": "02",
-      "title": "آقای دادگر",
-      "titleEn": "Mr Judge",
-      "description": "قضاوت در مشت شماست",
-      "descriptionEn": "Your Honor in Your Pocket",
-      "deliverables": "ارزیابی میزان محق بودن هر یک از طرفین",
+      "title": "داوری ریاضی اختلافات و دقت سورها (آقای دادگر)",
+      "titleEn": "Mathematical Dispute Arbitration (Mr Judge)",
+      "description": "ارزیابی منازعات بر پایه نظریه مجموعه‌ها، راستی‌آزمایی تقویمی/ریاضی و شواهد ملموس، همراه با امتیازدهی مستقل ۰ تا ۱۰۰ به هر یک از طرفین.",
+      "descriptionEn": "Set-theoretic quantifier precision, calendar/math verification, tangible proof weighting, and non-diplomatic 0–100 independent scores.",
+      "deliverables": "امتیاز مستقل ۰–۱۰۰ · لینک دعوت دوطرفه · تایپ صوتی",
       "deliverablesEn": "0–100 scoring · 2-party invite link · Voice dictation"
     },
     {
