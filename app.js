@@ -145,16 +145,16 @@
       } else if (folder === 'read/notes/' && remaining.note) {
         folder = 'read/notes/' + encodeURIComponent(remaining.note) + '/';
         delete remaining.note;
-      } else if (folder === 'listen/music/' && remaining.album) {
+      } else if (folder === 'listen/music/' && remaining.album && !remaining.track) {
         folder = 'listen/music/' + encodeURIComponent(remaining.album) + '/';
         delete remaining.album;
-      } else if (folder === 'listen/podcasts/' && remaining.show) {
+      } else if (folder === 'listen/podcasts/' && remaining.show && !remaining.ep) {
         folder = 'listen/podcasts/' + encodeURIComponent(remaining.show) + '/';
         delete remaining.show;
       } else if (folder === 'watch/films/' && remaining.film) {
         folder = 'watch/films/' + encodeURIComponent(remaining.film) + '/';
         delete remaining.film;
-      } else if (folder === 'watch/videos/' && remaining.playlist) {
+      } else if (folder === 'watch/videos/' && remaining.playlist && !remaining.video) {
         folder = 'watch/videos/' + encodeURIComponent(remaining.playlist) + '/';
         delete remaining.playlist;
       }
@@ -4530,9 +4530,41 @@
     else if (page === 'read') initReadPage();
     else if (page === 'do') initDoPage();
     else if (page === 'item') {
+      var qItem = getQueryParams();
+      var itemPath = window.location.pathname || '';
+      var podMatch = itemPath.match(/\/listen\/podcasts\/([^/]+)\/?$/);
+      var musMatch = itemPath.match(/\/listen\/music\/([^/]+)\/?$/);
+      var vidMatch = itemPath.match(/\/watch\/videos\/([^/]+)\/?$/);
+      if (podMatch && qItem.ep) {
+        window.location.replace(
+          pageUrl('listen/podcasts/') +
+            '?show=' + encodeURIComponent(decodeURIComponent(podMatch[1])) +
+            '&ep=' + encodeURIComponent(qItem.ep) +
+            window.location.hash
+        );
+        return;
+      }
+      if (musMatch && qItem.track) {
+        window.location.replace(
+          pageUrl('listen/music/') +
+            '?album=' + encodeURIComponent(decodeURIComponent(musMatch[1])) +
+            '&track=' + encodeURIComponent(qItem.track) +
+            window.location.hash
+        );
+        return;
+      }
+      if (vidMatch && qItem.video) {
+        window.location.replace(
+          pageUrl('watch/videos/') +
+            '?playlist=' + encodeURIComponent(decodeURIComponent(vidMatch[1])) +
+            '&video=' + encodeURIComponent(qItem.video) +
+            window.location.hash
+        );
+        return;
+      }
       var itemSection = document.body.getAttribute('data-section') || '';
       var defaultLang = document.body.getAttribute('data-default-lang');
-      if (defaultLang && !getQueryParams().lang && !localStorage.getItem(LANG_KEY)) {
+      if (defaultLang && !qItem.lang && !localStorage.getItem(LANG_KEY)) {
         document.documentElement.lang = defaultLang;
         document.documentElement.dir = defaultLang === 'fa' ? 'rtl' : 'ltr';
         document.body.classList.toggle('lang-fa', defaultLang === 'fa');
