@@ -773,7 +773,12 @@
     var selectedPodShowId = initialPodShowId;
     var selectedPodEpByShow = {};
     var hasPodDeepLink = Boolean(qParams.ep);
-    var pendingPodDeepLink = qParams.ep ? { showId: qParams.show || initialPodShowId, epId: qParams.ep } : null;
+    var initialShowObj = podcasts.find(function (s) { return s.id === initialPodShowId; }) || null;
+    var isBundledPodEp = Boolean(
+      qParams.ep && initialShowObj && (initialShowObj.episodes || []).some(function (e) { return e.id === qParams.ep; })
+    );
+    var pendingPodDeepLink = qParams.ep && !isBundledPodEp ? { showId: qParams.show || initialPodShowId, epId: qParams.ep } : null;
+    var pendingPodSyncs = 0;
     if (qParams.ep) {
       selectedPodEpByShow[initialPodShowId] = qParams.ep;
     }
@@ -1003,6 +1008,7 @@
         if (!show || show.embedUrl || !show.rssUrl || show.rssUrl.indexOf('anchor.fm/') === -1) {
           return;
         }
+        pendingPodSyncs += 1;
         window.fetch(show.rssUrl).then(function (res) {
           if (!res.ok) throw new Error('RSS fetch failed');
           return res.text();
@@ -1089,12 +1095,18 @@
           }
         }).catch(function () {
           // Silent fallback to bundled archive
+        }).then(function () {
+          pendingPodSyncs = Math.max(0, pendingPodSyncs - 1);
+          if (pendingPodSyncs === 0 && pendingPodDeepLink) {
+            pendingPodDeepLink = null;
+          }
         });
       });
     })();
 
     function syncGanjoorApi(show) {
       if (!show || !show.rssUrl || show.rssUrl.indexOf('api.ganjoor.net') === -1) return;
+      pendingPodSyncs += 1;
       window.fetch(show.rssUrl, { cache: 'no-store' }).then(function (res) {
         if (!res.ok) throw new Error('Ganjoor API failed');
         return res.json();
@@ -1152,6 +1164,11 @@
         }
       }).catch(function () {
         // Silent fallback to bundled Ganjoor archive
+      }).then(function () {
+        pendingPodSyncs = Math.max(0, pendingPodSyncs - 1);
+        if (pendingPodSyncs === 0 && pendingPodDeepLink) {
+          pendingPodDeepLink = null;
+        }
       });
     }
 
@@ -1915,7 +1932,9 @@
       if (activeMode === 'podcasts') {
         var podSyncInfo = getActivePodEpisode();
         if (podSyncInfo && podSyncInfo.show) {
-          if (podSyncInfo.show.embedUrl || !podSyncInfo.episode) {
+          if (pendingPodDeepLink && pendingPodSyncs > 0) {
+            syncShareQuery({ show: pendingPodDeepLink.showId || podSyncInfo.show.id, ep: pendingPodDeepLink.epId });
+          } else if (podSyncInfo.show.embedUrl || !podSyncInfo.episode) {
             syncShareQuery({ show: podSyncInfo.show.id });
           } else {
             syncShareQuery({ show: podSyncInfo.show.id, ep: podSyncInfo.episode.id });
@@ -4532,33 +4551,29 @@
     else if (page === 'item') {
       var qItem = getQueryParams();
       var itemPath = window.location.pathname || '';
-      var podMatch = itemPath.match(/\/listen\/podcasts\/([^/]+)\/?$/);
-      var musMatch = itemPath.match(/\/listen\/music\/([^/]+)\/?$/);
-      var vidMatch = itemPath.match(/\/watch\/videos\/([^/]+)\/?$/);
+      var podMatch = itemPath.match(/\/listen\/podcasts\/([^/]+)(?:\/(?:index\.html)?)?$/);
+      var musMatch = itemPath.match(/\/listen\/music\/([^/]+)(?:\/(?:index\.html)?)?$/);
+      var vidMatch = itemPath.match(/\/watch\/videos\/([^/]+)(?:\/(?:index\.html)?)?$/);
+      function buildItemRedirect(targetFolder, extraKey, extraVal) {
+        var sp = new URLSearchParams(window.location.search || '');
+        sp.set(extraKey, extraVal);
+        return pageUrl(targetFolder) + '?' + sp.toString() + window.location.hash;
+      }
       if (podMatch && qItem.ep) {
         window.location.replace(
-          pageUrl('listen/podcasts/') +
-            '?show=' + encodeURIComponent(decodeURIComponent(podMatch[1])) +
-            '&ep=' + encodeURIComponent(qItem.ep) +
-            window.location.hash
+          buildItemRedirect('listen/podcasts/', 'show', decodeURIComponent(podMatch[1]))
         );
         return;
       }
       if (musMatch && qItem.track) {
         window.location.replace(
-          pageUrl('listen/music/') +
-            '?album=' + encodeURIComponent(decodeURIComponent(musMatch[1])) +
-            '&track=' + encodeURIComponent(qItem.track) +
-            window.location.hash
+          buildItemRedirect('listen/music/', 'album', decodeURIComponent(musMatch[1]))
         );
         return;
       }
       if (vidMatch && qItem.video) {
         window.location.replace(
-          pageUrl('watch/videos/') +
-            '?playlist=' + encodeURIComponent(decodeURIComponent(vidMatch[1])) +
-            '&video=' + encodeURIComponent(qItem.video) +
-            window.location.hash
+          buildItemRedirect('watch/videos/', 'playlist', decodeURIComponent(vidMatch[1]))
         );
         return;
       }
