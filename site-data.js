@@ -6028,15 +6028,15 @@ window.SG_DATA = {
     {
       "id": "app-mantec",
       "number": "APP 01",
-      "name": "منطک (Mantec)",
+      "name": "منطک",
       "nameEn": "Mantec",
-      "tagline": "تحلیلگر منطقی متن، کاشف خطای دسته‌بندی و مصحح برگه امتحانی با عقل محض",
-      "taglineEn": "Pure-Reason Logical Text Analyzer & Graded Exam-Paper Fallacy Detector",
-      "description": "منطک ابزاری تحلیلی است که برای بررسی دقیق ساختار منطقی متن فارسی و انگلیسی طراحی شده است. هدف منطک کمک به نویسندگان، پژوهشگران، دانشجویان و سایر افراد برای بهبود تفکر نقادانه و شناخت بهتر خطاهای عقلانی، تناقضات مفهومی و مغالطات استدلالی است. کافی است متن مورد نظر خود را وارد کنید تا منطک بخش‌های دارای اشکال منطقی یا خطای عقلی را مشخص کرده، نام دقیق خطا را به همراه توضیح روشن و آموزشی علت آن ارائه دهد. سابقهٔ بررسی‌هایتان اجمالاً در برنامه ذخیره می‌شود. در صورت پرداخت هزینهٔ تهیهٔ خروجی هر تحلیل قادر خواهید بود همان تحلیل را در بخش بررسی‌ها هر زمان که خواستید دانلود کنید.",
+      "tagline": "تحلیلگر منطق متن",
+      "taglineEn": "Logical Text Analyzer",
+      "description": "منطک ابزاری تحلیلی است که برای بررسی دقیق ساختار منطقی متن طراحی شده است. هدف منطک کمک به نویسندگان، پژوهشگران، دانشجویان و سایر افراد برای بهبود تفکر نقادانه و شناخت بهتر خطاهای عقلانی، تناقضات مفهومی و مغالطات لفظی است. کافی است متن مورد نظر خود را وارد کنید تا منطک بخش‌های دارای خطای منطقی را مشخص کرده، نام دقیق خطا را به همراه توضیح روشن و آموزشی علت آن ارائه دهد. سابقهٔ بررسی‌هایتان اجمالاً در برنامه ذخیره می‌شود. در صورت پرداخت هزینهٔ تهیهٔ خروجی هر تحلیل قادر خواهید بود همان تحلیل را در بخش بررسی‌ها هر زمان که خواستید به طور کامل دانلود کنید.",
       "descriptionEn": "Mantec is Hardo’s dual-layer logical auditor designed for everyday arguments, essays, and persuasive copy. Layer 1 (Pure Reason) exposes category mistakes, physical impossibilities, contradictions, and invalid syllogisms, while Layer 2 flags 12+ formal and informal fallacies (strawman, ad hominem, circular reasoning, hasty generalization, false dilemma, slippery slope, post hoc, and more) with verbatim quotes. Results render onto a lined graded exam paper annotated in teacher red ink with the circular Mantec approval seal, offline heuristic fallback, local history, and bilingual FA/EN PDF export.",
       "url": "https://mantecapp.vercel.app",
-      "features": "سنجش دولایه عقل محض و ۱۲+ مغالطه · برگه امتحانی خط‌دار با قلم قرمز و مهر رسمی · موتور آفلاین هیوریستیک و تاریخچه · دوزبانه فارسی و انگلیسی + PDF",
-      "featuresEn": "Dual-layer pure reason + 12+ fallacies · Ruled exam paper + red-pen seal · Offline heuristic engine & history · Bilingual FA/EN PDF export",
+      "features": "پشتیبانی از دو زبان فارسی و انگلیسی",
+      "featuresEn": "two langiages: English and Persian",
       "statusLabel": "نسخه وب در ورسل",
       "statusLabelEn": "Live on Vercel",
       "logoUrl": "./assets/Mantec_Logo.png"
@@ -6044,14 +6044,14 @@ window.SG_DATA = {
     {
       "id": "app-mr-judge",
       "number": "APP 02",
-      "name": "آقای دادگر (Mr Judge)",
+      "name": "آقای دادگر",
       "nameEn": "Mr Judge",
-      "tagline": "داور هوشمند و ریاضی اختلافات با امتیازدهی مستقل ۰ تا ۱۰۰، لینک دعوت و دادنامه PDF",
-      "taglineEn": "Mathematical, Unbiased AI Arbitrator with Independent 0–100 Scoring & Decree PDF",
+      "tagline": "داور هوشمند بررسی و امتیازدهی به اختلافات",
+      "taglineEn": "AI Arbiter",
       "description": "آقای دادگر قاضی اختصاصی شماست برای داوری منطقی و حل اختلافات دوطرفه بر پایه واقعیات ثابت مشترک میان تمام فرهنگ‌ها. آقای دادگر به ۸ زبان مسلط است و دریافت شهادت صوتی و صدور دادنامه رسمی از جمله قابلیت‌های آقای دادگر است.",
       "descriptionEn": "Mr Judge is Hardo’s 8-language dispute arbitration platform built on mathematical neutrality rather than diplomatic ties. Governed by five strict judicial axioms—Quantifier Scope Calculus, tangible evidence supremacy, arithmetic and calendar chronology verification, independent 0–100 scoring, and counterfactual clarity—it accepts written or live voice-dictated statements from both sides, or issues a temporary cross-device invite link so the counterparty responds remotely. The system outputs an executive verdict, structured reasoning, settlement proposal, and downloadable multi-page Decree PDF across Web, PWA, and Android.",
       "url": "https://mr-judge.vercel.app",
-      "features": "امتیاز مستقل ۰ تا ۱۰۰ (بدون تعارف) · لینک دعوت خصوصی برای طرف مقابل · تایپ صوتی زنده · ۸ زبان و صدور دادنامه PDF · وب، PWA و اندروید",
+      "features": "لینک دعوت خصوصی برای طرف مقابل، تایپ صوتی ۸ زبانه و صدور دادنامه",
       "featuresEn": "Independent 0–100 scoring · Private 2-party invite link · Voice-to-text dictation · 8 languages + official Decree PDF · Web, PWA & Android",
       "statusLabel": "نسخه وب در ورسل",
       "statusLabelEn": "Live on Vercel",
@@ -6062,42 +6062,42 @@ window.SG_DATA = {
     {
       "id": "srv-1",
       "number": "01",
-      "title": "مهندسی منطق صوری و کشف مغالطات (منطک)",
-      "titleEn": "Pure Reason & Fallacy Auditing (Mantec)",
-      "description": "طراحی موتورهای تحلیل متن که خطای دسته‌بندی، تناقض‌های عقلی و ۱۲+ مغالطه رایج را از دل متن بیرون می‌کشند و با قلم قرمز گزارش می‌کنند.",
+      "title": "کشف مغالطات",
+      "titleEn": "Pure Reason & Fallacy Auditing",
+      "description": "تشخیص تمامی مغالطات",
       "descriptionEn": "Two-layer reasoning architecture isolating category mistakes, logical contradictions, and 12+ formal/informal fallacies with verbatim citations.",
-      "deliverables": "عقل محض + مغالطات · برگه امتحانی خط‌دار · حالت آفلاین",
-      "deliverablesEn": "Pure reason + fallacies · Ruled exam sheet · Offline engine"
+      "deliverables": "بررسی متن با عقل محض",
+      "deliverablesEn": "find fallacies"
     },
     {
       "id": "srv-2",
       "number": "02",
-      "title": "داوری ریاضی اختلافات و دقت سورها (آقای دادگر)",
-      "titleEn": "Mathematical Dispute Arbitration (Mr Judge)",
-      "description": "ارزیابی منازعات بر پایه نظریه مجموعه‌ها، راستی‌آزمایی تقویمی/ریاضی و شواهد ملموس، همراه با امتیازدهی مستقل ۰ تا ۱۰۰ به هر یک از طرفین.",
+      "title": "داوری اختلافات",
+      "titleEn": "Your Honor in Your Pocket",
+      "description": "قضاوت در مشت شماست",
       "descriptionEn": "Set-theoretic quantifier precision, calendar/math verification, tangible proof weighting, and non-diplomatic 0–100 independent scores.",
-      "deliverables": "امتیاز مستقل ۰–۱۰۰ · لینک دعوت دوطرفه · تایپ صوتی",
-      "deliverablesEn": "0–100 scoring · 2-party invite link · Voice dictation"
+      "deliverables": "با قابلیت تایپ صوتی",
+      "deliverablesEn": "2-party invite link · Voice dictation"
     },
     {
       "id": "srv-3",
       "number": "03",
-      "title": "تولید بومی PDF رسمی و چندسکویی Cloudflare",
+      "title": "خروجی رسمی",
       "titleEn": "Procedural Official PDFs & Multi-Platform Stack",
-      "description": "تولید مستقیم فایل PDF در مرورگر (برگه امتحانی مهرشده منطک و دادنامه رسمی آقای دادگر) همراه با اجرای سریع روی Cloudflare Workers، PWA و اندروید.",
-      "descriptionEn": "Client-side procedural PDF generation paired with Cloudflare Workers, D1 storage, Durable Objects, installable PWAs, and Android builds.",
-      "deliverables": "دادنامه PDF · برگه تصحیح PDF · Cloudflare Workers & Android",
-      "deliverablesEn": "Decree PDF · Exam Paper PDF · Cloudflare & Android"
+      "description": "در کافه‌بازار و گوگل پلی و وب‌اپلیکیشن",
+      "descriptionEn": "can use as web application or PWA",
+      "deliverables": "ساده",
+      "deliverablesEn": "easy"
     },
     {
       "id": "srv-4",
       "number": "04",
-      "title": "تجربه چندزبانه (تا ۸ زبان) و دسترسی جهانی",
+      "title": "تجربه‌ای در هشت زبان",
       "titleEn": "Multilingual Localization & Global Access",
-      "description": "پشتیبانی کامل از چیدمان راست‌به‌چپ و چپ‌به‌راست تا ۸ زبان زنده همراه با احراز اعتبار ایمیل و پشتیبانی از پرداخت داخلی (زیبال/کافه‌بازار) و بین‌المللی.",
+      "description": "پشتیبانی کامل از ۸ زبان بین‌المللی.",
       "descriptionEn": "Full RTL/LTR support across up to 8 languages with email-backed credit recovery and dual local + international payment rails.",
-      "deliverables": "۸ زبان زنده · پرداخت دوگانه · وب‌اپ ورسل",
-      "deliverablesEn": "8 locales · Dual payment rails · Live Vercel deployment"
+      "deliverables": "سیستم پرداخت همگانی",
+      "deliverablesEn": "Global paypeny system"
     }
   ],
   "VAJHE_TASFIE_GLOSSARY": [
