@@ -490,6 +490,7 @@
       notes: { fa: 'یادداشت‌ها', en: 'NOTES' },
       mantec: { fa: 'منطک', en: 'MANTEC' },
       'mr-judge': { fa: 'آقای دادگر', en: 'MR JUDGE' },
+      xan: { fa: 'خوان', en: 'XAN' },
       'vajhe-tasfie': { fa: 'وجه تصفیه', en: 'VAJHE TASFIE' },
     };
 
@@ -556,6 +557,7 @@
           parts: [
             { href: pageUrl('do/mantec/'), label: isFa ? 'منطک' : 'Mantec' },
             { href: pageUrl('do/mr-judge/'), label: isFa ? 'آقای دادگر' : 'Mr Judge' },
+            { href: pageUrl('do/xan/'), label: isFa ? 'خوان' : 'Xan' },
             { href: pageUrl('do/vajhe-tasfie/'), label: isFa ? 'وجه تصفیه' : 'Vajhe Tasfie' },
           ],
         },
@@ -4256,7 +4258,7 @@
   /* ==================== DO: HUB + DEDICATED MANTEC / MR JUDGE / VAJHE TASFIE SUB-PAGES ==================== */
   function initDoPage() {
     var initMode = consumeUrlParams();
-    var subPage = getSubPage(initMode, ['mantec', 'mr-judge', 'vajhe-tasfie']);
+    var subPage = getSubPage(initMode, ['mantec', 'mr-judge', 'xan', 'vajhe-tasfie']);
     var root = document.getElementById('do-root');
     var apps = DATA.HARDO_APPS || [];
     var services = DATA.HARDO_SERVICES || [];
@@ -4291,6 +4293,7 @@
       var mrJudgeApp = apps[1] || {};
       var linksData = DATA.STUDIO_LINKS || {};
       var vajheUrl = linksData.vajheTasfieUrl || 'https://www.facebook.com/vajhetasfie/';
+      var xanUrl = linksData.xanUrl || 'https://xan.base44.app/';
 
       if (!subPage) {
         var doCards = [
@@ -4298,6 +4301,7 @@
             href: pageUrl('do/mantec/'),
             logo: assetUrl('./assets/Mantec_Logo.png'),
             logoBg: '#f7f7f5',
+            logoCover: false,
             kicker: isFa ? 'ابزار ۰۱ · هر دو' : 'Tool 01 · Hardo',
             title: isFa ? mantecApp.name : mantecApp.nameEn,
             desc: isFa ? mantecApp.tagline : mantecApp.taglineEn,
@@ -4307,16 +4311,30 @@
             href: pageUrl('do/mr-judge/'),
             logo: assetUrl('./assets/Mr-Judge_Logo.png'),
             logoBg: '#f7f7f5',
+            logoCover: false,
             kicker: isFa ? 'ابزار ۰۲ · هر دو' : 'Tool 02 · Hardo',
             title: isFa ? mrJudgeApp.name : mrJudgeApp.nameEn,
             desc: isFa ? mrJudgeApp.tagline : mrJudgeApp.taglineEn,
             cta: isFa ? 'ورود به صفحه آقای دادگر' : 'Open Mr Judge Page',
           },
           {
+            href: pageUrl('do/xan/'),
+            logo: assetUrl('./assets/Xan_Logo.png?v=20261231d'),
+            logoBg: '#f7f7f5',
+            logoCover: false,
+            kicker: isFa ? 'سرویس ۰۳ · سفارش آنلاین' : 'Service 03 · Delivery',
+            title: isFa ? 'خوان' : 'Xan',
+            desc: isFa
+              ? 'از خارج از ایران به تهران کباب تازه بفرست'
+              : 'Send fresh Persian kebab to Tehran from abroad',
+            cta: isFa ? 'ورود به صفحه خوان' : 'Open Xan Page',
+          },
+          {
             href: pageUrl('do/vajhe-tasfie/'),
             logo: assetUrl('./assets/Vajhe_Tasfie_Logo.jpg'),
             logoBg: '#fef100',
-            kicker: isFa ? 'صفحه ۰۳ · فیسبوک' : 'Page 03 · Archive',
+            logoCover: true,
+            kicker: isFa ? 'صفحه ۰۴ · فیسبوک' : 'Page 04 · Archive',
             title: isFa ? 'وجه تصفیه' : 'Vajhe Tasfie',
             desc: isFa
               ? 'صفحه فیسبوک و واژه‌نامه ترکیب نهایی واژه در عصر صفت‌سالاری'
@@ -4327,12 +4345,16 @@
 
         var doPortalHtml = doCards
           .map(function (c) {
+            var padStyle = c.logoCover ? 'padding:0;' : 'padding:6px;';
+            var imgStyle = c.logoCover
+              ? 'width:100%;height:100%;object-fit:cover;display:block;'
+              : 'max-width:100%;max-height:100%;object-fit:contain;display:block;';
             return (
               '<a href="' + c.href + '" class="hub-portal-card--light">' +
               '<div>' +
               '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">' +
-              '<div style="width:56px;height:56px;border:2px solid #050505;padding:6px;background:' + c.logoBg + ';display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
-              '<img src="' + esc(c.logo) + '" alt="' + esc(c.title) + '" style="max-width:100%;max-height:100%;object-fit:contain;display:block;" />' +
+              '<div style="width:56px;height:56px;border:2px solid #050505;' + padStyle + 'background:' + c.logoBg + ';display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
+              '<img src="' + esc(c.logo) + '" alt="' + esc(c.title) + '" style="' + imgStyle + '" />' +
               '</div>' +
               '<span class="font-mono-tabular" style="font-size:11px;font-weight:700;color:#666;">' + esc(c.kicker) + '</span>' +
               '</div>' +
@@ -4366,23 +4388,24 @@
           '<div style="display:flex;align-items:center;gap:14px;">' +
           '<img src="' + esc(assetUrl('./assets/Hardo_Logo.png')) + '" alt="Hardo Logo" style="width:52px;height:52px;object-fit:contain;background:#fff;padding:6px;border:1px solid #333;flex-shrink:0;" />' +
           '<div><p class="eyebrow">' + (isFa ? 'بخش کردنی · معرفی محصولات و پروژه‌ها' : 'DO · HARDO PRODUCTS & PROJECTS') + '</p>' +
-          '<h1 class="page-title">' + (isFa ? 'شرکت «هر دو» و وجه تصفیه' : 'HARDO & VAJHE TASFIE') + '</h1></div></div>' +
+          '<h1 class="page-title">' + (isFa ? 'هر دو، خوان و وجه تصفیه' : 'HARDO, XAN & VAJHE TASFIE') + '</h1></div></div>' +
           '<div class="action-row">' +
           '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'سایت منطک (ورسل) ↗' : 'Mantec on Vercel ↗') + '</a>' +
           '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'سایت آقای دادگر (ورسل) ↗' : 'Mr Judge on Vercel ↗') + '</a>' +
+          '<a href="' + esc(xanUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'سایت خوان ↗' : 'Xan Website ↗') + '</a>' +
           '<a href="' + esc(vajheUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'وجه تصفیه (فیسبوک) ↗' : 'Vajhe Tasfie (Facebook) ↗') + '</a>' +
           '</div></div>' +
           '<div class="page-banner-frame"><img src="' + esc(assetUrl('./assets/do_page.jpg')) + '" alt="Hardo Company Brochure" class="page-banner-img page-banner-img--do" /></div>' +
           '</div></div></section>' +
           '<section class="hub-stage--light"><div class="container">' +
-          '<div class="hub-portal-grid-3">' + doPortalHtml + '</div>' +
+          '<div class="hub-portal-grid-4">' + doPortalHtml + '</div>' +
           '<div class="brochure-manifesto-card"><div class="manifesto-grid">' +
           '<div>' +
           '<h2 style="margin:0 0 12px;font-size:26px;font-weight:800;line-height:1.3;color:#050505;">' +
-          (isFa ? 'ابزارهای استدلال عقل‌محور، سنجش مغالطات و داوری ریاضی' : 'Pure-reason auditing tools, mathematical arbitration, and multilingual PDF workflows.') +
+          (isFa ? 'ابزارهای تحلیل منطقی متن و داوری بی‌طرفانه اختلافات' : 'Logical text analysis and neutral dispute arbitration tools.') +
           '</h2>' +
           '<p style="margin:0;font-size:13px;color:#444;line-height:1.8;">' +
-          (isFa ? 'فعالیت نرم‌افزاری شرکت «هر دو» بر ساخت دو ابزار تخصصی برای تحلیل منطقی استوار است: «منطک» و «آقای دادگر».' : 'Hardo builds two dedicated reasoning platforms live on Vercel: Mantec and Mr Judge.') +
+          (isFa ? 'فعالیت نرم‌افزاری شرکت «هر دو» بر ساخت دو ابزار تخصصی استوار است: «منطک» و «آقای دادگر».' : 'Hardo develops two reasoning applications: Mantec and Mr Judge.') +
           '</p></div>' +
           '<div class="manifesto-services-grid">' + manifestoServicesHtml + '</div>' +
           '</div></div>' +
@@ -4392,16 +4415,22 @@
 
       var subBannerMap = {
         mantec: {
-          eyebrow: isFa ? 'کردنی · صفحه منطک' : 'DO · MANTEC PAGE',
+          eyebrow: isFa ? 'کردنی · صفحه منطک' : 'DO · MANTEC',
           title: isFa ? mantecApp.name : mantecApp.nameEn,
           url: mantecApp.url || 'https://mantecapp.vercel.app',
-          cta: isFa ? 'ورود به سایت منطک (Vercel) ↗' : 'Open Mantec Site ↗',
+          cta: isFa ? 'ورود به نسخه وب ↗' : 'Open Web App ↗',
         },
         'mr-judge': {
-          eyebrow: isFa ? 'کردنی · صفحه آقای دادگر' : 'DO · MR JUDGE PAGE',
+          eyebrow: isFa ? 'کردنی · صفحه آقای دادگر' : 'DO · MR JUDGE',
           title: isFa ? mrJudgeApp.name : mrJudgeApp.nameEn,
           url: mrJudgeApp.url || 'https://mr-judge.vercel.app',
-          cta: isFa ? 'ورود به سایت آقای دادگر (Vercel) ↗' : 'Open Mr Judge Site ↗',
+          cta: isFa ? 'ورود به نسخه وب ↗' : 'Open Web App ↗',
+        },
+        xan: {
+          eyebrow: isFa ? 'کردنی · صفحه خوان' : 'DO · XAN',
+          title: isFa ? 'خوان' : 'XAN',
+          url: xanUrl,
+          cta: isFa ? 'باز کردن سایت خوان ↗' : 'Open Xan Website ↗',
         },
         'vajhe-tasfie': {
           eyebrow: isFa ? 'کردنی · صفحه وجه تصفیه' : 'DO · VAJHE TASFIE PAGE',
@@ -4418,38 +4447,72 @@
           '<div class="brochure-card" id="brochure-mantec">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
           '<div style="display:flex;align-items:center;gap:14px;">' +
-          '<div class="app-logo-box"><img src="' + esc(assetUrl('./assets/Mantec_Logo.png')) + '" alt="Mantec Logo" /></div>' +
-          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۱ · تحلیلگر عقل محض' : 'Tool 01 · Fallacy Analyzer') + '</div>' +
+          '<div class="app-logo-box"><img src="' + esc(assetUrl('./assets/Mantec_Logo.png')) + '" alt="' + esc(isFa ? mantecApp.name : mantecApp.nameEn) + '" /></div>' +
+          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'ابزار ۰۱ · تحلیلگر منطق متن' : 'Tool 01 · Logical Text Analyzer') + '</div>' +
           '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mantecApp.name : mantecApp.nameEn) + '</h2>' +
           '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mantecApp.tagline : mantecApp.taglineEn) + '</p>' +
           '</div></div>' +
-          '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت اصلی منطک (Vercel) ↗' : 'Open Mantec Main Site ↗') + '</a>' +
-          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          '<a href="' + esc(mantecApp.url || 'https://mantecapp.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'نسخه وب منطک ↗' : 'Mantec Web App ↗') + '</a>' +
+          (mantecApp.bazaarUrl
+            ? '<a href="' + esc(mantecApp.bazaarUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'دانلود از کافه‌بازار ↗' : 'Cafe Bazaar ↗') + '</a>'
+            : '') +
+          (mantecApp.googlePlayUrl
+            ? '<a href="' + esc(mantecApp.googlePlayUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'دانلود از گوگل پلی ↗' : 'Google Play ↗') + '</a>'
+            : '') +
+          '</div></div>' +
           '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' + esc(isFa ? mantecApp.description : mantecApp.descriptionEn) + '</p>' +
-          '<div class="brochure-grid-2">' +
-          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'سنجش لایه اول: خطای دسته‌بندی' : 'Layer 1: Category Mistakes') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تشخیص نسبت‌دادن توانایی ذهنی به اندام حسی صرف یا جرم فیزیکی به مفاهیم غیرمادی و تناقض‌های درونی.' : 'Isolates category mistakes, physical absurdities, and invalid syllogisms.') + '</p></div>' +
-          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'سنجش لایه دوم: ۱۲+ مغالطه رایج' : 'Layer 2: 12+ Fallacies') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'شکار پهلوان‌پنبه، حمله شخصی، مصادره به مطلوب، تعمیم شتاب‌زده، دوراهی کاذب، شیب لغزنده و ... با نقل‌قول دقیق.' : 'Detects Strawman, Ad Hominem, Circular Reasoning, Hasty Generalization, False Dilemma, Slippery Slope, and more.') + '</p></div>' +
-          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'برگه امتحانی خط‌دار + مهر رسمی PDF' : 'Ruled Exam Paper + Official Seal PDF') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'نمایش خطاها روی برگه امتحانی با خودکار قرمز معلم و مهر «منطک تأیید شد» همراه با خروجی PDF.' : 'Marks findings in red teacher ink on lined exam paper with official circular Mantec seal and PDF export.') + '</p></div>' +
-          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('04', isFa) + ' · ' + (isFa ? 'حالت آفلاین و بایگانی تاریخچه' : 'Offline Fallback & History') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'موتور هیوریستیک آفلاین دوزبانه (فارسی/انگلیسی) به همراه ذخیره خودکار سوابق بررسی‌ها.' : 'Bilingual offline heuristic mode plus persistent inspection history.') + '</p></div>' +
+          '<div class="brochure-grid-3">' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'تشخیص خطاهای عقلی و تناقضات' : 'Logical Errors & Contradictions') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'بخش‌های دارای اشکال منطقی، خطای عقلانی یا تناقض مفهومی را در متن فارسی و انگلیسی مشخص می‌کند.' : 'Highlights logical errors and conceptual contradictions across Persian and English text.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'شناسایی مغالطات با توضیح آموزشی' : 'Fallacy Detection & Explanations') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'نام دقیق مغالطه یا خطای استدلالی را همراه با توضیح روشن و آموزشی علت آن ارائه می‌دهد.' : 'Names each reasoning fallacy alongside a clear, educational explanation of why it fails.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'سابقه بررسی‌ها و دانلود خروجی' : 'Saved History & Report Downloads') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'سابقهٔ بررسی‌هایتان اجمالاً در برنامه ذخیره می‌شود و خروجی هر تحلیل پس از خرید همیشه قابل دانلود است.' : 'Your analysis history is briefly saved in the app, and unlocked reports remain downloadable anytime.') + '</p></div>' +
           '</div></div>';
       } else if (subPage === 'mr-judge') {
         folioHtml =
           '<div class="brochure-card" id="brochure-mrjudge">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
           '<div style="display:flex;align-items:center;gap:14px;">' +
-          '<div class="app-logo-box"><img src="' + esc(assetUrl('./assets/Mr-Judge_Logo.png')) + '" alt="Mr Judge Logo" /></div>' +
-          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'معرفی کامل ابزار ۰۲ · دیوان داوری منطقی-ریاضی' : 'Tool 02 · Mathematical Arbitrator') + '</div>' +
+          '<div class="app-logo-box"><img src="' + esc(assetUrl('./assets/Mr-Judge_Logo.png')) + '" alt="' + esc(isFa ? mrJudgeApp.name : mrJudgeApp.nameEn) + '" /></div>' +
+          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'ابزار ۰۲ · داوری منطقی اختلافات' : 'Tool 02 · Dispute Arbitration') + '</div>' +
           '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + esc(isFa ? mrJudgeApp.name : mrJudgeApp.nameEn) + '</h2>' +
           '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + esc(isFa ? mrJudgeApp.tagline : mrJudgeApp.taglineEn) + '</p>' +
           '</div></div>' +
-          '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت اصلی آقای دادگر (Vercel) ↗' : 'Open Mr Judge Main Site ↗') + '</a>' +
-          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          '<a href="' + esc(mrJudgeApp.url || 'https://mr-judge.vercel.app') + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'نسخه وب آقای دادگر ↗' : 'Mr Judge Web App ↗') + '</a>' +
+          (mrJudgeApp.bazaarUrl
+            ? '<a href="' + esc(mrJudgeApp.bazaarUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'دانلود از کافه‌بازار ↗' : 'Cafe Bazaar ↗') + '</a>'
+            : '') +
+          (mrJudgeApp.googlePlayUrl
+            ? '<a href="' + esc(mrJudgeApp.googlePlayUrl) + '" target="_blank" rel="noopener noreferrer" class="btn">' + (isFa ? 'دانلود از گوگل پلی ↗' : 'Google Play ↗') + '</a>'
+            : '') +
+          '</div></div>' +
           '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' + esc(isFa ? mrJudgeApp.description : mrJudgeApp.descriptionEn) + '</p>' +
-          '<div class="brochure-grid-2">' +
-          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'امتیاز مستقل ۰ تا ۱۰۰ و دقت سورها' : 'Independent 0–100 Score & Set Logic') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'دو طرف جداگانه از ۱۰۰ امتیاز می‌گیرند (جمعشان الزاماً ۱۰۰ نیست). ادعاهای فراگیر بدون سند برابر ادعاهای دقیق و محدود شکست می‌خورند.' : 'Zero diplomatic ties: each side receives an independent 0–100 score. Unbounded claims lose against bounded, verified assertions.') + '</p></div>' +
-          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'لینک دعوت طرف مقابل + تایپ صوتی' : '2-Party Invite Link & Voice Dictation') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'ارسال لینک دعوت خصوصی برای طرف مقابل روی دستگاه دیگر و ثبت روایت از طریق ضبط صدا و تبدیل هوشمند به متن.' : 'Generate a temporary private invite URL so the other party responds remotely, alongside live speech-to-text dictation.') + '</p></div>' +
-          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'دادنامه رسمی PDF و راهکار سازش' : 'Official Decree PDF & Settlement') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تولید خلاصه اجرایی، تحلیل شواهد، راستی‌آزمایی ریاضی/تقویمی، راهکار سازش و فایل رسمی دادنامه PDF.' : 'Outputs executive summary, comparative evidence check, settlement recommendation, and multi-page Decree PDF.') + '</p></div>' +
-          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('04', isFa) + ' · ' + (isFa ? '۸ زبان، PWA و اندروید' : '8 Locales, Cloudflare & Android') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'پشتیبانی کامل از ۸ زبان زنده، اجرا روی Cloudflare Workers و D1 همراه با نسخه PWA و اندروید.' : 'Available in 8 languages across Web, Cloudflare edge workers, PWA, and native Android.') + '</p></div>' +
+          '<div class="brochure-grid-3">' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'داوری منطقی اختلافات دوطرفه' : 'Neutral Two-Party Arbitration') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'بررسی منصفانه و منطقی اختلافات دوطرفه بر پایه واقعیات ثابت مشترک میان تمام فرهنگ‌ها.' : 'Resolves two-party disputes logically based on shared objective facts across cultures.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'پشتیبانی از ۸ زبان و شهادت صوتی' : '8 Languages & Voice Testimony') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تسلط بر ۸ زبان و امکان ثبت روایت و دریافت شهادت صوتی علاوه بر متن.' : 'Works across 8 languages and accepts voice testimony alongside written statements.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'صدور دادنامه رسمی' : 'Official Ruling Decree') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'ارائه جمع‌بندی روشن داوری و صدور دادنامه رسمی برای ثبت نتیجه بررسی.' : 'Delivers a structured verdict summary and official ruling decree.') + '</p></div>' +
+          '</div></div>';
+      } else if (subPage === 'xan') {
+        folioHtml =
+          '<div class="brochure-card" id="brochure-xan">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;">' +
+          '<div style="display:flex;align-items:center;gap:14px;">' +
+          '<div class="app-logo-box"><img src="' + esc(assetUrl('./assets/Xan_Logo.png?v=20261231d')) + '" alt="' + esc(isFa ? 'خوان' : 'Xan') + '" /></div>' +
+          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'سرویس ۰۳ · سفارش آنلاین غذا' : 'Service 03 · Online Food Delivery') + '</div>' +
+          '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + (isFa ? 'خوان' : 'Xan') + '</h2>' +
+          '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + (isFa ? 'از خارج از ایران به تهران کباب تازه بفرست' : 'Send fresh Persian kebab to Tehran from abroad') + '</p>' +
+          '</div></div>' +
+          '<a href="' + esc(xanUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-red">' + (isFa ? 'ورود به سایت خوان ↗' : 'Open Xan Website ↗') + '</a>' +
+          '</div>' +
+          '<p style="margin:0 0 20px;font-size:14px;line-height:1.9;color:#d4d4d8;">' +
+          (isFa
+            ? 'با «خوان» می‌توانید از خارج از ایران برای عزیزانتان در تهران کباب تازه از رستوران نائب سفارش بدهید. مبلغ سفارش به‌صورت آنلاین و امن به دلار آمریکا با کارت بانکی پرداخت می‌شود و اطلاعات کارت شما ذخیره نمی‌شود. سفارش‌ها در تمام مناطق ۲۲‌گانه تهران، هر روز از ساعت ۱۱ صبح تا ۱۰ شب و معمولاً در کمتر از ۲ ساعت درب منزل تحویل داده می‌شوند.'
+            : 'Xan lets you order fresh Persian kebab from Nayeb restaurant for your loved ones in Tehran while living outside Iran. Payments are processed securely online by bank card in USD (with automatic currency conversion and no stored card data). Orders are delivered across all 22 districts of Tehran every day from 11:00 AM to 10:00 PM, typically within 2 hours.') +
+          '</p>' +
+          '<div class="brochure-grid-3">' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('01', isFa) + ' · ' + (isFa ? 'سفارش از رستوران نائب' : 'Fresh Kebab from Nayeb') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'مشخصات گیرنده در تهران، تعداد پرس کباب و محل دقیق روی نقشه را ثبت کنید؛ هزینه ارسال در مبلغ هر پرس گنجانده شده است.' : 'Enter the recipient details in Tehran, serving count, and optional map pin; delivery is included in the per-serving price.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('02', isFa) + ' · ' + (isFa ? 'پرداخت امن ارزی' : 'Secure USD Card Payment') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'پرداخت آنلاین با کارت بانکی به دلار آمریکا و تبدیل خودکار ارز انجام می‌شود و اطلاعات کارت شما ذخیره نمی‌گردد.' : 'Pay securely online by bank card in USD with automatic currency conversion; card details are never stored.') + '</p></div>' +
+          '<div style="border:1px solid #26262e;background:#121216;padding:14px;"><span style="color:#888;font-size:12px;font-weight:400;" class="font-mono-tabular">' + fmtDigits('03', isFa) + ' · ' + (isFa ? 'تحویل در ۲۲ منطقه تهران' : 'All 22 Tehran Districts') + '</span><p style="margin:6px 0 0;font-size:12px;color:#ccc;line-height:1.7;">' + (isFa ? 'تحویل هر روز از ساعت ۱۱ صبح تا ۱۰ شب، معمولاً در کمتر از ۲ ساعت پس از تایید پرداخت، همراه با پیگیری وضعیت سفارش.' : 'Daily delivery from 11:00 AM to 10:00 PM, usually in under 2 hours after payment confirmation, with order status tracking.') + '</p></div>' +
           '</div></div>';
       } else {
         folioHtml =
@@ -4457,7 +4520,7 @@
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">' +
           '<div style="display:flex;align-items:center;gap:14px;">' +
           '<div class="app-logo-box" style="background:#fef100;padding:0;overflow:hidden;"><img src="' + esc(assetUrl('./assets/Vajhe_Tasfie_Logo.jpg')) + '" alt="Vajhe Tasfie Logo" style="width:100%;height:100%;object-fit:cover;" /></div>' +
-          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'صفحه ۰۳ · صفحه فیسبوک' : 'Page 03 · Facebook Page') + '</div>' +
+          '<div><div style="font-size:11px;color:#888;margin-bottom:4px;" class="font-mono-tabular">' + (isFa ? 'صفحه ۰۴ · صفحه فیسبوک' : 'Page 04 · Facebook Page') + '</div>' +
           '<h2 style="margin:0;font-size:28px;font-weight:800;color:#fff;">' + (isFa ? 'وجه تصفیه' : 'Vajhe Tasfie') + '</h2>' +
           '<p style="margin:4px 0 0;font-size:13px;color:#e7010e;font-weight:700;">' + (isFa ? 'صفحه رسمی «وجه تصفیه» در فیسبوک' : 'Official “Vajhe Tasfie” Page on Facebook') + '</p>' +
           '</div></div>' +
